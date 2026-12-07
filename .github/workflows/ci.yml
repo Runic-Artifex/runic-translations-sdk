@@ -227,6 +227,30 @@ jobs:
           name: runic-translations-test-results
           path: artifacts/test-results
           if-no-files-found: ignore
+  # The oldest supported SDK band (D088.6): 10.0.1xx, whose compiler is Roslyn 5.0. A consumer of the packed packages
+  # builds and runs there with the typed catalog and no CS8032 or CS9057, and an older compiler fails with RTR0112
+  # (eng/verify-sdk-band.mjs). The repository's own builds use global.json's newer SDK.
+  sdk-band-consumer:
+    name: Packed consumer / SDK 10.0.115
+    needs: build-and-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: runic-translations-packages
+          path: artifacts/packages
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: 10.0.115
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - name: Build and run a consumer of the packed packages on SDK 10.0.115
+        run: bun eng/verify-sdk-band.mjs --sdk 10.0.115
   node-26:
     # engines allows Node 24 and 26; the other jobs run Node 24.22.3, this one the npm package tests on Node 26.
     name: npm packages / Node 26
@@ -670,7 +694,7 @@ jobs:
   verify:
     name: verify
     if: always()
-    needs: [changes, source-checks, train-feed, build-and-test, node-26, inline-browser, rmf2-document-example, vite-hmr, rmf2-native-aot, wpf, formatting-windows, formatting-macos, editor-windows, editor-macos, editor-e2e, editor-packed, lsp-generic-client, lsp-budget]
+    needs: [changes, source-checks, train-feed, build-and-test, sdk-band-consumer, node-26, inline-browser, rmf2-document-example, vite-hmr, rmf2-native-aot, wpf, formatting-windows, formatting-macos, editor-windows, editor-macos, editor-e2e, editor-packed, lsp-generic-client, lsp-budget]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -8,6 +8,8 @@ Install `Runic.Translations.Build` at the version of `Runic.Translations` or an 
 
 The generator targets .NET 10 because it runs the .NET 10 translations compiler, so it needs a Roslyn host running on .NET 10: `dotnet build` and other builds that use the .NET 10 SDK's compiler, and IDE language servers running on .NET 10. A compiler host on .NET Framework or an older .NET cannot load it; the build then reports `CS8032` and generates no translation code.
 
+It is built against Roslyn 4.14, so the compiler of every .NET 10 SDK band loads it, 10.0.1xx (Roslyn 5.0) included. With `Runic.Translations.Build`, a compiler older than Roslyn 4.14 fails the build with [`RTR0112`](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/diagnostics.md#rtr0112) instead of skipping the generator (`CS9057`).
+
 ## Add translation inputs
 
 The easiest setup is to install `Runic.Translations.Build`, which maps its item types to the generator. Without that package, classify Roslyn `AdditionalFiles` explicitly:

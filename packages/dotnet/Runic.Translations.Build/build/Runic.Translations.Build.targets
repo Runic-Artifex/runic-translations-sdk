@@ -21,6 +21,20 @@
        ID in the graph (RTR0110), an old MSBuild name (RTR0086) and an old environment variable (RTR0111). -->
   <Import Project="Runic.Translations.RenamedNames.targets" Condition="'$(_RunicTranslationsRenamedNamesImported)' != 'true'" />
 
+  <!-- The bundled generator is built against Roslyn 4.14 (D088.6), so every .NET 10 SDK band loads it, including
+       10.0.1xx (Roslyn 5.0). An older compiler, such as Visual Studio 17.13's, cannot load it (CS9057 or CS8032), so
+       the typed catalog would be missing; stop the build with RTR0112 instead.
+       CompilerApiVersion (for example roslyn5.0) is the compiler's API version that NuGet also selects analyzers by. -->
+  <Target Name="_RunicTranslationsCheckCompilerVersion" BeforeTargets="CoreCompile"
+          Condition="'$(Language)' == 'C#' And '$(RunicTranslationsSkipCompilerCheck)' != 'true'">
+    <PropertyGroup>
+      <_RunicTranslationsCompilerApi>$([System.Text.RegularExpressions.Regex]::Match('$(CompilerApiVersion)', '^roslyn(\d+\.\d+)$').Groups[1].Value)</_RunicTranslationsCompilerApi>
+    </PropertyGroup>
+    <Error Condition="'$(_RunicTranslationsCompilerApi)' != '' And $([MSBuild]::VersionLessThan('$(_RunicTranslationsCompilerApi)', '4.14'))"
+           Code="RTR0112" HelpKeyword="RTR0112"
+           Text="Runic.Translations.Build needs a C# compiler with Roslyn 4.14 or later (any .NET 10 SDK), but this build's compiler is $(CompilerApiVersion). The Translations source generator would not load, so the typed catalog would be missing. Build with a .NET 10 SDK, or Visual Studio 17.14 or later; a project that does not use the generated catalog can set RunicTranslationsSkipCompilerCheck=true." />
+  </Target>
+
   <!-- Permanent guard (RTR0086): the names before the Runic prefix, and the retired emit selections,
        fail with an error naming the replacement instead of being ignored. -->
   <Target Name="_RunicTranslationsRejectRetiredNames"
