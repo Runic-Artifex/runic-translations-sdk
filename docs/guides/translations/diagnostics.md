@@ -811,6 +811,20 @@ one of the old-name guards (D079.11), like `RTR0110`.
 **Fix:** set the variable by its new name and remove the old one from the
 environment.
 
+## RTR0112
+
+The C# compiler is too old for the Translations source generator. An error from
+`Runic.Translations.Build` (from 0.17): the generator it bundles is built
+against Roslyn 4.14, so every .NET 10 SDK loads it, including the 10.0.1xx band
+(Roslyn 5.0). An older compiler, such as the one in Visual Studio 17.13 or
+earlier, would not load it (`CS9057` or `CS8032`), and the typed catalog
+(`AppText`, `AppTextCatalog`) would be missing. The message names the
+compiler's version (`CompilerApiVersion`).
+
+**Fix:** build with a .NET 10 SDK, or Visual Studio 17.14 or later. A project
+that does not use the generated catalog, for example one that only emits JSON
+or ESM artifacts, can set `RunicTranslationsSkipCompilerCheck` to `true`.
+
 ## RCLI8201
 
 The requested output could not be written, for example because of an
