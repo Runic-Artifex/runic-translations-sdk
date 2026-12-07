@@ -44,8 +44,8 @@ internal sealed class TranslationLibraryCatalogTests
         File.WriteAllText(Path.Combine(rax, "en.ramf2"), PackedLibraryFixture.LibraryEnglish + "help = Read {#rax:link}the guide{/rax:link}\n");
         File.WriteAllText(Path.Combine(rax, "de.ramf2"), PackedLibraryFixture.LibraryGerman + "help = Lies {#rax:link}die Anleitung{/rax:link}\n");
         string assets = Path.Combine(fixture.Root, "app", "obj", "project.assets.json");
-        File.WriteAllText(assets, File.ReadAllText(assets).Replace("\"runic/acme.table/runic.json\"",
-            "\"runic/acme.table/runic.json\",\"rax/acme.table/rax.json\",\"rax/acme.table/en.ramf2\",\"rax/acme.table/de.ramf2\"", StringComparison.Ordinal));
+        File.WriteAllText(assets, File.ReadAllText(assets).Replace("\"runic/acme.table/runic.json\"",  // rax-rename: keep
+            "\"runic/acme.table/runic.json\",\"rax/acme.table/rax.json\",\"rax/acme.table/en.ramf2\",\"rax/acme.table/de.ramf2\"", StringComparison.Ordinal));  // rax-rename: keep
 
         TranslationDependencyResolution resolution = TranslationDependencyCatalogs.Resolve(fixture.ProjectPath);
         // Nothing warns in 0.24: neither format is the former one yet.

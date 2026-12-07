@@ -102,7 +102,8 @@
          generator, which validates the overrides against them and compiles them into XCatalog.Overlays. -->
     <!-- A package built after the Runic Artifex rename declares its catalog (rax/<catalog>/rax.json) as a
          RaxTranslationsPackedCatalog item; both are read, the new one preferred (rename plan P6). -->
-    <Runic.Translations.Build.Rmf2SourceDiscovery Projects="@(RunicTranslationProject)" PackedCatalogs="@(RunicTranslationsPackedCatalog);@(RaxTranslationsPackedCatalog)" Condition="'@(RunicTranslationProject)' != '' and Exists('$(_Rmf2DiscoveryAssembly)')">
+    <Runic.Translations.Build.Rmf2SourceDiscovery Projects="@(RunicTranslationProject)" Condition="'@(RunicTranslationProject)' != '' and Exists('$(_Rmf2DiscoveryAssembly)')"
+                                                 PackedCatalogs="@(RunicTranslationsPackedCatalog);@(RaxTranslationsPackedCatalog)"><!-- rax-rename: keep -->
       <Output TaskParameter="Sources" ItemName="_TranslationsDiscoveredSource" />
       <Output TaskParameter="OverrideSources" ItemName="RunicTranslationOverride" />
       <Output TaskParameter="PackedCatalogFiles" ItemName="_TranslationsPackedCatalogFile" />
@@ -127,7 +128,7 @@
          with MSBuild's case-insensitive string comparison, matching the compiler contract. -->
     <ItemGroup Condition="'@(RunicTranslationMf2)' == ''">
       <RunicTranslationMf2 Include="@(_TranslationsDiscoveredSource)"
-                      Condition="'%(_TranslationsDiscoveredSource.Extension)' == '.mf2' or '%(_TranslationsDiscoveredSource.Extension)' == '.rmf2' or '%(_TranslationsDiscoveredSource.Extension)' == '.ramf2'" />
+                      Condition="'%(_TranslationsDiscoveredSource.Extension)' == '.mf2' or '%(_TranslationsDiscoveredSource.Extension)' == '.rmf2' or '%(_TranslationsDiscoveredSource.Extension)' == '.ramf2'" /> <!-- rax-rename: keep -->
     </ItemGroup>
     <ItemGroup>
       <AdditionalFiles Include="@(RunicTranslationMf2->'%(FullPath)')" RunicTranslationKind="Mf2" />
@@ -409,8 +410,8 @@
     <Error Condition="!Exists('$(_Rmf2DiscoveryAssembly)')" Code="RTR0108" HelpKeyword="RTR0108"
            Text="RunicTranslationsCldrSubset needs the Runic.Translations.Build task assembly '$(_Rmf2DiscoveryAssembly)': in a source checkout, build packages/dotnet/Runic.Translations.Build first." />
     <Runic.Translations.Build.CldrLocaleSubset Projects="@(RunicTranslationProject)" Sources="@(RunicTranslationMf2)"
-                                                PackedCatalogs="@(RunicTranslationsPackedCatalog);@(RaxTranslationsPackedCatalog)" Locales="@(RunicTranslationsCldrLocale)"
-                                                References="@(ReferencePath)" OutputFile="$(_RunicTranslationsCldrSubsetFile)">
+                                                Locales="@(RunicTranslationsCldrLocale)" References="@(ReferencePath)" OutputFile="$(_RunicTranslationsCldrSubsetFile)"
+                                                PackedCatalogs="@(RunicTranslationsPackedCatalog);@(RaxTranslationsPackedCatalog)"><!-- rax-rename: keep -->
       <Output TaskParameter="Languages" PropertyName="RunicTranslationsCldrSubsetLanguages" />
     </Runic.Translations.Build.CldrLocaleSubset>
     <ItemGroup>
