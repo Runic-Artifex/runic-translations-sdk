@@ -3,9 +3,9 @@
 // the core never names a module, so it can be vendored unchanged into runic-cli-sdk and runic-translations-sdk
 // (core/README.md).
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { Adapter, AdapterError } from "./adapter";
-import { formatCases, type Case } from "./cases";
+import { formatCases, slashPath, type Case } from "./cases";
 import { names } from "./names";
 import { compare, formatStatus, lintStatus, statusFromReceipt, type Outcome, type Receipt, type StatusFile } from "./results";
 
@@ -35,6 +35,8 @@ export type DriverOptions = { root: string; dir: string; corpora: Record<string,
 
 export function createDriver({ root: ROOT, dir, corpora, command: name = "bun run conformance" }: DriverOptions) {
   const ARTIFACTS = join(ROOT, "artifacts/conformance");
+  // A path as the receipt and the messages name it: relative to the repository root, with `/`.
+  const show = (path: string) => slashPath(ROOT, path);
 
   const expand = (text: string) =>
     text.replace(/\$\{(\w+)\}/g, (_, name) => (name === "ROOT" ? ROOT : name === "CONFIGURATION" ? (process.env.CONFIGURATION ?? "Debug") : (process.env[name] ?? "")));
@@ -143,7 +145,7 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
 
       const receipt: Receipt = {
         format: names.receipt,
-        corpus: { id: impl.corpus, root: relative(ROOT, root) || ".", commit: gitHead() },
+        corpus: { id: impl.corpus, root: show(root), commit: gitHead() },
         implementation: { id: impl.id, name: describe?.implementation?.name, version: describe?.implementation?.version },
         adapter: { protocol: describe?.protocol, command: impl.command.map((part) => part.replace(ROOT, ".")) },
         run: { started: new Date(started).toISOString(), durationMs: Date.now() - started, filter: only ?? set },
@@ -152,7 +154,7 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
       const receiptPath = flag("--receipt") ?? join(ARTIFACTS, `${impl.id}.receipt.json`);
       writeFileSync(receiptPath, JSON.stringify(receipt, null, 1) + "\n");
       summary(cases, results);
-      console.log(dim(`receipt: ${relative(ROOT, receiptPath)}   adapter log: ${relative(ROOT, logFile)}   ${((Date.now() - started) / 1000).toFixed(1)} s`));
+      console.log(dim(`receipt: ${show(receiptPath)}   adapter log: ${show(logFile)}   ${((Date.now() - started) / 1000).toFixed(1)} s`));
 
       const statusPath = join(root, impl.status);
       if (has("--write-status")) {
@@ -162,7 +164,7 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
         status.cases = Object.fromEntries(corpus.filter((c) => status.cases[c.id]).map((c) => [c.id, status.cases[c.id]]));
         mkdirSync(dirname(statusPath), { recursive: true });
         writeFileSync(statusPath, formatStatus(status));
-        console.log(`wrote ${relative(ROOT, statusPath)}`);
+        console.log(`wrote ${show(statusPath)}`);
         return 0;
       }
       const staleCases = casesProblem(impl.corpus, root, corpus);
@@ -172,7 +174,7 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
 
     function check(impl: Implementation, statusPath: string, receipt: Receipt, ids: string[], filtered: boolean): number {
       if (!existsSync(statusPath)) {
-        console.log(yellow(`no status file ${relative(ROOT, statusPath)}: run with --write-status to start one`));
+        console.log(yellow(`no status file ${show(statusPath)}: run with --write-status to start one`));
         return 1;
       }
       const status: StatusFile = JSON.parse(readFileSync(statusPath, "utf8"));
@@ -188,7 +190,7 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
       // FIXED blocks only in CI (the ratchet); locally it asks for the status to be updated. Lint problems of a
       // development implementation, such as TODO issues, do not block its local runs.
       const blocking = findings.filter((f) => f.kind !== "fixed" || process.env.CI).length + (status.implementation.maturity !== "development" ? lint.length : 0);
-      const label = relative(ROOT, statusPath);
+      const label = show(statusPath);
       console.log(
         blocking
           ? red(`status check: ${[...byKind].map(([k, n]) => `${n} ${k}`).concat(lint.length ? [`${lint.length} status-file problems`] : []).join(", ")}`)
@@ -202,10 +204,10 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
     // A problem with the corpus's committed case list, or null when it is current.
     function casesProblem(corpus: string, root: string, cases: Case[]): string | null {
       const path = casesPath(root);
-      if (!existsSync(path)) return `${relative(ROOT, path)} is missing: run ${name} cases --write`;
+      if (!existsSync(path)) return `${show(path)} is missing: run ${name} cases --write`;
       return readFileSync(path, "utf8") === formatCases(names.cases, corpus, cases)
         ? null
-        : `${relative(ROOT, path)} is out of date: run ${name} cases --write`;
+        : `${show(path)} is out of date: run ${name} cases --write`;
     }
 
     function cases(): number {
@@ -216,11 +218,11 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
         const list = corpusModule.load(root);
         if (has("--write")) {
           writeFileSync(casesPath(root), formatCases(names.cases, id, list));
-          console.log(`wrote ${relative(ROOT, casesPath(root))} (${list.length} cases)`);
+          console.log(`wrote ${show(casesPath(root))} (${list.length} cases)`);
           continue;
         }
         const problem = casesProblem(id, root, list);
-        console.log(problem ? yellow(problem) : green(`${relative(ROOT, casesPath(root))} is current (${list.length} cases)`));
+        console.log(problem ? yellow(problem) : green(`${show(casesPath(root))} is current (${list.length} cases)`));
         if (problem) stale++;
       }
       return stale ? 1 : 0;
@@ -235,7 +237,7 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
       for (const impl of all) {
         const root = corpusRoot(impl);
         const path = join(root, impl.status);
-        const label = relative(ROOT, path);
+        const label = show(path);
         if (!existsSync(path)) {
           console.log(yellow(`${label}: missing`));
           problems++;
@@ -243,14 +245,17 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
         }
         const status: StatusFile = JSON.parse(readFileSync(path, "utf8"));
         const ids = module(impl).load(root).map((c) => c.id);
+        // A corpus-level unsupported status lists no cases (D089.13); lintStatus checks that it has none.
+        const corpusUnsupported = status.corpus?.unsupported !== undefined;
+        const cases = status.cases ?? {};
         const found = [
           ...lintStatus(status, anchorExists),
-          ...ids.filter((id) => !status.cases[id]).map((id) => `${id}: no status for this case`),
-          ...Object.keys(status.cases).filter((id) => !ids.includes(id)).map((id) => `${id}: the corpus has no such case`),
+          ...(corpusUnsupported ? [] : ids.filter((id) => !cases[id]).map((id) => `${id}: no status for this case`)),
+          ...(corpusUnsupported ? [] : Object.keys(cases).filter((id) => !ids.includes(id)).map((id) => `${id}: the corpus has no such case`)),
         ];
         if (status.implementation.id !== impl.id) found.push(`implementation.id is ${status.implementation.id}, not ${impl.id}`);
         for (const problem of found) console.log(yellow(`${label}: ${problem}`));
-        if (!found.length) console.log(green(`${label}: ${ids.length} cases, no problems`));
+        if (!found.length) console.log(green(`${label}: ${ids.length} cases${corpusUnsupported ? ", the corpus unsupported" : ""}, no problems`));
         problems += found.length;
       }
       return problems ? 1 : 0;

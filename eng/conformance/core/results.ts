@@ -20,12 +20,14 @@ export type Receipt = {
 // - excluded: a role or profile the implementation does not have (`reason`, such as `role:client`);
 // - known-failure: a case it fails today; needs an issue, and only a development or preview implementation has any;
 // - deviation: an intentional difference (D011), citing its row of the area's difference table (`deviation`).
+// A status file whose `corpus` has `unsupported` (one reason) says the implementation implements none of the corpus: it
+// lists no cases, and every case is expected unsupported, or excluded by a role or profile (D089.13).
 export type StatusKind = "pass" | "unsupported" | "excluded" | "known-failure" | "deviation";
 export type StatusEntry = { status: StatusKind; reason?: string; requires?: string[]; issue?: string; deviation?: string };
 export type Maturity = "development" | "preview" | "stable";
 export type StatusFile = {
   format: string;
-  corpus: { id: string };
+  corpus: { id: string; unsupported?: string };
   implementation: { id: string; roles: string[]; maturity: Maturity };
   cases: Record<string, StatusEntry>;
 };
@@ -39,9 +41,16 @@ export function compare(receipt: Receipt, status: StatusFile, ids?: string[], fi
   const findings: Finding[] = [];
   if (!sameFormat(status.format, names.status)) findings.push({ id: "-", kind: "mismatch", text: `status format ${status.format}` });
   const all = ids ?? Object.keys(receipt.results);
+  const corpusUnsupported = status.corpus?.unsupported;
   for (const id of all) {
-    const entry = status.cases[id];
     const observed = receipt.results[id];
+    if (corpusUnsupported !== undefined) {
+      if (observed?.outcome === "pass") findings.push({ id, kind: "fixed", text: "the corpus is unsupported, and this case now passes: list the implementation's cases" });
+      else if (observed && observed.outcome !== "unsupported" && observed.outcome !== "excluded")
+        findings.push({ id, kind: "mismatch", text: `the corpus is unsupported, observed ${observed.outcome}: ${observed.detail ?? ""}` });
+      continue;
+    }
+    const entry = status.cases?.[id];
     if (!entry) {
       if (!filtered || observed) findings.push({ id, kind: "new-case", text: `no status for this case (observed ${observed?.outcome ?? "nothing"})` });
       continue;
@@ -76,7 +85,7 @@ export function compare(receipt: Receipt, status: StatusFile, ids?: string[], fi
   }
   if (ids && !filtered) {
     const known = new Set(ids);
-    for (const id of Object.keys(status.cases)) if (!known.has(id)) findings.push({ id, kind: "stale-status", text: "the corpus has no such case" });
+    for (const id of Object.keys(status.cases ?? {})) if (!known.has(id)) findings.push({ id, kind: "stale-status", text: "the corpus has no such case" });
   }
   return findings;
 }
@@ -90,7 +99,12 @@ export function lintStatus(status: StatusFile, anchorExists?: (reference: string
   const problems: string[] = [];
   const maturity = status.implementation?.maturity;
   if (!["development", "preview", "stable"].includes(maturity)) problems.push(`implementation.maturity is ${maturity}, not development, preview or stable`);
-  for (const [id, e] of Object.entries(status.cases)) {
+  const unsupported = status.corpus?.unsupported;
+  if (unsupported !== undefined) {
+    if (typeof unsupported !== "string" || !unsupported.trim()) problems.push("corpus.unsupported needs one reason");
+    if (Object.keys(status.cases ?? {}).length) problems.push("a corpus-level unsupported status lists no cases");
+  }
+  for (const [id, e] of Object.entries(status.cases ?? {})) {
     if (e.status === "excluded" && !e.reason) problems.push(`${id}: excluded needs a reason (role:…, profile:…)`);
     if (e.status === "unsupported" && !e.requires?.length && !e.issue) problems.push(`${id}: unsupported needs requires or an issue`);
     if (e.status === "known-failure" && !e.issue) problems.push(`${id}: known-failure needs an issue`);
@@ -109,6 +123,9 @@ export function lintStatus(status: StatusFile, anchorExists?: (reference: string
 // A status file that records a run as it is: the starting point for a new implementation (--write-status). Failures
 // become known-failure with the issue TODO, which the lint accepts only for a development implementation.
 export function statusFromReceipt(receipt: Receipt, roles: string[], maturity: Maturity, previous?: StatusFile): StatusFile {
+  // A corpus-level unsupported status stays while nothing of the corpus runs.
+  if (previous?.corpus?.unsupported !== undefined && Object.values(receipt.results).every((r) => r.outcome === "unsupported" || r.outcome === "excluded"))
+    return { ...previous, format: names.status, implementation: { id: receipt.implementation.id, roles, maturity }, cases: {} };
   const cases: Record<string, StatusEntry> = {};
   for (const [id, r] of Object.entries(receipt.results)) {
     const kept = previous?.cases[id];

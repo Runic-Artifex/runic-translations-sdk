@@ -2,7 +2,7 @@
 // runic-cli-sdk and runic-translations-sdk vendor this directory unchanged (core/README.md), so a change here is a
 // change to their API too.
 export { Adapter, AdapterError, type AdapterSpec } from "./adapter";
-export { caseHash, formatCases, type Case } from "./cases";
+export { caseHash, formatCases, slashPath, type Case } from "./cases";
 export { createDriver, type CorpusModule, type DriverOptions, type Implementation, type RunContext } from "./driver";
 export { PREFIX, names, sameFormat } from "./names";
 export {
