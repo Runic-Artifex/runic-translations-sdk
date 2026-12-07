@@ -1,6 +1,14 @@
 // A corpus as the driver sees it: a list of cases, and the committed case list (cases.json) every corpus module writes
 // the same way.
 import { createHash } from "node:crypto";
+import path, { type PlatformPath } from "node:path";
+
+// The path of `to` relative to `from`, with `/` on every platform, or `.` for `from` itself. Case files, cases.json, receipts
+// and the driver's messages name paths this way, so they are the same on Windows; file-system calls keep native paths.
+// `platform` is for tests, which pass path.win32.
+export function slashPath(from: string, to: string, platform: PlatformPath = path): string {
+  return platform.relative(from, to).split(platform.sep).join("/") || ".";
+}
 
 // One case of a corpus. `kind` and `body` belong to the corpus module; the driver reads the rest.
 export type Case = { id: string; kind: string; set: string; file: string; roles: string[]; requires: string[]; sha256: string; body: any };
