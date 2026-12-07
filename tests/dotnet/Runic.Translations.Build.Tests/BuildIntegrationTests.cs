@@ -267,18 +267,18 @@ internal sealed class BuildIntegrationTests
     public void PackedCatalogFormats()
     {
         using TemporaryDirectory temporary = new();
-        string runic = temporary.Resolve("packages", "acme.grid", "1.0.0", "runic", "acme-grid"), rax = temporary.Resolve("packages", "acme.grid", "1.0.0", "rax", "acme-grid");
+        string former = temporary.Resolve("packages", "acme.grid", "1.0.0", "runic", "acme-grid"), rax = temporary.Resolve("packages", "acme.grid", "1.0.0", "rax", "acme-grid");  // rax-rename: keep
         const string Library = "{\"schemaVersion\":1,\"catalog\":\"acme-grid\",\"code\":{\"namespace\":\"Acme.Grid\",\"className\":\"GridText\"},\"baseLocale\":\"en\",\"locales\":[\"en\"]}\n";
-        Directory.CreateDirectory(runic); Directory.CreateDirectory(rax);
+        Directory.CreateDirectory(former); Directory.CreateDirectory(rax);
         // Only the rax spelling has help, which the application overrides: the build fails with RTR0103 if it reads runic/.
-        File.WriteAllText(Path.Combine(runic, "runic.json"), Library, new UTF8Encoding(false));
-        File.WriteAllText(Path.Combine(runic, "en.rmf2"), "title = Grid\n", new UTF8Encoding(false));
+        File.WriteAllText(Path.Combine(former, "runic.json"), Library, new UTF8Encoding(false));  // rax-rename: keep
+        File.WriteAllText(Path.Combine(former, "en.rmf2"), "title = Grid\n", new UTF8Encoding(false));  // rax-rename: keep
         File.WriteAllText(Path.Combine(rax, "rax.json"), Library, new UTF8Encoding(false));
         File.WriteAllText(Path.Combine(rax, "en.ramf2"), "title = Grid\nhelp = Read {#rax:link}the guide{/rax:link}\n", new UTF8Encoding(false));
         string Item(string name, string path) => $"<{name} Include=\"{XmlPath(path)}\" Catalog=\"acme-grid\" Package=\"Acme.Grid\" />";
-        string both = Item("RunicTranslationsPackedCatalog", Path.Combine(runic, "runic.json")) + Item("RaxTranslationsPackedCatalog", Path.Combine(rax, "rax.json"));
+        string both = Item("RunicTranslationsPackedCatalog", Path.Combine(former, "runic.json")) + Item("RaxTranslationsPackedCatalog", Path.Combine(rax, "rax.json"));  // rax-rename: keep
 
-        foreach ((string items, string expected) in new[] { (both, "rax.json"), (Item("RunicTranslationsPackedCatalog", Path.Combine(runic, "runic.json")), "runic.json") })
+        foreach ((string items, string expected) in new[] { (both, "rax.json"), (Item("RunicTranslationsPackedCatalog", Path.Combine(former, "runic.json")), "runic.json") })  // rax-rename: keep
         {
             using TemporaryDirectory consumer = CreateConsumer(false, extraItems: items);
             AddSourceGenerator(consumer);
@@ -298,9 +298,9 @@ internal sealed class BuildIntegrationTests
             ProcessResult dump = Processes.DotNet(consumer.Path, ["msbuild", "Consumer.csproj", "-t:DumpTranslationItems", "-p:Configuration=" + BuildConfiguration, "/nologo", "/v:minimal"]);
             Assert.Equal(0, dump.ExitCode, dump.Combined);
             string files = File.ReadAllText(consumer.Resolve("dump.txt"));
-            Assert.Contains((expected == "rax.json" ? "rax" : "runic") + "|PackedCatalogProject", files);
+            Assert.Contains((expected == "rax.json" ? "rax" : "runic") + "|PackedCatalogProject", files);  // rax-rename: keep
             Assert.Contains("en|PackedCatalogSource", files);
-            Assert.False(files.Contains(expected == "rax.json" ? "runic|PackedCatalogProject" : "rax|PackedCatalogProject", StringComparison.Ordinal), files);
+            Assert.False(files.Contains(expected == "rax.json" ? "runic|PackedCatalogProject" : "rax|PackedCatalogProject", StringComparison.Ordinal), files);  // rax-rename: keep
             Assert.False(files.Contains("xx|", StringComparison.Ordinal), "A .ramf2 file joined the runic.json catalog: " + files);
         }
     }

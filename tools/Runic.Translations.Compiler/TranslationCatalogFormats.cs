@@ -44,15 +44,15 @@ internal static class TranslationCatalogFormats
     /// <summary>The order in which a package's catalog is looked for: the new names first.</summary>
     internal static readonly IReadOnlyList<TranslationCatalogFormat> PackagePreference = [TranslationCatalogFormat.Rax, TranslationCatalogFormat.Runic];
 
-    internal static string ProjectFileName(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax.json" : "runic.json";
+    internal static string ProjectFileName(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax.json" : "runic.json";  // rax-rename: keep
 
-    internal static string SourceExtension(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? ".ramf2" : ".rmf2";
+    internal static string SourceExtension(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? ".ramf2" : ".rmf2";  // rax-rename: keep
 
     /// <summary>The MF2 namespace of the functions, options and markup Runic defines, with its colon.</summary>
-    internal static string Namespace(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax:" : "runic:";
+    internal static string Namespace(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax:" : "runic:";  // rax-rename: keep
 
     /// <summary>The package folder that holds packed catalogs, <c>runic</c> or <c>rax</c>.</summary>
-    internal static string PackageFolder(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax" : "runic";
+    internal static string PackageFolder(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax" : "runic";  // rax-rename: keep
 
     /// <summary>The format of a catalog by its project file: <c>rax.json</c> is <see cref="TranslationCatalogFormat.Rax"/>, any other name <see cref="TranslationCatalogFormat.Runic"/>.</summary>
     internal static TranslationCatalogFormat OfProject(string path) =>
@@ -64,7 +64,7 @@ internal static class TranslationCatalogFormats
 
     /// <summary>Whether <paramref name="path"/> is an RMF2 resource source in either format (<c>.rmf2</c> or <c>.ramf2</c>).</summary>
     internal static bool IsResourceSource(string path) =>
-        path.EndsWith(".rmf2", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase);
+        path.EndsWith(".rmf2", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase);  // rax-rename: keep
 
     /// <summary>Whether <paramref name="path"/> is a source of a catalog in <paramref name="format"/>: <c>.mf2</c>, or that format's resource extension.</summary>
     internal static bool IsSource(string path, TranslationCatalogFormat format) =>
