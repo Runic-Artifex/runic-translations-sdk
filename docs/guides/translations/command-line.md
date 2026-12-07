@@ -138,14 +138,45 @@ diagnostics {
 | `new TranslationCommandTextResolver(builder, CliTextCatalog.CatalogId)` | The invocation culture: one context per culture is built from the `TranslationContextBuilder`. |
 
 Runic.CommandLine formats values in `CommandApp.Culture`. With a snapshot,
-manager or context, the text uses that object's locale instead. When the
-invocation culture names another language, such as a manager created with the
-default `en` and `Culture = de`, the resolver keeps the translation locale, so
-the text stays in one language, and reports it once for that resolver: a
-`warning:` line on standard error, which reaches the user of a shipped console
-app without a trace listener, and a `Trace.TraceWarning`. Create the manager from the invocation
-culture, as above, or pass a `TranslationContextBuilder` so the text always follows
-the culture:
+manager or context, the text uses that object's locale instead.
+
+### The culture-mismatch report
+
+When the invocation culture (`CommandApp.Culture`, else
+`CultureInfo.CurrentUICulture`) names another language than a snapshot's,
+manager's or context's locale, such as a manager created with the default `en`
+and `Culture = de`, the resolver keeps the translation locale, so the text stays
+in one language, and reports it once for that resolver with
+`Trace.TraceWarning`:
+
+```text
+Runic.Translations.CommandLine: the invocation culture 'de' differs from the translation locale 'en'; command-line text uses the translation locale. ...
+```
+
+The report goes to the trace only: a debugger shows it, and so does a trace
+listener the application adds. It is never written to standard error, under any
+output mode, so the JSON output with `QuietStandardError = true` keeps standard
+error empty. (Before Translations 0.17 the resolver also wrote the line to
+standard error, with no way to turn it off.) The report does not apply to
+`new TranslationCommandTextResolver()` or to the `TranslationContextBuilder`
+constructor, which resolve in the culture itself.
+
+The report is not an error. A command line that is in one language on purpose,
+such as a German one run on a machine whose display language is English, needs
+no change; set `ReportCultureMismatch = false` to leave the report out:
+
+```csharp
+TextResolver = new TranslationCommandTextResolver(translations, CliTextCatalog.CatalogId)
+{
+    ReportCultureMismatch = false,
+},
+```
+
+With `AddRunicCommandLineTranslations`, register your own `ICommandTextResolver`
+with the option set; a resolver the application registers wins.
+
+If the text should follow the culture instead, create the manager from the
+invocation culture, as above, or pass a `TranslationContextBuilder`:
 
 ```csharp
 TextResolver = new TranslationCommandTextResolver(

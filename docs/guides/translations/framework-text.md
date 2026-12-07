@@ -186,7 +186,8 @@ your catalog is missing from it. Both framework catalogs also report such a loca
 
 - `runic-views` logs event 1261 (`LocalesWithoutRunicViewsText`) when the first window opens;
 - `runic-command-line`: when your catalog has text in the requested language and the framework catalog does
-  not, the resolver writes a `warning:` line to standard error and a trace warning, once per resolver.
+  not, the resolver writes a trace warning (`Trace.TraceWarning`), once per resolver; it never writes to standard
+  error.
 
 An override file for that locale, as above, fixes either.
 

@@ -97,12 +97,11 @@ internal sealed class OverlayTests
         Assert.Equal("runic-command-line", TranslationCommandTextResolver.CatalogRegistration.CatalogId);
     }
 
-    [Test, DisplayName("a culture of another language than the manager's locale keeps the locale and is reported once"), NotInParallel("trace")]
+    [Test, DisplayName("a culture of another language than the manager's locale keeps the locale and is reported once"), NotInParallel]
     public async Task CultureMismatchReportedOnce()
     {
         ITranslationManager manager = await TestTextCatalog.CreateManagerAsync("en");
-        using var standardError = new StringWriter();
-        var resolver = new TranslationCommandTextResolver(manager) { WarningOutput = standardError };
+        var resolver = new TranslationCommandTextResolver(manager);
         using var listener = new Capture();
         Trace.Listeners.Add(listener);
         try
@@ -119,19 +118,36 @@ internal sealed class OverlayTests
         }
 
         Assert.Equal(1, listener.Count("invocation culture 'de' differs from the translation locale 'en'"), string.Join("\n", listener.Messages));
-        // A shipped console app has no trace listener, so the warning also goes to standard error, once.
-        string written = standardError.ToString();
-        Assert.True(written.StartsWith("warning: Runic.Translations.CommandLine: the invocation culture 'de'", StringComparison.Ordinal), written);
-        Assert.Equal(1, written.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length);
+        Assert.Equal(1, listener.Count("set ReportCultureMismatch = false"), string.Join("\n", listener.Messages));
     }
 
-    [Test, DisplayName("a locale the application has but runic-command-line lacks is reported once"), NotInParallel("trace")]
+    [Test, DisplayName("ReportCultureMismatch = false reports nothing"), NotInParallel]
+    public async Task CultureMismatchOptOut()
+    {
+        ITranslationManager manager = await TestTextCatalog.CreateManagerAsync("en");
+        Assert.True(new TranslationCommandTextResolver(manager).ReportCultureMismatch, "reported by default");
+        var resolver = new TranslationCommandTextResolver(manager) { ReportCultureMismatch = false };
+        using var listener = new Capture();
+        Trace.Listeners.Add(listener);
+        try
+        {
+            Assert.Equal("Usage", resolver.Resolve("help.usage", German, []));
+            Assert.Equal("Options", resolver.Resolve("help.options", German, []));
+        }
+        finally
+        {
+            Trace.Listeners.Remove(listener);
+        }
+
+        Assert.Equal(0, listener.Count("invocation culture"), string.Join("\n", listener.Messages));
+    }
+
+    [Test, DisplayName("a locale the application has but runic-command-line lacks is reported once"), NotInParallel]
     public async Task MissingFrameworkLocaleReportedOnce()
     {
         ITranslationSnapshot english = await TestTextCatalog.CreateProvider().GetSnapshotAsync("en");
-        using var standardError = new StringWriter();
         // The application's text is French; the built-in framework text has only en and de.
-        var resolver = new TranslationCommandTextResolver(new RequestedAs(english, "fr")) { WarningOutput = standardError };
+        var resolver = new TranslationCommandTextResolver(new RequestedAs(english, "fr"));
         using var listener = new Capture();
         Trace.Listeners.Add(listener);
         try
@@ -148,22 +164,28 @@ internal sealed class OverlayTests
         }
 
         Assert.Equal(1, listener.Count("the catalog 'runic-command-line' has no text for the locale 'fr'"), string.Join("\n", listener.Messages));
-        string written = standardError.ToString();
-        Assert.True(written.StartsWith("warning: Runic.Translations.CommandLine: the catalog 'runic-command-line' has no text for the locale 'fr'", StringComparison.Ordinal), written);
-        Assert.True(written.Contains("translations/overrides/runic-command-line/fr.rmf2", StringComparison.Ordinal), written);
-        Assert.Equal(1, written.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length);
+        Assert.Equal(1, listener.Count("translations/overrides/runic-command-line/fr.rmf2"), string.Join("\n", listener.Messages));
 
         // German, which both have, and a French overlay of the framework text report nothing.
-        using var quiet = new StringWriter();
-        ITranslationSnapshot german = await TestTextCatalog.CreateProvider().GetSnapshotAsync("de");
-        Assert.Equal("Optionen", new TranslationCommandTextResolver(german) { WarningOutput = quiet }.Resolve("help.options", German, []));
-        TranslationContext context = await TranslationContext.CreateBuilder()
-            .AddCatalog(TestTextCatalog.Registration)
-            .AddCatalog(TranslationCommandTextResolver.CatalogRegistration)
-            .AddOverlay(FrenchOverlay())
-            .BuildAsync("fr");
-        Assert.Equal("Utilisation", new TranslationCommandTextResolver(context, TestTextCatalog.CatalogId) { WarningOutput = quiet }.Resolve("help.usage", French, []));
-        Assert.Equal("", quiet.ToString());
+        using var quiet = new Capture();
+        Trace.Listeners.Add(quiet);
+        try
+        {
+            ITranslationSnapshot german = await TestTextCatalog.CreateProvider().GetSnapshotAsync("de");
+            Assert.Equal("Optionen", new TranslationCommandTextResolver(german).Resolve("help.options", German, []));
+            TranslationContext context = await TranslationContext.CreateBuilder()
+                .AddCatalog(TestTextCatalog.Registration)
+                .AddCatalog(TranslationCommandTextResolver.CatalogRegistration)
+                .AddOverlay(FrenchOverlay())
+                .BuildAsync("fr");
+            Assert.Equal("Utilisation", new TranslationCommandTextResolver(context, TestTextCatalog.CatalogId).Resolve("help.usage", French, []));
+        }
+        finally
+        {
+            Trace.Listeners.Remove(quiet);
+        }
+
+        Assert.Equal(0, quiet.Count("Runic.Translations.CommandLine"), string.Join("\n", quiet.Messages));
     }
 
     [Test, DisplayName("AddRunicCommandLineTranslations adds the catalog to the shared context and a resolver that follows it")]
@@ -195,7 +217,7 @@ internal sealed class OverlayTests
             Microsoft.Extensions.DependencyInjection.RunicCommandLineTranslationsServiceCollectionExtensions.AddRunicCommandLineTranslations(null!));
     }
 
-    private sealed class Capture : TraceListener
+    internal sealed class Capture : TraceListener
     {
         private readonly List<string> _messages = [];
         internal IReadOnlyList<string> Messages { get { lock (_messages) return [.. _messages]; } }

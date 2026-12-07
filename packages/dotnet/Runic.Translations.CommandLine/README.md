@@ -71,11 +71,36 @@ added with `.AddOverlays(AppTextCatalog.Overlays)`). The constructors over an
 without the context's overlays, so a build-time override of
 `runic-command-line` is ignored there. To resolve in the invocation culture
 (`CommandApp.Culture`) itself, pass a `TranslationContextBuilder`; the resolver
-builds one context per culture. When the context's locale names another
-language than the culture, the text keeps that locale and the resolver reports
-it once: a `warning:` line on standard error, so a shipped console app shows it,
-and a trace warning. It reports the same way, once, when your text has a locale
-that `runic-command-line` lacks; an override file for that locale adds it.
+builds one context per culture.
+
+### The culture-mismatch report
+
+A context, manager or snapshot brings its own locale. When the invocation
+culture (`CommandApp.Culture`, else `CultureInfo.CurrentUICulture`) names
+another language, the text keeps that locale, while Runic.CommandLine formats
+values in the culture. The resolver reports this once, as a
+`Trace.TraceWarning`: a debugger shows it, and so does a trace listener your
+application adds. It never writes to standard error, so `--format json` and
+`CommandJsonOutputOptions.QuietStandardError` keep their output as configured.
+
+A command line that is in one language on purpose, such as a German one run on
+a machine whose display language is English, needs no change; set
+`ReportCultureMismatch = false` to leave the report out:
+
+```csharp
+TextResolver = new TranslationCommandTextResolver(translations, AppTextCatalog.CatalogId)
+{
+    ReportCultureMismatch = false,
+},
+```
+
+To have the text follow the culture instead, create the context from the
+invocation culture or pass a `TranslationContextBuilder`. With
+`AddRunicCommandLineTranslations`, register your own `ICommandTextResolver`
+with the option set; a resolver the application registers wins.
+
+The resolver also traces once when your text has a locale that
+`runic-command-line` lacks; an override file for that locale adds it.
 
 With `Runic.Translations.Hosting`, `services.AddRunicCommandLineTranslations(AppTextCatalog.CatalogId)`
 adds the catalog to the shared context and registers an `ICommandTextResolver`

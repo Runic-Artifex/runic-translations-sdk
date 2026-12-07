@@ -3,7 +3,6 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
-using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -32,10 +31,9 @@ namespace Runic.Translations.CommandLine;
 /// <para>
 /// The locale is the invocation culture for the parameterless constructor and for a
 /// <see cref="TranslationContextBuilder"/>. A snapshot, manager or context brings its own locale; when the invocation
-/// culture names another language, the resolver keeps the translation locale, so text and formatting stay consistent,
-/// and reports it once: a warning line on standard error, so it reaches the user of a shipped console app, and a trace
-/// warning. Create the manager or context from the invocation culture, or pass a <see cref="TranslationContextBuilder"/>,
-/// to avoid it.
+/// culture names another language, the resolver keeps the translation locale, so the text stays in one language, and
+/// reports it once per resolver with <see cref="Trace.TraceWarning(string)"/> (see <see cref="ReportCultureMismatch"/>).
+/// The report never goes to standard error, so machine-readable output and a quiet standard error stay as configured.
 /// </para>
 /// </remarks>
 public sealed class TranslationCommandTextResolver : ICommandTextResolver
@@ -55,8 +53,25 @@ public sealed class TranslationCommandTextResolver : ICommandTextResolver
     private int _reportedCulture;
     private int _reportedLocale;
 
-    /// <summary>Where the culture-mismatch warning goes besides the trace; <see langword="null"/> for standard error. Tests set it.</summary>
-    internal TextWriter? WarningOutput { get; init; }
+    /// <summary>
+    /// Whether the resolver reports, once, that the invocation culture names another language than the translation locale.
+    /// The default is <see langword="true"/>.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The report applies to the snapshot, manager and context constructors, whose object brings its own locale: when
+    /// <c>CommandApp.Culture</c> (else <see cref="CultureInfo.CurrentUICulture"/>) names another language, the
+    /// command-line text keeps the translation locale while Runic.CommandLine formats values in the invocation culture.
+    /// The resolver then writes one <see cref="Trace.TraceWarning(string)"/>, which a debugger shows and a trace listener
+    /// the application adds receives; it never writes to standard error.
+    /// </para>
+    /// <para>
+    /// Set it to <see langword="false"/> when the command line is in one language on purpose, such as a German command
+    /// line on a machine whose display language is English. To make the text follow the culture instead, create the
+    /// manager or context from the invocation culture, or pass a <see cref="TranslationContextBuilder"/>.
+    /// </para>
+    /// </remarks>
+    public bool ReportCultureMismatch { get; init; } = true;
 
     /// <summary>Creates a resolver with only the built-in framework text, in the invocation culture.</summary>
     public TranslationCommandTextResolver()
@@ -202,21 +217,14 @@ public sealed class TranslationCommandTextResolver : ICommandTextResolver
     // was created with the default locale and CommandApp.Culture is German (values would format in German, text in English).
     private void ReportCulture(CultureInfo culture, string requested)
     {
-        if (culture.Name.Length == 0 || requested.Length == 0 || SameLanguage(culture.Name, requested)) return;
+        if (!ReportCultureMismatch || culture.Name.Length == 0 || requested.Length == 0 || SameLanguage(culture.Name, requested)) return;
         if (Interlocked.Exchange(ref _reportedCulture, 1) != 0) return;
         string message = $"Runic.Translations.CommandLine: the invocation culture '{culture.Name}' differs from the translation locale '{requested}'; " +
-            "command-line text uses the translation locale. Create the manager or context from the invocation culture, or pass a TranslationContextBuilder to resolve in the culture.";
+            "command-line text uses the translation locale. If the command line is in one language on purpose, set ReportCultureMismatch = false; " +
+            "to follow the culture, create the manager or context from the invocation culture, or pass a TranslationContextBuilder.";
+        // Trace only, never standard error: a command line in one language on purpose is no error, and its standard error
+        // belongs to the application's output contract (such as the JSON output's QuietStandardError).
         Trace.TraceWarning(message);
-        try
-        {
-            // The default trace listener writes only to an attached debugger, so a shipped console app also gets the line on
-            // standard error, which machine-readable standard output does not include.
-            (WarningOutput ?? Console.Error).WriteLine("warning: " + message);
-        }
-        catch (Exception exception) when (exception is IOException or ObjectDisposedException)
-        {
-            // A closed standard error must not fail text resolution.
-        }
     }
 
     // Reports once when the application has text in the requested language but runic-command-line has none, so framework
@@ -235,14 +243,6 @@ public sealed class TranslationCommandTextResolver : ICommandTextResolver
             $"command-line framework text uses '{frameworkLocale}'. Add translations/overrides/{CatalogId}/{Language(requested).ToString()}.rmf2 to the application, " +
             "or an overlay of the catalog (docs/guides/translations/framework-text.md).";
         Trace.TraceWarning(message);
-        try
-        {
-            (WarningOutput ?? Console.Error).WriteLine("warning: " + message);
-        }
-        catch (Exception exception) when (exception is IOException or ObjectDisposedException)
-        {
-            // A closed standard error must not fail text resolution.
-        }
     }
 
     private static bool SameLanguage(string left, string right) =>
