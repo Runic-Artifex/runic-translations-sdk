@@ -16,6 +16,8 @@ namespace Runic.Translations.Generator.Tests;
 internal sealed class RoslynVersionTests
 {
     private static readonly Version Oldest = new(5, 0, 0, 0);
+    // The folders whose projects ship in a package; tests/ and apps/ keep the repository's Roslyn.
+    private static readonly string[] ShippedFolders = ["packages", "tools"];
 
     [Test]
     [DisplayName("the generator assembly references Roslyn 5.0 or older")]
@@ -35,10 +37,10 @@ internal sealed class RoslynVersionTests
     public void ShippedProjectsPinOldRoslyn()
     {
         string root = RepositoryRoot();
-        var projects = new[] { "packages", "tools" }
+        var projects = ShippedFolders
             .SelectMany(folder => Directory.EnumerateFiles(Path.Combine(root, folder), "*.csproj", SearchOption.AllDirectories))
             .Where(path => !path.Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj" or "node_modules"))
-            .Where(path => RoslynReferences(XDocument.Load(path)).Any())
+            .Where(path => RoslynReferences(XDocument.Load(path)).Length > 0)
             .ToArray();
         Assert.True(projects.Any(path => Path.GetFileName(path) == "Runic.Translations.Generator.csproj"),
             "the generator project was not found among the projects that reference Roslyn");
