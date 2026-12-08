@@ -63,8 +63,8 @@ test('the SBOM describes each artifact by hash with its declared and bundled dep
   expect(bom).toMatchObject({bomFormat: 'CycloneDX', specVersion: '1.6', version: 1});
   expect(bom.serialNumber).toMatch(/^urn:uuid:[0-9a-f-]{36}$/);
   expect(bom.metadata.timestamp).toBe('2026-09-21T14:13:20Z');
-  expect(bom.metadata.component).toMatchObject({'bom-ref': 'release', name: 'runic-translations-sdk', version: VERSION,
-    purl: `pkg:github/runic-artifex/runic-translations-sdk@v${VERSION}`});
+  expect(bom.metadata.component).toMatchObject({'bom-ref': 'release', name: 'translations', version: VERSION,
+    purl: `pkg:github/runic-artifex/translations@v${VERSION}`});
   const components = Object.fromEntries(bom.components.map(c => [c['bom-ref'], c]));
   const edges = Object.fromEntries(bom.dependencies.map(d => [d.ref, d.dependsOn]));
   const core = `pkg:nuget/Runic.Fixture.Core@${VERSION}`, fixture = `pkg:nuget/Runic.Fixture@${VERSION}`, tool = `pkg:nuget/dotnet-fixture@${VERSION}`;
@@ -106,7 +106,7 @@ test('describe writes the same SBOM of exactly the release packages', () => with
   const inventory = {nuget: ['Runic.Fixture', 'Runic.Fixture.Core', 'dotnet-fixture'].map(name => ({name})), npm: [{name: '@runic-artifex/fixture'}]};
   const first = describe(packages, VERSION, source, join(directory, 'first'), 1790000000, inventory);
   const second = describe(packages, VERSION, source, join(directory, 'second'), 1790000000, inventory);
-  expect(first).toEndWith(`runic-translations-sdk-${VERSION}.cdx.json`);
+  expect(first).toEndWith(`translations-${VERSION}.cdx.json`);
   expect(readFileSync(first, 'utf8')).toBe(readFileSync(second, 'utf8'));
   expect(JSON.parse(readFileSync(first, 'utf8')).dependencies[0].dependsOn).toHaveLength(4);
   expect(() => describe(packages, VERSION, source, join(directory, 'third'), 1790000000, {...inventory, npm: []})).toThrow('exactly');

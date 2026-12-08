@@ -28,7 +28,7 @@ jobs:
   # never dispatches CI itself. A dry run ends here and in the train gate; this job never holds OIDC,
   # attestation or write permissions.
   candidate:
-    if: github.repository == 'Runic-Artifex/runic-translations-sdk' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Runic-Artifex/translations' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -130,7 +130,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: Runic-Artifex/runic-sdk/.github/workflows/train-compat.yml@643a3b0cc4874694b8c02ed6adec5d4a073c8a2a # runic-sdk main with the 0.24 train candidate (sdk#1437); run@ takes its green run after step 6
+    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@643a3b0cc4874694b8c02ed6adec5d4a073c8a2a # runic-sdk main with the 0.24 train candidate (sdk#1437); run@ takes its green run after step 6
     with:
       row: P-tr
       cli: published:${{ needs.candidate.outputs.command-line-version }}

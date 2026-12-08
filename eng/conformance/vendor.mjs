@@ -17,7 +17,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const FORMAT = "rax.conformance-core-vendor/1";
-export const SOURCE = "https://github.com/Runic-Artifex/runic-sdk";
+export const SOURCE = "https://github.com/Runic-Artifex/sdk";
 export const UPSTREAM_PATH = "eng/conformance/core";
 const here = dirname(fileURLToPath(import.meta.url));
 
