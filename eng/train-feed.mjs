@@ -27,7 +27,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 export const TRAIN_FEED_ARTIFACT = "train-feed";
-export const COMMAND_LINE_REPOSITORY = "Runic-Artifex/runic-cli-sdk";
+export const COMMAND_LINE_REPOSITORY = "Runic-Artifex/command-line";
 export const COMMAND_LINE_ARTIFACT = "command-line-packages";
 export const COMMAND_LINE_PACKAGES = ["Runic.CommandLine", "Runic.CommandLine.Processes", "Runic.CommandLine.Spectre", "Runic.CommandLine.Testing"];
 const SCHEMA = "runic.translations.train-feed/1";

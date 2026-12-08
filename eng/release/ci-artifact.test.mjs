@@ -375,7 +375,7 @@ test("publishing needs the train gate (row P-tr), and every managed CI job can b
   expect(train.needs).toBe("candidate");
   expect(train.if).toBeUndefined();
   const [reusable, sha] = train.uses.split("@");
-  expect(reusable).toBe("Runic-Artifex/runic-sdk/.github/workflows/train-compat.yml");
+  expect(reusable).toBe("Runic-Artifex/sdk/.github/workflows/train-compat.yml");
   expect(sha).toMatch(/^[0-9a-f]{40}$/);
   expect(train.with).toEqual({ row: "P-tr", cli: "published:${{ needs.candidate.outputs.command-line-version }}",
     translations: "run:${{ needs.candidate.outputs.ci-run-id }}", sdk: train.with.sdk, "gate-ref": sha });
