@@ -20,6 +20,9 @@ internal static class Program
     private const string Fingerprint = "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     private const string RepositoryUrl = "https://github.com/Runic-Artifex/runic-translations-sdk";
     private static readonly Guid SourceLinkKind = new("CC110556-A091-4D38-9FEC-25AB9A351A6A");
+    // Source Link takes the repository from the git remote: Runic-Artifex/translations since the repository rename, and
+    // Runic-Artifex/runic-translations-sdk in a clone whose remote still has the old URL (rename plan §6.5, R1).
+    private static readonly string[] SourceLinkRepositories = ["translations", "runic-translations-sdk"];
     private static readonly string PackageVersion =
         Environment.GetEnvironmentVariable("RUNIC_PACKAGE_VERSION") ??
         typeof(Program).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
@@ -490,7 +493,7 @@ internal static class Program
             .Single(information => reader.GetGuid(information.Kind) == SourceLinkKind);
         string documentMap = Encoding.UTF8.GetString(reader.GetBlobBytes(sourceLink.Value));
         Assert(
-            documentMap.Contains("raw.githubusercontent.com/Runic-Artifex/runic-translations-sdk/", StringComparison.Ordinal),
+            SourceLinkRepositories.Any(name => documentMap.Contains($"raw.githubusercontent.com/Runic-Artifex/{name}/", StringComparison.Ordinal)),
             $"{Path.GetFileName(package)} embeds Source Link metadata for the organization repository");
     }
 
