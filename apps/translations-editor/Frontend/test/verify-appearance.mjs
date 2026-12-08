@@ -115,8 +115,8 @@ assert.match(css, /--font-sans: var\(--rune-font-sans\);/);
 assert.match(css, /--font-mono: var\(--rune-font-mono\);/);
 const packageJson = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const dependencies = { ...packageJson.dependencies, ...packageJson.devDependencies };
-assert.equal(dependencies["@fontsource-variable/schibsted-grotesk"], "5.3.0");
-assert.equal(dependencies["@fontsource-variable/spline-sans-mono"], "5.3.0");
+assert.equal(dependencies["@fontsource-variable/schibsted-grotesk"], "5.3.1");
+assert.equal(dependencies["@fontsource-variable/spline-sans-mono"], "5.3.1");
 assert.equal(dependencies["@fontsource-variable/inter"], undefined, "Inter is no longer bundled.");
 // The brand tokens (a generated copy) name their own fallback stacks.
 for (const file of (await sourceFiles(new URL("../src/", import.meta.url))).filter((url) => !url.pathname.includes("/lib/brand/"))) {

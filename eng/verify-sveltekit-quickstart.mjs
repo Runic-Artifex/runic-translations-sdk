@@ -17,8 +17,8 @@ export async function verifySvelteKitQuickStart({ directory, npmArchives, nugetC
     imports: { "#lib": "./src/lib/index.js", "#lib/*": "./src/lib/*" },
     devDependencies: {
       ...Object.fromEntries(npmArchives.map(([name, archive]) => [name, `file:${archive}`])),
-      "@sveltejs/adapter-node": "6.0.0", "@sveltejs/kit": "3.0.0", "@sveltejs/vite-plugin-svelte": "7.3.1",
-      "@types/node": "24.19.1", svelte: "5.57.1", "svelte-check": "4.7.6", typescript: "6.0.3", vite: "8.3.4",
+      "@sveltejs/adapter-node": "6.0.0", "@sveltejs/kit": "3.0.0", "@sveltejs/vite-plugin-svelte": "7.3.3",
+      "@types/node": "24.19.4", svelte: "5.57.1", "svelte-check": "4.7.9", typescript: "6.0.3", vite: "8.4.1",
     },
   }, null, 2));
   run("bun", ["install", "--ignore-scripts"], app);

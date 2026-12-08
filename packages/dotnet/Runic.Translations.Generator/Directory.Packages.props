@@ -1,8 +1,8 @@
 <Project>
-  <!-- The generator and its analyzers run inside the consumer's compiler, so they build against the Roslyn of the
-       oldest supported .NET SDK band (10.0.1xx ships Roslyn 5.0), not the newest one the repository's tests use.
-       A component built against a newer Roslyn is skipped with CS9057. eng/build/roslyn-components.test.mjs keeps
-       this at 5.0 or older. -->
+  <!-- The generator and its analyzers run inside the consumer's compiler, so they build against a Roslyn no newer than
+       that of the oldest supported .NET SDK band (10.0.1xx ships Roslyn 5.0), not the newest one the repository's tests
+       use. A component built against a newer Roslyn is skipped with CS9057.
+       tests/dotnet/Runic.Translations.Generator.Tests/RoslynVersionTests.cs keeps this at 5.0 or older. -->
   <Import Project="../../../Directory.Packages.props" />
   <ItemGroup>
     <PackageVersion Update="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
