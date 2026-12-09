@@ -108,13 +108,22 @@ namespace `rax:` (`:rax:uuid`, `{#rax:link}`), and declares it as a
 the former names: <!-- rax-rename: keep -->
 `runic/<catalog>/runic.json`, `*.rmf2` sources, the `runic:` namespace and a `RunicTranslationsPackedCatalog` item. <!-- rax-rename: keep -->
 The build, the editor, the language server and `rax-translations overrides`
-read a package's catalog in either format, so a library does not have to
-republish when an application updates. The format follows the names: the
+read a package's catalog in either format. The format follows the names: the
 former namespace is read only in former-format sources, and an application's
 own catalog and its override sources use the current format (a function or
 markup name in the former namespace there is an error that names its `rax:`
 replacement). When a package ships both, the `rax` one is used. A catalog in
 the former format warns with [`RAXTR0109`](diagnostics.md#raxtr0109).
+
+Reading the former format does not spare a library its rebuild. A library
+packed with Runic Translations 0.16 or earlier depends on the former
+`Runic.Translations` package, and a package of a former ID in an application's
+package graph fails the build with [`RAXTR0110`](diagnostics.md#raxtr0110):
+packages of the former and the new IDs do not work together. Rebuild such a
+library with the current release and republish it before an application on
+0.17 or later uses it. An npm library built with 0.16 or earlier needs a rebuild
+as well; see
+[Upgrading from 0.16](../../../eng/release/notes/0.17.0.md#upgrading-from-016).
 
 ## The web: the npm package
 
