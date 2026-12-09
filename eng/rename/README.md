@@ -35,19 +35,19 @@ A variable set beside its new name is not reported: a launcher that serves relea
 new one applies. Empty counts as unset. The Translations packages that run inside an application read none of these
 variables, so no host reports them.
 
-The review: every `RUNIC_TRANSLATIONS_*` variable that 0.16's packages and tools read. 0.17 reads none of them under its
-former name except the removed `RUNIC_TRANSLATIONS_EDIT_ALLOW`, on purpose.
+The review: every `RUNIC_TRANSLATIONS_*` variable that 0.16's packages and tools read. 0.17 reads none of them under its <!-- rax-rename: keep -->
+former name except the removed `RUNIC_TRANSLATIONS_EDIT_ALLOW`, on purpose. <!-- rax-rename: keep -->
 
 | 0.16 name (now `RAX_…`) | Read by (0.16) | Set by | Decision |
 | --- | --- | --- | --- |
-| `RUNIC_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS` | the tool (`generate`, `verify`) | `RunicArtifex.Translations.Build` for its own tool run; a 0.16 build runs the 0.16 tool (`runic-translations`), never `rax-translations` | guard: only a user sets it under that name now |
-| `RUNIC_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS` | the tool's language server | tests; neither DevKit 0.24 nor a later one sets it | guard |
-| `RUNIC_TRANSLATIONS_EDIT_ALLOW` | the Vite plugin, only to warn that 0.13 removed it | users of 0.12 and earlier | **no guard:** the Vite plugin still reads it under this name to warn that it was removed (D090.1); its successor is `RAX_DEV_ALLOW`, which sdk's guard covers as `RUNIC_DEV_ALLOW` |
-| `RUNIC_TRANSLATIONS_MANIFEST` | the Translations Editor's frontend build only | this repository's `eng/run.mjs` | **no guard:** no package or tool reads it; the Editor is built here only |
+| `RUNIC_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS` | the tool (`generate`, `verify`) | `RunicArtifex.Translations.Build` for its own tool run; a 0.16 build runs the 0.16 tool (`runic-translations`), never `rax-translations` | guard: only a user sets it under that name now <!-- rax-rename: keep --> |
+| `RUNIC_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS` | the tool's language server | tests; neither DevKit 0.24 nor a later one sets it | guard <!-- rax-rename: keep --> |
+| `RUNIC_TRANSLATIONS_EDIT_ALLOW` | the Vite plugin, only to warn that 0.13 removed it | users of 0.12 and earlier | **no guard:** the Vite plugin still reads it under this name to warn that it was removed (D090.1); its successor is `RAX_DEV_ALLOW`, which sdk's guard covers as `RUNIC_DEV_ALLOW` <!-- rax-rename: keep --> |
+| `RUNIC_TRANSLATIONS_MANIFEST` | the Translations Editor's frontend build only | this repository's `eng/run.mjs` | **no guard:** no package or tool reads it; the Editor is built here only <!-- rax-rename: keep --> |
 
-Not environment variables, so no guard: `RUNIC_TRANSLATIONS_BUILD` and `RUNIC_TRANSLATIONS_COMPILER` (compile
-constants). Other families' variables are in their own lists: `RUNIC_COMMANDLINE_*` (Command Line, which every tool
-reads through `CommandApp`) and `RUNIC_DEV_ALLOW` (sdk).
+Not environment variables, so no guard: `RUNIC_TRANSLATIONS_BUILD` and `RUNIC_TRANSLATIONS_COMPILER` (compile <!-- rax-rename: keep -->
+constants). Other families' variables are in their own lists: `RUNIC_COMMANDLINE_*` (Command Line, which every tool <!-- rax-rename: keep -->
+reads through `CommandApp`) and `RUNIC_DEV_ALLOW` (sdk). <!-- rax-rename: keep -->
 
 ## Changing the list
 

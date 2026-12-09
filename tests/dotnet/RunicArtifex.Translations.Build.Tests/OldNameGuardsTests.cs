@@ -34,9 +34,9 @@ internal sealed class OldNameGuardsTests
         Assert.Equal(33, input["msbuild"]!.AsArray().Count, "0.17 lists 33 public build properties and items of 0.16");
         // A library packed before the rename declares its catalog with the former item, which the build still reads (P6).
         Assert.False(input["msbuild"]!.AsArray().Any(entry => (string)entry!["new"]! == "RaxTranslationsPackedCatalog"), "the packed-catalog item is not guarded");
-        // The two variables 0.16 read that 0.17 reads only by their RAX_ names (D099.4). Not listed: RUNIC_TRANSLATIONS_EDIT_ALLOW,
-        // removed in 0.13, which the Vite plugin still reads under that name to warn; RUNIC_TRANSLATIONS_MANIFEST, which only
-        // this repository's editor build reads.
+        // The two variables 0.16 read that 0.17 reads only by their RAX_ names (D099.4). Not listed: the in-page editing
+        // allow list removed in 0.13, which the Vite plugin still reads under its former name to warn, and the editor's
+        // manifest variable, which only this repository's editor build reads (eng/rename/README.md, the review).
         Assert.Equal("RUNIC_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS>RAX_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS|RUNIC_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS>RAX_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS", // rax-rename: keep
             string.Join('|', input["environment"]!.AsArray().Select(entry => $"{entry!["old"]}>{entry!["new"]}")));
         Assert.Equal(input["environment"]!.AsArray().Count, RenamedEnvironmentVariables.Names.Length, "the tool's list is generated from the input");

@@ -161,7 +161,7 @@ server, test and analyzer packages, and its platform packages beyond the dialog 
 
 **Stays English on purpose:**
 
-- exception messages, logs, traces and events, and build diagnostics (`RAXTRxxxx`, `RAXCLI9xxx`, `RUNIC*`);
+- exception messages, logs, traces and events, and build diagnostics (`RAXTRxxxx`, `RAXCLI9xxx`, `RAX*`);
 - the `message` fields of the Bridge and the host protocol, which are diagnostics;
 - development-only UI, such as the missing-view placeholders of the page outlets and the Vite dev overlay;
 - developer and translator tools: `dotnet runic`, `rax-translations`, the Translations Editor and the IDE

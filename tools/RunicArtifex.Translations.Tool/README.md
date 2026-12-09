@@ -408,7 +408,7 @@ The exit codes are the same in every Runic Artifex tool:
 command fails before it starts with
 [`RAXTR0111`](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/diagnostics.md#raxtr0111)
 and exit code 2 while an environment variable that 0.16 read under its former
-`RUNIC_*` name is set and its new `RAX_*` name is not, since the tool reads only
+`RUNIC_*` name is set and its new `RAX_*` name is not, since the tool reads only <!-- rax-rename: keep -->
 the new one. The message names the new variable and `rax migrate
 --include-scripts`. `lsp` and `serve` write the error to standard error and exit
 with 2 before they start. `--help`, `--version`, `--extension-info` and `support`
