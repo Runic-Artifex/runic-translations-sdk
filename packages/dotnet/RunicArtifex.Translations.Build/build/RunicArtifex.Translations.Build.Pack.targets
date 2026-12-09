@@ -14,7 +14,7 @@
   </PropertyGroup>
   <UsingTask TaskName="RunicArtifex.Translations.Build.RuntimeDependencyRange" AssemblyFile="$(_RaxTranslationsPackTaskAssembly)" Condition="Exists('$(_RaxTranslationsPackTaskAssembly)')" />
 
-  <!-- RaxTranslationsPackCatalog=true packs runic/<catalog>/ (rax.json, sources, contract.json) and
+  <!-- RaxTranslationsPackCatalog=true packs rax/<catalog>/ (rax.json, sources, contract.json) and
        buildTransitive/<PackageId>.props, which declares the catalog to an application's rax.json "overrides".
        NuGet prefers buildTransitive/<PackageId>.props over build/<PackageId>.props, so the generated file imports the
        library's own build/<PackageId>.props when it packs one. RaxTranslationsPackCatalogProps=false leaves out the props

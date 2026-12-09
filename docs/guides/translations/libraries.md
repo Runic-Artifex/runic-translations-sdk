@@ -61,7 +61,7 @@ editor and XLIFF exports of the overrides.
 `dotnet pack` then:
 
 - compiles the catalog into the library's assembly, as for an application;
-- adds `runic/acme.widgets/` with the catalog's `rax.json`, its sources and
+- adds `rax/acme.widgets/` with the catalog's `rax.json`, its sources and
   `contract.json`, and `buildTransitive/Acme.Widgets.props`, which declares the
   packed catalog to every project that references the package, so the
   application's build can check overrides against it;
@@ -101,19 +101,20 @@ frameworks, is covered in [The library](composition.md#the-library).
 
 ### Library catalog formats
 
-The Runic Artifex rename renames the packed catalog: a package built after it
-ships `rax/<catalog>/rax.json` with `*.ramf2` sources, which spell Runic's MF2
+The Runic Artifex rename (0.17) renamed the packed catalog: a package packs
+`rax/<catalog>/rax.json` with `*.ramf2` sources, which spell Runic's MF2
 namespace `rax:` (`:rax:uuid`, `{#rax:link}`), and declares it as a
-`RaxTranslationsPackedCatalog` item. The build, the editor, the language server
-and `rax-translations overrides` read a package's catalog in either format,
-so a library does not have to republish when an application updates, and
-Runic Command Line's `rax-command-line` catalog can move first. The format
-follows the names: `rax:` is read only in `.ramf2` sources, and an
-application's own catalog and its override sources keep the current format.
-When a package ships both, the `rax` one is used. Packing is unchanged. From
-the rename on, a catalog in the former format warns with
-[`RAXTR0109`](diagnostics.md#raxtr0109); in 0.16 the `runic` names are current, so
-nothing warns.
+`RaxTranslationsPackedCatalog` item. A package built before the rename ships
+the former names: <!-- rax-rename: keep -->
+`runic/<catalog>/runic.json`, `*.rmf2` sources, the `runic:` namespace and a `RunicTranslationsPackedCatalog` item. <!-- rax-rename: keep -->
+The build, the editor, the language server and `rax-translations overrides`
+read a package's catalog in either format, so a library does not have to
+republish when an application updates. The format follows the names: the
+former namespace is read only in former-format sources, and an application's
+own catalog and its override sources use the current format (a function or
+markup name in the former namespace there is an error that names its `rax:`
+replacement). When a package ships both, the `rax` one is used. A catalog in
+the former format warns with [`RAXTR0109`](diagnostics.md#raxtr0109).
 
 ## The web: the npm package
 
@@ -253,7 +254,7 @@ build.
   Assert.Equal("Speicher", new StorageMeter(translations).Title);
   ```
 
-- Check the packages: the `.nupkg` contains `runic/<catalog>/contract.json`, and
+- Check the packages: the `.nupkg` contains `rax/<catalog>/contract.json`, and
   `npm pack --dry-run` lists the prebuilt manifest and the `rax.json` that
   `raxTranslations.project` names.
 

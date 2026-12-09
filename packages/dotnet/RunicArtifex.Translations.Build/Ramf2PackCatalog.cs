@@ -13,7 +13,7 @@ using RunicArtifex.Translations.Compiler.Generation;
 namespace RunicArtifex.Translations.Build;
 
 /// <summary>
-/// Packs a library's catalog for application tooling (<c>RaxTranslationsPackCatalog</c>): <c>runic/&lt;catalog&gt;/</c> holds
+/// Packs a library's catalog for application tooling (<c>RaxTranslationsPackCatalog</c>): <c>rax/&lt;catalog&gt;/</c> holds
 /// its rax.json, its sources and <c>contract.json</c> (the base locale's locale artifact v5, which describes every key's
 /// inputs and markup), and <c>buildTransitive/&lt;PackageId&gt;.props</c> declares it to a consuming project, whose
 /// rax.json <c>overrides</c> are then validated against it.

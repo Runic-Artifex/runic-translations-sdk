@@ -711,13 +711,13 @@ project's own catalog, a catalog twice, a package twice in `from` or an invalid
 package ID. Reference the package, and pack the library
 with `<RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog>`
 (RunicArtifex.Translations.Build 0.9.0 or later), which ships its `rax.json`,
-sources and contract under `runic/<catalog>/`. It is also the error when the
+sources and contract under `rax/<catalog>/`. It is also the error when the
 packed catalog does not compile with the application's
 RunicArtifex.Translations.Build (use one at least as new as the library's), when
 overrides need a newer `RunicArtifex.Translations` runtime, and when packing a catalog
 fails, for example because the library packs its own
 `buildTransitive/<PackageId>.props` (set `RaxTranslationsPackCatalogProps` to
-`false` and import `runic/<catalog>/catalog.props` from it). A library that a
+`false` and import `rax/<catalog>/catalog.props` from it). A library that a
 project references with `ProjectReference` cannot be overridden yet: reference
 its package. Override sources under `translations/overrides/<catalog>/` for a catalog
 that `overrides` does not list are ignored with this ID as a warning.
@@ -782,13 +782,13 @@ Reference the runtime package, declare the catalog, or remove the property.
 ## RAXTR0109
 
 Package catalog in the former format. A warning, from the Runic Artifex rename
-on, when a referenced package ships its catalog under the names from before the
-rename (`runic/<catalog>/rax.json`, `*.ramf2` sources and the `rax:`
-namespace). The build reads it as before, through 1.0.x; the warning names the
-package. Ask its author for a release built with the current Translations
-release, which packs `rax/<catalog>/rax.json`, `*.ramf2` and `rax:`. In 0.16
-the `runic` names are still the current ones, so nothing reports `RAXTR0109`
-yet; see [Library catalog formats](libraries.md#library-catalog-formats).
+(0.17) on, when a referenced package ships its catalog under the names from
+before the rename: <!-- rax-rename: keep -->
+`runic/<catalog>/runic.json`, `*.rmf2` sources and the `runic:` namespace. <!-- rax-rename: keep -->
+The build reads it as before, through 1.0.x; the warning names the package. Ask
+its author for a release built with the current Translations release, which
+packs `rax/<catalog>/rax.json`, `*.ramf2` and `rax:`; see
+[Library catalog formats](libraries.md#library-catalog-formats).
 
 ## RAXTR0110
 

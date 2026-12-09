@@ -87,7 +87,7 @@ public sealed class TranslationsGenerator : IIncrementalGenerator
             .Select(static (pair, cancellationToken) => Link(pair.Left.Left.Left.Left, pair.Left.Left.Left.Right, pair.Left.Left.Right, pair.Left.Right, pair.Right,
                 cancellationToken))
             .WithTrackingName("TranslationLink");
-        // rax.json "overrides": each library catalog its package packs (runic/<catalog>/) is compiled with the project's
+        // rax.json "overrides": each library catalog its package packs (rax/<catalog>/, or the former folder) is compiled with the project's
         // override sources in a step of its own, so editing the application's messages never recompiles library catalogs.
         IncrementalValueProvider<OverlayResult> overlays = projects
             .Combine(inputs.Where(static input => input.Kind is InputKind.PackedProject or InputKind.PackedMf2 or InputKind.OverrideMf2).Collect())

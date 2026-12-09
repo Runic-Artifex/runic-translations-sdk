@@ -38,8 +38,8 @@ classes with a factory instead, for example `AddCatalog<GridText>(..., context =
 
 **Pack the catalog for application tooling.** Set `<RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog>` in
 the library project, and name the catalog after the package in lower case (`acme.grid` for `Acme.Grid`; `RAXTR0105`
-warns otherwise, and `runic-` IDs are reserved for the Runic packages, `RAXTR0106`). `dotnet pack` then adds
-`runic/acme.grid/` with the catalog's `rax.json`, its sources and `contract.json` (the base locale's locale artifact
+warns otherwise, and `rax-` IDs are reserved for the Runic Artifex packages, `RAXTR0106`). `dotnet pack` then adds
+`rax/acme.grid/` with the catalog's `rax.json`, its sources and `contract.json` (the base locale's locale artifact
 v5, which describes every key's inputs and markup), and `buildTransitive/Acme.Grid.props`, which declares the packed
 catalog to a project that references the package. An application then overrides the library's text at build time
 ([below](#build-time-overrides)). A multi-targeted library packs its catalog once.
