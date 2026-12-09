@@ -131,7 +131,7 @@ pack rax-cli-sdk with `eng/pack.sh <version> <dir>`, run
 `RAX_TRAIN_FEED=$PWD/artifacts/train-feed/nuget` for every command. Restores then
 run unlocked against a lock file in `obj/` and leave the committed
 `packages.lock.json` files alone, since two candidates of one version differ. Clear the
-candidate from `.cache/nuget` (`rax.commandline*/<version>`) once the release is
+candidate from `.cache/nuget` (`runicartifex.commandline*/<version>`) once the release is
 on nuget.org.
 
 ## Dependencies
