@@ -933,6 +933,7 @@ internal static partial class EditorSmokeTest
             await SpellingJourneyAsync(Path.Combine(container, "spelling")).ConfigureAwait(false);
             await CloseGuardJourneyAsync(Path.Combine(container, "close-guard")).ConfigureAwait(false);
             WindowPlacementJourney(Path.Combine(container, "window-placement"));
+            await FormerNamesJourneyAsync(Path.Combine(container, "former-names")).ConfigureAwait(false);
             string project = Path.Combine(container, "translations");
             // Smoke tests exercise an intentionally minimal workspace. They must
             // never mutate the packaged example or a caller-provided directory.
@@ -1255,6 +1256,83 @@ internal static partial class EditorSmokeTest
         {
             EditorLocalStateStore.PathOverride = previous;
         }
+    }
+
+    // D096.7: what Editor 0.1.0 wrote before the Runic Artifex rename still opens: a workspace sidecar in the former folder
+    // with the former schema, the former per-user record with its former keys, and the former desktop entry's marker. The
+    // editor writes the current names only and leaves the former files as they were.
+    private static async Task FormerNamesJourneyAsync(string container)
+    {
+        string project = Path.Combine(container, "workspace");
+        await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
+            new TranslationProjectCreationRequest(project, "former-smoke", "en", "Smoke.Translations", "SmokeText",
+                [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Title\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "title = Titel\n").ConfigureAwait(false);
+        string formerSidecar = Path.Combine(project, TranslationEditorStateStore.FormerDirectory, "former-smoke.editor-state.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(formerSidecar)!);
+        string formerText = "{\"$schema\":\"" + TranslationEditorStateStore.FormerSchema + "\",\"catalog\":\"former-smoke\",\"messages\":{" +
+            "\"title\":{\"de\":{\"note\":\"Checked before the rename\"}}},\"terminology\":[{\"source\":\"Title\",\"preferred\":\"Titel\"}]}";
+        await File.WriteAllTextAsync(formerSidecar, formerText).ConfigureAwait(false);
+        using (var session = new EditorSession(project))
+        {
+            WorkspaceSnapshot opened = await session.LoadAsync().ConfigureAwait(false);
+            EditorReviewSnapshot review = opened.Review ?? throw new InvalidOperationException("The former workspace has no review snapshot.");
+            Require(review.Entries.Single(entry => entry.Key == "title").Note == "Checked before the rename" &&
+                review.Terminology.Single().Preferred == "Titel",
+                "The editor state of the former folder and schema was not read: " + review.Notice);
+        }
+        string current = Path.Combine(project, ".rax-translations", "former-smoke.editor-state.json");
+        Require(File.Exists(current) && await File.ReadAllTextAsync(formerSidecar).ConfigureAwait(false) == formerText,
+            "The former editor state was not copied to the current folder, or the former file changed.");
+        TranslationEditorStateLoadResult loaded = TranslationEditorStateStore.Load(project, "former-smoke");
+        Require(loaded.Error is null && loaded.SchemaVersion == 2, "The former schema name was not read as version 2: " + loaded.Error);
+        TranslationEditorStateLoadResult saved = TranslationEditorStateStore.Save(project, loaded.State, loaded.Revision);
+        string rewritten = await File.ReadAllTextAsync(current).ConfigureAwait(false);
+        Require(saved.Error is null && rewritten.Contains("\"" + TranslationEditorStateStore.Schema + "\"", StringComparison.Ordinal) &&
+            !rewritten.Contains(TranslationEditorStateStore.FormerSchema, StringComparison.Ordinal),
+            "A save did not write the current schema name: " + rewritten);
+
+        string? previous = EditorLocalStateStore.PathOverride, previousFormer = EditorLocalStateStore.FormerPathOverride;
+        string record = Path.Combine(container, "state", "RunicArtifex.Translations.Editor", "editor-state-v1.json");
+        string formerRecord = Path.Combine(container, "state", "Runic.Translations.Editor", "editor-state-v1.json");  // rax-rename: keep
+        Directory.CreateDirectory(Path.GetDirectoryName(formerRecord)!);
+        string formerRecordText = "{\"$schema\":\"runic.translations.editor-local-state/1\",\"entries\":[" +  // rax-rename: keep
+            "{\"key\":\"runic-translations.theme-mode\",\"value\":\"dark\"}," +  // rax-rename: keep
+            "{\"key\":\"runic-translations.theme-palette\",\"value\":\"old\"}," +  // rax-rename: keep
+            "{\"key\":\"runic.sidebar.messages\",\"value\":\"280\"}," +  // rax-rename: keep
+            "{\"key\":\"runic-translations:drafts:1:/work:former-smoke\",\"value\":\"{}\"}]}";  // rax-rename: keep
+        await File.WriteAllTextAsync(formerRecord, formerRecordText).ConfigureAwait(false);
+        EditorLocalStateStore.PathOverride = record;
+        EditorLocalStateStore.FormerPathOverride = formerRecord;
+        try
+        {
+            EditorLocalStateSnapshot state = EditorLocalStateStore.Load();
+            Require(!state.Recovered && state.Entries.Select(entry => entry.Key).SequenceEqual(
+                ["rax-translations.theme-mode", "rax-translations:drafts:1:/work:former-smoke", "rax.sidebar.messages"]),
+                "The former per-user record was not read under the current keys: " + string.Join(", ", state.Entries.Select(entry => entry.Key)));
+            EditorLocalStateStore.Save(state.Entries);
+            Require(File.ReadAllText(record).Contains("\"rax.translations.editor-local-state/1\"", StringComparison.Ordinal) &&
+                File.ReadAllText(formerRecord) == formerRecordText, "The record was not written under the current name, or the former one changed.");
+            File.Delete(record);
+            EditorLocalStateStore.Clear();
+            Require(EditorLocalStateStore.Load().Entries.Count == 0, "Clearing the record brought the former one back.");
+        }
+        finally
+        {
+            EditorLocalStateStore.PathOverride = previous;
+            EditorLocalStateStore.FormerPathOverride = previousFormer;
+        }
+
+        const string id = "eu.runicartifex.TranslationsEditor";
+        string dataHome = Path.Combine(container, "data");
+        string desktop = Path.Combine(dataHome, "applications", id + ".desktop");
+        Directory.CreateDirectory(Path.GetDirectoryName(desktop)!);
+        File.WriteAllText(desktop, "[Desktop Entry]\nType=Application\nName=Editor 0.1.0\nExec=editor\n" +
+            EditorDesktopEntry.FormerMarkerKey + "=true\n");
+        var entry = new EditorDesktopEntry(id, dataHome);
+        Require(entry.Uninstall().SequenceEqual([desktop]) && !File.Exists(desktop),
+            "The desktop entry Editor 0.1.0 wrote was not recognised as the editor's own.");
     }
 
     private static void Require(bool condition, string message)

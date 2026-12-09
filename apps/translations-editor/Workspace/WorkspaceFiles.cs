@@ -205,7 +205,7 @@ internal sealed class WorkspaceFiles
                 throw new EditorUserException(EditorNotice.Create("ui_backend_path_link"));
             if ((attributes & FileAttributes.Directory) != 0)
             {
-                if (Path.GetFileName(path) == ".rax-translations") continue;
+                if (Path.GetFileName(path) is ".rax-translations" or TranslationEditorStateStore.FormerDirectory) continue;
                 foreach (string child in EnumerateSourceFiles(path, extension)) yield return child;
             }
             else if (string.Equals(Path.GetExtension(path), extension, StringComparison.OrdinalIgnoreCase)) yield return path;

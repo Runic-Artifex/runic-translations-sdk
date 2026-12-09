@@ -17,6 +17,12 @@ internal static partial class TranslationEditorStateStore
     // them, and the editor moves them into the review file once (EditorReviewStore).
     public const string Schema = "rax.translations.editor-state/2";
     public const string SchemaV1 = "rax.translations.editor-state/1";
+    // The spellings of the editor before the Runic Artifex rename (0.1.0), read as the same versions through 1.0.x
+    // (D096.7, D090.1); the editor writes only the current ones. Its sidecars are in the former folder until `rax migrate`
+    // moves them, and the first load copies one into the current folder, leaving the former file for an older editor.
+    internal const string FormerSchema = "runic.translations.editor-state/2";  // rax-rename: keep
+    internal const string FormerSchemaV1 = "runic.translations.editor-state/1";  // rax-rename: keep
+    internal const string FormerDirectory = ".runic-translations";  // rax-rename: keep
     public const int MaximumBytes = 8 * 1024 * 1024;
     public const int MaximumEntries = 50_000;
     public const int MaximumTerms = 2_000;
@@ -29,6 +35,7 @@ internal static partial class TranslationEditorStateStore
         string path = RelativePath(catalogId);
         string fullPath = Resolve(root, path, forWrite: false);
         TranslationEditorState empty = new(catalogId, [], []);
+        if (!File.Exists(fullPath)) CopyFormer(root, catalogId, fullPath);
         if (!File.Exists(fullPath)) return new TranslationEditorStateLoadResult(path, null, empty, null, 0);
         try
         {
@@ -39,7 +46,7 @@ internal static partial class TranslationEditorStateStore
             RequireObject(value, "The editor state root must be an object.");
             RequireExactMembers(value, "$schema", "catalog", "messages", "terminology");
             string schema = RequiredString(value, "$schema");
-            int version = schema == Schema ? 2 : schema == SchemaV1 ? 1 : throw new TranslationEditorStateException($"Unsupported editor-state schema. Expected '{Schema}'.");
+            int version = schema is Schema or FormerSchema ? 2 : schema is SchemaV1 or FormerSchemaV1 ? 1 : throw new TranslationEditorStateException($"Unsupported editor-state schema. Expected '{Schema}'.");
             if (!string.Equals(RequiredString(value, "catalog"), catalogId, StringComparison.Ordinal))
                 throw new TranslationEditorStateException("The editor-state catalog does not match the selected catalog.");
 
@@ -269,6 +276,19 @@ internal static partial class TranslationEditorStateStore
         ArgumentException.ThrowIfNullOrWhiteSpace(catalogId);
         if (!CatalogId().IsMatch(catalogId)) throw new TranslationEditorStateException("The editor-state catalog ID is invalid.");
         return $".rax-translations/{catalogId}.editor-state.json";
+    }
+
+    // A sidecar only the former folder has is copied to the current one once; later loads and every save use the copy.
+    private static void CopyFormer(string root, string catalogId, string fullPath)
+    {
+        string former = Resolve(root, $"{FormerDirectory}/{catalogId}.editor-state.json", forWrite: false);
+        if (!File.Exists(former)) return;
+        string directory = Path.GetDirectoryName(fullPath)!;
+        Directory.CreateDirectory(directory);
+        RejectLink(directory);
+        _ = ReadBounded(former);
+        try { File.Copy(former, fullPath, overwrite: false); }
+        catch (IOException) when (File.Exists(fullPath)) { }
     }
 
     private static string Resolve(string root, string relativePath, bool forWrite)

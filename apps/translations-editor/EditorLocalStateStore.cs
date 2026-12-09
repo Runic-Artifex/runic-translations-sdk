@@ -12,6 +12,13 @@ namespace RunicArtifex.Translations.Editor;
 internal static class EditorLocalStateStore
 {
     private const string Schema = "rax.translations.editor-local-state/1";
+    // The editor before the Runic Artifex rename (0.1.0) kept this record under its former schema, keys and folder; with no
+    // current record it is read from there and its keys take their current names (D096.7, D090.1). The next save writes
+    // the current record only and leaves the former one for an older editor.
+    private const string FormerSchema = "runic.translations.editor-local-state/1";  // rax-rename: keep
+    private const string FormerKeyPrefix = "runic-translations";  // rax-rename: keep
+    private const string FormerSidebarKeyPrefix = "runic.sidebar.";  // rax-rename: keep
+    private const string FormerFolder = "Runic.Translations.Editor";  // rax-rename: keep
     private const int MaximumEntries = 64;
     private const int MaximumKeyLength = 512;
     private const int MaximumValueLength = 2 * 1024 * 1024;
@@ -52,6 +59,9 @@ internal static class EditorLocalStateStore
     /// <summary>The record's file instead of the per-user one, for the smoke test; <see langword="null"/> otherwise.</summary>
     internal static string? PathOverride { get; set; }
 
+    /// <summary>The former record for the smoke test when <see cref="PathOverride"/> is set; none otherwise.</summary>
+    internal static string? FormerPathOverride { get; set; }
+
     internal static EditorLocalStateSnapshot Load() => Load(quarantine: true);
 
     /// <summary>
@@ -79,6 +89,14 @@ internal static class EditorLocalStateStore
     private static EditorLocalStateSnapshot Load(bool quarantine)
     {
         string path = StatePath();
+        bool former = false;
+        if (!File.Exists(path) && FormerStatePath() is { } formerPath && File.Exists(formerPath))
+        {
+            // The former record is never quarantined: it stays as the older editor left it.
+            path = formerPath;
+            former = true;
+            quarantine = false;
+        }
         if (!File.Exists(path)) return new EditorLocalStateSnapshot([], false);
         try
         {
@@ -86,7 +104,7 @@ internal static class EditorLocalStateStore
             using JsonDocument document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 16 });
             JsonElement root = document.RootElement;
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("$schema", out JsonElement schema) ||
-                schema.GetString() != Schema || !root.TryGetProperty("entries", out JsonElement entries) ||
+                schema.GetString() != (former ? FormerSchema : Schema) || !root.TryGetProperty("entries", out JsonElement entries) ||
                 entries.ValueKind != JsonValueKind.Array)
                 throw new InvalidDataException("The local editor-state record is not a supported snapshot.");
             var members = new HashSet<string>(StringComparer.Ordinal);
@@ -103,7 +121,7 @@ internal static class EditorLocalStateStore
                     !entry.TryGetProperty("value", out JsonElement value) || key.ValueKind != JsonValueKind.String ||
                     value.ValueKind != JsonValueKind.String)
                     throw new InvalidDataException("A local editor-state entry is invalid.");
-                string stateKey = key.GetString()!;
+                string stateKey = former ? CurrentKey(key.GetString()!) : key.GetString()!;
                 string stateValue = value.GetString()!;
                 if (RetiredKeys.Contains(stateKey)) continue;
                 ValidateEntry(stateKey, stateValue);
@@ -115,6 +133,7 @@ internal static class EditorLocalStateStore
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException or DecoderFallbackException or InvalidDataException)
         {
+            if (former) return new EditorLocalStateSnapshot([], false);
             if (!quarantine) return new EditorLocalStateSnapshot([], true);
             Quarantine(path);
             return new EditorLocalStateSnapshot([], true);
@@ -162,6 +181,7 @@ internal static class EditorLocalStateStore
         EditorLocalStateSnapshot current = Load();
         string path = StatePath();
         if (File.Exists(path)) File.Delete(path);
+        if (FormerStatePath() is { } former && File.Exists(former)) Save([]);
         return new EditorLocalStateClearResult(current.Entries.Count, current.Recovered);
     }
 
@@ -198,6 +218,11 @@ internal static class EditorLocalStateStore
     }
 
     // Recovery copies of unsaved work per workspace and catalog: document drafts and review changes.
+    private static string CurrentKey(string key) =>
+        key.StartsWith(FormerKeyPrefix + ".", StringComparison.Ordinal) || key.StartsWith(FormerKeyPrefix + ":", StringComparison.Ordinal)
+            ? "rax-translations" + key[FormerKeyPrefix.Length..]
+            : key.StartsWith(FormerSidebarKeyPrefix, StringComparison.Ordinal) ? "rax.sidebar." + key[FormerSidebarKeyPrefix.Length..] : key;
+
     private static bool IsAllowedKey(string key) => ExactKeys.Contains(key) ||
         key.StartsWith("rax-translations:drafts:1:", StringComparison.Ordinal) ||
         key.StartsWith("rax-translations:review-drafts:1:", StringComparison.Ordinal);
@@ -224,9 +249,13 @@ internal static class EditorLocalStateStore
         catch (UnauthorizedAccessException) { }
     }
 
-    private static string StatePath()
+    private static string StatePath() => PathOverride ?? Path.Combine(StateRoot(), "RunicArtifex", "RunicArtifex.Translations.Editor", "editor-state-v1.json");
+
+    private static string? FormerStatePath() =>
+        PathOverride is not null ? FormerPathOverride : Path.Combine(StateRoot(), "RunicArtifex", FormerFolder, "editor-state-v1.json");
+
+    private static string StateRoot()
     {
-        if (PathOverride is { } overridden) return overridden;
         string root;
         if (OperatingSystem.IsWindows())
         {
@@ -242,6 +271,6 @@ internal static class EditorLocalStateStore
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "state");
         }
         if (string.IsNullOrWhiteSpace(root)) throw new InvalidOperationException("The per-user application-data directory is unavailable.");
-        return Path.Combine(root, "RunicArtifex", "RunicArtifex.Translations.Editor", "editor-state-v1.json");
+        return root;
     }
 }

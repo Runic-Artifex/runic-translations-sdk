@@ -20,6 +20,9 @@ namespace RunicArtifex.Translations.Editor;
 internal sealed class EditorDesktopEntry
 {
     internal const string MarkerKey = "X-Rax-Translations-Editor-Installed";
+    // The marker of the entry the editor wrote before the Runic Artifex rename (0.1.0, same application ID): still its
+    // own, so install replaces and uninstall removes it (D096.7, D090.1); the editor writes only MarkerKey.
+    internal const string FormerMarkerKey = "X-Runic-Translations-Editor-Installed";  // rax-rename: keep
 
     private readonly string _applicationId;
     private readonly string _dataHome;
@@ -109,7 +112,7 @@ internal sealed class EditorDesktopEntry
         "");
 
     private static bool IsOwn(string entry) =>
-        File.ReadLines(entry).Any(line => line.Trim() == MarkerKey + "=true");
+        File.ReadLines(entry).Any(line => line.Trim() is MarkerKey + "=true" or FormerMarkerKey + "=true");
 
     // The icons that an install wrote: the application ID's PNG in any size directory of the user's hicolor theme.
     private IEnumerable<string> InstalledIcons()
