@@ -17,7 +17,7 @@ app {
   diagnostics = Diagnosen
 }
 app {
-  eyebrow = Runic Translations Editor
+  eyebrow = Runic Artifex Translations Editor
 }
 app {
   formatted = Formatiert
@@ -409,7 +409,7 @@ ui {
 }
 ui {
   backend {
-    project_config_missing = Das Runic-Übersetzungsprojekt enthält keine rax.json-Datei.
+    project_config_missing = Das Übersetzungsprojekt enthält keine rax.json-Datei.
   }
 }
 ui {
@@ -2324,7 +2324,7 @@ ui {
 }
 ui {
   page {
-    about_license_note = Runic Translations ist unter der MIT-Lizenz lizenziert. Die paketierte Anwendung enthält LICENSE.txt und THIRD-PARTY-NOTICES.md.
+    about_license_note = Runic Artifex Translations ist unter der MIT-Lizenz lizenziert. Die paketierte Anwendung enthält LICENSE.txt und THIRD-PARTY-NOTICES.md.
   }
 }
 ui {
@@ -2344,7 +2344,7 @@ ui {
 }
 ui {
   page {
-    about_product = Runic Translations Editor
+    about_product = Runic Artifex Translations Editor
   }
 }
 ui {
@@ -2524,7 +2524,7 @@ ui {
 }
 ui {
   page {
-    fatal_no_catalog = Es wurde kein Runic-Translations-Katalog gefunden.
+    fatal_no_catalog = Es wurde kein Runic-Artifex-Translations-Katalog gefunden.
   }
 }
 ui {
@@ -2584,7 +2584,7 @@ ui {
 }
 ui {
   page {
-    meta_description = Ein fokussierter Desktop-Editor für Runic-Translations-Arbeitsbereiche
+    meta_description = Ein fokussierter Desktop-Editor für Runic-Artifex-Translations-Arbeitsbereiche
   }
 }
 ui {
@@ -4107,7 +4107,7 @@ ui {
 }
 ui {
   validation {
-    validating_with_compiler = Validierung mit dem Runic-Compiler…
+    validating_with_compiler = Validierung mit dem Translations-Compiler…
   }
 }
 ui {
@@ -4873,14 +4873,14 @@ ui {
 }
 ui {
   window {
-    title_product = Runic Translations Editor
+    title_product = Runic Artifex Translations Editor
   }
 }
 ui {
   window {
     title_catalog =
       .input {$catalog :string}
-      {{{$catalog} – Runic Translations Editor}}
+      {{{$catalog} – Runic Artifex Translations Editor}}
   }
 }
 ui {

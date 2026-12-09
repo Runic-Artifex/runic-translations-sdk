@@ -21,7 +21,7 @@ export { editorVersion };
 // metadata when the build knew it. Never the Translations version.
 export function assertEditorVersionText(text, version = editorVersion()) {
   const first = text.split(/\r?\n/, 1)[0];
-  const pattern = new RegExp(`^Runic Translations Editor ${version.replaceAll(".", "\\.")}(?:\\+[0-9a-f]{40})?$`);
+  const pattern = new RegExp(`^Runic Artifex Translations Editor ${version.replaceAll(".", "\\.")}(?:\\+[0-9a-f]{40})?$`);
   assert.match(first, pattern, `The editor reports "${first}", not its own version ${version}.`);
 }
 

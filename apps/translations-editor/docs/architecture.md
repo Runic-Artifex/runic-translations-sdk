@@ -1,6 +1,6 @@
 # Translations Editor architecture
 
-Runic Translations Editor is a workspace application for the same translation
+Runic Artifex Translations Editor is a workspace application for the same translation
 sources that application builds consume. It does not define a second message
 language, schema, or validation path.
 

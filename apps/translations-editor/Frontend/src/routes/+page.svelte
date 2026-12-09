@@ -231,7 +231,7 @@
     document.documentElement.lang = uiLocale;
     document.documentElement.dir = uiDirection;
   });
-  // "<catalog> – Runic Translations Editor", marked while work is unsaved; the product name without a catalog (#225 P14).
+  // "<catalog> – Runic Artifex Translations Editor", marked while work is unsaved; the product name without a catalog (#225 P14).
   let windowTitle = $derived(editorWindowTitle(ui, workspace.snapshot?.pendingTransaction === undefined ? workspace.snapshot?.catalog?.id : undefined, unsaved.hasUnsavedWork));
   // What keeps the saved-change history (and the dialogs that replace the workspace) from running.
   let historyBlocked: boolean = $derived(

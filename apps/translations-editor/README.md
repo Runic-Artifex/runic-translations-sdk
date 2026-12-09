@@ -1,10 +1,10 @@
-![Runic Translations Editor banner](.github/assets/brand/banner.png)
+![Runic Artifex Translations Editor banner](.github/assets/brand/banner.png)
 
-# Runic Translations Editor
+# Runic Artifex Translations Editor
 
 Translate and review the same MessageFormat 2 project that application builds consume. Browse locale coverage, search messages, edit patterns and variables, preview changes, manage review state, and resolve compiler feedback in one place while keeping ordinary `.mf2` files readable in Git and any text editor.
 
-Runic Translations Editor is a companion to [Runic Translations](../../packages/dotnet/RunicArtifex.Translations/README.md). The editor manages workspaces; the compiler, schema, runtime, CLI, and language integrations are published by the SDK.
+Runic Artifex Translations Editor is a companion to [Runic Translations](../../packages/dotnet/RunicArtifex.Translations/README.md). The editor manages workspaces; the compiler, schema, runtime, CLI, and language integrations are published by the SDK.
 
 See the [editor architecture](docs/architecture.md), [downloads, packages and
 releases](docs/editor-distribution.md), and [usability-study protocol](docs/translator-usability-test.md).
@@ -544,4 +544,4 @@ Mock mode keeps writes in memory.
 
 Report reproducible editor problems through [GitHub Issues](https://github.com/Runic-Artifex/translations/issues). Please include your platform, source revision and `--version` output, and safe-to-share validation output; do not include translation text or workspace paths in public reports.
 
-Runic Translations Editor is released under the [MIT License](../../LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for bundled dependency notices.
+Runic Artifex Translations Editor is released under the [MIT License](../../LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for bundled dependency notices.

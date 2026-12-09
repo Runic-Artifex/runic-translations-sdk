@@ -1,6 +1,6 @@
 # Third-party notices
 
-The Runic Translations Editor redistributes or incorporates the following
+The Runic Artifex Translations Editor redistributes or incorporates the following
 components. Versions are fixed by `Directory.Packages.props` and
 `Frontend/bun.lock` in the corresponding source revision.
 
@@ -52,7 +52,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The canonical Runic Translations Editor logo is original Runic Artifex artwork
+The canonical Runic Artifex Translations Editor logo is original Runic Artifex artwork
 distributed under this project's MIT license.
 
 On Linux the editor loads the system's GTK 4 (LGPL-2.1-or-later) and WebKitGTK 6

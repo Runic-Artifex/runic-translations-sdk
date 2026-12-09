@@ -8,7 +8,7 @@
 # installed /usr/lib/<application id> of a deb or rpm, or the Contents/MacOS of a macOS bundle. EDITOR_EXECUTABLE names
 # another executable to start, such as an AppImage, with the publish directory's example workspace. The expected backend
 # is webview2, wkwebview or gtk4-webkitgtk6. With an expected version, the first line of --version must be
-# "Runic Translations Editor <version>", optionally with the source revision as build metadata (+<commit>).
+# "Runic Artifex Translations Editor <version>", optionally with the source revision as build metadata (+<commit>).
 # Standard output and error are kept in the log directory.
 set -euo pipefail
 publish=$1 backend=$2 logs=$3 version=${4:-}

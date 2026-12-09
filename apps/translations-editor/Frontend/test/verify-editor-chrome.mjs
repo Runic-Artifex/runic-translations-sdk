@@ -85,12 +85,12 @@ const { createUiText } = await import(`data:text/javascript;base64,${Buffer.from
 let uiLocale = "en";
 const ui = createUiText(() => uiLocale);
 
-// P14: "<catalog> – Runic Translations Editor", marked while unsaved; the product name without a catalog.
-assert.equal(editorWindowTitle(ui, "customer-product", false), "customer-product – Runic Translations Editor");
-assert.equal(editorWindowTitle(ui, "customer-product", true), "• customer-product – Runic Translations Editor");
-assert.equal(editorWindowTitle(ui, undefined, true), "Runic Translations Editor", "The welcome screen shows the product name.");
+// P14: "<catalog> – Runic Artifex Translations Editor", marked while unsaved; the product name without a catalog.
+assert.equal(editorWindowTitle(ui, "customer-product", false), "customer-product – Runic Artifex Translations Editor");
+assert.equal(editorWindowTitle(ui, "customer-product", true), "• customer-product – Runic Artifex Translations Editor");
+assert.equal(editorWindowTitle(ui, undefined, true), "Runic Artifex Translations Editor", "The welcome screen shows the product name.");
 uiLocale = "de";
-assert.equal(editorWindowTitle(ui, "customer-product", false), "customer-product – Runic Translations Editor", "The product name is not translated.");
+assert.equal(editorWindowTitle(ui, "customer-product", false), "customer-product – Runic Artifex Translations Editor", "The product name is not translated.");
 const page = await readPageSources();
 assert.match(page, /<title>\{windowTitle\}<\/title>/, "The page title is the window title.");
 assert.match(page, /editorWindowTitle\(ui, [^\n]*hasUnsavedWork\)/, "The title marks every kind of unsaved work.");

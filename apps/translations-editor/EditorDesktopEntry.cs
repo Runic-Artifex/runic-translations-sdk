@@ -188,11 +188,11 @@ internal sealed class EditorDesktopEntry
     internal static string PackagedIcon() => Path.Combine(new RunicArtifex.Application.Views.RaxWindowOptions().ResolveContentRoot(), "brand", "icon.png");
 
     internal static string ProductName() =>
-        typeof(EditorDesktopEntry).Assembly.GetCustomAttribute<AssemblyProductAttribute>()?.Product ?? "Runic Translations Editor";
+        typeof(EditorDesktopEntry).Assembly.GetCustomAttribute<AssemblyProductAttribute>()?.Product ?? "Runic Artifex Translations Editor";
 
     internal static string ProductDescription() =>
         typeof(EditorDesktopEntry).Assembly.GetCustomAttribute<AssemblyDescriptionAttribute>()?.Description
-        ?? "A focused desktop editor for Runic Translations workspaces.";
+        ?? "A focused desktop editor for Runic Artifex Translations workspaces.";
 }
 
 /// <summary>The desktop entry could not be installed or removed for a reason the user can act on.</summary>

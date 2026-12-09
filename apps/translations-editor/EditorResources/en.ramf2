@@ -17,7 +17,7 @@ app {
   diagnostics = Diagnostics
 }
 app {
-  eyebrow = Runic Translations Editor
+  eyebrow = Runic Artifex Translations Editor
 }
 app {
   formatted = Formatted
@@ -409,7 +409,7 @@ ui {
 }
 ui {
   backend {
-    project_config_missing = The Runic translation project has no rax.json file.
+    project_config_missing = The translation project has no rax.json file.
   }
 }
 ui {
@@ -2324,7 +2324,7 @@ ui {
 }
 ui {
   page {
-    about_license_note = Runic Translations is MIT licensed. The packaged application includes LICENSE.txt and THIRD-PARTY-NOTICES.md.
+    about_license_note = Runic Artifex Translations is MIT licensed. The packaged application includes LICENSE.txt and THIRD-PARTY-NOTICES.md.
   }
 }
 ui {
@@ -2344,7 +2344,7 @@ ui {
 }
 ui {
   page {
-    about_product = Runic Translations Editor
+    about_product = Runic Artifex Translations Editor
   }
 }
 ui {
@@ -2524,7 +2524,7 @@ ui {
 }
 ui {
   page {
-    fatal_no_catalog = No Runic Translations catalog was found.
+    fatal_no_catalog = No Runic Artifex Translations catalog was found.
   }
 }
 ui {
@@ -2584,7 +2584,7 @@ ui {
 }
 ui {
   page {
-    meta_description = A focused desktop editor for Runic Translations workspaces
+    meta_description = A focused desktop editor for Runic Artifex Translations workspaces
   }
 }
 ui {
@@ -4107,7 +4107,7 @@ ui {
 }
 ui {
   validation {
-    validating_with_compiler = Validating with the Runic compiler…
+    validating_with_compiler = Validating with the Translations compiler…
   }
 }
 ui {
@@ -4873,14 +4873,14 @@ ui {
 }
 ui {
   window {
-    title_product = Runic Translations Editor
+    title_product = Runic Artifex Translations Editor
   }
 }
 ui {
   window {
     title_catalog =
       .input {$catalog :string}
-      {{{$catalog} – Runic Translations Editor}}
+      {{{$catalog} – Runic Artifex Translations Editor}}
   }
 }
 ui {

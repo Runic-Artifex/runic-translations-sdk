@@ -27,7 +27,7 @@ internal static class Program
     private const int UsageFailureExitCode = CommandExitCodes.Usage;
 
     private const string HelpText = """
-        Runic Translations Editor
+        Runic Artifex Translations Editor
 
         Usage:
           rax-translations-editor [edit] [<workspace>] [--workspace <path>] [--browser] [--smoke-test] [--native-shell-canary]
@@ -361,7 +361,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
             "The editor could not be served",
             async host =>
             {
-                Console.WriteLine($"Runic Translations Editor is serving '{Path.GetFullPath(workspacePath)}'. Open the full RAX_APPLICATION_URL in one browser; write a line to standard input or press Ctrl+C to stop.");
+                Console.WriteLine($"Runic Artifex Translations Editor is serving '{Path.GetFullPath(workspacePath)}'. Open the full RAX_APPLICATION_URL in one browser; write a line to standard input or press Ctrl+C to stop.");
                 Console.Out.Flush();
                 await using var window = await host.OpenWindowAsync<EditorWindow>(EditorWindowOptions()).ConfigureAwait(false);
                 await window.WaitForCloseAsync().ConfigureAwait(false);
@@ -381,7 +381,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 new CommandFault("RAXEDIT0004", "The packaged web UI is unavailable.")));
         if (continueOnMainThread is null)
             return Task.FromResult(CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.Unavailable,
-                new CommandFault(code, $"{message}: the Runic Desktop host needs the process main thread, which only CommandApp.Run hands back.")));
+                new CommandFault(code, $"{message}: the Runic Artifex Desktop host needs the process main thread, which only CommandApp.Run hands back.")));
         continueOnMainThread(run);
         return Task.FromResult(CommandOutcome.Success(new EditorCommandResult(string.Empty)));
     }

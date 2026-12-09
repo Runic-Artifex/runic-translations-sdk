@@ -1443,13 +1443,13 @@ internal static partial class EditorSmokeTest
         File.WriteAllBytes(icon, png);
         var entry = new EditorDesktopEntry(id, dataHome);
         string program = Path.Combine(dataHome, "Editor Build", "RunicArtifex.Translations.Editor");
-        IReadOnlyList<string> written = entry.Install([program], "Runic Translations Editor", "An editor.", icon);
+        IReadOnlyList<string> written = entry.Install([program], "Runic Artifex Translations Editor", "An editor.", icon);
         string desktop = Path.Combine(dataHome, "applications", id + ".desktop");
         string installedIcon = Path.Combine(dataHome, "icons", "hicolor", "64x64", "apps", id + ".png");
         Require(written.SequenceEqual([desktop, installedIcon]) && File.ReadAllBytes(installedIcon).SequenceEqual(png),
             "The desktop entry and icon were not written where the desktop looks for them.");
         string[] lines = File.ReadAllLines(desktop);
-        Require(lines[0] == "[Desktop Entry]" && lines.Contains("Type=Application") && lines.Contains("Name=Runic Translations Editor") &&
+        Require(lines[0] == "[Desktop Entry]" && lines.Contains("Type=Application") && lines.Contains("Name=Runic Artifex Translations Editor") &&
             lines.Contains($"Exec=\"{program}\" %f") && lines.Contains($"TryExec={program}") && lines.Contains($"Icon={id}") &&
             lines.Contains($"StartupWMClass={id}") && lines.Contains(EditorDesktopEntry.MarkerKey + "=true"),
             "The desktop entry does not name the editor, its icon and its app ID: " + string.Join(" | ", lines));
@@ -1459,7 +1459,7 @@ internal static partial class EditorSmokeTest
         // A second install replaces the editor's own files, also when the icon changed size.
         png[19] = 128; png[23] = 128;
         File.WriteAllBytes(icon, png);
-        entry.Install([program], "Runic Translations Editor", "An editor.", icon);
+        entry.Install([program], "Runic Artifex Translations Editor", "An editor.", icon);
         Require(!File.Exists(installedIcon) && File.Exists(Path.Combine(dataHome, "icons", "hicolor", "128x128", "apps", id + ".png")),
             "Installing again left the previous icon size behind.");
         Require(entry.Uninstall().Count == 2 && !File.Exists(desktop) && entry.Uninstall().Count == 0,

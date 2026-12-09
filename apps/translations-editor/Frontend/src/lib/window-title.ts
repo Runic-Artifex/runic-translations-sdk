@@ -4,7 +4,7 @@ import type { UiText } from "./ui-text";
 export const unsavedTitleMarker = "• ";
 
 /**
- * The window title (#225 P14): `<catalog> – Runic Translations Editor`, marked while there is unsaved work, and the
+ * The window title (#225 P14): `<catalog> – Runic Artifex Translations Editor`, marked while there is unsaved work, and the
  * plain product name without an open catalog (the welcome, loading and recovery screens). The native window shows the
  * page's title: WebUI's WebView follows `document.title`, as a browser app window does.
  */
