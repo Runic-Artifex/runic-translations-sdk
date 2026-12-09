@@ -152,7 +152,7 @@ internal sealed class RuntimeDependencyRangeTests
         Assert.True(!nuspec.Contains("RunicArtifex.Translations.Build", StringComparison.Ordinal), nuspec);
     }
 
-    [Test, DisplayName("RaxTranslationsPackCatalog packs runic/<catalog>/ and buildTransitive props, and checks the catalog ID")]
+    [Test, DisplayName("RaxTranslationsPackCatalog packs rax/<catalog>/ and buildTransitive props, and checks the catalog ID")]
     public void PacksCatalog()
     {
         using TemporaryDirectory temporary = new();
@@ -185,7 +185,7 @@ internal sealed class RuntimeDependencyRangeTests
         ProcessResult packed = Pack("acme.grid", "Acme.Grid");
         Assert.Equal(0, packed.ExitCode, packed.Combined);
         string paths = string.Join("|", Regex.Matches(packed.Combined, "PACKED (\\S+)").Select(static match => match.Groups[1].Value).Order(StringComparer.Ordinal));
-        Assert.Equal("buildTransitive/Acme.Grid.props|runic/acme.grid/catalog.props|runic/acme.grid/contract.json|runic/acme.grid/rax.json|runic/acme.grid/text/de.ramf2|runic/acme.grid/text/en.ramf2",
+        Assert.Equal("buildTransitive/Acme.Grid.props|rax/acme.grid/catalog.props|rax/acme.grid/contract.json|rax/acme.grid/rax.json|rax/acme.grid/text/de.ramf2|rax/acme.grid/text/en.ramf2",
             paths, "packed files, without the library's own overrides");
         Assert.True(!packed.Combined.Contains("RAXTR0105", StringComparison.Ordinal), packed.Combined);
         string contract = File.ReadAllText(temporary.Resolve("obj", "rax-pack", "acme.grid", "contract.json"), Encoding.UTF8);

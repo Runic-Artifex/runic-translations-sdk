@@ -32,35 +32,40 @@ internal sealed class TranslationLibraryCatalogTests
         Require(resolution.OverrideOf(Path.Combine(fixture.ProjectDirectory, "en.ramf2")) is null, "An application source maps to an override target.");
     }
 
-    [Test, DisplayName("a NuGet package's catalog in the rax format (rax/<catalog>/rax.json, .ramf2, rax:) resolves, preferred to runic/")]
-    public void ResolvesRaxFormat()
+    [Test, DisplayName("a NuGet package's catalog in the former format (runic/<catalog>/runic.json, .rmf2, runic:) is read with a warning; rax/ is preferred")]  // rax-rename: keep
+    public void ResolvesFormerFormat()
     {
         using PackedLibraryFixture fixture = PackedLibraryFixture.Create();
-        // The same package also ships the catalog under rax/ (rename plan P6), with a message only that spelling has.
+        // The same package also ships the catalog in the former format, as a package packed before the rename does (rename
+        // plan §6.4, P6), with a message only that spelling has.
         string package = Path.Combine(fixture.Root, "packages", "acme.table", "1.0.0");
-        string rax = Path.Combine(package, "rax", PackedLibraryFixture.Catalog);
-        Directory.CreateDirectory(rax);
-        File.WriteAllText(Path.Combine(rax, "rax.json"), PackedLibraryFixture.LibraryProject);
-        File.WriteAllText(Path.Combine(rax, "en.ramf2"), PackedLibraryFixture.LibraryEnglish + "help = Read {#rax:link}the guide{/rax:link}\n");
-        File.WriteAllText(Path.Combine(rax, "de.ramf2"), PackedLibraryFixture.LibraryGerman + "help = Lies {#rax:link}die Anleitung{/rax:link}\n");
+        string former = Path.Combine(package, "runic", PackedLibraryFixture.Catalog);  // rax-rename: keep
+        Directory.CreateDirectory(former);
+        File.WriteAllText(Path.Combine(former, "runic.json"), PackedLibraryFixture.LibraryProject);  // rax-rename: keep
+        File.WriteAllText(Path.Combine(former, "en.rmf2"), PackedLibraryFixture.LibraryEnglish + "help = Read {#runic:link}the guide{/runic:link}\n");  // rax-rename: keep
+        File.WriteAllText(Path.Combine(former, "de.rmf2"), PackedLibraryFixture.LibraryGerman + "help = Lies {#runic:link}die Anleitung{/runic:link}\n");  // rax-rename: keep
         string assets = Path.Combine(fixture.Root, "app", "obj", "project.assets.json");
-        File.WriteAllText(assets, File.ReadAllText(assets).Replace("\"runic/acme.table/runic.json\"",  // rax-rename: keep
-            "\"runic/acme.table/runic.json\",\"rax/acme.table/rax.json\",\"rax/acme.table/en.ramf2\",\"rax/acme.table/de.ramf2\"", StringComparison.Ordinal));  // rax-rename: keep
+        File.WriteAllText(assets, File.ReadAllText(assets).Replace("\"rax/acme.table/rax.json\"",
+            "\"rax/acme.table/rax.json\",\"runic/acme.table/runic.json\",\"runic/acme.table/en.rmf2\",\"runic/acme.table/de.rmf2\"", StringComparison.Ordinal));  // rax-rename: keep
 
+        // Both formats: the rax/ catalog is read and nothing warns.
         TranslationDependencyResolution resolution = TranslationDependencyCatalogs.Resolve(fixture.ProjectPath);
-        // Nothing warns in 0.24: neither format is the former one yet.
         Require(resolution.Warnings.Count == 0, "Unexpected warnings: " + string.Join("; ", resolution.Warnings));
+        Require(Path.GetFullPath(resolution.Catalogs.Single().Root) == Path.GetFullPath(fixture.LibraryRoot), "The rax/ catalog is not preferred: " + resolution.Catalogs.Single().Root);
+
+        // Only the former format: it is read as before, with a warning that names the package (the build's RAXTR0109).
+        Directory.Delete(fixture.LibraryRoot, recursive: true);
+        File.WriteAllText(assets, File.ReadAllText(assets).Replace("\"rax/acme.table/rax.json\",", "", StringComparison.Ordinal));
+        resolution = TranslationDependencyCatalogs.Resolve(fixture.ProjectPath);
+        Require(resolution.Warnings.Count == 1 && resolution.Warnings[0].Contains("'Acme.Table' ships catalog 'acme.table' in the former format", StringComparison.Ordinal),
+            "The former format does not warn: " + string.Join("; ", resolution.Warnings));
         TranslationDependencyCatalog catalog = resolution.Catalogs.Single();
-        Require(Path.GetFullPath(catalog.Root) == Path.GetFullPath(rax), "The rax/ catalog is not preferred: " + catalog.Root);
+        Require(Path.GetFullPath(catalog.Root) == Path.GetFullPath(former), "The former catalog is not read: " + catalog.Root);
         TranslationLibraryCatalog library = TranslationLibraryCatalog.Load(resolution.Overrides.Single());
         Require(library.Diagnostics.Count == 0, "Unexpected diagnostics: " + string.Join("; ", library.Diagnostics.Select(static d => d.Id + " " + d.Message)));
         Require(string.Join(",", library.Messages.Select(static message => message.Key)) == "empty,header_sort,help,rows",
             "Wrong keys: " + string.Join(",", library.Messages.Select(static message => message.Key)));
         Require(string.Join(",", library.Locales.Select(static locale => locale.Tag).Order(StringComparer.Ordinal)) == "de,en", "Wrong locales");
-
-        // Without the rax/ files the package's runic/ catalog is read as before.
-        Directory.Delete(rax, recursive: true);
-        Require(Path.GetFullPath(TranslationDependencyCatalogs.Resolve(fixture.ProjectPath).Catalogs.Single().Root) == Path.GetFullPath(fixture.LibraryRoot), "runic/ is not read");
     }
 
     [Test, DisplayName("overrides[].from as an array (NuGet and npm package) resolves the catalog in either ecosystem")]

@@ -75,7 +75,7 @@ internal static class Ramf2FunctionRegistryV2
     internal static string? ValidateResolvedOptions(string function, IReadOnlyDictionary<string, Ramf2ValueV5> supplied)
     {
         var rule = Find(function);
-        if (rule is null) return "Unknown function ':" + function + "'.";
+        if (rule is null) return "Unknown function ':" + function + "'." + TranslationCatalogFormats.FormerNamespaceHint(function);
         foreach (var pair in supplied)
         {
             var option = rule.Options.FirstOrDefault(item => item.Name == pair.Key);
