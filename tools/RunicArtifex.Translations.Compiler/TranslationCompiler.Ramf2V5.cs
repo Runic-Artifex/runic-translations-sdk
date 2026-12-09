@@ -1343,7 +1343,7 @@ public static partial class TranslationCompiler
         {
             cancellationToken.ThrowIfCancellationRequested();
             string file = source.Path[(source.Path.LastIndexOf('/') + 1)..];
-            if (!file.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) || !TryCanonicalizeLocale(file[..^5], out string locale))
+            if (!file.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) || !TryCanonicalizeLocale(file[..^6], out string locale))
             {
                 diagnostics.Add("RAXTR0052", TranslationDiagnosticSeverity.Error, "Override sources must be grouped '<locale>.ramf2' files.", source, new(0, 0));
                 continue;

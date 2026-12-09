@@ -807,7 +807,7 @@ internal sealed partial class Ramf2LanguageServer
                 result["library"] = target.Dependency?.Display;
                 result["baseLocale"] = null;
                 string file = Path.GetFileName(path);
-                result["locale"] = file.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) ? file[..^5] : null;
+                result["locale"] = file.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) ? file[..^6] : null;
                 return result;
             }
             if (!configuration)
