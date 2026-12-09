@@ -76,10 +76,10 @@ public sealed partial class SnapshotText
             .GetSnapshotAsync("en").AsTask().GetAwaiter().GetResult()).Format(message, fallbackArguments);
         if (fallbackText.Length <= global::RunicArtifex.Translations.TranslationTransport.MaximumFallbackLength)
         {
-            try { return new global::RunicArtifex.Translations.TranslationReference("snapshot", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", key, arguments, fallbackText); }
+            try { return new global::RunicArtifex.Translations.TranslationReference("snapshot", "sha256:37ee62fbc47beecf991af0a1da5ef44aa5fbce178cc45ef380ce721ca60604bd", key, arguments, fallbackText); }
             catch (global::System.ArgumentOutOfRangeException) { }
         }
-        return new global::RunicArtifex.Translations.TranslationReference("snapshot", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", key, arguments, null);
+        return new global::RunicArtifex.Translations.TranslationReference("snapshot", "sha256:37ee62fbc47beecf991af0a1da5ef44aa5fbce178cc45ef380ce721ca60604bd", key, arguments, null);
     }
 
     /// <summary>Typed <see cref="global::RunicArtifex.Translations.TranslationReference"/> factories for the plain-text messages of the snapshot translation catalog.</summary>
