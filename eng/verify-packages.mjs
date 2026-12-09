@@ -370,9 +370,9 @@ export async function verifyPackages(version = workspace.version) {
     assert.ok(commandLineFloor, "eng/Versions.props has no RaxCommandLineVersion");
     const restoredCommandLine = consumer => Object.keys(JSON.parse(readFileSync(join(directory, consumer, "obj", "project.assets.json"), "utf8")).libraries)
       .filter(name => name.startsWith("RunicArtifex.CommandLine"));
-    assert.deepEqual(restoredCommandLine("rax-translations-commandline"), [`RunicArtifex.CommandLine/${commandLineFloor}`],
-      "rax-translations-commandline must restore the RunicArtifex.CommandLine floor");
-    assert.deepEqual(restoredCommandLine("rax-translations-tooling"), [], "rax-translations-tooling must not restore RunicArtifex.CommandLine");
+    assert.deepEqual(restoredCommandLine("runicartifex-translations-commandline"), [`RunicArtifex.CommandLine/${commandLineFloor}`],
+      "runicartifex-translations-commandline must restore the RunicArtifex.CommandLine floor");
+    assert.deepEqual(restoredCommandLine("runicartifex-translations-tooling"), [], "runicartifex-translations-tooling must not restore RunicArtifex.CommandLine");
     // Lockstep (#168): the adapter next to the newest Command Line of its minor restores without NU1608 (warnings are
     // errors) and translates the help hint that Command Line 0.10 added.
     const [major, minor] = commandLineFloor.split(".");
