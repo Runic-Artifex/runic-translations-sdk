@@ -440,7 +440,8 @@ environment variables. Their list is
 `build/RunicArtifex.Translations.RenamedNames.targets`, generated from
 `eng/rename/old-names.json`. 0.16 listed no name; 0.17, the rename release,
 lists 33 public build properties and items of 0.16, each reported once as
-"The Runic Translations build property X is renamed to Y", and its 8 package
+"The Runic Artifex Translations build property X is renamed to Y" (from 0.18;
+0.17 said "Runic Translations"), and its 8 package
 IDs (`RAXTR0110`), through 1.0.x. `RaxApplicationLocales`,
 `RaxApplicationLocale`, `RaxTranslationProject` and
 `RaxTranslationsGeneratedFile` are also read by the Runic SDK: a project that
@@ -808,13 +809,26 @@ names.
 
 ## RAXTR0111
 
-An environment variable that `RunicArtifex.Translations.Build` reads was renamed, and
-the old name is set (from 0.16; nothing reports it before the Runic Artifex
-rename). The old name no longer applies; the message names the new one. It is
-one of the old-name guards (D079.11), like `RAXTR0110`.
+An environment variable that Translations reads was renamed, and the old name
+is set while the new one is not. The old name no longer applies; the message
+names the new one. It is one of the old-name guards (D079.11, D079.25), like
+`RAXTR0110`. From 0.18 it lists the two variables that 0.16 read and 0.17 reads
+only by their new names: `RUNIC_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS` and <!-- rax-rename: keep -->
+`RUNIC_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS`, now `RAX_…`. <!-- rax-rename: keep -->
+
+- `RunicArtifex.Translations.Build` reports it as a build error.
+- `rax-translations` fails every translations command before it starts, with
+  the `RAXTR0111` fault and exit code 2, in human or JSON output; `lsp` and
+  `serve` write `rax-translations: error RAXTR0111: …` to standard error and
+  exit with 2 before they start. `--help`, `--version`, `--extension-info`
+  and `support` still run.
+
+A variable that is set beside its new name, or set to an empty value, is not
+reported.
 
 **Fix:** set the variable by its new name and remove the old one from the
-environment.
+environment. `rax migrate --include-scripts` renames it in the project's
+scripts, launch settings and CI workflows.
 
 ## RAXTR0112
 

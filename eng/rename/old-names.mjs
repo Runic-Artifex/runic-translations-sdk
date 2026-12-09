@@ -6,9 +6,11 @@
 //   node <dir>/old-names.mjs --input <file> [--check]
 //
 // The guards report, as build errors, an old package ID in the package graph, an old public MSBuild property or item
-// that the project still sets, and an old environment variable that is set. The rename minor fills the input's lists
-// (from the rename plan's rax-map.json names) and regenerates; the guards ship through 1.0.x and are removed in 2.0.
-// The same script is in rax-sdk, rax-translations-sdk and rax-cli-sdk; each repository's input holds its family
+// that the project still sets, and an old environment variable that is set while its new name is not. The rename minor
+// fills the input's lists (from the rename plan's rax-map.json names) and regenerates; the guards ship through 1.0.x and
+// are removed in 2.0. With family.environmentSource, the environment list is also written as a C# source file, so a
+// family's tools and hosts report the same names at run time.
+// The same script is in sdk, Translations and Command Line; each repository's input holds its family
 // settings, so the copies stay identical. README.md beside the input describes its format.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
@@ -47,13 +49,19 @@ function entries(input, list, pattern, what) {
 export function validate(input) {
   if (input.version !== 1) fail(`unsupported version ${input.version}; this script reads version 1`);
   const family = input.family ?? fail("the input has no family");
-  if (!/^[A-Z][A-Za-z0-9]*$/.test(family.token ?? "")) fail("family.token must be a PascalCase word, such as RunicSdk");
+  if (!/^[A-Z][A-Za-z0-9]*$/.test(family.token ?? "")) fail("family.token must be a PascalCase word, such as RaxSdk");
   if (typeof family.buildName !== "string" || family.buildName === "") fail("family.buildName is missing");
   if (family.helpLinkBase !== undefined && (typeof family.helpLinkBase !== "string" || family.helpLinkBase === "")) fail("family.helpLinkBase is empty");
   for (const list of ["packages", "msbuild", "environment"]) {
     if (!diagnosticId.test(family.diagnostics?.[list] ?? "")) fail(`family.diagnostics.${list} is not a diagnostic ID`);
   }
   if (!Array.isArray(family.outputs) || family.outputs.length === 0) fail("family.outputs names no file");
+  const source = family.environmentSource;
+  if (source !== undefined) {
+    if (typeof source?.path !== "string" || !source.path.endsWith(".cs")) fail("family.environmentSource.path must name a .cs file");
+    if (!/^[A-Z][A-Za-z0-9]*(\.[A-Z][A-Za-z0-9]*)*$/.test(source.namespace ?? "")) fail("family.environmentSource.namespace is not a C# namespace");
+    if (!/^[A-Z][A-Za-z0-9]*$/.test(source.class ?? "")) fail("family.environmentSource.class is not a C# class name");
+  }
   entries(input, "packages", packageId, "package ID");
   entries(input, "msbuild", msbuildName, "MSBuild name");
   for (const entry of input.msbuild) {
@@ -86,7 +94,7 @@ export function render(source) {
     "       Old-name guards (D079.11), shipped through 1.0.x and removed in 2.0:",
     `       ${diagnostics.packages}: an old package ID is in the package graph (a PackageReference, or a package that NuGet resolved);`,
     `       ${diagnostics.msbuild}: the project sets an old public MSBuild property or item;`,
-    `       ${diagnostics.environment}: an old environment variable is set.`,
+    `       ${diagnostics.environment}: an old environment variable is set, and its new name is not.`,
     "       Each name is reported once. A root package imports this file once, also when two of the family's packages ship it. -->",
     "  <PropertyGroup>",
     `    <${imported}>true</${imported}>`,
@@ -106,8 +114,10 @@ export function render(source) {
     const note = entry.note ? [`    <!-- ${comment(entry.note)} -->`] : [];
     return [...note, `    <${nameItem} Include="${entry.old}" NewName="${entry.new}" Kind="${entry.kind}" Condition="${xml(condition)}" />`];
   }));
-  group("Old environment variables", input.environment.map(entry =>
-    `    <${environmentItem} Include="${entry.old}" NewName="${entry.new}" Condition="'$([System.Environment]::GetEnvironmentVariable(\`${entry.old}\`))' != ''" />`));
+  // A launcher that serves releases of both names sets both; the new one then applies, so nothing is reported.
+  const variable = name => `'$([System.Environment]::GetEnvironmentVariable(\`${name}\`))'`;
+  group("Old environment variables, reported while the new name is unset", input.environment.map(entry =>
+    `    <${environmentItem} Include="${entry.old}" NewName="${entry.new}" Condition="${variable(entry.old)} != '' and ${variable(entry.new)} == ''" />`));
 
   add(
     "",
@@ -143,6 +153,55 @@ export function render(source) {
   return lines.join("\n");
 }
 
+// Returns the C# source of the environment list (family.environmentSource), for a family's tools and hosts. Each entry
+// line carries the rename's keep marker, so a later apply of the rename map leaves the old names as they are.
+export function renderEnvironmentSource(source) {
+  const input = validate(source);
+  const settings = input.family.environmentSource ?? fail("the input has no family.environmentSource");
+  const lines = [
+    "// <auto-generated>",
+    `// Generated from ${input.family.input ?? "old-names.json"}`,
+    `// by ${input.family.generator ?? "old-names.mjs"}: do not edit; change the input and regenerate.`,
+    "// </auto-generated>",
+    "#nullable enable",
+    "",
+    `namespace ${settings.namespace};`,
+    "",
+    "/// <summary>",
+    "/// The old-name guards' environment variables (D079.11, D079.25): each former name and the name that replaced it. The",
+    `/// build reports a former name that is set as ${input.family.diagnostics.environment}, and so do the family's tools and hosts at run time.`,
+    "/// Shipped through 1.0.x and removed in 2.0.",
+    "/// </summary>",
+    `internal static class ${settings.class}`,
+    "{",
+    "    /// <summary>The diagnostic ID that reports a former name.</summary>",
+    `    internal const string DiagnosticId = "${input.family.diagnostics.environment}";`,
+    "",
+    "    /// <summary>Each former name and the name that replaced it.</summary>",
+    "    internal static readonly (string Old, string New)[] Names =",
+    "    [",
+    ...input.environment.map(entry => `        ("${entry.old}", "${entry.new}"), // rax-rename: keep`),
+    "    ];",
+    "",
+    "    /// <summary>",
+    "    /// The former names that <paramref name=\"read\"/> finds set while their new name is not, in list order. A launcher",
+    "    /// that serves releases of both names sets both; the new one then applies, so it is not reported.",
+    "    /// </summary>",
+    "    internal static (string Old, string New)[] FindSet(global::System.Func<string, string?> read)",
+    "    {",
+    "        var found = new global::System.Collections.Generic.List<(string Old, string New)>();",
+    "        foreach (var name in Names)",
+    "        {",
+    "            if (!string.IsNullOrEmpty(read(name.Old)) && string.IsNullOrEmpty(read(name.New))) found.Add(name);",
+    "        }",
+    "        return found.ToArray();",
+    "    }",
+    "}",
+    "",
+  ];
+  return lines.join("\n");
+}
+
 function argument(args, name) {
   const index = args.indexOf(name);
   return index < 0 ? undefined : args[index + 1] ?? fail(`${name} needs a value`);
@@ -152,21 +211,25 @@ function argument(args, name) {
 export function load(file) {
   const input = JSON.parse(readFileSync(file, "utf8"));
   const root = resolve(dirname(file), input.family?.root ?? ".");
-  return { input, root, outputs: (input.family?.outputs ?? []).map(path => isAbsolute(path) ? path : join(root, path)) };
+  const path = output => isAbsolute(output) ? output : join(root, output);
+  const source = input.family?.environmentSource?.path;
+  return { input, root, outputs: (input.family?.outputs ?? []).map(path), environmentSource: source === undefined ? undefined : path(source) };
 }
 
 // Regenerates the outputs, or with check only compares them; returns the outputs that differ(ed).
 export function generate(file, { check = false } = {}) {
-  const { input, outputs } = load(file);
+  const { input, outputs, environmentSource } = load(file);
   const text = render(input);
+  const files = outputs.map(output => [output, text]);
+  if (environmentSource !== undefined) files.push([environmentSource, renderEnvironmentSource(input)]);
   const stale = [];
-  for (const output of outputs) {
+  for (const [output, expected] of files) {
     let current;
     try { current = readFileSync(output, "utf8"); } catch { current = undefined; }
     // A checkout may turn the LF line ends into CRLF (core.autocrlf); the text is the same.
-    if (current?.replaceAll("\r\n", "\n") === text) continue;
+    if (current?.replaceAll("\r\n", "\n") === expected) continue;
     stale.push(output);
-    if (!check) writeFileSync(output, text);
+    if (!check) writeFileSync(output, expected);
   }
   return stale;
 }

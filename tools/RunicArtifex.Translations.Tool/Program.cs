@@ -57,6 +57,13 @@ internal static class Program
     {
         try
         {
+            // D079.25, D099.4: a variable of a former name, which the tool no longer reads, stops the language server and
+            // the compile server before they start; the error goes to standard error, as standard output is the protocol.
+            if (arguments is ["lsp"] or ["serve"] && RenamedEnvironment.Fault(Environment.GetEnvironmentVariable) is { } renamed)
+            {
+                Console.Error.WriteLine(RenamedEnvironment.ErrorLine(renamed));
+                return UsageFailure;
+            }
             if (arguments.Length == 1 && arguments[0] == "lsp") return new Ramf2LanguageServer(Console.OpenStandardInput(), Console.OpenStandardOutput(),
                 settleDiagnostics: Environment.GetEnvironmentVariable(Ramf2LanguageServer.SettleDiagnosticsVariable) == "1").Run();
             if (arguments.Length == 1 && arguments[0] == "serve") return CompileServer.RunOnStandardStreams(ToolVersion);
@@ -675,7 +682,8 @@ internal sealed class ToolHostOperations : ITranslationsToolCommandOperations
 
     public CommandOutcome<TranslationsToolCommandResult> Execute(TranslationsToolCommandRequest request)
     {
-        ToolOperationResult result = request.Command switch
+        // D079.25, D099.4: a variable of a former name, which the tool no longer reads, fails the command before it starts.
+        ToolOperationResult result = RenamedEnvironment.Failure(Environment.GetEnvironmentVariable) ?? (request.Command switch
         {
             "init" => Program.ExecuteInit(request.Directory!, request.Catalog!, request.DefaultLocale!, request.Namespace!, request.ClassName!, request.Locales ?? [], request.NoStarter),
             "validate" => ExecuteValidate(request),
@@ -705,7 +713,7 @@ internal sealed class ToolHostOperations : ITranslationsToolCommandOperations
                 OverridesOperations.Add(project, request.Catalog!, request.Tag!, request.Keys ?? [], request.DryRun, result)),
             "overrides list" => ExecuteInterchange(request, ToolCommand.OverridesList, OverridesOperations.List),
             _ => new ToolOperationResult { ExitCode = Program.UsageFailure, ExitCategory = CommandExitCategory.Usage },
-        };
+        });
         var report = new TranslationsToolCommandResult(result.Output, string.Empty) { Diagnostics = result.TranslationDiagnostics, Interchange = result.Interchange };
         if (result.ExitCode == 0) return CommandOutcome.Success(report, result.Diagnostics);
         var fault = result.Fault ?? new CommandFault(ToolCodes.CommandFailed, "The translations command could not be completed.");
