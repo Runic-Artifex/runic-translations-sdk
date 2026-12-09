@@ -511,15 +511,15 @@ test("marker mode wraps a message module's formatMessage call with the columns k
   const code = messageModule("title", { en: "Hello" });
   const marking = withMarkers(code);
   const line = code.split("\n").findIndex(text => text.includes("return formatMessage("));
-  assert.equal(marking.split("\n")[line], code.split("\n")[line].replace("formatMessage(", "__raxFormat("));
+  assert.equal(marking.split("\n")[line], code.split("\n")[line].replace("formatMessage(", "__raxFormat__("));
   assert.equal(marking.split("\n")[line].length, code.split("\n")[line].length, "the same columns");
-  assert.ok(marking.startsWith(code.split("\n").map((text, index) => index === line ? text.replace("formatMessage(", "__raxFormat(") : text).join("\n")));
+  assert.ok(marking.startsWith(code.split("\n").map((text, index) => index === line ? text.replace("formatMessage(", "__raxFormat__(") : text).join("\n")));
   assert.match(marking, /import \{ marked as __raxMarked \} from "virtual:rax-translations:hmr";/);
   assert.match(marking, /import \* as __raxRuntime from "\.\.\/runtime\.js";/, "a namespace import links with any runtime");
   assert.equal(withMarkers(code.replace("return formatMessage(", "return format(")), undefined, "no call");
   assert.equal(withMarkers(code + "function x() { return formatMessage(1); }\n"), undefined, "two calls");
   // Both transforms together, as the dev server applies them.
-  assert.match(withMarkers(selfAccepting(code)), /import\.meta\.hot\.accept\(\);[\s\S]*function __raxFormat/);
+  assert.match(withMarkers(selfAccepting(code)), /import\.meta\.hot\.accept\(\);[\s\S]*function __raxFormat__/);
 });
 
 test("marker mode: the dev client marks text only while it is on and decodes the markers back to their messages", () => {
@@ -684,7 +684,7 @@ test("a dev server makes message modules self-accepting and sends one js-update 
     const transformed = await client.transformRequest(await url(title));
     assert.match(transformed.code, /import\.meta\.hot\.accept\(\)/);
     assert.match(transformed.code, /__x00__rax-translations:hmr/);
-    assert.match(transformed.code, /return __raxFormat\("title", messages/, "marker mode wraps the message function's formatMessage call");
+    assert.match(transformed.code, /return __raxFormat__\("title", messages/, "marker mode wraps the message function's formatMessage call");
     const [titleModule] = client.moduleGraph.getModulesByFile(title);
     assert.equal(titleModule.isSelfAccepting, true);
     // The dev client is served as a module.
@@ -741,7 +741,7 @@ test("a production build is byte-identical to the plain re-export of the generat
     const plain = await bundle("reference", reference);
     assert.deepEqual(withPlugin, plain);
     assert.deepEqual(await bundle("plugin-again", raxTranslations({ manifest, typeDeclarations: false })), withPlugin);
-    for (const marker of ["import.meta.hot", "raxMessageSetters", "rax.translations.text", "rax-translations:hmr", "let   messages", "__raxFormat", "__raxMarked", "\u2063"])
+    for (const marker of ["import.meta.hot", "raxMessageSetters", "rax.translations.text", "rax-translations:hmr", "let   messages", "__raxFormat__", "__raxMarked", "\u2063"])
       assert.ok(!withPlugin["bundle.js"].includes(marker), marker);
     assert.match(withPlugin["bundle.js"], /Hello/);
     assert.doesNotMatch(withPlugin["bundle.js"], /Other/, "tree-shaking still drops the uncalled message");

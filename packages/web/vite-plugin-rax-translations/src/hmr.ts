@@ -104,17 +104,17 @@ export const formatCall = "return formatMessage(";
 
 /**
  * Lets a generated message module mark its text while marker mode is on (sdk#956: Runic Inspect's select mode), or
- * returns undefined when its `formatMessage` call is missing or not unique. The call goes through `__raxFormat`, a name
- * of the same length, so every column stays; `__raxFormat` formats as before and passes the result to the dev client's
+ * returns undefined when its `formatMessage` call is missing or not unique. The call goes through `__raxFormat__`, a name
+ * of the same length, so every column stays; `__raxFormat__` formats as before and passes the result to the dev client's
  * `marked`, which returns it unchanged unless marker mode is on. The runtime is imported as a namespace, so a runtime
  * without `getMessageLocale` still links.
  */
 export function withMarkers(code: string): string | undefined {
   if (occurrences(code, formatCall) !== 1) return undefined;
-  return code.replace(formatCall, "return __raxFormat(") + `
+  return code.replace(formatCall, "return __raxFormat__(") + `
 import { marked as __raxMarked } from ${JSON.stringify(devClientSpecifier)};
 import * as __raxRuntime from "../runtime.js";
-function __raxFormat(key, table, inputs, options) {
+function __raxFormat__(key, table, inputs, options) {
   return __raxMarked(formatMessage(key, table, inputs, options), __raxRuntime.catalog, key,
     () => __raxRuntime.getMessageLocale?.(key, options)?.locale);
 }
