@@ -141,7 +141,7 @@ function verifyEditorPacked(version = editorPackedVersion(workspace.version)) {
     rmSync(toolPath, { recursive: true, force: true });
     run("dotnet", ["tool", "install", "RunicArtifex.Translations.Tool", "--version", version, "--add-source", feed, "--tool-path", toolPath]);
     // Run the packaged tool through the muxer: its apphost cannot find a non-default .NET location.
-    const tool = resolve(toolPath, ".store/RunicArtifex.Translations.Tool", version, "RunicArtifex.Translations.Tool", version,
+    const tool = resolve(toolPath, ".store", "RunicArtifex.Translations.Tool".toLowerCase(), version, "RunicArtifex.Translations.Tool".toLowerCase(), version,
       "tools/net10.0/any/RunicArtifex.Translations.Tool.dll");
     assert.ok(existsSync(tool), `Missing installed tool ${tool}`);
     run("dotnet", ["build", workspace.editor.project, "--configuration", configuration, "-p:RaxTranslationsBuildMode=Verification", editorSmokeTestBuild, "--nologo",
