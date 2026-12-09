@@ -125,45 +125,45 @@
         "resolved": "0.57.2",
         "contentHash": "Y1+u73shwP+JYHmrkdN6bSt2kaGBEAafhi2nrecczbXdFRey+k7J/WF9YPfcB0rqivv2S8fmif6FSBq9m/AFvw=="
       },
-      "dotnet-runic-translations": {
+      "runicartifex.translations": {
+        "type": "Project"
+      },
+      "runicartifex.translations.authoring": {
         "type": "Project",
         "dependencies": {
-          "Runic.CommandLine": "[0.15.0, )",
-          "Runic.CommandLine.Spectre": "[0.15.0, )",
-          "Runic.Translations": "[0.16.0, )",
-          "Runic.Translations.Authoring": "[0.16.0, )",
-          "Runic.Translations.Compiler": "[0.16.0, )",
-          "Runic.Translations.Tooling": "[0.16.0, )"
+          "RunicArtifex.Translations.Compiler": "[0.16.0, )"
         }
       },
-      "runic.translations": {
+      "runicartifex.translations.compiler": {
         "type": "Project"
       },
-      "runic.translations.authoring": {
+      "runicartifex.translations.tool": {
         "type": "Project",
         "dependencies": {
-          "Runic.Translations.Compiler": "[0.16.0, )"
+          "RunicArtifex.CommandLine": "[0.16.0, )",
+          "RunicArtifex.CommandLine.Spectre": "[0.16.0, )",
+          "RunicArtifex.Translations": "[0.16.0, )",
+          "RunicArtifex.Translations.Authoring": "[0.16.0, )",
+          "RunicArtifex.Translations.Compiler": "[0.16.0, )",
+          "RunicArtifex.Translations.Tooling": "[0.16.0, )"
         }
       },
-      "runic.translations.compiler": {
+      "runicartifex.translations.tooling": {
         "type": "Project"
       },
-      "runic.translations.tooling": {
-        "type": "Project"
-      },
-      "Runic.CommandLine": {
+      "RunicArtifex.CommandLine": {
         "type": "CentralTransitive",
-        "requested": "[0.15.0, )",
-        "resolved": "0.15.0",
-        "contentHash": "AvQEMt80HZVCwCSAOX3D2f2q9bqkrstUKuCsOYkVjuigTspJEYSPZz24gVK4j9Dp+iNi8OMfDTkSE1hIQDTJgQ=="
+        "requested": "[0.16.0, )",
+        "resolved": "0.16.0",
+        "contentHash": "oC/RaFOYjtkS1V9b13xrxtIA2D5PzEJa8mbzqKQ9XAVWdH5X/Qc08hM/poVIIuEqKVuRZ8bkXT6kVMroGsm+Nw=="
       },
-      "Runic.CommandLine.Spectre": {
+      "RunicArtifex.CommandLine.Spectre": {
         "type": "CentralTransitive",
-        "requested": "[0.15.0, )",
-        "resolved": "0.15.0",
-        "contentHash": "XMOS2W7S2KWlVX3WnL1GFZ3n0yqfdXwgYClMm9aKWwDkeRF7WNgCXSTi/jYAKoYA2aA5+USzYcjTKosrQIxb4w==",
+        "requested": "[0.16.0, )",
+        "resolved": "0.16.0",
+        "contentHash": "Sdt3fNSXdbj67IGMg8DBtbl6IZCkFSyBrEhB/MrzsNUzweUw9esXjrVXp85xZa2bF662zSCyct01VLamTtWhBg==",
         "dependencies": {
-          "Runic.CommandLine": "[0.15.0]",
+          "RunicArtifex.CommandLine": "[0.16.0]",
           "Spectre.Console": "[0.57.2, 0.58.0)"
         }
       }

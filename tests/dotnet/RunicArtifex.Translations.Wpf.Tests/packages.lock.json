@@ -78,13 +78,13 @@
         "resolved": "0.11.6",
         "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
-      "runic.translations": {
+      "runicartifex.translations": {
         "type": "Project"
       },
-      "runic.translations.wpf": {
+      "runicartifex.translations.wpf": {
         "type": "Project",
         "dependencies": {
-          "Runic.Translations": "[0.16.0, )"
+          "RunicArtifex.Translations": "[0.16.0, )"
         }
       }
     }
