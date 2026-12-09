@@ -23,7 +23,7 @@ workspace="$(cd -P "$publish/ExampleWorkspace" && pwd)"
 "$editor" --version | tee "$logs/version.txt"
 if [[ -n "$version" ]]; then
   first="$(head -n 1 "$logs/version.txt" | tr -d '\r')"
-  if [[ ! "$first" =~ ^Runic\ Translations\ Editor\ ${version//./\\.}(\+[0-9a-f]{40})?$ ]]; then
+  if [[ ! "$first" =~ ^Runic\ Artifex\ Translations\ Editor\ ${version//./\\.}(\+[0-9a-f]{40})?$ ]]; then
     echo "::error::The editor reports \"$first\", not its own version $version."
     exit 1
   fi
