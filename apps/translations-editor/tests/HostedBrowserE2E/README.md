@@ -26,7 +26,7 @@ Neither the harness nor shell entry installs Playwright browser downloads.
 Outside Nix, explicitly set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to a compatible installed
 Chromium executable. Serve-only mode starts no window toolkit, so it needs no GTK or WebKitGTK.
 
-The runner reads the host's first `RAX_APPLICATION_URL=<url>` line and the driver opens
+The runner reads the host's first `RUNIC_APPLICATION_URL=<url>` line and the driver opens
 that full capability URL in one Playwright page: it binds the browser context to the
 window's surface with a cookie and redirects to the page below the surface's own path,
 so every later reload of the page keeps its session. The surface admits one browser;

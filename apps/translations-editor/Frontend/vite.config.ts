@@ -13,8 +13,8 @@ if (!manifest) throw new Error("Generate editor translations before building the
 
 // Runic Desktop serves each window below a path of its own (/surface-<id>/), so the page names its files relative to
 // itself. SvelteKit writes the SPA fallback page with root-relative /_app/ paths (paths.relative does not apply to a
-// fallback). The adapter's Desktop option rewrites them, but also inserts rax-desktop.js, the plain Desktop client,
-// which a Views page does not load: it loads webui.js and rax-views.js (src/app.html). So the page's /_app/ paths are
+// fallback). The adapter's Desktop option rewrites them, but also inserts runic-desktop.js, the plain Desktop client,
+// which a Views page does not load: it loads webui.js and runic-views.js (src/app.html). So the page's /_app/ paths are
 // rewritten here, after the adapter; everything else in app.html is already relative.
 function relocatable(adapter: Adapter, page: string): Adapter {
   return {

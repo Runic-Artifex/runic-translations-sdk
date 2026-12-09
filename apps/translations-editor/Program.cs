@@ -46,7 +46,7 @@ internal static class Program
         `edit` opens a native window (GTK 4 with WebKitGTK 6 on Linux, WebView2 on Windows,
         WKWebView on macOS) and falls back to an installed browser when the WebView cannot
         start; `--browser` opens an installed browser instead. `serve` opens no window: it
-        prints RAX_APPLICATION_URL=<url>, which one browser can open, and serves until a
+        prints RUNIC_APPLICATION_URL=<url>, which one browser can open, and serves until a
         line is read from standard input or the process is stopped.
         `desktop-entry install` writes the Linux desktop entry and icon for the current user
         below $XDG_DATA_HOME (~/.local/share), so the desktop shows the editor's icon;
@@ -350,7 +350,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 return 0;
             }));
 
-    // Serve-only mode of the Runic Desktop host: no window and no toolkit. The host writes RAX_APPLICATION_URL=<url>, the
+    // Serve-only mode of the Runic Desktop host: no window and no toolkit. The host writes RUNIC_APPLICATION_URL=<url>, the
     // window's capability URL, which admits one browser, and serves until a line is read from standard input or a
     // termination signal arrives; the end of standard input does not stop it.
     private static Task<CommandOutcome<EditorCommandResult>> ServeHostedWebAsync(string workspacePath, Action<Func<int>>? continueOnMainThread) =>
@@ -361,7 +361,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
             "The editor could not be served",
             async host =>
             {
-                Console.WriteLine($"Runic Translations Editor is serving '{Path.GetFullPath(workspacePath)}'. Open the full RAX_APPLICATION_URL in one browser; write a line to standard input or press Ctrl+C to stop.");
+                Console.WriteLine($"Runic Translations Editor is serving '{Path.GetFullPath(workspacePath)}'. Open the full RUNIC_APPLICATION_URL in one browser; write a line to standard input or press Ctrl+C to stop.");
                 Console.Out.Flush();
                 await using var window = await host.OpenWindowAsync<EditorWindow>(EditorWindowOptions()).ConfigureAwait(false);
                 await window.WaitForCloseAsync().ConfigureAwait(false);

@@ -127,7 +127,7 @@ Where the dictionaries come from:
 - The system's Hunspell dictionaries are used when the system has them.
 - Other languages are downloaded from the pinned catalog of `Runic.Spelling`. The catalog names each file by a fixed
   commit on GitHub and checks its size and SHA-256 before it installs the file. Downloads go to the dictionary folder
-  that all Runic applications share (`~/.local/share/rax/dictionaries` on Linux).
+  that all Runic applications share (`~/.local/share/runic/dictionaries` on Linux).
 
 The dictionary of your system language downloads on its own when a project has that language and none is installed
 (D086.2). The composer says so while the download runs. Other languages are offered in the composer first, with their
@@ -403,7 +403,7 @@ Wayland desktop GTK 4 neither reports nor sets a window's position, so the
 editor opens at its size and maximized state wherever the compositor places it.
 A stored placement the editor cannot read, for example one an older or newer
 version wrote, is ignored, and the window opens at 1440×900. `serve` opens no window: it prints
-`RAX_APPLICATION_URL=<url>`, the window's capability URL, which admits one
+`RUNIC_APPLICATION_URL=<url>`, the window's capability URL, which admits one
 browser (open the full URL; the server's root does not carry its token), and
 serves until a line is read from standard input or the process gets Ctrl+C or
 SIGTERM. The end of standard input does not stop it.

@@ -95,7 +95,7 @@ export function createContext({ page, workspace, reportDirectory, observations }
   const focusedRow = () => page.evaluate(() => document.activeElement?.getAttribute("data-row-id") ?? null);
   const select = async key => {
     await page.evaluate(() => {
-      const bridge = window.__raxBridge;
+      const bridge = window.__runicBridge; // Runic SDK 0.24's global until the editor adopts SDK 0.25 (rename T2)
       if (bridge.__authoringObserved) return;
       bridge.__authoringObserved = true;
       // Views protocol 4 (Runic SDK 0.16) sends each request as one JSON message through `request`, such as
