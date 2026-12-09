@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
       train-gate:
-        description: "Run the train compatibility gate (row P-tr); false publishes without it (eng/release/README.md, \"Release trains\")"
+        description: "Run the train compatibility gate (row P-tr); false only for the rename releases (D079.12): they are not a train"
         required: false
         type: boolean
         default: true
@@ -129,7 +129,9 @@ jobs:
   # H2), with warnings as errors. Before building, the gate refuses to publish if Translations main moved since the
   # commit sdk's train feed served (H5; sdk eng/train/README.md, "Choreography"). Publishing needs it; a
   # dry run runs it too. A release pull request moves the pin itself (step 2 of the choreography): the uses SHA,
-  # gate-ref and sdk's run@ name one sdk main commit. The train-gate input (default on) skips it when cleared.
+  # gate-ref and sdk's run@ name one sdk main commit. The train-gate input skips it only for the rename releases
+  # (D079.12: ordinary releases against published packages, not a train): outside a train, sdk main pins Translations'
+  # previous minor, and the newest green sdk main run at or after the pin already carries sdk's next version.
   train:
     needs: candidate
     if: ${{ inputs.train-gate }}

@@ -373,8 +373,8 @@ test("publishing needs the train gate (row P-tr), and every managed CI job can b
   const { candidate, train, publish } = workflow("publish-preview.yml").jobs;
   expect(publish.needs).toEqual(["candidate", "train"]);
   expect(train.needs).toBe("candidate");
-  // Every run has the gate, the dry run too; only train-gate false skips it (0.17.0, the rename release, D079.12), and a
-  // skipped gate lets the publish go on while a failed or cancelled one blocks it (the publish condition above).
+  // Every run has the gate, the dry run too; only train-gate false (the rename releases, D079.12) skips it, and a skipped
+  // gate lets the publish go on while a failed or cancelled one blocks it (the publish condition above).
   expect(train.if).toBe("${{ inputs.train-gate }}");
   expect(workflow("publish-preview.yml").on.workflow_dispatch.inputs["train-gate"]).toEqual({ description: expect.any(String), required: false, type: "boolean", default: true });
   const [reusable, sha] = train.uses.split("@");

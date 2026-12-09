@@ -335,13 +335,17 @@ with `actions: read` on the three repositories as the secret `RAX_TRAIN_TOKEN`,
 the name the pinned gate declares; the `train` job already passes it on. No such
 secret is stored.
 
-The **train-gate** input (default on) runs this gate. Cleared
+The **train-gate** input (default on) runs this gate. Clear it only for the
+rename releases (0.17.0 and its patches, D079.12): they are ordinary releases
+against published packages, not a train
 (`gh workflow run publish-preview.yml -R Runic-Artifex/translations --ref main
--f version=<version> -f train-gate=false`), the `publish` job runs without it;
-a gate that ran and failed, or was cancelled, still blocks it. The rename
-release 0.17.0 was published that way (D079.12), because the gate pinned then
-predated the RunicArtifex IDs. The current pin takes them: row P-tr passed at
-75a28687 against 0.17.0's CI run (sdk run 48345337959).
+-f version=<version> -f train-gate=false`). The `publish` job then runs without
+it; a gate that ran and failed, or was cancelled, still blocks it. Outside a
+train, sdk `main` pins Translations' previous minor (R1, R5), and `run@`
+selects the newest green sdk `main` run at or after the pin, which already
+carries sdk's next version. The gate that 0.17.0 skipped also predated the
+RunicArtifex IDs; the gate at sdk 0.25.0 takes them (row P-tr passed against
+0.17.0's CI run, sdk run 48345337959).
 
 ## Verifying a release
 
