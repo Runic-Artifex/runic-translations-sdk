@@ -16,7 +16,7 @@ if (urlOrPrepare === "--prepare") {
   await writeFile(join(workspace, "rax.json"), JSON.stringify({
     schemaVersion: 1,
     catalog: "rax-hosted-e2e",
-    code: { namespace: "Runic.HostedBrowserProof", className: "Messages" },
+    code: { namespace: "RunicArtifex.HostedBrowserProof", className: "Messages" },
     baseLocale: "de", locales: ["de", "en", "fr"],
     // files.deleted exists in the base locale only: the missing translations a translator starts from (#225 P2).
     validation: { translationCompleteness: "allow" },

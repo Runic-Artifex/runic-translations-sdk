@@ -7,16 +7,16 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveUI;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Application.Views.ReactiveUI;
 using RunicArtifex.CommandLine;
-using Runic.Desktop;
+using RunicArtifex.Desktop;
 #if RAX_PLATFORM_Linux
-using Runic.Desktop.Gtk4;
+using RunicArtifex.Desktop.Gtk4;
 #endif
-using Runic.Navigation;
-using Runic.Platform;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
 using Splat;
 
 namespace RunicArtifex.Translations.Editor;
@@ -46,7 +46,7 @@ internal static class Program
         `edit` opens a native window (GTK 4 with WebKitGTK 6 on Linux, WebView2 on Windows,
         WKWebView on macOS) and falls back to an installed browser when the WebView cannot
         start; `--browser` opens an installed browser instead. `serve` opens no window: it
-        prints RUNIC_APPLICATION_URL=<url>, which one browser can open, and serves until a
+        prints RAX_APPLICATION_URL=<url>, which one browser can open, and serves until a
         line is read from standard input or the process is stopped.
         `desktop-entry install` writes the Linux desktop entry and icon for the current user
         below $XDG_DATA_HOME (~/.local/share), so the desktop shows the editor's icon;
@@ -201,7 +201,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
             : Environment.CurrentDirectory;
     }
 
-    // The example workspace that ships with the editor. A macOS bundle from dotnet runic package keeps only code in
+    // The example workspace that ships with the editor. A macOS bundle from dotnet rax package keeps only code in
     // Contents/MacOS and leaves a symbolic link there to the rest in Contents/Resources. The workspace resolves links
     // above and at its root itself (#280); resolving this one here as well keeps the example's path the same in every
     // message, before the workspace opens.
@@ -253,9 +253,9 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
     private static Task<CommandOutcome<EditorCommandResult>> RunNativeShellCanaryAsync(string workspacePath, Action<Func<int>>? continueOnMainThread) =>
         StartDesktopHost(continueOnMainThread, "RAXEDIT0008", "Native shell capability unavailable", () => RunDesktopHost(
             workspacePath,
-            new RunicDesktopHostOptions
+            new RaxDesktopHostOptions
             {
-                WindowOptions = WithEditorIcon(RunicDesktopHost.DefaultWindowOptions with
+                WindowOptions = WithEditorIcon(RaxDesktopHost.DefaultWindowOptions with
                 {
                     Browser = BrowserKind.Embedded,
                     PresentationPolicy = DesktopPresentationPolicy.RequestedOnly,
@@ -265,14 +265,14 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
             "Native shell capability unavailable",
             async host =>
             {
-                RunicWindowCloseResult closed;
+                RaxWindowCloseResult closed;
                 string presentation;
                 bool connected;
                 await using (var window = await host.OpenWindowAsync<EditorWindow>(EditorWindowOptions()).ConfigureAwait(false))
                 {
                     DesktopWindow? native = DesktopPlatformServices.GetDesktopWindow(window);
                     presentation = native is { IsFallback: false } ? native.Browser.ToString() : "none";
-                    connected = RunicDesktopHost.GetSurface(window) is { } surface
+                    connected = RaxDesktopHost.GetSurface(window) is { } surface
                         && await WaitForConnectedPageAsync(surface, TimeSpan.FromSeconds(10)).ConfigureAwait(false);
                     closed = await window.CloseAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
                 }
@@ -322,16 +322,16 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
         Action<Func<int>>? continueOnMainThread) =>
         StartDesktopHost(continueOnMainThread, "RAXEDIT0009", "The editor window could not be shown", () => RunDesktopHost(
             workspacePath,
-            new RunicDesktopHostOptions
+            new RaxDesktopHostOptions
             {
                 // The embedded WebView, falling back to an installed browser; --browser asks for an installed browser.
                 WindowOptions = browser
-                    ? RunicDesktopHost.DefaultWindowOptions with
+                    ? RaxDesktopHost.DefaultWindowOptions with
                     {
                         Browser = BrowserKind.Any,
                         PresentationPolicy = DesktopPresentationPolicy.RequestedOnly,
                     }
-                    : WithEditorIcon(RunicDesktopHost.DefaultWindowOptions),
+                    : WithEditorIcon(RaxDesktopHost.DefaultWindowOptions),
                 // The window opens where it last closed, with its size and maximized state, on a monitor that exists now
                 // (#225 P24). Without a stored placement it opens at 1440×900.
                 Placement = window => window is EditorWindow ? EditorWindowPlacements.Read() : null,
@@ -350,18 +350,18 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 return 0;
             }));
 
-    // Serve-only mode of the Runic Desktop host: no window and no toolkit. The host writes RUNIC_APPLICATION_URL=<url>, the
+    // Serve-only mode of the Runic Desktop host: no window and no toolkit. The host writes RAX_APPLICATION_URL=<url>, the
     // window's capability URL, which admits one browser, and serves until a line is read from standard input or a
     // termination signal arrives; the end of standard input does not stop it.
     private static Task<CommandOutcome<EditorCommandResult>> ServeHostedWebAsync(string workspacePath, Action<Func<int>>? continueOnMainThread) =>
         StartDesktopHost(continueOnMainThread, "RAXEDIT0009", "The editor could not be served", () => RunDesktopHost(
             workspacePath,
-            new RunicDesktopHostOptions { ServeOnly = true },
+            new RaxDesktopHostOptions { ServeOnly = true },
             "RAXEDIT0009",
             "The editor could not be served",
             async host =>
             {
-                Console.WriteLine($"Runic Translations Editor is serving '{Path.GetFullPath(workspacePath)}'. Open the full RUNIC_APPLICATION_URL in one browser; write a line to standard input or press Ctrl+C to stop.");
+                Console.WriteLine($"Runic Translations Editor is serving '{Path.GetFullPath(workspacePath)}'. Open the full RAX_APPLICATION_URL in one browser; write a line to standard input or press Ctrl+C to stop.");
                 Console.Out.Flush();
                 await using var window = await host.OpenWindowAsync<EditorWindow>(EditorWindowOptions()).ConfigureAwait(false);
                 await window.WaitForCloseAsync().ConfigureAwait(false);
@@ -388,10 +388,10 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
 
     private static int RunDesktopHost(
         string workspacePath,
-        RunicDesktopHostOptions hostOptions,
+        RaxDesktopHostOptions hostOptions,
         string code,
         string message,
-        Func<RunicDesktopHost, Task<int>> application,
+        Func<RaxDesktopHost, Task<int>> application,
         bool waitForConnection = false)
     {
         try
@@ -405,11 +405,11 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 // GTK 4 with WebKitGTK 6, under the editor's application ID. Windows uses WebView2 and macOS WKWebView.
                 options = options.WithGtk4(ApplicationId);
 #endif
-                return RunicDesktopHost.Run(services, options, hostOptions, application);
+                return RaxDesktopHost.Run(services, options, hostOptions, application);
             }
             finally
             {
-                // The platform services (AddRunicPlatformServices) include application services, such as the desktop
+                // The platform services (AddRaxPlatformServices) include application services, such as the desktop
                 // settings, that only dispose asynchronously. The host has stopped, so this thread may wait for them.
                 services.DisposeAsync().AsTask().GetAwaiter().GetResult();
             }
@@ -440,10 +440,10 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
     private static DesktopWindowOptions WithEditorIcon(DesktopWindowOptions options) =>
         OperatingSystem.IsMacOS() && File.Exists(EditorDesktopEntry.PackagedIcon()) ? options with { IconFile = EditorDesktopEntry.PackagedIcon() } : options;
 
-    private static RunicWindowOptions EditorWindowOptions() => new() { ContentRoot = EditorUiRoot(), StartPage = "index.html" };
+    private static RaxWindowOptions EditorWindowOptions() => new() { ContentRoot = EditorUiRoot(), StartPage = "index.html" };
     // The packaged web UI where Runic Desktop looks for it: www beside the editor, or a macOS bundle's
-    // Contents/Resources/www, where dotnet runic package puts it (Apple expects only code in Contents/MacOS).
-    internal static string EditorUiRoot() => new RunicWindowOptions().ResolveContentRoot();
+    // Contents/Resources/www, where dotnet rax package puts it (Apple expects only code in Contents/MacOS).
+    internal static string EditorUiRoot() => new RaxWindowOptions().ResolveContentRoot();
     private static bool EditorUiAvailable() => File.Exists(Path.Combine(EditorUiRoot(), "index.html"));
 
     // desktop-entry install|uninstall: the user's Linux desktop entry and icon (EditorDesktopEntry).

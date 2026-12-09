@@ -1,4 +1,4 @@
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace RunicArtifex.Translations.Editor;
 
@@ -9,7 +9,7 @@ namespace RunicArtifex.Translations.Editor;
 /// browser presentation (<c>--browser</c>, a fallback) and <c>serve</c> cannot keep the window open, so the user's close
 /// is unguarded there (event 1053) and only <c>RequestCloseAsync</c> asks.
 /// </summary>
-public sealed partial class EditorWindow : RunicWindow<EditorViewModel>
+public sealed partial class EditorWindow : RaxWindow<EditorViewModel>
 {
     public EditorWindow() => GuardClose = true;
 

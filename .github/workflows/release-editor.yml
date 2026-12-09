@@ -87,7 +87,7 @@ jobs:
           path: artifacts/editor-release/notes.md
           if-no-files-found: error
 
-  # deb, rpm and AppImage from rax-sdk's dotnet runic package, at the rax-sdk version the editor is built on
+  # deb, rpm and AppImage from rax-sdk's dotnet rax package, at the rax-sdk version the editor is built on
   # (RaxSdkDependencyVersion), each a NativeAOT build of the editor; and a .tar.gz of the same files for systems
   # without those formats. No Flatpak: flatpak-builder installs the GNOME runtime and SDK from Flathub on every run,
   # well over a gigabyte, and the sandbox would need its own filesystem permissions for an editor that writes
@@ -134,8 +134,8 @@ jobs:
           printf '%s  %s\n' "$APPIMAGETOOL_SHA256" "$tools/appimagetool" "$APPIMAGE_RUNTIME_SHA256" "$tools/runtime-x86_64" | sha256sum -c -
           chmod +x "$tools/appimagetool"
           echo "$tools" >> "$GITHUB_PATH"
-      - name: Install dotnet runic
-        run: bash eng/ci/install-dotnet-rax.sh "$RUNNER_TEMP/dotnet-runic"
+      - name: Install dotnet rax
+        run: bash eng/ci/install-dotnet-rax.sh "$RUNNER_TEMP/RunicArtifex.Tool"
       - run: bun install --frozen-lockfile
       - name: Build the web packages the editor's frontend uses
         run: bun eng/run.mjs build-web
@@ -144,7 +144,7 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: "1"
         run: |
           for target in deb rpm appimage; do
-            "$RUNNER_TEMP/dotnet-runic/dotnet-runic" package "$target" --project "$PROJECT" --output-directory "artifacts/package/$target"
+            "$RUNNER_TEMP/RunicArtifex.Tool/rax" package "$target" --project "$PROJECT" --output-directory "artifacts/package/$target"
           done
           out=artifacts/editor-release
           mkdir -p "$out"
@@ -310,7 +310,7 @@ jobs:
           path: artifacts/editor-canary
           if-no-files-found: ignore
 
-  # dotnet runic package macos: the NativeAOT editor in an ad-hoc signed bundle in a disk image, both without a
+  # dotnet rax package macos: the NativeAOT editor in an ad-hoc signed bundle in a disk image, both without a
   # Developer ID (D078.4). The bundle is copied out of the mounted image as a user would install it.
   osx-arm64:
     name: osx-arm64 / dmg
@@ -329,14 +329,14 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.4
-      - name: Install dotnet runic
-        run: bash eng/ci/install-dotnet-rax.sh "$RUNNER_TEMP/dotnet-runic"
+      - name: Install dotnet rax
+        run: bash eng/ci/install-dotnet-rax.sh "$RUNNER_TEMP/RunicArtifex.Tool"
       - run: bun install --frozen-lockfile
       - name: Build the web packages the editor's frontend uses
         run: bun eng/run.mjs build-web
       - name: Package the disk image
         run: |
-          "$RUNNER_TEMP/dotnet-runic/dotnet-runic" package macos --project apps/translations-editor/RunicArtifex.Translations.Editor.csproj \
+          "$RUNNER_TEMP/RunicArtifex.Tool/rax" package macos --project apps/translations-editor/RunicArtifex.Translations.Editor.csproj \
             --output-directory artifacts/package/macos
           mkdir -p artifacts/editor-release
           cp "artifacts/package/macos/Runic Translations Editor-${VERSION}.dmg" "artifacts/editor-release/rax-translations-editor-${VERSION}-osx-arm64.dmg"

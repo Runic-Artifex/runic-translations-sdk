@@ -1,12 +1,12 @@
 using System.Diagnostics;
-using Runic.Platform;
-using Runic.Platform.Runtime;
+using RunicArtifex.Platform;
+using RunicArtifex.Platform.Runtime;
 #if RAX_PLATFORM_Linux
-using Runic.Platform.Linux.Portal;
+using RunicArtifex.Platform.Linux.Portal;
 #elif RAX_PLATFORM_Windows
-using Runic.Platform.Windows;
+using RunicArtifex.Platform.Windows;
 #elif RAX_PLATFORM_MacOS
-using Runic.Platform.MacOS;
+using RunicArtifex.Platform.MacOS;
 #endif
 
 namespace RunicArtifex.Translations.Editor;
@@ -37,7 +37,7 @@ internal sealed class EditorWorkspacePicker : IDisposable
     private IAsyncDisposable? _selection;
     private bool _disposed;
 
-    /// <param name="window">The window scope's dialogs (<c>AddRunicPlatformServices</c>).</param>
+    /// <param name="window">The window scope's dialogs (<c>AddRaxPlatformServices</c>).</param>
     /// <param name="unowned">The dialogs without an owner for a window that has none; <see cref="CreateUnownedDialogs"/>
     /// by default.</param>
     internal EditorWorkspacePicker(IFileDialogs window, Func<IFileDialogs?>? unowned = null)

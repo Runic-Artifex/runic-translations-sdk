@@ -27,7 +27,7 @@ export default async function contentComposer(context) {
   await writeFile(join(content, "rax.json"), JSON.stringify({
     schemaVersion: 1,
     catalog: "rax-content-composer-e2e",
-    code: { namespace: "Runic.HostedBrowserProof.ContentComposer", className: "Texts" },
+    code: { namespace: "RunicArtifex.HostedBrowserProof.ContentComposer", className: "Texts" },
     baseLocale: "de", locales: ["de"],
   }, null, 2) + "\n");
   const source = [

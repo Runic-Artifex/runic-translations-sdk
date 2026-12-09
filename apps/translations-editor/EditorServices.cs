@@ -1,11 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveUI;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
-using Runic.Platform;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
 using Splat;
 
 namespace RunicArtifex.Translations.Editor;
@@ -25,13 +25,13 @@ internal static class EditorServices
         AppLocator.CurrentMutable.RegisterConstant(new NullLogger(), typeof(ILogger));
         AppLocator.CurrentMutable.RegisterConstant(new DefaultLogManager(AppLocator.Current), typeof(ILogManager));
         var services = new ServiceCollection();
-        services.AddRunicReactiveModelContext();
+        services.AddRaxReactiveModelContext();
         services.AddScoped(_ => new EditorSession(workspacePath));
         // The spell checker belongs to the process: every window shares its dictionaries, checkers and downloads.
         services.AddSingleton(_ => new EditorSpelling());
         services.AddScoped(provider => new EditorViewModel(provider.GetRequiredService<EditorSession>(),
-            provider.GetRequiredService<IRunicModelContext>(), provider.GetRequiredService<ISequencer>(),
-            provider.GetRequiredService<IRunicWindowLocale>(), provider.GetRequiredService<IRunicWindowContext>(),
+            provider.GetRequiredService<IRaxModelContext>(), provider.GetRequiredService<ISequencer>(),
+            provider.GetRequiredService<IRaxWindowLocale>(), provider.GetRequiredService<IRaxWindowContext>(),
             provider.GetRequiredService<IFileDialogs>(), provider.GetRequiredService<EditorSpelling>(), closeQuestionTimeout));
         var locator = new DefaultViewLocator();
         locator.CreateMappingBuilder()
@@ -45,13 +45,13 @@ internal static class EditorServices
             .Map<EditorLibrariesViewModel>(() => new EditorLibrariesView())
             .Map<EditorSpellingViewModel>(() => new EditorSpellingView())
             .Map<EditorDocumentViewModel>(() => new EditorDocumentView());
-        services.AddScoped<IRunicViewLocator>(_ => new ReactiveRunicViewLocator(locator));
-        services.AddRunicWindowService();
+        services.AddScoped<IRaxViewLocator>(_ => new ReactiveRaxViewLocator(locator));
+        services.AddRaxWindowService();
         // Runic SDK 0.24's name, which the editor builds on until it adopts SDK 0.25 (rename T2).
-        services.AddRunicViews();
+        services.AddRaxViews();
         // The window's native services, bound to its owner when it opens: the workspace folder dialog belongs to the
         // editor window (EditorWorkspacePicker).
-        services.AddRunicPlatformServices();
+        services.AddRaxPlatformServices();
         configure?.Invoke(services);
         return services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
     }

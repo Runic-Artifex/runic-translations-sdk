@@ -251,12 +251,12 @@ when it finds no catalog locale or no `RunicArtifex.Translations` reference.
 ## The application's languages for Runic Artifex packaging
 
 A Runic Artifex Desktop application declares the languages it is translated into with the MSBuild property
-`RaxApplicationLocales` and `RaxApplicationLocale` items: `dotnet runic package` writes them into the macOS,
+`RaxApplicationLocales` and `RaxApplicationLocale` items: `dotnet rax package` writes them into the macOS,
 MSIX and Linux packages, and the macOS development bundle of `dotnet run` lists them in `CFBundleLocalizations`. When
 the project leaves `RaxApplicationLocales` empty, this package fills them from `rax.json`: `baseLocale` first, as
 the development language, then `locales` in their order (a string, or an object's `tag`), each once. `pseudoLocales`
 are left out. The languages are added as `RaxApplicationLocale` items, in front of the project's own items, because
-`dotnet runic package` reads the project by evaluating it, without running a target, and an evaluation cannot turn
+`dotnet rax package` reads the project by evaluating it, without running a target, and an evaluation cannot turn
 items into a property. An item of the project still gives a language its `Name` and `Description`:
 
 ```xml
@@ -273,7 +273,7 @@ items into a property. An item of the project still gives a language its `Name` 
 - With several `RaxTranslationProject` items, the languages of each file are added in item order, so the first
   file's `baseLocale` is the development language. A file that is missing or has no `baseLocale` and no `locales`
   adds nothing. The rest of the build still reports such a project as usual.
-- A multi-targeted project gets the languages in its outer evaluation too, which `dotnet runic package` reads.
+- A multi-targeted project gets the languages in its outer evaluation too, which `dotnet rax package` reads.
 - The first 128 languages count. `rax.json` is read during evaluation with regular expressions, which handle
   comments and locale objects but are not a full JSON parser.
 - Set `RaxTranslationsFillApplicationLocales` to `false` to turn this off.

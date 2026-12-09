@@ -430,7 +430,7 @@ would contain, `collect` writes it to a new file, and `remove` deletes a file
 only after checking that `collect` wrote it. It accepts only bounded,
 path-free summary fields and never collects source, translation or review
 text, workspace paths, sessions, cookies or tokens. Nothing is uploaded. It
-moved here from `dotnet runic support --mode <mode>`, which forwards to it
+moved here from `dotnet rax support --mode <mode>`, which forwards to it
 until 2.0.
 
 With `--format json` the payload is `rax.translations.support/1`:
@@ -487,9 +487,9 @@ Methods are `generate` (`project`, `output`, optional `emit` with `csharp`, `jso
 
 Trust model: `serve` has the same authority as the one-shot commands run by the same user. It reads requests only from its standard input, so only the parent process that started it can send them; it opens no socket or port. A request may name any `project` and `output` the process can access, and `generate` writes there, exactly like `rax-translations generate --project ... --output ...`; `set-message` writes the project's sources, its override sources and rax.json, like `overrides add`. Start it only from trusted tooling, and do not forward untrusted input into its standard input.
 
-## Run under `dotnet runic`
+## Run under `dotnet rax`
 
-From SDK 0.24, `dotnet runic translations …` runs this tool as an extension of the Runic Artifex core tool: it passes the arguments after `translations` unchanged (a leading `--format` first) and exits with this tool's exit code, so `dotnet runic translations status` is `rax-translations status`. The core finds the tool through `RAX_TRANSLATIONS_TOOL` (a path), the nearest tool manifest (`dotnet tool run rax-translations`), `node_modules/.bin` or `PATH`, and prints the install command when it finds none. Its `doctor` checks this tool's version with `--extension-info`, which prints one JSON object on one line and exits 0:
+From SDK 0.24, `dotnet rax translations …` runs this tool as an extension of the Runic Artifex core tool: it passes the arguments after `translations` unchanged (a leading `--format` first) and exits with this tool's exit code, so `dotnet rax translations status` is `rax-translations status`. The core finds the tool through `RAX_TRANSLATIONS_TOOL` (a path), the nearest tool manifest (`dotnet tool run rax-translations`), `node_modules/.bin` or `PATH`, and prints the install command when it finds none. Its `doctor` checks this tool's version with `--extension-info`, which prints one JSON object on one line and exits 0:
 
 ```text
 {"name":"translations","version":"0.17.0","extensionProtocol":1,"command":"rax-translations","package":"RunicArtifex.Translations.Tool"}

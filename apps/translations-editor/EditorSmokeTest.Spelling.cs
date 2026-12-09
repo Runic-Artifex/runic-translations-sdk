@@ -1,4 +1,4 @@
-using Runic.Spelling;
+using RunicArtifex.Spelling;
 
 namespace RunicArtifex.Translations.Editor;
 

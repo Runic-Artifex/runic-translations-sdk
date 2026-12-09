@@ -6,7 +6,7 @@
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <!-- Diagnostic help links point at this catalog at the release tag; see eng/build/release-links.targets. -->
     <RaxDiagnosticsCatalog>docs/guides/translations/diagnostics.md</RaxDiagnosticsCatalog>
-    <RunicApplicationFrontendInstallEnabled>false</RunicApplicationFrontendInstallEnabled>
+    <RaxApplicationFrontendInstallEnabled>false</RaxApplicationFrontendInstallEnabled>
   </PropertyGroup>
   <!-- The train feed (eng/train-feed.mjs): RAX_TRAIN_FEED names a folder with the Command Line release of this train
        before it is on nuget.org. Its packages are not the bytes nuget.org will publish, and two candidates of one version

@@ -14,20 +14,20 @@
     <!-- The floor only: the packed range is stamped after pack (eng/Versions.props, RaxCommandLineVersion). -->
     <PackageVersion Include="RunicArtifex.CommandLine" Version="$(RaxCommandLineVersion)" />
     <PackageVersion Include="RunicArtifex.CommandLine.Spectre" Version="$(RaxCommandLineVersion)" />
-    <PackageVersion Include="Runic.Application.Testing" Version="$(RaxSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Application.Views.ReactiveUI" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Application.Testing" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Application.Views.ReactiveUI" Version="$(RaxSdkDependencyVersion)" />
     <!-- The editor's Runic Desktop host: native windows (GTK 4 and WebKitGTK 6 on Linux, WebView2, WKWebView) and the
          native presentation server. -->
-    <PackageVersion Include="Runic.Application.Views.Desktop" Version="$(RaxSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Desktop.Gtk4" Version="$(RaxSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Desktop.NativeServer" Version="$(RaxSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux" Version="$(RaxSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux.Portal" Version="$(RaxSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Platform.Windows" Version="$(RaxSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Platform.MacOS" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Application.Views.Desktop" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Desktop.Gtk4" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Desktop.NativeServer" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Linux" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Linux.Portal" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Windows" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.MacOS" Version="$(RaxSdkDependencyVersion)" />
     <!-- The editor's spell checker (D074.10, D086.2): a preview package of rax-sdk on a version line of its own,
          outside the 1.0 promise, released with rax-sdk 0.24.0. -->
-    <PackageVersion Include="Runic.Spelling" Version="0.24.0-preview.1" />
+    <PackageVersion Include="RunicArtifex.Spelling" Version="0.24.0-preview.1" />
     <!-- TUnit test projects (see CONTRIBUTING.md); keep TUnit.Core and TUnit.Engine on one version. -->
     <PackageVersion Include="TUnit.Core" Version="1.90.6" />
     <PackageVersion Include="TUnit.Engine" Version="1.90.6" />

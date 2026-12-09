@@ -3,9 +3,9 @@ using System.Text.Json.Serialization.Metadata;
 using ReactiveUI;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views;
-using Runic.Navigation;
-using Runic.Platform;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
 
 namespace RunicArtifex.Translations.Editor;
 
@@ -17,7 +17,7 @@ public abstract class EditorFeatureViewModel : ReactiveObject, IDisposable
     private readonly List<IDisposable> _errors = [];
 
     private readonly ISequencer _scheduler;
-    private readonly IRunicModelContext _modelContext;
+    private readonly IRaxModelContext _modelContext;
 
     internal EditorFeatureViewModel(EditorSession session, EditorViewModel owner, ISequencer scheduler)
     {

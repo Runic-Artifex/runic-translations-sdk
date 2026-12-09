@@ -55,7 +55,7 @@ internal static class RaxReleaseLinks
   <!-- RaxPackDiagnosticsHelpLinks=true packs buildTransitive/$(PackageId).props,
        which gives package consumers RaxDiagnosticsHelpLinkBase at this release,
        for the HelpLink of the Error and Warning tasks in the package's targets:
-       HelpLink="$(RaxDiagnosticsHelpLinkBase)runicbridge014". Repository
+       HelpLink="$(RaxDiagnosticsHelpLinkBase)raxbridge014". Repository
        builds get the property from this file. -->
   <Target Name="RaxPackDiagnosticsHelpLinks" BeforeTargets="_GetPackageFiles" Condition="'$(RaxPackDiagnosticsHelpLinks)' == 'true'">
     <PropertyGroup>

@@ -7,7 +7,7 @@ namespace RunicArtifex.Translations.Tool;
 
 /// <summary>
 /// <c>rax-translations --extension-info</c>: the tool as an extension of the Runic Artifex core tool, which runs it as
-/// <c>dotnet runic translations …</c> (in 0.25 <c>rax translations …</c>). It prints one JSON object on one line:
+/// <c>dotnet rax translations …</c> (in 0.25 <c>rax translations …</c>). It prints one JSON object on one line:
 /// <c>name</c> (the command under the core), <c>version</c> (the Translations release, as <c>--version</c> reports
 /// it) and <c>extensionProtocol</c>, plus <c>command</c> and <c>package</c>. The core reads it in <c>doctor</c> to
 /// check the installed release against its compatibility set; other members may be added, so readers ignore them.

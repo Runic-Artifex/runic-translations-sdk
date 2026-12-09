@@ -11,12 +11,12 @@ using RunicArtifex.Translations.Internal;
 using RunicArtifex.Translations.Tooling;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Testing;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
 using RunicArtifex.CommandLine;
-using Runic.Platform;
-using Runic.Navigation;
+using RunicArtifex.Platform;
+using RunicArtifex.Navigation;
 using System.Xml.Linq;
 
 namespace RunicArtifex.Translations.Editor;
@@ -962,19 +962,19 @@ internal static partial class EditorSmokeTest
             // session. The hosted browser test covers routed document editing.
             // The ViewModel runs in a window scope of the SDK's window test host, as OpenWindowAsync opens one.
             var windowServices = new ServiceCollection();
-            windowServices.AddRunicReactiveModelContext();
-            windowServices.AddRunicWindowService();
-            windowServices.AddRunicViews(); // Runic SDK 0.24's name until the editor adopts SDK 0.25 (rename T2)
+            windowServices.AddRaxReactiveModelContext();
+            windowServices.AddRaxWindowService();
+            windowServices.AddRaxViews(); // Runic SDK 0.24's name until the editor adopts SDK 0.25 (rename T2)
             await using var windowProvider = windowServices.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
             await using var windowScope = windowProvider.CreateAsyncScope();
-            var windowLocale = windowScope.ServiceProvider.GetRequiredService<IRunicWindowLocale>();
-            await using var windowPlatform = new RunicTestPlatform();
+            var windowLocale = windowScope.ServiceProvider.GetRequiredService<IRaxWindowLocale>();
+            await using var windowPlatform = new RaxTestPlatform();
             using var windowSpelling = SmokeSpelling(Path.Combine(container, "window-spelling"), []);
             using (var editor = new EditorViewModel(new EditorSession(project),
-                windowScope.ServiceProvider.GetRequiredService<IRunicModelContext>(),
+                windowScope.ServiceProvider.GetRequiredService<IRaxModelContext>(),
                 windowScope.ServiceProvider.GetRequiredService<ISequencer>(), windowLocale,
-                windowScope.ServiceProvider.GetRequiredService<IRunicWindowContext>(), windowPlatform.FileDialogs, windowSpelling))
-            using (var window = RunicWindowTestHost.Create(windowScope.ServiceProvider, editor))
+                windowScope.ServiceProvider.GetRequiredService<IRaxWindowContext>(), windowPlatform.FileDialogs, windowSpelling))
+            using (var window = RaxWindowTestHost.Create(windowScope.ServiceProvider, editor))
             {
                 // The page's language switch sets the window's locale, which reaches the page as a locale push; a
                 // malformed tag leaves it unchanged.
@@ -1153,14 +1153,14 @@ internal static partial class EditorSmokeTest
 
         // No page has mounted its handler (it is loading, or gone): nothing unsaved can be in it, so the window closes.
         await using (var services = EditorServices.Create(project))
-        await using (var window = await RunicWindowTestHost.CreateWindowAsync<EditorWindow>(services).ConfigureAwait(false))
+        await using (var window = await RaxWindowTestHost.CreateWindowAsync<EditorWindow>(services).ConfigureAwait(false))
         {
             Require(await window.RequestUserCloseAsync().ConfigureAwait(false) && !window.IsOpen,
                 "The editor window did not close without a page to ask.");
         }
 
         await using (var services = EditorServices.Create(project))
-        await using (var window = await RunicWindowTestHost.CreateWindowAsync<EditorWindow>(services).ConfigureAwait(false))
+        await using (var window = await RaxWindowTestHost.CreateWindowAsync<EditorWindow>(services).ConfigureAwait(false))
         {
             var editor = window.Root<EditorViewModel>();
             using var page = await editor.MountPresentationAsync().ConfigureAwait(false);
@@ -1183,8 +1183,8 @@ internal static partial class EditorSmokeTest
 
         // A page that does not answer in time keeps the window open; the user can close it again.
         await using (var services = EditorServices.Create(project, TimeSpan.FromMilliseconds(300)))
-        await using (var window = await RunicWindowTestHost.CreateWindowAsync<EditorWindow>(services,
-            hostOptions: new RunicWindowTestHostOptions { TimeProvider = TimeProvider.System }).ConfigureAwait(false))
+        await using (var window = await RaxWindowTestHost.CreateWindowAsync<EditorWindow>(services,
+            hostOptions: new RaxWindowTestHostOptions { TimeProvider = TimeProvider.System }).ConfigureAwait(false))
         {
             using var page = await window.Root<EditorViewModel>().MountPresentationAsync().ConfigureAwait(false);
             bool answers = false;
@@ -1213,7 +1213,7 @@ internal static partial class EditorSmokeTest
         {
             Require(EditorWindowPlacements.Read() is null, "A placement was read without a native editor state.");
             EditorLocalStateStore.Save([new EditorLocalStateEntry("rax-translations.theme-mode", "dark")]);
-            var maximized = new Runic.Desktop.DesktopWindowPlacement { Width = 1280, Height = 800, X = 40, Y = 60, Maximized = true };
+            var maximized = new RunicArtifex.Desktop.DesktopWindowPlacement { Width = 1280, Height = 800, X = 40, Y = 60, Maximized = true };
             Require(EditorWindowPlacements.Remember(maximized), "The window placement was not stored.");
             EditorLocalStateSnapshot stored = EditorLocalStateStore.Load();
             Require(stored.Entries.Count == 2 && stored.Entries.Any(entry => entry.Key == "rax-translations.theme-mode" && entry.Value == "dark"),
@@ -1221,14 +1221,14 @@ internal static partial class EditorSmokeTest
             Require(EditorWindowPlacements.Read() is { Width: 1280, Height: 800, X: 40, Y: 60, Maximized: true, FullScreen: false },
                 "The window placement did not round-trip through the native editor state.");
             // GTK 4 on Wayland reports no position: the placement keeps the size and maximized state only.
-            Require(EditorWindowPlacements.Remember(new Runic.Desktop.DesktopWindowPlacement { Width = 1440, Height = 900 }) &&
+            Require(EditorWindowPlacements.Remember(new RunicArtifex.Desktop.DesktopWindowPlacement { Width = 1440, Height = 900 }) &&
                 EditorWindowPlacements.Read() is { Width: 1440, Height: 900, X: null, Y: null, Maximized: false },
                 "A placement without a position did not round-trip.");
             // The page writes its whole projection back, the placement included (EditorLocalStateStore.Save validates it).
             EditorLocalStateStore.Save(EditorLocalStateStore.Load().Entries);
             Require(EditorWindowPlacements.Read() is { Width: 1440 }, "The page's write did not keep the window placement.");
             // A window that never reported a size has nothing to restore.
-            Require(!EditorWindowPlacements.Remember(new Runic.Desktop.DesktopWindowPlacement { Width = 0, Height = 0 }) &&
+            Require(!EditorWindowPlacements.Remember(new RunicArtifex.Desktop.DesktopWindowPlacement { Width = 0, Height = 0 }) &&
                 EditorWindowPlacements.Read() is { Width: 1440 }, "An empty placement replaced the stored one.");
             // Values another version wrote, or that are invalid, are ignored: the window opens at its usual size.
             foreach (string invalid in new[]
@@ -1291,7 +1291,7 @@ internal static partial class EditorSmokeTest
         DateTime deadline = DateTime.UtcNow + TimeSpan.FromSeconds(10);
         while (DateTime.UtcNow < deadline)
         {
-            foreach (RunicBridgeMessage message in transport.TakeMessages())
+            foreach (RaxBridgeMessage message in transport.TakeMessages())
             {
                 if (message.ConnectionKey != connection || message.Kind != "locale") continue;
                 using var push = JsonDocument.Parse(message.Json);
@@ -1308,15 +1308,15 @@ internal static partial class EditorSmokeTest
     {
         Directory.CreateDirectory(directory);
         string chosen = Path.GetFullPath(directory);
-        await using var window = new RunicTestPlatform();
-        await using var fallback = new RunicTestPlatform();
+        await using var window = new RaxTestPlatform();
+        await using var fallback = new RaxTestPlatform();
         int fallbacks = 0;
         using var picker = new EditorWorkspacePicker(window.FileDialogs, () => { fallbacks++; return fallback.FileDialogs; });
 
         window.FileDialogs.EnqueueOpenDirectory(chosen);
         Require(await picker.PickAsync(CancellationToken.None).ConfigureAwait(false) is { Ok: true, Cancelled: false, Message: null } selected &&
             selected.Directory == chosen, "The window's folder dialog did not choose the workspace.");
-        Require(window.FileDialogs.Calls is [{ Kind: RunicFileDialogKind.OpenDirectory, DirectoryOptions.OwnerPolicy: OwnerPolicy.PreferOwner }] &&
+        Require(window.FileDialogs.Calls is [{ Kind: RaxFileDialogKind.OpenDirectory, DirectoryOptions.OwnerPolicy: OwnerPolicy.PreferOwner }] &&
             fallbacks == 0, "The workspace was not chosen through the window's own folder dialog.");
 
         window.FileDialogs.EnqueueDismissed();
@@ -1344,7 +1344,7 @@ internal static partial class EditorSmokeTest
         window.FileDialogs.EnqueueUnavailable(PlatformUnavailableReason.OwnerUnavailable);
         fallback.FileDialogs.EnqueueOpenDirectory(chosen);
         Require(await picker.PickAsync(CancellationToken.None).ConfigureAwait(false) is { Ok: true } served && served.Directory == chosen &&
-            fallbacks == 1 && fallback.FileDialogs.Calls is [{ Kind: RunicFileDialogKind.OpenDirectory, DirectoryOptions.OwnerPolicy: OwnerPolicy.PreferOwner }],
+            fallbacks == 1 && fallback.FileDialogs.Calls is [{ Kind: RaxFileDialogKind.OpenDirectory, DirectoryOptions.OwnerPolicy: OwnerPolicy.PreferOwner }],
             "A window without a native owner did not fall back to the folder dialog without an owner.");
         using var withoutFallback = new EditorWorkspacePicker(window.FileDialogs, static () => null);
         window.FileDialogs.EnqueueUnavailable(PlatformUnavailableReason.OwnerUnavailable);
@@ -1410,14 +1410,14 @@ internal static partial class EditorSmokeTest
         await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Title\n").ConfigureAwait(false);
         await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "title = Titel\n").ConfigureAwait(false);
         string chosen = Path.GetFullPath(project);
-        await using var services = EditorServices.Create(project, configure: static services => services.AddRunicTestPlatform());
-        await using var window = await RunicWindowTestHost.CreateWindowAsync<EditorWindow>(services).ConfigureAwait(false);
-        RunicTestPlatform platform = window.Services.GetRequiredService<RunicTestPlatform>();
+        await using var services = EditorServices.Create(project, configure: static services => services.AddRaxTestPlatform());
+        await using var window = await RaxWindowTestHost.CreateWindowAsync<EditorWindow>(services).ConfigureAwait(false);
+        RaxTestPlatform platform = window.Services.GetRequiredService<RaxTestPlatform>();
         platform.FileDialogs.EnqueueOpenDirectory(chosen);
         var editor = (EditorViewModel)window.ViewModel;
         await ExecuteRouteAsync(editor.Workspace.PickWorkspaceCommand, () => editor.Workspace.PickWorkspaceResultJson, "{}");
         Require(editor.Workspace.LastPickWorkspace is { Ok: true } picked && picked.Directory == chosen &&
-            platform.FileDialogs.Calls is [{ Kind: RunicFileDialogKind.OpenDirectory }],
+            platform.FileDialogs.Calls is [{ Kind: RaxFileDialogKind.OpenDirectory }],
             $"Browse did not use the editor window's folder dialog: {editor.Workspace.PickWorkspaceResultJson}");
     }
 }

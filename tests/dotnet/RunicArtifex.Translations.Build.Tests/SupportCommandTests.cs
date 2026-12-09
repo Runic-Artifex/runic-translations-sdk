@@ -10,7 +10,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Translations.Build.Tests;
 
-// rax-translations support preview|collect|remove, moved from dotnet runic support --mode <mode>.
+// rax-translations support preview|collect|remove, moved from dotnet rax support --mode <mode>.
 internal sealed class SupportCommandTests
 {
     // The editor's diagnostics.json, with its groups out of order and a null commit.
@@ -18,7 +18,7 @@ internal sealed class SupportCommandTests
         {"schema":"rax.translations.editor-diagnostics/1","generatedAt":"2026-10-20T12:00:00+00:00","application":{"product":"Runic Translations Editor","version":"0.7.0-preview.5","updateChannel":"preview","commit":null,"runtime":".NET 10.0.0","runtimeIdentifier":"linux-x64","operatingSystem":"Linux","architecture":"X64"},"workspace":{"catalogId":"app","schemaVersion":1,"localeCount":2,"documentCount":3,"messageCount":4,"compilerSuccess":false,"reviewStateAvailable":true,"pendingTransaction":false,"pendingTransactionPathCount":0,"diagnostics":[{"id":"RAXTR0011","severity":"warning","count":2},{"id":"RAXTR0010","severity":"error","count":1}]}}
         """;
 
-    // rax.support-envelope/1, byte for byte as dotnet runic support wrote it.
+    // rax.support-envelope/1, byte for byte as dotnet rax support wrote it.
     private const string Envelope =
         """{"Schema":"rax.support-envelope/1","Collectors":[{"Id":"rax.translations.editor-diagnostics","Schema":"rax.translations.editor-diagnostics/1","Application":{"Product":"Runic Translations Editor","Version":"0.7.0-preview.5","UpdateChannel":"preview","Commit":null,"Runtime":".NET 10.0.0","RuntimeIdentifier":"linux-x64","OperatingSystem":"Linux","Architecture":"X64"},"Workspace":{"CatalogId":"app","SchemaVersion":1,"LocaleCount":2,"DocumentCount":3,"MessageCount":4,"CompilerSuccess":false,"ReviewStateAvailable":true,"PendingTransaction":false,"PendingTransactionPathCount":0,"Diagnostics":[{"Id":"RAXTR0010","Severity":"error","Count":1},{"Id":"RAXTR0011","Severity":"warning","Count":2}]}}],"Omissions":[{"Source":"automatic-capture","Reason":"not-collected-by-local-support-envelope"},{"Source":"network","Reason":"not-collected-by-local-support-envelope"},{"Source":"workspace-roots","Reason":"not-collected-by-local-support-envelope"},{"Source":"relative-paths","Reason":"not-collected-by-local-support-envelope"},{"Source":"source-text","Reason":"not-collected-by-local-support-envelope"},{"Source":"translation-text","Reason":"not-collected-by-local-support-envelope"},{"Source":"review-text","Reason":"not-collected-by-local-support-envelope"},{"Source":"sessions-cookies-tokens","Reason":"not-collected-by-local-support-envelope"}]}""";
 

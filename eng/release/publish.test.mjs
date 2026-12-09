@@ -96,7 +96,7 @@ test("package globs follow nuget.org: * matches any run, case-insensitively", ()
   expect(globMatches("*", "RunicArtifex.Translations.Tool")).toBe(true);
   expect(globMatches("RunicArtifex.Translations*", "runicartifex.translations.commandline")).toBe(true);
   expect(globMatches("RunicArtifex.Translations", "RunicArtifex.Translations.CommandLine")).toBe(false);
-  expect(globMatches("Runic.*.Build", "RaxXTranslations.Build")).toBe(false);
+  expect(globMatches("RunicArtifex.*.Build", "RaxXTranslations.Build")).toBe(false);
 });
 
 test("a new ID outside the policy fails the check by name with the remedy; a published ID passes", async () => {

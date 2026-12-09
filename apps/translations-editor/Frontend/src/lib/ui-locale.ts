@@ -53,7 +53,7 @@ export function uiLocaleName(locale: string): string {
   }
 }
 
-/** Keeps the window's locale (`IRunicWindowLocale`) on the locale the page chose, across failures and reconnects. */
+/** Keeps the window's locale (`IRaxWindowLocale`) on the locale the page chose, across failures and reconnects. */
 export interface WindowLocaleSync {
   /** Asks the window for `locale`; a request that fails is kept and sent again by `connected`. */
   request(locale: string): void;

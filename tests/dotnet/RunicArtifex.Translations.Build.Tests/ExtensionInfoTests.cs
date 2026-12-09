@@ -4,9 +4,9 @@ using TUnit.Core;
 
 namespace RunicArtifex.Translations.Build.Tests;
 
-// rax-translations as an extension of the Runic Artifex core tool (rename plan P2): dotnet runic translations … runs it with
-// the arguments unchanged, and dotnet runic doctor reads --extension-info. This is the core's contract
-// (sdk tools/dotnet-runic/ToolExtensions.cs, ParseInfo and the dispatch).
+// rax-translations as an extension of the Runic Artifex core tool (rename plan P2): dotnet rax translations … runs it with
+// the arguments unchanged, and dotnet rax doctor reads --extension-info. This is the core's contract
+// (sdk tools/RunicArtifex.Tool/ToolExtensions.cs, ParseInfo and the dispatch).
 internal sealed class ExtensionInfoTests
 {
     [Test, DisplayName("--extension-info prints name, version and extensionProtocol 1 as one JSON line")]
@@ -38,7 +38,7 @@ internal sealed class ExtensionInfoTests
     public void ToolAcceptsTheCoreDispatch()
     {
         using TemporaryDirectory temporary = new();
-        // dotnet runic --format json translations --help runs rax-translations --format json --help.
+        // dotnet rax --format json translations --help runs rax-translations --format json --help.
         ProcessResult help = TestFixture.RunTool(temporary, "--format", "json", "--help");
         Assert.Equal(0, help.ExitCode, help.Combined);
         // A leading selector reaches the command after it: support preview's usage fault is a JSON envelope.

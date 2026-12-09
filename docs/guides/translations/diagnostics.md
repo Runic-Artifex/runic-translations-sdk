@@ -936,8 +936,8 @@ are listed in the `interchange` payload only.
 ## rax-translations support codes
 
 `rax-translations support preview|collect|remove` reports these codes as the
-fault of a failed command. They replace the `RAPPSUP` codes of the former
-`dotnet runic support --mode`, with the same numbers and meanings.
+fault of a failed command. They replace the `RAXSUP` codes of the former
+`dotnet rax support --mode`, with the same numbers and meanings.
 `RAXTRSUP025` exits with `1`; every other code is a usage error and exits with
 `2`.
 

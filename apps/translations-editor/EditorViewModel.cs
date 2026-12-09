@@ -1,9 +1,9 @@
 using ReactiveUI;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
-using Runic.Platform;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
 using ReactiveUI.Primitives;
 
 namespace RunicArtifex.Translations.Editor;
@@ -12,21 +12,21 @@ namespace RunicArtifex.Translations.Editor;
 public sealed class EditorViewModel : ReactiveObject, IDisposable
 {
     private readonly EditorSession _session;
-    private readonly IRunicModelContext _modelContext;
-    private readonly IRunicModelContextLease _modelContextLease;
+    private readonly IRaxModelContext _modelContext;
+    private readonly IRaxModelContextLease _modelContextLease;
     private readonly ISequencer _scheduler;
-    private readonly Dictionary<string, IRunicModelContextLease> _documentContextLeases = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, IRaxModelContextLease> _documentContextLeases = new(StringComparer.Ordinal);
     private readonly Dictionary<string, EditorDocumentViewModel> _documents = new(StringComparer.Ordinal);
     private IReadOnlyList<EditorDocumentViewModel> _documentViews = [];
-    private readonly IRunicWindowLocale _windowLocale;
+    private readonly IRaxWindowLocale _windowLocale;
     private readonly TimeSpan _closeQuestionTimeout;
 
     /// <summary>How long the page may take to answer whether the window may close; it answers at once (see
     /// <see cref="ConfirmClose"/>), so this only bounds a page that does not respond.</summary>
     internal static readonly TimeSpan DefaultCloseQuestionTimeout = TimeSpan.FromSeconds(30);
 
-    internal EditorViewModel(EditorSession session, IRunicModelContext modelContext, ISequencer scheduler,
-        IRunicWindowLocale windowLocale, IRunicWindowContext window, IFileDialogs files, EditorSpelling spelling, TimeSpan? closeQuestionTimeout = null)
+    internal EditorViewModel(EditorSession session, IRaxModelContext modelContext, ISequencer scheduler,
+        IRaxWindowLocale windowLocale, IRaxWindowContext window, IFileDialogs files, EditorSpelling spelling, TimeSpan? closeQuestionTimeout = null)
     {
         _session = session;
         _modelContext = modelContext;
@@ -52,7 +52,7 @@ public sealed class EditorViewModel : ReactiveObject, IDisposable
         Project = new EditorProjectViewModel(session, this, _scheduler);
         Libraries = new EditorLibrariesViewModel(session, this, _scheduler);
         Spelling = new EditorSpellingViewModel(session, this, _scheduler, spelling);
-        _modelContextLease = RunicModelContextRegistry.Shared.Bind(modelContext, this, Workspace,
+        _modelContextLease = RaxModelContextRegistry.Shared.Bind(modelContext, this, Workspace,
             DocumentTools, Review, Interchange, Diagnostics, LocalState, Project, Libraries, Spelling);
     }
 
@@ -80,7 +80,7 @@ public sealed class EditorViewModel : ReactiveObject, IDisposable
     /// <summary>Closes the window as its close button does (<c>RequestCloseAsync</c>): the page is asked first. The
     /// result is whether it closed.</summary>
     public ReactiveCommand<RxVoid, bool> CloseWindowCommand { get; }
-    internal IRunicModelContext ModelContext => _modelContext;
+    internal IRaxModelContext ModelContext => _modelContext;
 
     internal string? UiLocale => _windowLocale.Locale;
 
@@ -102,8 +102,8 @@ public sealed class EditorViewModel : ReactiveObject, IDisposable
             return await ConfirmClose.AskAsync(
                 new EditorCloseQuestion((int)_closeQuestionTimeout.TotalMilliseconds), cancellationToken).ConfigureAwait(false);
         }
-        catch (Exception exception) when (exception is RunicInteractionTimeoutException or RunicInteractionCancelledException
-            or RunicInteractionOutputException)
+        catch (Exception exception) when (exception is RaxInteractionTimeoutException or RaxInteractionCancelledException
+            or RaxInteractionOutputException)
         {
             return false;
         }
@@ -133,7 +133,7 @@ public sealed class EditorViewModel : ReactiveObject, IDisposable
                 {
                     _documents.Add(document.Path, view = new EditorDocumentViewModel(_session, this, document, _scheduler, _modelContext));
                     _documentContextLeases.Add(document.Path,
-                        RunicModelContextRegistry.Shared.Bind(_modelContextLease.Context, view));
+                        RaxModelContextRegistry.Shared.Bind(_modelContextLease.Context, view));
                 }
                 else view.Update(document);
                 ordered.Add(view);
@@ -191,12 +191,12 @@ public sealed class EditorViewModel : ReactiveObject, IDisposable
 /// open.</param>
 public sealed record EditorCloseQuestion(int AnswerWithinMilliseconds);
 
-public sealed partial class EditorWorkspaceView : ReactiveRunicView<EditorWorkspaceViewModel>;
-public sealed partial class EditorDocumentToolsView : ReactiveRunicView<EditorDocumentToolsViewModel>;
-public sealed partial class EditorReviewView : ReactiveRunicView<EditorReviewViewModel>;
-public sealed partial class EditorInterchangeView : ReactiveRunicView<EditorInterchangeViewModel>;
-public sealed partial class EditorDiagnosticsView : ReactiveRunicView<EditorDiagnosticsViewModel>;
-public sealed partial class EditorLocalStateView : ReactiveRunicView<EditorLocalStateViewModel>;
-public sealed partial class EditorProjectView : ReactiveRunicView<EditorProjectViewModel>;
-public sealed partial class EditorLibrariesView : ReactiveRunicView<EditorLibrariesViewModel>;
-public sealed partial class EditorSpellingView : ReactiveRunicView<EditorSpellingViewModel>;
+public sealed partial class EditorWorkspaceView : ReactiveRaxView<EditorWorkspaceViewModel>;
+public sealed partial class EditorDocumentToolsView : ReactiveRaxView<EditorDocumentToolsViewModel>;
+public sealed partial class EditorReviewView : ReactiveRaxView<EditorReviewViewModel>;
+public sealed partial class EditorInterchangeView : ReactiveRaxView<EditorInterchangeViewModel>;
+public sealed partial class EditorDiagnosticsView : ReactiveRaxView<EditorDiagnosticsViewModel>;
+public sealed partial class EditorLocalStateView : ReactiveRaxView<EditorLocalStateViewModel>;
+public sealed partial class EditorProjectView : ReactiveRaxView<EditorProjectViewModel>;
+public sealed partial class EditorLibrariesView : ReactiveRaxView<EditorLibrariesViewModel>;
+public sealed partial class EditorSpellingView : ReactiveRaxView<EditorSpellingViewModel>;
