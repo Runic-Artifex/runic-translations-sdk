@@ -113,7 +113,8 @@ public static partial class TranslationCompiler
         {
             writer.WriteStartObject();
             writer.WriteNumber("callerContractVersion", 1);
-            writer.WriteString("profile", Ramf2ProjectV5.Profile);
+            // The profile's name from before the Runic Artifex rename, as the markup names below (D096.1: stable fingerprints).
+            writer.WriteString("profile", Ramf2ProjectV5.FormerProfile);
             writer.WriteNumber("messageGrammarVersion", Ramf2ProjectV5.MessageGrammarVersion);
             writer.WriteNumber("runtimeAbiVersion", Ramf2ProjectV5.RuntimeAbiVersion);
             writer.WriteNumber("generatedNameVersion", Ramf2GeneratedNamesV1.Version);
@@ -716,9 +717,12 @@ public static partial class TranslationCompiler
             callerContract = callerMemo.Json;
         else
         {
-            // Each message's JSON is reused from the last compile while its contract is the same.
+            // Each message's JSON is reused from the last compile while its contract is the same. Runic's built-in markup is
+            // written with its names from before the Runic Artifex rename (rax:strong as the former namespace's strong), so a
+            // catalog keeps its contract fingerprint across the rename and references, packs and state that 0.16 persisted
+            // stay valid (D096.1). The caller contract is only hashed, never shipped.
             var callerFragments = state is null ? null : new Ramf2ProjectMarkupV5.ExportFragments();
-            string callerMarkupJson = Ramf2ProjectMarkupV5.Export(callerMarkup, contracts, null, state?.CallerMarkup, callerFragments);
+            string callerMarkupJson = Ramf2ProjectMarkupV5.Export(callerMarkup, contracts, null, state?.CallerMarkup, callerFragments, TranslationCatalogFormats.FormerName);
             var messageJson = state is null ? null : new Dictionary<Ramf2MessageContractV5, string>(contracts.Count, ReferenceEqualityComparer.Instance);
             callerContract = CallerContractV5(manifest.Id, contracts, callerMarkupJson, state?.CallerMessages, messageJson);
             if (state is not null)

@@ -1,7 +1,7 @@
 {
   "catalog": "billing",
   "locale": "en",
-  "contractFingerprint": "sha256:5505456576977f2df5373744e7a525dcead6bbdb37896ba2b241626ab5573089",
+  "contractFingerprint": "sha256:12b4348dd74e56f33b568e93b1fd86fed3ee9147d8f43fe46c40e4cb8763f6f7",
   "bidiIsolation": "default",
   "locales": [
     {

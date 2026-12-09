@@ -7,105 +7,105 @@
       "corpus": "ramf2-v1/index.json",
       "artifact": "ramf2-v1/de.json",
       "contract": "ramf2-v1/de.contract.json",
-      "sha256": "sha256:9d8972dd9cd81dfe9f91f07b94f0d08c85da06e548891a01812e137690703128"
+      "sha256": "sha256:df9135c31a4ebce1dbf2b97554a2ab1e5166060ce43a16fe8bc4300501b46ce6"
     },
     {
       "id": "ramf2-v1/en",
       "corpus": "ramf2-v1/index.json",
       "artifact": "ramf2-v1/en.json",
       "contract": "ramf2-v1/en.contract.json",
-      "sha256": "sha256:f61a907ffd035e2eefa73ee2b40f272e4cb39e665131f23de5df84cafdb63498"
+      "sha256": "sha256:3747e841e6dd3f35d9663291cdb881b3fb7b76284dcfe2d7cb46ed36c29771ce"
     },
     {
       "id": "ramf2-v1/fr",
       "corpus": "ramf2-v1/index.json",
       "artifact": "ramf2-v1/fr.json",
       "contract": "ramf2-v1/fr.contract.json",
-      "sha256": "sha256:3892223db50e0f25c0233ec23dd316894820803c7ebe6752c9668d3b54a95fbd"
+      "sha256": "sha256:28f69b314e5c30386a391791ac7e225ddca98fe06c422cb67cf9d5db0a8d0645"
     },
     {
       "id": "ramf2-v1/fr-FR",
       "corpus": "ramf2-v1/index.json",
       "artifact": "ramf2-v1/fr-FR.json",
       "contract": "ramf2-v1/fr-FR.contract.json",
-      "sha256": "sha256:9e6a0f16d090a39db83aff3ddd02de17d99dc6f9df579e2eaa9c0c0d514ff99c"
+      "sha256": "sha256:80a717f9c372be17cf1870b5a51ea9131ecaaae3231112a20f3f56f159f8b35a"
     },
     {
       "id": "ramf2-document-v1/de",
       "corpus": "ramf2-document-v1/index.json",
       "artifact": "ramf2-document-v1/de.json",
       "contract": "ramf2-document-v1/de.contract.json",
-      "sha256": "sha256:a9b68fc0388ca6dfc981082af184bca5284a09b032b7c9fcc2a063d949424623"
+      "sha256": "sha256:c314ae0133fbb6a3ca98644a24806f8eebc8982ad83e07c494f9c1e6ab6488c7"
     },
     {
       "id": "ramf2-document-v1/en",
       "corpus": "ramf2-document-v1/index.json",
       "artifact": "ramf2-document-v1/en.json",
       "contract": "ramf2-document-v1/en.contract.json",
-      "sha256": "sha256:068ac2702d5cb791438c911eafd2eb0468bbe00580a72b108652a8afcd69a864"
+      "sha256": "sha256:4f7306a1b957b6875f2a7c577c4c5ca30558c0a767b9218989780cf5925d1855"
     },
     {
       "id": "ramf2-document-v1/fr",
       "corpus": "ramf2-document-v1/index.json",
       "artifact": "ramf2-document-v1/fr.json",
       "contract": "ramf2-document-v1/fr.contract.json",
-      "sha256": "sha256:fd59f0bed7914c30250b3c9eac0a3f55664c3ea9c42bd2465839ed11e5db2974"
+      "sha256": "sha256:c2900e650b409d523e36350c6aae467929c4102b7fa5db3caa748bd242a79a2d"
     },
     {
       "id": "v5-project/de",
       "corpus": "v5-project/expected-contract.json",
       "artifact": "v5-project/de.json",
       "contract": "v5-project/de.contract.json",
-      "sha256": "sha256:b64544686c2b4e3b4ac4addc56701cfd378ae751f957794a05db319cfffbf042"
+      "sha256": "sha256:feb1196d4badde8541a83c25f64e70b8f5f474d8ad1e16dc9625b8cef1757419"
     },
     {
       "id": "v5-project/en",
       "corpus": "v5-project/expected-contract.json",
       "artifact": "v5-project/en.json",
       "contract": "v5-project/en.contract.json",
-      "sha256": "sha256:f634de598b81b80dc66171e532b6eb8e6f063f2a35bdbbe63d76ed5e429980b1"
+      "sha256": "sha256:99436e107dcb5963caa3e7b0df7c7b29d069ca1de1637d6d04fc1972e043d735"
     },
     {
       "id": "format-data-invalid/en",
       "corpus": "ramf2-format-data-invalid.json",
       "artifact": "format-data-invalid/en.json",
       "contract": "format-data-invalid/en.contract.json",
-      "sha256": "sha256:85c5c2ec79b2f3f7291521900d2291c9382eadf2e2b78d07581c41a8768329eb"
+      "sha256": "sha256:78b64f05304ae221836aca3d7722132b9244406b223eb11402a9c81cdfd354fe"
     },
     {
       "id": "transport-v2/writer.de",
       "corpus": "transport-v2-persisted-references.json",
       "artifact": "transport-v2/writer.de.json",
       "contract": "transport-v2/writer.de.contract.json",
-      "sha256": "sha256:00e50907c6acbf926c386c0ec7a26af667681a8656a9a366403b032aae1429b3"
+      "sha256": "sha256:e58b5ec72f7ee866a2e58e38072c3299db814bde5ef79c3254cc802637ae3228"
     },
     {
       "id": "transport-v2/writer.en",
       "corpus": "transport-v2-persisted-references.json",
       "artifact": "transport-v2/writer.en.json",
       "contract": "transport-v2/writer.en.contract.json",
-      "sha256": "sha256:84a2ad061843c52851ffee16c1ace2e0f5e3796e5e1ed453d958b04d89a11930"
+      "sha256": "sha256:befb5696f2f6a0e0f199819f63b31c23ac34775f4331dbf9340ab92b19660267"
     },
     {
       "id": "transport-v2/reader.de",
       "corpus": "transport-v2-persisted-references.json",
       "artifact": "transport-v2/reader.de.json",
       "contract": "transport-v2/reader.de.contract.json",
-      "sha256": "sha256:e3113a5fccef0dee90bd998fbe6769c315a93b0b5355a76b03e10fe862b20843"
+      "sha256": "sha256:41cffd76584d220dbfb286890b1f869e42f9f8285dd6fcae7b5be6877d56234e"
     },
     {
       "id": "transport-v2/reader.en",
       "corpus": "transport-v2-persisted-references.json",
       "artifact": "transport-v2/reader.en.json",
       "contract": "transport-v2/reader.en.contract.json",
-      "sha256": "sha256:6e52a45832a2506e08490affa199f38ab2d9ce958526243e939481628fc88abc"
+      "sha256": "sha256:9f84d32c8a370d55848c6959cbbcae4cb021e6929104edc7d28d1e84463aac2a"
     },
     {
       "id": "list/en",
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/en.json",
       "contract": "list/en.contract.json",
-      "sha256": "sha256:b6f1c7a3e9641420f9aa2016d5dd742819c4c4d7ceff620740a2d225475c9a25",
+      "sha256": "sha256:216fd41bc2acdb193820ad0d79cf594d9f714de1d2ead9196267dbf168f734ec",
       "cases": {
         "en-conjunction-long-three": "vector0",
         "en-conjunction-long-two": "vector1",
@@ -130,7 +130,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/de.json",
       "contract": "list/de.contract.json",
-      "sha256": "sha256:3f1fba018cd150deeb6a13a65c545512658791a56b43d056b53503300d5fe7ce",
+      "sha256": "sha256:ff4c2d05ca198c48a4df790ac00faaeb2e9b5a7c16ce1bb537fc61d31de142d3",
       "cases": {
         "de-conjunction-long": "vector0",
         "de-disjunction-long": "vector1",
@@ -143,7 +143,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/fr.json",
       "contract": "list/fr.contract.json",
-      "sha256": "sha256:d9fbd3be7882bf580f61bb694d9b89d9fb9f9c9275cb276c406e6e58f542b388",
+      "sha256": "sha256:67d6577c3f978d695e5ef75a269bc77462458eb76089f22659bbb76c150af2bd",
       "cases": {
         "fr-conjunction-long": "vector0",
         "fr-conjunction-narrow": "vector1",
@@ -156,7 +156,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/es.json",
       "contract": "list/es.contract.json",
-      "sha256": "sha256:dfa94728321a35d62b99876a6c4e277ab1827d13f26f43686ad0044ef1230b62",
+      "sha256": "sha256:cdd502d54e5e37599bec44999e24a31101ab58ce9b76e7260cae2a77abcd48f0",
       "cases": {
         "es-conjunction-long": "vector0",
         "es-y-to-e-before-i": "vector1",
@@ -181,7 +181,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/es-MX.json",
       "contract": "list/es-MX.contract.json",
-      "sha256": "sha256:132620195d93f8bde807806c362d37d8cde09abd399cad13c74d0b7cd38fb736",
+      "sha256": "sha256:cd2a2304bb820615f60f67d59d28254962bfbbfe5f536ee9c0cc71c5612e212a",
       "cases": {
         "es-regional-locale": "vector0",
         "es-MX-conjunction-long-3": "vector1",
@@ -193,7 +193,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ja.json",
       "contract": "list/ja.contract.json",
-      "sha256": "sha256:bf37a237c35d747f43959385ad74fa91c93f8a3de53af47f07a75ce04e4b5cdf",
+      "sha256": "sha256:01df1383c0004b7cc52ac0c06627df28a16ea1322a1fc78d2c2e768ddb530d86",
       "cases": {
         "ja-conjunction-long": "vector0",
         "ja-disjunction-two": "vector1",
@@ -207,7 +207,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/cs.json",
       "contract": "list/cs.contract.json",
-      "sha256": "sha256:aa63b0ac8c9c5183b92a27a9b54573305cb191cebec763989c578db53d5050c5",
+      "sha256": "sha256:838c6d442205324ac13f6fa08f05cf1b4c39158446a7fff0861132cdca63f0ef",
       "cases": {
         "cs-conjunction-long": "vector0",
         "cs-unit-short": "vector1"
@@ -218,7 +218,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/da.json",
       "contract": "list/da.contract.json",
-      "sha256": "sha256:011d504fe7a7f7bf7e13cde18746b6c3cb321d8727965b71856c91d9e8ea10ef",
+      "sha256": "sha256:69d8c5ac2a5645cfd70c95f70c313a3da155d56c226d2c992b85c0559352883f",
       "cases": {
         "da-disjunction-short": "vector0"
       }
@@ -228,7 +228,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/it.json",
       "contract": "list/it.contract.json",
-      "sha256": "sha256:43105c50e0c702f501e0efc9079a01f7c9658d66ed96c80797f8d196ee3c1e25",
+      "sha256": "sha256:1551a719ad641e79975af035a3160e6bcbbd1171c4cc27d3fcb4271c69daae65",
       "cases": {
         "it-conjunction-long": "vector0"
       }
@@ -238,7 +238,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/nb.json",
       "contract": "list/nb.contract.json",
-      "sha256": "sha256:c1d00abd2bee0ee3d18f3df60e431ef496f9fcb4df7250fe486a2e7af413dd69",
+      "sha256": "sha256:40c577d3cec79a9b05780dcea9ee6df82098cd7ec8e423bb4e14a6896a49c048",
       "cases": {
         "nb-conjunction-long": "vector0"
       }
@@ -248,7 +248,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/nl.json",
       "contract": "list/nl.contract.json",
-      "sha256": "sha256:ef42e8191de667f91d87b141d0b7e8c64ba1c9b4c601f46dba96fe1bfdf18fbc",
+      "sha256": "sha256:57079364cb16a0f2e287aad879a2a50bc5433f97756fef95720a897cd410b039",
       "cases": {
         "nl-conjunction-short": "vector0"
       }
@@ -258,7 +258,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/nn.json",
       "contract": "list/nn.contract.json",
-      "sha256": "sha256:13c0f70decba47d3334016602bdfde7cef460b5ea24727bd076a7b8718345ede",
+      "sha256": "sha256:43280477aa7756e3ab977228a28b2f98102d886ac655371b041b49488c58dd3c",
       "cases": {
         "nn-disjunction-long": "vector0"
       }
@@ -268,7 +268,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/no.json",
       "contract": "list/no.contract.json",
-      "sha256": "sha256:56f32b2dcf8d15b5c8b9d42431df335450dfff48bbecf96f5bd9901d8892ee03",
+      "sha256": "sha256:a346b028ef14e609226bfa19e225c7f2dc61da8c458f6341f662d1521b0ab6c1",
       "cases": {
         "no-conjunction-long": "vector0"
       }
@@ -278,7 +278,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/sv.json",
       "contract": "list/sv.contract.json",
-      "sha256": "sha256:e5c0c7a5691f993df0847ab2b24d017b15afc58967a13b312834a1d12116adf9",
+      "sha256": "sha256:fa4e9c6b32da1fcf7a3155207a21928129f4d2fdfe0cc5508fa077c29a9e5fd8",
       "cases": {
         "sv-conjunction-long": "vector0"
       }
@@ -288,7 +288,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/pl.json",
       "contract": "list/pl.contract.json",
-      "sha256": "sha256:1e0e11f81dd55945324afaa6101b59a2ec864f6787b307b76e0bfe427a17bca1",
+      "sha256": "sha256:8ebe886426995b7086144bc087a1ac6906fd30b959f067f2da0955d42f696e3a",
       "cases": {
         "pl-conjunction-long-3": "vector0",
         "pl-conjunction-long-2": "vector1",
@@ -301,7 +301,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ru.json",
       "contract": "list/ru.contract.json",
-      "sha256": "sha256:0523d533e786e372236c4c9437bdace36f8156beb40e8cbbcfbd28ef4fdf32cb",
+      "sha256": "sha256:85e74e5c69dad234cd814f1c5f5eda70365481d6d21594095b082230fdf04c19",
       "cases": {
         "ru-conjunction-long-3": "vector0",
         "ru-conjunction-long-2": "vector1"
@@ -312,7 +312,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/uk.json",
       "contract": "list/uk.contract.json",
-      "sha256": "sha256:60ef5ba0d7a9764780de864791ee63fe44b6df0bb5479096420355ce014144f7",
+      "sha256": "sha256:b9b9fc9e948c7bc41729231de23ad48eec284237d0de692084751d6964a76f5b",
       "cases": {
         "uk-conjunction-short-3": "vector0",
         "uk-conjunction-short-2": "vector1"
@@ -323,7 +323,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/pt.json",
       "contract": "list/pt.contract.json",
-      "sha256": "sha256:481951ce3fd4dd23de63cc03067a336305b743463192a63cc5e96960fa156e9c",
+      "sha256": "sha256:36998ae4a3b753251c83983fa25884c7a0e551dafa4a7dea00cbc700a630c026",
       "cases": {
         "pt-conjunction-long-3": "vector0",
         "pt-conjunction-long-2": "vector1"
@@ -334,7 +334,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/pt-PT.json",
       "contract": "list/pt-PT.contract.json",
-      "sha256": "sha256:bbac6acc704276fb6507bce09ba0a0e25ad2f83e0eb04f375f03928cbec0f2a7",
+      "sha256": "sha256:2bb422dc56cf592871243ad63fcd70d06c8d95a258e04f850d8f32b93e6ea92d",
       "cases": {
         "pt-PT-disjunction-long-3": "vector0",
         "pt-PT-disjunction-long-2": "vector1"
@@ -345,7 +345,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ar.json",
       "contract": "list/ar.contract.json",
-      "sha256": "sha256:11ea16eb453efa89f8f1404cbe24c5cfa843667823a91fb1cc4f25e5ad6f4c49",
+      "sha256": "sha256:acfba82502bf7c3a981a127fd2b9fb9a5281c717e4a466d2b82546ac34804472",
       "cases": {
         "ar-conjunction-long-3": "vector0",
         "ar-conjunction-long-2": "vector1",
@@ -358,7 +358,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/he.json",
       "contract": "list/he.contract.json",
-      "sha256": "sha256:112a194afab4d0bec2688fb2053350003c77438a1d5631f55346641ba7193b57",
+      "sha256": "sha256:f41c903c921e6e2cfd24ffb4216828e9791b28eac318278968c88165d8937aa0",
       "cases": {
         "he-conjunction-long-3": "vector0",
         "he-conjunction-long-2": "vector1",
@@ -371,7 +371,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/zh.json",
       "contract": "list/zh.contract.json",
-      "sha256": "sha256:7ca1a7ecb26bb2f2341f30b776075a4d0b892ea0fc482cfd77e9c628770705d6",
+      "sha256": "sha256:526144994bbb3c392d6a1fa5fd45635634473866f98aa497bb5118cc1c4bf015",
       "cases": {
         "zh-conjunction-long-3": "vector0",
         "zh-conjunction-long-2": "vector1"
@@ -382,7 +382,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/zh-Hant.json",
       "contract": "list/zh-Hant.contract.json",
-      "sha256": "sha256:b7bb71d8f353a767e1eba1dc50d4bb1c717fcdb2255eb723bda7aea3c10bf504",
+      "sha256": "sha256:e6df7718b98b1af3db822722a0529fc1639637136f4bddd699b85a2908fb13a0",
       "cases": {
         "zh-Hant-disjunction-long-3": "vector0",
         "zh-Hant-disjunction-long-2": "vector1"
@@ -393,7 +393,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ko.json",
       "contract": "list/ko.contract.json",
-      "sha256": "sha256:f0a4dd0ccde75ab3370c8a4f961ecbdc9ac347a6b1454c6cc1aacaec88726abc",
+      "sha256": "sha256:85d02b2e923247981db219f3d14910fef4e01807185c93b104bb6c0a3fddec6d",
       "cases": {
         "ko-conjunction-long-3": "vector0",
         "ko-conjunction-long-2": "vector1"
@@ -404,7 +404,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/tr.json",
       "contract": "list/tr.contract.json",
-      "sha256": "sha256:de99c9a98bd9a5f935a960a66c883878ea143b84f3441e641886107146d9b816",
+      "sha256": "sha256:06eca2115a1f32af4dad9861ca047548c33347a14cae02c1c597173a525d2ae3",
       "cases": {
         "tr-conjunction-long-3": "vector0",
         "tr-conjunction-long-2": "vector1"
@@ -415,7 +415,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/fi.json",
       "contract": "list/fi.contract.json",
-      "sha256": "sha256:134fbba173aab0660b2652ab582bd184f8a212b7082e2dbc55432bd7e0d8d61d",
+      "sha256": "sha256:f95d123f4e10219b59fc7ee5c708e9baa582e3b66656df3c1c039c592d752c58",
       "cases": {
         "fi-disjunction-long-3": "vector0",
         "fi-disjunction-long-2": "vector1"
@@ -426,7 +426,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/el.json",
       "contract": "list/el.contract.json",
-      "sha256": "sha256:afaf5e95b843af705a2e8d3a07f8a2eb12c2a03c1f82fb841e5ee518610ae78f",
+      "sha256": "sha256:9e1283203b56c74f4919ecc988d8dff304fab41734368d27afe4f8b22db60b2a",
       "cases": {
         "el-conjunction-long-3": "vector0",
         "el-conjunction-long-2": "vector1"
@@ -437,7 +437,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/hu.json",
       "contract": "list/hu.contract.json",
-      "sha256": "sha256:8061889606b1babbfcbd6411a2e1bb39e5294e2fd37da4efa961016a6714ab22",
+      "sha256": "sha256:5e0645284cfa07ce822ff9b719d31d9331c1a4f9763d1067400dc85647183f3c",
       "cases": {
         "hu-conjunction-long-3": "vector0",
         "hu-conjunction-long-2": "vector1"
@@ -448,7 +448,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ro.json",
       "contract": "list/ro.contract.json",
-      "sha256": "sha256:47e20e66a9e389f8ffd5eba59fe7b60c1f74f78cb8ee2dd66276c2234fc4d6de",
+      "sha256": "sha256:20c5477f947265f2d1cab50806f3cb5bf669ca304151ccd98c89a3cb1b5403d6",
       "cases": {
         "ro-conjunction-long-3": "vector0",
         "ro-conjunction-long-2": "vector1"
@@ -459,7 +459,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/vi.json",
       "contract": "list/vi.contract.json",
-      "sha256": "sha256:b039e30fa0158d6cdacb6be6b0b9cfa310231e16f311324f218162bcdbdd985d",
+      "sha256": "sha256:8eb5e11a205e92b6a481407587b1ffac997be03e0d83ee5b4ac73b255ebbc589",
       "cases": {
         "vi-disjunction-long-3": "vector0",
         "vi-disjunction-long-2": "vector1"
@@ -470,7 +470,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/th.json",
       "contract": "list/th.contract.json",
-      "sha256": "sha256:14b96b62109e9546daee021d680bb601347c0419081706f60d0c42aa0aeb1592",
+      "sha256": "sha256:e39049ea6f6ba40d2b3df25bc0520bd0fc9569fa79da7b9b0b8668731c357fa2",
       "cases": {
         "th-conjunction-long-3": "vector0",
         "th-conjunction-long-2": "vector1"
@@ -481,7 +481,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/id.json",
       "contract": "list/id.contract.json",
-      "sha256": "sha256:6e15f3920a0d32bcda74d724b97928928028cd7bf9d8c353149fbf0fe65d509a",
+      "sha256": "sha256:a8acf92a9016da4f1057287d451ca91857d5ea0a96b6a9431a3101851fd5ecc0",
       "cases": {
         "id-conjunction-long-3": "vector0",
         "id-conjunction-long-2": "vector1"
@@ -492,7 +492,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/sr-Latn.json",
       "contract": "list/sr-Latn.contract.json",
-      "sha256": "sha256:00bdd8658a55157c897181689fa1a0733c6d3b394d95b3befe245cef4bfe353b",
+      "sha256": "sha256:3b482310ef43eea95d102c11fdc410264c44c599c38de38513826f9352ee24cc",
       "cases": {
         "sr-Latn-conjunction-long-3": "vector0",
         "sr-Latn-conjunction-long-2": "vector1"
@@ -503,7 +503,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/sr.json",
       "contract": "list/sr.contract.json",
-      "sha256": "sha256:ed70b73b4fefdc3108100bc9c5db40b0274e0463898b99f7892da19a7f734c55",
+      "sha256": "sha256:d4747a3c1a7e3101e06ae653714a9da6e810a517956aa5d9699e9f052b420f70",
       "cases": {
         "sr-conjunction-long-3": "vector0",
         "sr-conjunction-long-2": "vector1"
@@ -514,7 +514,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/mi.json",
       "contract": "list/mi.contract.json",
-      "sha256": "sha256:1b3980fc2b4b3e9406dce65e0da7fbf81ac4d4dad6b1c08fa24f7accb7bcc7af",
+      "sha256": "sha256:02ca1adab5477ed38d6c2f544e3023b6112cc67de910008e79e5ad47c64686f6",
       "cases": {
         "mi-disjunction-long-3": "vector0",
         "mi-disjunction-long-2": "vector1"
@@ -525,7 +525,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ti.json",
       "contract": "list/ti.contract.json",
-      "sha256": "sha256:e13ef93c857da83e955dc42d93980f12f9aa14168ec62e2c94da99b14f33b734",
+      "sha256": "sha256:2591091aff4a90b431b75f7249f0ba52819ebfc3f698ee0a373b7779385fe82d",
       "cases": {
         "ti-disjunction-long-3": "vector0",
         "ti-disjunction-long-2": "vector1"
@@ -536,7 +536,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/mn.json",
       "contract": "list/mn.contract.json",
-      "sha256": "sha256:0a12ec7be3276ca10790b597b8291df31bbc58d3d1de82a481b969ff9d443850",
+      "sha256": "sha256:b9ff5db6b972fe97f26531b326aec0419f531ab6806afe237fcafeb8a37d3a0a",
       "cases": {
         "mn-disjunction-long-3": "vector0",
         "mn-disjunction-long-2": "vector1"
@@ -547,7 +547,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/hi.json",
       "contract": "list/hi.contract.json",
-      "sha256": "sha256:d9512b150a58a83736e0b694b88562c4cc654a3bbe38632c0d424746536e1b03",
+      "sha256": "sha256:016c612087f3eafa66e4604ade123d73858f8164830c7c60d679d7d8dec1d891",
       "cases": {
         "hi-conjunction-long-3": "vector0",
         "hi-conjunction-long-2": "vector1"
@@ -558,7 +558,7 @@
       "corpus": "ramf2-list-conformance.json",
       "artifact": "list/en-GB.json",
       "contract": "list/en-GB.contract.json",
-      "sha256": "sha256:b05fcf218e0f4b825bb11f7562915142a171fddf260591130749a612bcc17506",
+      "sha256": "sha256:ad8382ac7a7606cc6f6103cc7e7309bcbe4713ed8db4fd661b508d7ead1c2505",
       "cases": {
         "en-GB-conjunction-long-3": "vector0",
         "en-GB-conjunction-long-2": "vector1"
@@ -569,7 +569,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/cs.json",
       "contract": "grouping/cs.contract.json",
-      "sha256": "sha256:23e2562d1ea81e208ba38058d646d27806b6b3f7954a9d4145bca0671bc27feb",
+      "sha256": "sha256:eed831b2d977951ed50cf2306cf5fb506e4f738a8e1048bee7f467988b0cc70a",
       "cases": {
         "cs-integer-auto-1234": "vector0",
         "cs-integer-auto-12345": "vector1",
@@ -582,7 +582,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/da.json",
       "contract": "grouping/da.contract.json",
-      "sha256": "sha256:819d821cfe414b94789eda668e202a1798f7940bac7a755fb2d919b9c4342063",
+      "sha256": "sha256:f7f2652ce18a71d515e2f389643e00201fc0e064c9522b8bdc287f2108a2755b",
       "cases": {
         "da-integer-auto-1234": "vector0",
         "da-integer-auto-12345": "vector1",
@@ -595,7 +595,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/de.json",
       "contract": "grouping/de.contract.json",
-      "sha256": "sha256:cc87f695c23084c515c152331678b0d64db813dfdd37afa27be4665ed843789e",
+      "sha256": "sha256:5962e2adf6c73701afdc088a92172b8ca6421bcb0f591f41c5f28d45d04802b2",
       "cases": {
         "de-integer-auto-1234": "vector0",
         "de-integer-auto-12345": "vector1",
@@ -641,7 +641,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/en.json",
       "contract": "grouping/en.contract.json",
-      "sha256": "sha256:cb59e797501f7dedf40d4e4cd7962bebb69f164c3b0c6afe9fc8b301414cfa71",
+      "sha256": "sha256:43e99d4d98847e4febdc77fa9c44d031c49e0488a7b02b88d114e30fe94a0d0a",
       "cases": {
         "en-integer-auto-1234": "vector0",
         "en-integer-auto-12345": "vector1",
@@ -693,7 +693,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/es.json",
       "contract": "grouping/es.contract.json",
-      "sha256": "sha256:ffa76a177bab6810b808adbfc5bf5f56eadd2345f35c16f92d1055bc49cb24ed",
+      "sha256": "sha256:6f9c9a81667602e23ded90ac26e5def6ccf9660f3ab6c6d15fa34b83c81d5701",
       "cases": {
         "es-integer-auto-1234": "vector0",
         "es-integer-auto-12345": "vector1",
@@ -739,7 +739,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/fr.json",
       "contract": "grouping/fr.contract.json",
-      "sha256": "sha256:86e07dedac8eed9e678b081c17a739e17160e2a0316fb68b618014ed1b2abefa",
+      "sha256": "sha256:bbdaed97cd04d5c68593387482207224dbae29c2fae8dd429c4e158269bb9b41",
       "cases": {
         "fr-integer-auto-1234": "vector0",
         "fr-integer-auto-12345": "vector1",
@@ -752,7 +752,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/it.json",
       "contract": "grouping/it.contract.json",
-      "sha256": "sha256:f8a49e26945fd523f8e1f63d08338fdff31858e7580edd14154ff65f7e75e5dc",
+      "sha256": "sha256:713246e9ca651fdb522b7d31c4b7222ee735f11b3ce0123ac9284adea84ea502",
       "cases": {
         "it-integer-auto-1234": "vector0",
         "it-integer-auto-12345": "vector1",
@@ -797,7 +797,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/ja.json",
       "contract": "grouping/ja.contract.json",
-      "sha256": "sha256:0860f2ae8b381fbacbeed36f0ca24a210f23a20f48c551b64c0cd1985b03a4c1",
+      "sha256": "sha256:8b863f60b5544dc878308de786ae496f7278764c1abdc17f14faee87497fb37f",
       "cases": {
         "ja-integer-auto-1234": "vector0",
         "ja-integer-auto-12345": "vector1",
@@ -810,7 +810,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/nb.json",
       "contract": "grouping/nb.contract.json",
-      "sha256": "sha256:8f7947a0aa43145c695da7b93a0b6b68462864378c69bf578606b60478fc80b4",
+      "sha256": "sha256:f9c35fb6d0ee11a14e2d34d600e04f72eec631be621b26226a56efb45bf1f4d6",
       "cases": {
         "nb-integer-auto-1234": "vector0",
         "nb-integer-auto-12345": "vector1",
@@ -823,7 +823,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/nl.json",
       "contract": "grouping/nl.contract.json",
-      "sha256": "sha256:aeba80b9a305d43c5cc45c538441a4853a5b695025bc5fdec11189126187f60f",
+      "sha256": "sha256:8e1bb0041f875b27139163a802f22747b0fa228803c21915e84a069c8fea5bee",
       "cases": {
         "nl-integer-auto-1234": "vector0",
         "nl-integer-auto-12345": "vector1",
@@ -836,7 +836,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/nn.json",
       "contract": "grouping/nn.contract.json",
-      "sha256": "sha256:d1bc1b1a0795966b014d46c95b498e5da4a7d750edbb404c9ba240e4f6b8d238",
+      "sha256": "sha256:5e95053b49ff4d7c00528bf30582b4dfd751878d55c4a54f892134725f1540ef",
       "cases": {
         "nn-integer-auto-1234": "vector0",
         "nn-integer-auto-12345": "vector1",
@@ -849,7 +849,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/no.json",
       "contract": "grouping/no.contract.json",
-      "sha256": "sha256:d640569d26d3f5bb342d01154645ef875459c7a6d81d4e3d20d7041d41d9d6ee",
+      "sha256": "sha256:aa883f58c8aa312545e97c03edc0dcb2e6576fd1f827b5e5f87bee284289714a",
       "cases": {
         "no-integer-auto-1234": "vector0",
         "no-integer-auto-12345": "vector1",
@@ -862,7 +862,7 @@
       "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/sv.json",
       "contract": "grouping/sv.contract.json",
-      "sha256": "sha256:b69f0107e15771750b88e748b02e1621955f1afa052992d5c0427ecf000f6bf7",
+      "sha256": "sha256:d34aefcad5191d1672d7001497ce6c916b07e0a83f0421d04d9cc862379410ab",
       "cases": {
         "sv-integer-auto-1234": "vector0",
         "sv-integer-auto-12345": "vector1",
@@ -877,7 +877,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/cs.json",
       "contract": "date-percent/cs.contract.json",
-      "sha256": "sha256:59c9580222a7a5602a033c1e442a998a303158d3adb016813c9919b59668e7ef",
+      "sha256": "sha256:2d8e294c01fd28a009e22e9cbe4cd1b177594ef699480b41f75300f5b8b19912",
       "cases": {
         "cs-date-short": "vector0",
         "cs-date-medium": "vector1",
@@ -898,7 +898,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/da.json",
       "contract": "date-percent/da.contract.json",
-      "sha256": "sha256:1065616ebcebdbde01e19358b6385cba79776123a721e552d7ca98b76e1586fd",
+      "sha256": "sha256:ce03e2ab6d80f93046dd4f0f57833e630fd0265e754b290e6e86d004cb850e6e",
       "cases": {
         "da-date-short": "vector0",
         "da-date-medium": "vector1",
@@ -919,7 +919,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/de.json",
       "contract": "date-percent/de.contract.json",
-      "sha256": "sha256:58c15aeb91fb795c82e14830bfe6b45b67a40fca5b52fde116762643795a7bc4",
+      "sha256": "sha256:cd133356a37dfb55d0485b31deb11e12b350307243c6ae8a959dc08c7e76c37c",
       "cases": {
         "de-date-short": "vector0",
         "de-date-medium": "vector1",
@@ -949,7 +949,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/en.json",
       "contract": "date-percent/en.contract.json",
-      "sha256": "sha256:76fb79d326f8b8fb974773c934a0e67168b6ca8126eda0921f0d688ea5768c30",
+      "sha256": "sha256:21cc5486ffca08ae376022b272ed5cc700ccd3115d403809e30e616bf7b312bc",
       "cases": {
         "en-date-short": "vector0",
         "en-date-medium": "vector1",
@@ -982,7 +982,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/es.json",
       "contract": "date-percent/es.contract.json",
-      "sha256": "sha256:f10b428031369a6f019ff2ca48849a381ce8d6ac1f208a8f562ef5cae531e648",
+      "sha256": "sha256:6aaff8d2ddda9cf439069a3d159187684998bf7bc7751597861846ae1a0b7bd6",
       "cases": {
         "es-date-short": "vector0",
         "es-date-medium": "vector1",
@@ -1003,7 +1003,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/fr.json",
       "contract": "date-percent/fr.contract.json",
-      "sha256": "sha256:5cf0ea7aefe146822d833438d4cdc8c36409540e4091b0223908ca0e474621da",
+      "sha256": "sha256:cd0cc1333af28b14448affa9418b93d824b9b846a8b25bc25663009bded90eab",
       "cases": {
         "fr-date-short": "vector0",
         "fr-date-medium": "vector1",
@@ -1026,7 +1026,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/it.json",
       "contract": "date-percent/it.contract.json",
-      "sha256": "sha256:5e0a91758f812750144f636e5612e622e52122cb63587d241862848638336b94",
+      "sha256": "sha256:53467c8e6ba044bd1f6bfa89dc84c33b7f8ee03665ffa9c1f63a6e69104d0b30",
       "cases": {
         "it-date-short": "vector0",
         "it-date-medium": "vector1",
@@ -1047,7 +1047,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ja.json",
       "contract": "date-percent/ja.contract.json",
-      "sha256": "sha256:c8fc4e9bb4deae48594a0b1a392ae9bd9213c6b77d5035cf18ac9357dc997462",
+      "sha256": "sha256:f7de9209bc5e29b690cf671115391ce0115182948d57aaf6bec111a33bf2a484",
       "cases": {
         "ja-date-short": "vector0",
         "ja-date-medium": "vector1",
@@ -1069,7 +1069,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/nb.json",
       "contract": "date-percent/nb.contract.json",
-      "sha256": "sha256:fdc61f92d198e317e5301b31f74358166c4d71508855c0b348a46981b829802c",
+      "sha256": "sha256:65dd5663b9dd8a2f1f642f5ee0e78fb3551a3255fc6ef869de345397014593ef",
       "cases": {
         "nb-date-short": "vector0",
         "nb-date-medium": "vector1",
@@ -1090,7 +1090,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/nl.json",
       "contract": "date-percent/nl.contract.json",
-      "sha256": "sha256:0478bc039ed0e6930dafd565216aead1d1cd926c499870c560ce27376ca65b02",
+      "sha256": "sha256:027d5748100ee3063d96a77411a718ac3ba4912761dbf34119aac95fc3114b4f",
       "cases": {
         "nl-date-short": "vector0",
         "nl-date-medium": "vector1",
@@ -1111,7 +1111,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/nn.json",
       "contract": "date-percent/nn.contract.json",
-      "sha256": "sha256:20e67429b8a82cbab1ac87e7ace109664b99d67fa2f8ed002c0a9de110231e8d",
+      "sha256": "sha256:ab01864bc914a8830de938de4e6c86e6378da9e8277bc3e177064e5dcc736314",
       "cases": {
         "nn-date-short": "vector0",
         "nn-date-medium": "vector1",
@@ -1132,7 +1132,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/no.json",
       "contract": "date-percent/no.contract.json",
-      "sha256": "sha256:14c6bcb01d4067056e038e758b15ee4c0520ba2547ce5ead36d9b23fce279899",
+      "sha256": "sha256:46b84678038050945584e37ca79346962d791690afb89b47e6249dc3c50ae173",
       "cases": {
         "no-date-short": "vector0",
         "no-date-medium": "vector1",
@@ -1153,7 +1153,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/sv.json",
       "contract": "date-percent/sv.contract.json",
-      "sha256": "sha256:6f55d79e4d7056d89e7997be9fd199018c029b2e9d7354984dc0470e0dcf5618",
+      "sha256": "sha256:05e427efa4e32c576a446fb1e0e23a06b616708bd30651d85ddcf262093af7bb",
       "cases": {
         "sv-date-short": "vector0",
         "sv-date-medium": "vector1",
@@ -1175,7 +1175,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/sr.json",
       "contract": "date-percent/sr.contract.json",
-      "sha256": "sha256:4ccb7f56b29d3f5b67db847448008e073d1a320bc5902390a4329dfd123fafcb",
+      "sha256": "sha256:a2c811458664dd5690bedb15bb8be6b9c2cae6a4190925983f3b8a75dc5e5777",
       "cases": {
         "sr-latn-over-sr-date-long": "vector0",
         "sr-rs-over-sr-date-long": "vector1"
@@ -1186,7 +1186,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/sr-Latn.json",
       "contract": "date-percent/sr-Latn.contract.json",
-      "sha256": "sha256:265c07c30b8c653e1cca2e1454f1e6a1bcdfc060fc5de0dfc6d17b2c2449e760",
+      "sha256": "sha256:352cd5944aa61c70b1ecdc9f2082634159b794008c06527390e7ccd6192f07d9",
       "cases": {
         "sr-over-sr-latn-date-long": "vector0",
         "sr-me-over-sr-latn-date-long": "vector1"
@@ -1197,7 +1197,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/zh.json",
       "contract": "date-percent/zh.contract.json",
-      "sha256": "sha256:ad526a5534474f35a78c71b3c2fa464916d2f22176a68b437ee0af862d1f5923",
+      "sha256": "sha256:356b52e83b97f6ddcf9db3ca7e4a9607f492a3b96197bfdb11125ea0fe7ca6a2",
       "cases": {
         "zh-tw-over-zh-time-short": "vector0",
         "zh-hk-over-zh-date-long": "vector1",
@@ -1209,7 +1209,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/zh-Hant.json",
       "contract": "date-percent/zh-Hant.contract.json",
-      "sha256": "sha256:0e85ab647ea852fd8b4a752dd36917a218635acb8e6b2a9c5843841838ac5f79",
+      "sha256": "sha256:d2bb0ae1f389e42dfedeb440d04be78ed764f1b77debfd7d519140cb749df869",
       "cases": {
         "zh-cn-over-zh-hant-time-short": "vector0",
         "zh-tw-over-zh-hant-time-short": "vector1",
@@ -1227,7 +1227,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ar.json",
       "contract": "date-percent/ar.contract.json",
-      "sha256": "sha256:77751de900f2ad185af8ab77e297ed1e199fe6a964e32f65b1bf99f54e898ed5",
+      "sha256": "sha256:c3fda8e310d7b0070a68d4fe76f8876482aa6c2e510c831d276683c7be3b696a",
       "cases": {
         "ar-date-short-single-marks": "vector0",
         "ar-date-medium": "vector1",
@@ -1241,7 +1241,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/th.json",
       "contract": "date-percent/th.contract.json",
-      "sha256": "sha256:9b00ba35525d067a221788b5acb678370bc7df57c0e320a027201cc9dda95e2f",
+      "sha256": "sha256:0e7833667aef6b26ed2eb737dd8bd1ec467659846a40da6482ecb3aa0bee5da5",
       "cases": {
         "th-date-short-buddhist-full-year": "vector0"
       }
@@ -1251,7 +1251,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/bn.json",
       "contract": "date-percent/bn.contract.json",
-      "sha256": "sha256:93db2a733989a1e750ef5eb95f6173fe5d9f5f168735e8f3747459a224ace8d9",
+      "sha256": "sha256:042b1aae91813889f8371df32951506f0a6b5a7af1c088ad542761d54616c7f9",
       "cases": {
         "bn-native-number": "vector0",
         "bn-native-percent": "vector1",
@@ -1268,7 +1268,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/fa.json",
       "contract": "date-percent/fa.contract.json",
-      "sha256": "sha256:4637a1eec182eaa7fdafe156429eee72ea99740f3e16b38cffbf86ddc0a47a4b",
+      "sha256": "sha256:8c98610c59531ae244c17e05b4195522f75322497efd1840e35d894377d76049",
       "cases": {
         "fa-native-number": "vector0",
         "fa-native-percent": "vector1",
@@ -1289,7 +1289,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/mr.json",
       "contract": "date-percent/mr.contract.json",
-      "sha256": "sha256:5b5f4daae73948383277cb57fa52ee3d40dfb081da48c0dc38108f94da3ee95d",
+      "sha256": "sha256:52d4dc88f5d09d165de698d1bacefe21cc128ede8b949026092acde949308f1f",
       "cases": {
         "mr-native-number": "vector0",
         "mr-native-percent": "vector1",
@@ -1303,7 +1303,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/my.json",
       "contract": "date-percent/my.contract.json",
-      "sha256": "sha256:822fb41ef18259cc78fd439273ad1f67b9d6b13c35e7d965756c3a8131a7e927",
+      "sha256": "sha256:17bfa5d6cee09228affb67dc83cb397db02ebf63ee9ff6eb9091b720973c6e91",
       "cases": {
         "my-native-number": "vector0",
         "my-native-percent": "vector1",
@@ -1317,7 +1317,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ne.json",
       "contract": "date-percent/ne.contract.json",
-      "sha256": "sha256:7cf4a558175e590b506cf6e1a1646a079357d53f9561d0ed862b940450a29a61",
+      "sha256": "sha256:f1a32badd165223d461e9db4d2ae15dcc7dc8a4dffe44179c463bfc667a835c9",
       "cases": {
         "ne-native-number": "vector0",
         "ne-native-percent": "vector1",
@@ -1331,7 +1331,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ps.json",
       "contract": "date-percent/ps.contract.json",
-      "sha256": "sha256:06dd45c1f92a4d60ff3ff963d99a7b1c132943931e6d5c073b1ced6a02d1f49a",
+      "sha256": "sha256:e56f15bca372bd96301e55d7f2132316f7bc7d076f10a2b183f521f0fcdf8e11",
       "cases": {
         "ps-native-number": "vector0",
         "ps-native-percent": "vector1",
@@ -1345,7 +1345,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ar-EG.json",
       "contract": "date-percent/ar-EG.contract.json",
-      "sha256": "sha256:2e1324f0d21318822b6acfcdfa918fb6f324ad8807b5883edcf33566ab50f49d",
+      "sha256": "sha256:c6fb9d37a8d351df6c053725fbbda031a06ab509129e2950c8a0d05b2f74b009",
       "cases": {
         "ar-eg-native-number": "vector0",
         "ar-eg-native-percent": "vector1",
@@ -1361,7 +1361,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/lv.json",
       "contract": "date-percent/lv.contract.json",
-      "sha256": "sha256:3254bd50c7af6dff26d1b2c2b5d42b11b4e1c20787ed925fe919d82111a6db0b",
+      "sha256": "sha256:28a11726be1bc4ea53e85370a5eb76e9b50b2c810bdc72d414b08e09ff045f2c",
       "cases": {
         "lv-date-full-weekday": "vector0"
       }
@@ -1371,7 +1371,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/mn.json",
       "contract": "date-percent/mn.contract.json",
-      "sha256": "sha256:7ad083b066aac3ddf597ba37b9c68ff0279858f20da2a9f450efd8aebb82cff2",
+      "sha256": "sha256:314fd7502387ab15be308f6635753408ee53d233db95740fa155ce1e37cffb8f",
       "cases": {
         "mn-date-full-weekday": "vector0"
       }
@@ -1381,7 +1381,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/km.json",
       "contract": "date-percent/km.contract.json",
-      "sha256": "sha256:a7a141e1dc53dd03d8c5fe2341b6b133bcfb7ee133ad7622355abb89409f9eb5",
+      "sha256": "sha256:4cdd39652a6788d8ae606a8cb0f7078532bf219ff2538fcd92ec75fced2e2993",
       "cases": {
         "km-date-full-weekday": "vector0"
       }
@@ -1391,7 +1391,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/tk.json",
       "contract": "date-percent/tk.contract.json",
-      "sha256": "sha256:6ca43b42c2dbca61bbf8cb6f7e7b844fdd1d3d42eedbaa785c55de48e1650586",
+      "sha256": "sha256:19e8d327b199d0209d3c174277430ce3285d25bb8d6e20e37c1d1efd075045e7",
       "cases": {
         "tk-date-full-weekday": "vector0"
       }
@@ -1401,7 +1401,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/yo.json",
       "contract": "date-percent/yo.contract.json",
-      "sha256": "sha256:18aad98fe1d0e9b4fe660f1a98e184984f828d84e5c3072d7f7b237738ff089f",
+      "sha256": "sha256:2f4242109d1da6e7a3ef22067aae3c4ddc4d0492d2de8c713641a889b9c74079",
       "cases": {
         "yo-date-full-weekday": "vector0"
       }
@@ -1411,7 +1411,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/oc.json",
       "contract": "date-percent/oc.contract.json",
-      "sha256": "sha256:25db99610150e9c80179561b49089fabd248b24b8ab082861f159dcfa02ea4e7",
+      "sha256": "sha256:61c28e18581868f57ff286e3ff52bd1a2c9d78d49ac4ef0f0c373342a175b76b",
       "cases": {
         "oc-percent": "vector0"
       }
@@ -1421,7 +1421,7 @@
       "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/hi.json",
       "contract": "date-percent/hi.contract.json",
-      "sha256": "sha256:d102ac30ce5a8b9a8e4175356380ffb57005320631af93478029bad93a62ed98",
+      "sha256": "sha256:2a39c5e9be061d93430098c6107eb2b737f017ece3b14a1e911c3c81e75c59a0",
       "cases": {
         "hi-indian-grouping": "vector0"
       }
@@ -1431,7 +1431,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/en.on.json",
       "contract": "bidi/en.on.contract.json",
-      "sha256": "sha256:a5f7cf875b5d1225e65ba2388d7f57b9f61dc4b6d73016b2543bf9d3276661af",
+      "sha256": "sha256:3b9c01a66a753e49055678c89de919edbc43c46cac92e64ea66a30206e08d7e3",
       "cases": {
         "en-string-on": "vector0",
         "en-string-ltr-value-on": "vector1",
@@ -1461,7 +1461,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/ar.on.json",
       "contract": "bidi/ar.on.contract.json",
-      "sha256": "sha256:161a99d1ab3fb43a6b43f8131e5620abbb9598335ec0eee550b1298eae2c633d",
+      "sha256": "sha256:66c64c999485fbecda5f2af57f4b1a3328edb8c75ab0c47906863900ff5c5c3d",
       "cases": {
         "ar-string-on": "vector0",
         "ar-integer-on": "vector1",
@@ -1479,7 +1479,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/he.on.json",
       "contract": "bidi/he.on.contract.json",
-      "sha256": "sha256:06048eadbecf6fef60e056ce3f8db3359a6b03b8c51ab8feba8976a3eac68566",
+      "sha256": "sha256:a448aab8e9359bcf0e6118244e7e7ce23fc6fa83dba69b89349ad417a3e20706",
       "cases": {
         "he-string-on": "vector0"
       }
@@ -1489,7 +1489,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/en.off.json",
       "contract": "bidi/en.off.contract.json",
-      "sha256": "sha256:82e2f830e8807f6052fae22b57de91eb950bf8ea0c9d37029a2f238a034e2801",
+      "sha256": "sha256:0d5d33c325b5f4353d9faaed6819259b75e41ecd5d760a797437ef3ef7c17a0a",
       "cases": {
         "en-string-off": "vector0",
         "en-string-u-dir-rtl-off": "vector1",
@@ -1503,7 +1503,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/ar.off.json",
       "contract": "bidi/ar.off.contract.json",
-      "sha256": "sha256:f4af0df3f8c0f8da697b94a8039a5a5801321720a47f9167e70c3e41128b9fb5",
+      "sha256": "sha256:4722f1eb56960be5adee57a0da66d06740a34cb24a4df4c8e2cf1014e73c0c38",
       "cases": {
         "ar-integer-off": "vector0",
         "ar-u-dir-inherit-off": "vector1"
@@ -1514,7 +1514,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/en.default.json",
       "contract": "bidi/en.default.contract.json",
-      "sha256": "sha256:851bb0b9d5d5960e6155a02aa7ab5a80c2febc729e5b84ad83b0692a51eaecc3",
+      "sha256": "sha256:7f5707a36422777de05c2e1cea97bfe0238d409a4418a56e63a476e6fdf5dcc2",
       "cases": {
         "en-string-default": "vector0",
         "en-integer-default": "vector1",
@@ -1529,7 +1529,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/ar.default.json",
       "contract": "bidi/ar.default.contract.json",
-      "sha256": "sha256:0f8437b41c095b6862abdbf39fc4edbc962b13a22b64118d05c867e5f25ab70b",
+      "sha256": "sha256:a3054f945e3edc858f932b43fcb28709c47bd59b25418e2339406152910e2ae9",
       "cases": {
         "ar-string-default": "vector0",
         "ar-date-short-default": "vector1",
@@ -1543,7 +1543,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/he.default.json",
       "contract": "bidi/he.default.contract.json",
-      "sha256": "sha256:3bdc9c283f21dbf7732d95dead5b901bf58532708c361c768b5c8ad4b7ee2ed2",
+      "sha256": "sha256:0eec52f0ee341f8d644fd1f9cbe98c6bd252a4dbba9a16fed6eb216534774e36",
       "cases": {
         "he-literal-default": "vector0",
         "he-list-default": "vector1",
@@ -1556,7 +1556,7 @@
       "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/fa.default.json",
       "contract": "bidi/fa.default.contract.json",
-      "sha256": "sha256:54615d6d1234302c0020d542db0c86949aa8b742257cdbdfdba4b454f891e69b",
+      "sha256": "sha256:c6393c89dff2b6daccca7f038e3433722d5f8d08d43b36cadec8e1324b9c9899",
       "cases": {
         "fa-negative-number-u-dir-auto-default": "vector0",
         "fa-compact-default": "vector1"
@@ -1567,7 +1567,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/en.json",
       "contract": "currency-unit/en.contract.json",
-      "sha256": "sha256:6739f2434bdb82d4ba975cc8f954bb92598cd1e62bb9709b471515ad2d6a2954",
+      "sha256": "sha256:da9006d79c44fe5e5d31445add88aebfc40dc902335f72eb93f86c16b46e5198",
       "cases": {
         "en-currency-usd-symbol-1234567-891": "vector0",
         "en-currency-usd-narrowsymbol-1234567-891": "vector1",
@@ -1865,7 +1865,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/de.json",
       "contract": "currency-unit/de.contract.json",
-      "sha256": "sha256:ee37445f049ce3877abfacf662a475c34b86a775b644ce97247b97fd05fd73b7",
+      "sha256": "sha256:a38cf34166a46e17f6fc7d55666d9d905729051b3419b66bcb8b36b41f04496b",
       "cases": {
         "de-currency-eur-symbol-1234567-891": "vector0",
         "de-currency-eur-narrowsymbol-1234567-891": "vector1",
@@ -2153,7 +2153,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/fr.json",
       "contract": "currency-unit/fr.contract.json",
-      "sha256": "sha256:9128676488674d59a5b7ef4324f2549bd1205218ca924161dce2653ba768f868",
+      "sha256": "sha256:dac7abc0b492c14b85fd4fcdd5395fb3c8ddf956c00f13ebd8e8f6742c6a88e0",
       "cases": {
         "fr-currency-eur-symbol-1234567-891": "vector0",
         "fr-currency-eur-narrowsymbol-1234567-891": "vector1",
@@ -2351,7 +2351,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/es.json",
       "contract": "currency-unit/es.contract.json",
-      "sha256": "sha256:dc94209aa07e8606eb3c144528d3fe065eb05067ed2c776146cf8da449b856f7",
+      "sha256": "sha256:c85960b8eea1847b2ae8db52642caa79820f87917b8ecc49aa9b27290693d41a",
       "cases": {
         "es-currency-eur-symbol-1234567-891": "vector0",
         "es-currency-eur-narrowsymbol-1234567-891": "vector1",
@@ -2544,7 +2544,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/it.json",
       "contract": "currency-unit/it.contract.json",
-      "sha256": "sha256:de53920fe20806138d5ca4ea25d0e94bed22f49c832b161a5f1976702783f029",
+      "sha256": "sha256:8d75ab9350a471e654845fa1326a41c4107cd3dee2cfdc405a5eac9bccda1d51",
       "cases": {
         "it-currency-eur-symbol-1234567-891": "vector0",
         "it-currency-eur-narrowsymbol-1234567-891": "vector1",
@@ -2645,7 +2645,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/pt.json",
       "contract": "currency-unit/pt.contract.json",
-      "sha256": "sha256:29889587a2a7dcb1b8a1c9e799a6a439bcadeb04517c2956e8070bea92cc1ac6",
+      "sha256": "sha256:fd0ac354877d436c894a9ff44b1d5f58ca7096485c7f6b4fdfc9f22c70d0ac43",
       "cases": {
         "pt-currency-brl-symbol-1234567-891": "vector0",
         "pt-currency-brl-narrowsymbol-1234567-891": "vector1",
@@ -2838,7 +2838,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/nl.json",
       "contract": "currency-unit/nl.contract.json",
-      "sha256": "sha256:8eee042a06622f27daf49397fb24f24812da9b10d328a6eff92a3b91cf6cafb1",
+      "sha256": "sha256:59876accc31f1483a1725e8a1b5e91542f090f93210226ddebec1323ebb68dc4",
       "cases": {
         "nl-currency-eur-symbol-1234567-891": "vector0",
         "nl-currency-eur-narrowsymbol-1234567-891": "vector1",
@@ -2939,7 +2939,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/sv.json",
       "contract": "currency-unit/sv.contract.json",
-      "sha256": "sha256:d2f7c934c465f7d8e05641ec50bd69e647d15a8f11d18bc9924440493a7c8607",
+      "sha256": "sha256:576f8494941b819b61be3215d009103c6ffeed1c428b8317d60f8d3f2c818d48",
       "cases": {
         "sv-currency-sek-symbol-1234567-891": "vector0",
         "sv-currency-sek-narrowsymbol-1234567-891": "vector1",
@@ -3040,7 +3040,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/pl.json",
       "contract": "currency-unit/pl.contract.json",
-      "sha256": "sha256:50c2fc254c2a8e7fcddc39f99cadca303395c2d9012312d6128414b74b557d84",
+      "sha256": "sha256:a11936e9ca7a96b4d1a470a9d9b604f1c12d9f4af871dae32122a7631cdf86ab",
       "cases": {
         "pl-currency-pln-symbol-1234567-891": "vector0",
         "pl-currency-pln-narrowsymbol-1234567-891": "vector1",
@@ -3141,7 +3141,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/cs.json",
       "contract": "currency-unit/cs.contract.json",
-      "sha256": "sha256:e6303d8231732f386cf0735e43581c71a4306c80d673a5ef5b1d54cba7e73f67",
+      "sha256": "sha256:5ea8fb97356cf6e3767a8a7db5b4a3acc11440a60f0a665919c6896a40e4888a",
       "cases": {
         "cs-currency-czk-symbol-1234567-891": "vector0",
         "cs-currency-czk-narrowsymbol-1234567-891": "vector1",
@@ -3242,7 +3242,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ru.json",
       "contract": "currency-unit/ru.contract.json",
-      "sha256": "sha256:ac6a281a85b7cf814407fdc937eb7bd60fe54d29233b0a5d3556111bba5c98a8",
+      "sha256": "sha256:e46a54973c837ac8784ae38859e45d26cc4061b85885db7bdb45fb94b79f8e57",
       "cases": {
         "ru-currency-rub-symbol-1234567-891": "vector0",
         "ru-currency-rub-narrowsymbol-1234567-891": "vector1",
@@ -3343,7 +3343,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/uk.json",
       "contract": "currency-unit/uk.contract.json",
-      "sha256": "sha256:728a98f9d0f33f243ff1c62859cf1842763158ad8202ee165aef2cc8efccf6b8",
+      "sha256": "sha256:d1e0cadb0deb18ee53091eb3a44a72e36ff9dfd16b5aa29634e730a3d98328c9",
       "cases": {
         "uk-currency-uah-symbol-1234567-891": "vector0",
         "uk-currency-uah-narrowsymbol-1234567-891": "vector1",
@@ -3444,7 +3444,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/tr.json",
       "contract": "currency-unit/tr.contract.json",
-      "sha256": "sha256:7eb7983dd20813bb2f2713537a55391ca543f1efffe36f709e8d981533a6de60",
+      "sha256": "sha256:616b2b2c71070246e6373556adb4ec7baf599ffa045d901749f90bd5db875667",
       "cases": {
         "tr-currency-try-symbol-1234567-891": "vector0",
         "tr-currency-try-narrowsymbol-1234567-891": "vector1",
@@ -3545,7 +3545,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ja.json",
       "contract": "currency-unit/ja.contract.json",
-      "sha256": "sha256:0bb03a7c02a6532041e2a19c583c61d9d943f2d81597db11ac9c6d150459dd28",
+      "sha256": "sha256:66e2069ddd1e28794b4ad81f3c4c71c075619eb251822a73caccc200ad3cd532",
       "cases": {
         "ja-currency-jpy-symbol-1234567-891": "vector0",
         "ja-currency-jpy-narrowsymbol-1234567-891": "vector1",
@@ -3646,7 +3646,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/zh.json",
       "contract": "currency-unit/zh.contract.json",
-      "sha256": "sha256:6e945c5051b6458c19ef571507b8867d3a84945a379227854de2fcc66aefa427",
+      "sha256": "sha256:e2239db834aac3765c0f0a152155c19e8e5e7d5d8a451047bbbf75ddcc8b8d7b",
       "cases": {
         "zh-currency-cny-symbol-1234567-891": "vector0",
         "zh-currency-cny-narrowsymbol-1234567-891": "vector1",
@@ -3747,7 +3747,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ko.json",
       "contract": "currency-unit/ko.contract.json",
-      "sha256": "sha256:98e1319d8403723b5372628e59ea2ea0e81bb726cca021960e3c1921ecc032b1",
+      "sha256": "sha256:47d71fd54c398dcc05b6087b9a8a5c8339cbd77c0b6b0f7b23dbc907317472e9",
       "cases": {
         "ko-currency-krw-symbol-1234567-891": "vector0",
         "ko-currency-krw-narrowsymbol-1234567-891": "vector1",
@@ -3848,7 +3848,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/hi.json",
       "contract": "currency-unit/hi.contract.json",
-      "sha256": "sha256:49d53369f5ecf3e60b403401f90dc943df39207db9889d5b9c6403e1c9c8e903",
+      "sha256": "sha256:c9307b26e71e38436f948fe4caf91ffa1e56d2dc9b06c90f1e81470c69eb761b",
       "cases": {
         "hi-currency-inr-symbol-1234567-891": "vector0",
         "hi-currency-inr-narrowsymbol-1234567-891": "vector1",
@@ -3949,7 +3949,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/bn.json",
       "contract": "currency-unit/bn.contract.json",
-      "sha256": "sha256:76b91d2cfc229c9efe3ec0b96a6524e2204bda6910b50feb2c43488e8ff6da7f",
+      "sha256": "sha256:63a825a53c585e9b4b73d423e712619bbfd33f39cf75f7b6f610e8bf3d2dc27c",
       "cases": {
         "bn-currency-bdt-symbol-1234567-891": "vector0",
         "bn-currency-bdt-narrowsymbol-1234567-891": "vector1",
@@ -4050,7 +4050,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ar.json",
       "contract": "currency-unit/ar.contract.json",
-      "sha256": "sha256:b3591d5386eb7a5b8964443c4264d63c665f7ace3b126f540f1cb9212bcee034",
+      "sha256": "sha256:7ecb1da3ab92f0ff5404d0a36cd058229ebeffd87d34f80291d63507283697d2",
       "cases": {
         "ar-currency-sar-symbol-1234567-891": "vector0",
         "ar-currency-sar-narrowsymbol-1234567-891": "vector1",
@@ -4244,7 +4244,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/fa.json",
       "contract": "currency-unit/fa.contract.json",
-      "sha256": "sha256:a5036de8b0925aae808dc785220df06e34f7491577302d144c53db56b63181ce",
+      "sha256": "sha256:5f64e26f0d8d343ec800e83dda2bc5dcef088f55e54b59be6a9863d8576e9d30",
       "cases": {
         "fa-currency-irr-symbol-1234567-891": "vector0",
         "fa-currency-irr-narrowsymbol-1234567-891": "vector1",
@@ -4345,7 +4345,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/he.json",
       "contract": "currency-unit/he.contract.json",
-      "sha256": "sha256:bb6e1a1351dd6546e12a584d5e690530861ea55a03538ead11f9a5c04c82fc5f",
+      "sha256": "sha256:afad5ecf15f1f5a0369a9358297255e6811d0a5132cf515c7c91100f035cc526",
       "cases": {
         "he-currency-ils-symbol-1234567-891": "vector0",
         "he-currency-ils-narrowsymbol-1234567-891": "vector1",
@@ -4446,7 +4446,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ur.json",
       "contract": "currency-unit/ur.contract.json",
-      "sha256": "sha256:aa8a2192270a2c4c678d84988c03e02c0c5d31971e0bc467f13f4c5bf11c6702",
+      "sha256": "sha256:56e1d60dc82cab4eb5fc815e8ce6cc3fcf005ae42ec763a3d5db024f3be73971",
       "cases": {
         "ur-currency-pkr-symbol-1234567-891": "vector0",
         "ur-currency-pkr-narrowsymbol-1234567-891": "vector1",
@@ -4547,7 +4547,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/my.json",
       "contract": "currency-unit/my.contract.json",
-      "sha256": "sha256:955027d28a3e4ff6996f8411c8822d57f182f5706951a77cae60fe84f3d9df8b",
+      "sha256": "sha256:d01e422f8dbaa382c00570a6cf8e5595dae76002e414a91427752ba3b5b0140b",
       "cases": {
         "my-currency-mmk-symbol-1234567-891": "vector0",
         "my-currency-mmk-narrowsymbol-1234567-891": "vector1",
@@ -4648,7 +4648,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/mr.json",
       "contract": "currency-unit/mr.contract.json",
-      "sha256": "sha256:363d6a3184a80f20166b6a64a6ba3b962f5952da6ae1b5e1bdadb1052d7c8e0c",
+      "sha256": "sha256:c2d0161cd3cde85ec696385258faf8ebf79d601dce7f7fcee2a477e8cb1ccc7d",
       "cases": {
         "mr-currency-inr-symbol-1234567-891": "vector0",
         "mr-currency-inr-narrowsymbol-1234567-891": "vector1",
@@ -4749,7 +4749,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/sw.json",
       "contract": "currency-unit/sw.contract.json",
-      "sha256": "sha256:ef4ed0ea35d45b01a9c92c7bcf1bbd3c813dd30274c8dc17779f38a40c796c87",
+      "sha256": "sha256:2c47a88704c88725d5ae3d185aa435524492553011baa61fc7e5cff62144b191",
       "cases": {
         "sw-currency-kes-symbol-1234567-891": "vector0",
         "sw-currency-kes-narrowsymbol-1234567-891": "vector1",
@@ -4850,7 +4850,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/th.json",
       "contract": "currency-unit/th.contract.json",
-      "sha256": "sha256:42cc111d90afecade93066f6a6a3aafc9a8b6142094320734c766c355a70792f",
+      "sha256": "sha256:5945228731c05c0d27c7c77fbc5deede53ed6f424360b811c17343363f9d6deb",
       "cases": {
         "th-currency-thb-symbol-1234567-891": "vector0",
         "th-currency-thb-narrowsymbol-1234567-891": "vector1",
@@ -4951,7 +4951,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/id.json",
       "contract": "currency-unit/id.contract.json",
-      "sha256": "sha256:d519e2b035fad734186d6fec04b8a347e36274c0462708033da2883185957c39",
+      "sha256": "sha256:2ee24676f15216f0f9c655dada508824e0c6b6bbfd96d51447733ed109d52737",
       "cases": {
         "id-currency-idr-symbol-1234567-891": "vector0",
         "id-currency-idr-narrowsymbol-1234567-891": "vector1",
@@ -5052,7 +5052,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/vi.json",
       "contract": "currency-unit/vi.contract.json",
-      "sha256": "sha256:78f455ee4c4cdeea7a34a6a18c87396897f9e7630887777e35a8ba536b406603",
+      "sha256": "sha256:edc8d50011fb485d717932f2a26f8efa5db6ada341bf3752ff85fd4ce41ca9a8",
       "cases": {
         "vi-currency-vnd-symbol-1234567-891": "vector0",
         "vi-currency-vnd-narrowsymbol-1234567-891": "vector1",
@@ -5153,7 +5153,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/el.json",
       "contract": "currency-unit/el.contract.json",
-      "sha256": "sha256:1f35fd7fe822ec2830d563e3354943f0e0c369085157247b9ceed54d55b19dd3",
+      "sha256": "sha256:a4362a8a33ee0a410d3ad47eb313ccb93700f85d1f1431d4ec2ad63929408d49",
       "cases": {
         "el-currency-eur-symbol-1234567-891": "vector0",
         "el-currency-eur-narrowsymbol-1234567-891": "vector1",
@@ -5254,7 +5254,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ro.json",
       "contract": "currency-unit/ro.contract.json",
-      "sha256": "sha256:12a7b03fb0eaadce08c790c8c80f38dce67d7e4fda2b73088ebae97721fed06b",
+      "sha256": "sha256:fa2f4e99d2b51ae931480cb2e10934d7303afc658ccedf4b01fdda6669a9f58e",
       "cases": {
         "ro-currency-ron-symbol-1234567-891": "vector0",
         "ro-currency-ron-narrowsymbol-1234567-891": "vector1",
@@ -5355,7 +5355,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/lt.json",
       "contract": "currency-unit/lt.contract.json",
-      "sha256": "sha256:95a08169d264dd38f0e558d002cc9fd781fa6c743f1cfefd2698b02e41e47cc6",
+      "sha256": "sha256:eab3807b90b158a4335c7b69bc1ca7fa3a9811b8afa908d442cd234c5b173423",
       "cases": {
         "lt-currency-eur-symbol-1234567-891": "vector0",
         "lt-currency-eur-narrowsymbol-1234567-891": "vector1",
@@ -5456,7 +5456,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ga.json",
       "contract": "currency-unit/ga.contract.json",
-      "sha256": "sha256:4e833ca4b33c7cad730470034fbfa7109974c7e047504539bb9017b38ea70f09",
+      "sha256": "sha256:48976aaee28486ca88c433eefd4c1c3b42d4667c7b20af3f45b15a68052351fd",
       "cases": {
         "ga-currency-eur-symbol-1234567-891": "vector0",
         "ga-currency-eur-narrowsymbol-1234567-891": "vector1",
@@ -5557,7 +5557,7 @@
       "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/cy.json",
       "contract": "currency-unit/cy.contract.json",
-      "sha256": "sha256:1bb5678cdae27e0b920be12474ae1b95f4e6bcde0308ae5077e46db7270e408a",
+      "sha256": "sha256:508814a8a302e35f03c5a39be31fa22ed1431b451591f5afca4df3725866efb0",
       "cases": {
         "cy-currency-gbp-symbol-1234567-891": "vector0",
         "cy-currency-gbp-narrowsymbol-1234567-891": "vector1",

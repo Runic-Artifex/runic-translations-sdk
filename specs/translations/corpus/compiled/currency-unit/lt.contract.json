@@ -1,7 +1,7 @@
 {
   "catalog": "formats",
   "locale": "lt",
-  "contractFingerprint": "sha256:9ced2b134567503a03324db47558c0eca58025f8b515ca83a4adf3db1fa9d647",
+  "contractFingerprint": "sha256:bc7ea94f60872e6bbaa74fc382a6874aec107463da81efce389f8909c01c3c7d",
   "bidiIsolation": "off",
   "locales": [
     {

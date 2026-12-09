@@ -9,7 +9,7 @@ public static class SnapshotTextCatalog
 {
     public const string CatalogId = "snapshot";
     public const string DefaultLocale = "en";
-    public const string ContractFingerprint = "sha256:37ee62fbc47beecf991af0a1da5ef44aa5fbce178cc45ef380ce721ca60604bd";
+    public const string ContractFingerprint = "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904";
     public static string SourceHash => "sha256:7f815aa3905a32a759be16a059f48b5824aab17f0e724371f8772063c8142c04";
     public static string Ramf2MarkupContract => global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedText(SnapshotTextCatalogData.MarkupContractData, SnapshotTextCatalogData.MarkupContractLength);
     public const string Ramf2Profile = "ramf2-execution-v2";

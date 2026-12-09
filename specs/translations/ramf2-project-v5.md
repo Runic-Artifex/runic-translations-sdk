@@ -68,6 +68,14 @@ the already-validated resource.
   each message's content kind (`inline` or `document`, see the
   [document profile](ramf2-document-profile-v1.md)).
 
+The execution profile and Runic's built-in markup enter the caller contract with
+their names from before the Runic Artifex rename (D096.1): the built-ins in the
+former namespace, ordered by those names, and the profile as <!-- rax-rename: keep -->
+`rmf2-execution-v2`, so a catalog keeps the fingerprint Translations 0.16 computed <!-- rax-rename: keep -->
+for it, and references, packs and state persisted before the rename stay valid.
+The caller contract is only hashed; the exported markup contract and every
+artifact use the current names (`rax:`, `ramf2-execution-v2`).
+
 It excludes translated text, locals, formatter choices, annotations, selector
 trees, descriptions, source organization, and content-locale/fallback mappings.
 Only registered markup contracts used by canonical messages participate. Alias

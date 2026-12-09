@@ -76,9 +76,9 @@ internal static class SnapshotTextCatalogData
     {
         if (locale is null) throw new global::System.ArgumentNullException(nameof(locale));
         if (global::System.String.Equals(locale, "de", global::System.StringComparison.Ordinal))
-            return global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract("snapshot", "de", "sha256:37ee62fbc47beecf991af0a1da5ef44aa5fbce178cc45ef380ce721ca60604bd", MessageTable, CanonicalMessageCount, default, SnapshotTextCatalog.Ramf2MarkupContract);
+            return global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract("snapshot", "de", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", MessageTable, CanonicalMessageCount, default, SnapshotTextCatalog.Ramf2MarkupContract);
         if (global::System.String.Equals(locale, "en", global::System.StringComparison.Ordinal))
-            return global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract("snapshot", "en", "sha256:37ee62fbc47beecf991af0a1da5ef44aa5fbce178cc45ef380ce721ca60604bd", MessageTable, CanonicalMessageCount, default, SnapshotTextCatalog.Ramf2MarkupContract);
+            return global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract("snapshot", "en", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", MessageTable, CanonicalMessageCount, default, SnapshotTextCatalog.Ramf2MarkupContract);
         throw new global::System.ArgumentException("The locale is not declared by this generated catalog.", nameof(locale));
     }
 

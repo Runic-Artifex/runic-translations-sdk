@@ -1,7 +1,7 @@
 {
   "catalog": "oracle",
   "locale": "en",
-  "contractFingerprint": "sha256:e2a9b98fd87ac5564a2daedbc8bb4a53f1654ed0edef1d4feb05ad93b4c1318b",
+  "contractFingerprint": "sha256:24d36009f62f0b673275388c3463953e91af2765fe55996c22b69191e36a8adf",
   "bidiIsolation": "default",
   "locales": [
     {
