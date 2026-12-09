@@ -133,7 +133,7 @@ internal sealed class Ramf2MarkupRegistry
                 bool functional = canonical is "rax:link" or "rax:action" or "rax:icon";
                 if (functional)
                 {
-                    string slot = options.TryGetValue("ref", out string? value) ? value : canonical == "rax:icon" ? "" : canonical.Substring(6);
+                    string slot = options.TryGetValue("ref", out string? value) ? value : canonical == "rax:icon" ? "" : canonical.Substring(4);
                     if (!Name.IsMatch(slot) || tag.VariableOptions.Contains("ref")) Error("Functional markup ref must be a static slot ID; icon requires an explicit ref.");
                     else if (slots.TryGetValue(slot, out string? kind) && kind != canonical) Error("Slot '" + slot + "' has conflicting kinds.");
                     else slots[slot] = canonical;

@@ -149,7 +149,7 @@ internal static class Ramf2DocumentProfileV5
         return true;
     }
 
-    internal static string SkeletonName(string canonical) => canonical.StartsWith("rax:", StringComparison.Ordinal) ? canonical.Substring(6) : canonical;
+    internal static string SkeletonName(string canonical) => canonical.StartsWith("rax:", StringComparison.Ordinal) ? canonical.Substring(4) : canonical;
 
     internal static string Encode(IReadOnlyList<Ramf2SkeletonNodeV5> nodes) => string.Join(",", nodes.Select(Encode));
 

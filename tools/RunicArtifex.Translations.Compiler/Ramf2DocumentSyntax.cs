@@ -73,7 +73,7 @@ internal static class Ramf2DocumentSyntax
 
     internal static string Describe(Block block)
     {
-        string name = block.Name.Substring(6);
+        string name = block.Name.Substring(4);
         IEnumerable<string> options = block.Open.Options.Where(option => option.Value is not null)
             .Select(option => option.Name + "=" + (option.Value!.Kind == Mf2OperandKind.Variable ? "$" : string.Empty) + option.Value.Value);
         return string.Join(' ', new[] { name }.Concat(options));

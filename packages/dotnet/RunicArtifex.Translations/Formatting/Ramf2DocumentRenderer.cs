@@ -174,7 +174,7 @@ public sealed class Ramf2DocumentRenderer
             if (tag.Placement != (closing is null ? "block" : "list-item")) throw new TranslationFormatException("Element '" + node.Value + "' is not allowed here.");
             if (depth + 1 > Ramf2MarkupContract.MaximumDepth) throw new TranslationFormatException("RAMF2 nesting limit exceeded.");
             IReadOnlyDictionary<string, string> options = reader.Options(node, tag, out _);
-            string name = node.Value.StartsWith("rax:", StringComparison.Ordinal) ? node.Value.Substring(6) : node.Value;
+            string name = node.Value.StartsWith("rax:", StringComparison.Ordinal) ? node.Value.Substring(4) : node.Value;
             int index = siblings[name] = siblings.GetValueOrDefault(name) + 1;
             string occurrence = (path.Length == 0 ? string.Empty : path + "/") + name + "[" + index.ToString(CultureInfo.InvariantCulture) + "]";
             result.Add(tag.Children == "list-items"
