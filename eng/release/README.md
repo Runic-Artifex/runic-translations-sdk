@@ -433,11 +433,7 @@ After publishing, move each library's `PublicAPI.Unshipped.txt` entries into
 `PublicAPI.Shipped.txt`, set `RaxTranslationsPackageValidationBaselineVersion`
 in `eng/Versions.props` to the published version, and delete any
 `CompatibilitySuppressions.xml` files, which describe breaks from the old
-baseline. After 0.17.0, the Runic Artifex rename, also remove
-`RaxTranslationsPackageValidationBaselineMissing` from `eng/Versions.props` and its
-condition in `eng/build/translations.targets`: until a `RunicArtifex.Translations`
-release existed there was no baseline to restore, so package validation and
-`verify-packages`' previous-release library were skipped (D096.2). See [Public API](../../CONTRIBUTING.md#public-api). When `main` moves to
+baseline. See [Public API](../../CONTRIBUTING.md#public-api). When `main` moves to
 the next candidate, add `eng/release/notes/<next version>/_intro.md` with its title
 and install lines; pull requests add their notes beside it as fragments (see
 [Release notes](#release-notes)).

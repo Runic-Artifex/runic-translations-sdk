@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <RaxPolicyShippingProject>$(RaxTranslationsShippingProject)</RaxPolicyShippingProject>
-    <RaxPackageValidationBaselineVersion Condition="'$(RaxTranslationsPackageValidationBaselineMissing)' != 'true'">$(RaxTranslationsPackageValidationBaselineVersion)</RaxPackageValidationBaselineVersion>
+    <RaxPackageValidationBaselineVersion>$(RaxTranslationsPackageValidationBaselineVersion)</RaxPackageValidationBaselineVersion>
   </PropertyGroup>
   <Import Project="common.targets" />
   <Import Project="public-api.targets" />
