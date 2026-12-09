@@ -104,6 +104,17 @@ internal static class TranslationCatalogFormats
         return " Its namespace is renamed (the Runic Artifex rename): write '" + current + "'; rax migrate rewrites a catalog.";
     }
 
+    /// <summary>
+    /// A function, option or markup name as a release from before the rename spells it: the current namespace becomes the
+    /// former one (<c>rax:uuid</c> is <c>uuid</c> in the former namespace), the inverse of <see cref="CanonicalName"/>. Custom
+    /// markup cannot use the current namespace, so every name in it is a built-in. Every other name is unchanged.
+    /// </summary>
+    internal static string FormerName(string name)
+    {
+        string current = Namespace(Current);
+        return name.StartsWith(current, StringComparison.Ordinal) ? string.Concat(Namespace(TranslationCatalogFormat.Runic).AsSpan(), name.AsSpan(current.Length)) : name;
+    }
+
     /// <summary>Whether a package catalog in <paramref name="format"/> is in the former format, which warns.</summary>
     internal static bool IsFormer(TranslationCatalogFormat format, TranslationCatalogFormat current = Current) =>
         format == TranslationCatalogFormat.Runic && current != TranslationCatalogFormat.Runic;

@@ -96,6 +96,8 @@ internal sealed record Ramf2ProjectV5(string Id, string CodeNamespace, string Cl
     string CallerFingerprint, string SourceHash)
 {
     internal const string Profile = "ramf2-execution-v2";
+    // The profile's name in the releases from before the Runic Artifex rename (D079.29), which their loaders require.
+    internal const string FormerProfile = "rmf2-execution-v2";  // rax-rename: keep
     internal const int MessageGrammarVersion = 5;
     // The RAMF2 runtime ABI of the ESM runtime, the web module manifest and the caller contract.
     internal const int RuntimeAbiVersion = 3;

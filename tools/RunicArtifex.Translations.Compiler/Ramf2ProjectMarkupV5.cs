@@ -210,22 +210,28 @@ internal sealed class Ramf2ProjectMarkupV5
 
     /// <param name="previous">The fragments of the last export of a session, or null.</param>
     /// <param name="next">Receives this export's fragments, or null.</param>
+    /// <param name="name">
+    /// The name each markup name is written as, or null for the names themselves: <see cref="TranslationCatalogFormats.FormerName"/>
+    /// writes the contract as a release from before the Runic Artifex rename spells it, ordered as that release orders it.
+    /// </param>
     internal static string Export(IReadOnlyDictionary<string, Ramf2MarkupContractV5> contracts,
-        IReadOnlyList<Ramf2MessageContractV5> messages, IReadOnlyList<Ramf2LocaleV5>? locales = null, ExportFragments? previous = null, ExportFragments? next = null)
+        IReadOnlyList<Ramf2MessageContractV5> messages, IReadOnlyList<Ramf2LocaleV5>? locales = null, ExportFragments? previous = null, ExportFragments? next = null,
+        Func<string, string>? name = null)
     {
         var buffer = new ArrayBufferWriter<byte>();
         using (var writer = new Utf8JsonWriter(buffer))
-            WriteExport(writer, contracts, messages, locales, previous, next);
+            WriteExport(writer, contracts, messages, locales, previous, next, name);
         return Encoding.UTF8.GetString(buffer.WrittenSpan);
     }
 
     private static void WriteExport(Utf8JsonWriter writer, IReadOnlyDictionary<string, Ramf2MarkupContractV5> contracts,
-        IReadOnlyList<Ramf2MessageContractV5> messages, IReadOnlyList<Ramf2LocaleV5>? locales, ExportFragments? previous, ExportFragments? next)
+        IReadOnlyList<Ramf2MessageContractV5> messages, IReadOnlyList<Ramf2LocaleV5>? locales, ExportFragments? previous, ExportFragments? next,
+        Func<string, string>? name)
     {
         writer.WriteStartObject();
         writer.WriteNumber("version", Ramf2ProjectV5.MarkupContractVersion);
         writer.WriteStartObject("contracts");
-        foreach (var contract in contracts.OrderBy(static pair => pair.Key, StringComparer.Ordinal))
+        foreach (var contract in contracts.Select(pair => KeyValuePair.Create(name is null ? pair.Key : name(pair.Key), pair.Value)).OrderBy(static pair => pair.Key, StringComparer.Ordinal))
         {
             // Contract v2 always writes the placement and child model; runtimes accept exactly v2.
             writer.WriteStartObject(contract.Key);
@@ -303,7 +309,7 @@ internal sealed class Ramf2ProjectMarkupV5
             foreach (var slot in message.Slots.OrderBy(static pair => pair.Key, StringComparer.Ordinal))
             {
                 target.WriteStartObject(slot.Key);
-                target.WriteString("kind", slot.Value.Kind);
+                target.WriteString("kind", name is null ? slot.Value.Kind : name(slot.Value.Kind));
                 target.WriteNumber("min", slot.Value.Min);
                 target.WriteNumber("max", slot.Value.Max);
                 target.WriteEndObject();
@@ -314,7 +320,7 @@ internal sealed class Ramf2ProjectMarkupV5
             // they change no generated API. Packs are checked against them at load time.
             if (contentLocales is null)
             {
-                WriteStrings(target, "markup", message.MarkupNames);
+                WriteStrings(target, "markup", name is null ? message.MarkupNames : message.MarkupNames.Select(name).Order(StringComparer.Ordinal));
                 target.WriteString("content", message.Content);
             }
             else

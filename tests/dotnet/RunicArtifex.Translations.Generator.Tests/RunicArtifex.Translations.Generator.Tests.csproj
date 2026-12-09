@@ -26,7 +26,7 @@
     <PackageDownload Include="Runic.Translations" Version="[0.8.0]" />
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
       <_Parameter1>RaxTranslations080</_Parameter1>
-      <_Parameter2>$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))rax.translations/0.8.0/lib/net10.0/RunicArtifex.Translations.dll</_Parameter2>
+      <_Parameter2>$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))$([System.String]::Concat('runic.translations', '/0.8.0/lib/net10.0/', 'Runic.Translations.dll'))</_Parameter2><!-- the published 0.8.0 release, before the rename; rax-rename: keep -->
     </AssemblyAttribute>
   </ItemGroup>
   <Import Project="../../../eng/build/translations.targets" />

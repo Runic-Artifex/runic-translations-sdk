@@ -16,16 +16,17 @@ using TUnit.Core;
 namespace RunicArtifex.Translations.Generator.Tests;
 
 // generate --contract packs for a release built with 0.8.0, loaded by that release's own .NET loader: the C# the published
-// 0.8.0 tool generated (tests/fixtures/translations/generated-0.8.0) compiled against the published RunicArtifex.Translations 0.8.0
-// (a PackageDownload), in a collectible AssemblyLoadContext beside the current runtime. Ramf2ContractPackTests loads the same
+// 0.8.0 tool generated (tests/fixtures/translations/generated-0.8.0, which keeps the names from before the Runic Artifex
+// rename) compiled against the published 0.8.0 runtime package (a PackageDownload), in a collectible AssemblyLoadContext
+// beside the current runtime. Ramf2ContractPackTests loads the same
 // packs with the fixture's 0.8.0 web runtime.
 internal sealed class PreviousReleasePackTests
 {
-    private const string Probe = """
+    private const string Probe = $$"""
         using System;
         using System.Threading;
         using System.Threading.Tasks;
-        using RunicArtifex.Translations;
+        using {{PreviousRuntime}};
 
         public static class PreviousReleaseProbe
         {
@@ -61,7 +62,7 @@ internal sealed class PreviousReleasePackTests
         string fixture = RepositoryFile("tests", "fixtures", "translations", "generated-0.8.0");
         string runtime = typeof(PreviousReleasePackTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
             .Single(static item => item.Key == "RaxTranslations080").Value!;
-        Assert.True(File.Exists(runtime), "RunicArtifex.Translations 0.8.0 was not downloaded: " + runtime);
+        Assert.True(File.Exists(runtime), "The 0.8.0 runtime was not downloaded: " + runtime);
 
         var shipped = Ramf2ShippedContractV5.Parse(File.ReadAllBytes(Path.Combine(fixture, "output", "acme-grid.en.locale-v5.json")));
         Ramf2ProjectV5 current = Current(fixture);
@@ -74,7 +75,7 @@ internal sealed class PreviousReleasePackTests
         forced["messages"]!.AsObject()["grid_updated"] = JsonNode.Parse(Ramf2LocaleArtifactV5.Render(current, "de").GetUtf8Bytes())!["messages"]!["grid_updated"]!.DeepClone();
 
         IEnumerable<MetadataReference> references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
-            .Where(static path => !Path.GetFileName(path).StartsWith("Runic.", StringComparison.Ordinal))
+            .Where(static path => !Path.GetFileName(path).StartsWith("RunicArtifex.", StringComparison.Ordinal) && !Path.GetFileName(path).StartsWith("Runic.", StringComparison.Ordinal))  // rax-rename: keep
             .Select(static path => (MetadataReference)MetadataReference.CreateFromFile(path))
             .Append(MetadataReference.CreateFromFile(runtime));
         SyntaxTree[] sources = [.. Directory.GetFiles(Path.Combine(fixture, "output"), "*.g.cs").Order(StringComparer.Ordinal)
@@ -90,7 +91,7 @@ internal sealed class PreviousReleasePackTests
         try
         {
             Assembly probe = context.LoadFromStream(stream);
-            Assert.Equal("0.8.0.0", context.LoadFromAssemblyName(new AssemblyName("RunicArtifex.Translations")).GetName().Version!.ToString(), "the 0.8.0 runtime");
+            Assert.Equal("0.8.0.0", context.LoadFromAssemblyName(new AssemblyName(PreviousRuntime)).GetName().Version!.ToString(), "the 0.8.0 runtime");
             MethodInfo format = probe.GetType("PreviousReleaseProbe", throwOnError: true)!.GetMethod("FormatAsync")!;
             string text = await (Task<string>)format.Invoke(null, [pack])!;
             // The pack's text, and the release's own German date for the message the pack leaves out.
@@ -131,10 +132,13 @@ internal sealed class PreviousReleasePackTests
         throw new InvalidOperationException("The repository root was not found above " + AppContext.BaseDirectory + ".");
     }
 
-    // Resolves RunicArtifex.Translations to the 0.8.0 assembly; everything else comes from the default context.
-    private sealed class PreviousReleaseContext(string runtime) : AssemblyLoadContext("RunicArtifex.Translations 0.8.0", isCollectible: true)
+    // The 0.8.0 runtime's assembly name, from before the Runic Artifex rename.
+    private const string PreviousRuntime = "Runic.Translations";  // rax-rename: keep
+
+    // Resolves the 0.8.0 runtime's assembly to its file; everything else comes from the default context.
+    private sealed class PreviousReleaseContext(string runtime) : AssemblyLoadContext("Translations 0.8.0", isCollectible: true)
     {
         protected override Assembly? Load(AssemblyName assemblyName) =>
-            assemblyName.Name == "RunicArtifex.Translations" ? LoadFromAssemblyPath(runtime) : null;
+            assemblyName.Name == PreviousRuntime ? LoadFromAssemblyPath(runtime) : null;
     }
 }
