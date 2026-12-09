@@ -191,11 +191,6 @@
       "kind": "property"
     },
     {
-      "old": "RunicTranslationsPackedCatalog",
-      "new": "RaxTranslationsPackedCatalog",
-      "kind": "item"
-    },
-    {
       "old": "RunicTranslationCatalog",
       "new": "RaxTranslationCatalog",
       "kind": "property"

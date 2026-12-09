@@ -27,7 +27,9 @@ internal sealed class OldNameGuardsTests
         Assert.Equal(0, check.ExitCode, "Regenerate with bun eng/rename/old-names.mjs:\n" + check.Combined);
         JsonNode input = JsonNode.Parse(File.ReadAllText(Input))!;
         Assert.Equal(8, input["packages"]!.AsArray().Count, "0.17 lists the 8 package IDs that 0.16 shipped");
-        Assert.Equal(34, input["msbuild"]!.AsArray().Count, "0.17 lists the 34 public build properties and items of 0.16");
+        Assert.Equal(33, input["msbuild"]!.AsArray().Count, "0.17 lists 33 public build properties and items of 0.16");
+        // A library packed before the rename declares its catalog with the former item, which the build still reads (P6).
+        Assert.False(input["msbuild"]!.AsArray().Any(entry => (string)entry!["new"]! == "RaxTranslationsPackedCatalog"), "the packed-catalog item is not guarded");
         Assert.Equal(0, input["environment"]!.AsArray().Count, "0.16 read no environment variable a user sets");
         Assert.Equal("RAXTR0110|RAXTR0086|RAXTR0111",
             string.Join('|', Kinds.Select(kind => (string)input["family"]!["diagnostics"]![kind]!)));
