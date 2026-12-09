@@ -20,10 +20,19 @@ let overlays = null;
 // the installed ones in installation order, each removed by identity, so removals in any order leave the latest remaining
 // one. storage is the AsyncLocalStorage that the first server.js creates, whose store { requested, timeZone } is the
 // locale of the request runWithLocale runs.
+// The channel is published under two names through 1.0.x (D096.8): its own, and its former name, which runtimes generated
+// before the Runic Artifex rename (0.9 to 0.16) and their Svelte adapter use. Both names hold the same object, so a library
+// generated before the rename follows an application generated after it, and the other way round; with one object nothing
+// is copied between them, so nothing can echo. The channel found under either name is kept, the current name's first.
 const localeChannelKey = Symbol.for("rax.translations.locale");
+const formerLocaleChannelKey = Symbol.for("runic.translations.locale"); // rax-rename: keep
+function existingLocaleChannel() {
+  for (const key of [localeChannelKey, formerLocaleChannelKey]) { const channel = globalThis[key]; if (channel !== undefined && channel !== null && typeof channel === "object") return channel; }
+  return undefined;
+}
 function localeChannel() {
-  let channel = globalThis[localeChannelKey];
-  if (channel === undefined || channel === null || typeof channel !== "object") globalThis[localeChannelKey] = channel = { version: 1, resolver: null, storage: null, resolvers: [] };
+  const channel = existingLocaleChannel() ?? { version: 1, resolver: null, storage: null, resolvers: [] };
+  globalThis[localeChannelKey] = channel; globalThis[formerLocaleChannelKey] = channel;
   if (!Array.isArray(channel.resolvers)) channel.resolvers = typeof channel.resolver === "function" ? [channel.resolver] : [];
   return channel;
 }
@@ -38,7 +47,7 @@ function installResolver(list, resolver, apply) {
   };
 }
 function requestStore() {
-  const store = globalThis[localeChannelKey]?.storage?.getStore?.();
+  const store = existingLocaleChannel()?.storage?.getStore?.();
   return store !== null && typeof store === "object" && typeof store.requested === "string" ? store : undefined;
 }
 // The resolver configureLocaleResolver installs for this catalog only (the latest of localeResolvers); null when it has
@@ -50,7 +59,7 @@ const localeResolvers = [];
 function currentLocaleTag() {
   if (localeResolver !== null) return localeResolver();
   const store = requestStore(); if (store !== undefined) return store.requested;
-  const shared = globalThis[localeChannelKey]?.resolver;
+  const shared = existingLocaleChannel()?.resolver;
   if (typeof shared === "function") return shared();
   return typeof document === "undefined" ? baseLocale : (document.documentElement.lang || baseLocale);
 }

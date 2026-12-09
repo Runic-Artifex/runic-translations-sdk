@@ -138,12 +138,18 @@ export const markerCharacters = { start: "\u2063", zero: "\u2061", one: "\u2062"
  * prefixes its text with an invisible marker that names the message ("Message markers" in the same guide).
  */
 export const devClientCode = `const key = Symbol.for("rax.translations.text");
+// The channel's former name, which Runic Translations before 0.17 and Runic SDK 0.24's Views and Inspect use: both names
+// hold the same object through 1.0.x (D096.8), so nothing is copied between them.
+const formerKey = Symbol.for("runic.translations.text"); // rax-rename: keep
 const start = "\\u2063", zero = "\\u2061", one = "\\u2062", end = "\\u2064";
 const markerPattern = /\\u2063([\\u2061\\u2062]{1,24})\\u2064/g;
+function existing() {
+  for (const name of [key, formerKey]) { const value = globalThis[name]; if (value !== undefined && value !== null && typeof value === "object") return value; }
+  return undefined;
+}
 function channel() {
-  let text = globalThis[key];
-  if (text === undefined || text === null || typeof text !== "object")
-    globalThis[key] = text = { version: 1, revision: 0, listeners: new Set() };
+  const text = existing() ?? { version: 1, revision: 0, listeners: new Set() };
+  globalThis[key] = text; globalThis[formerKey] = text;
   if (typeof text.revision !== "number") text.revision = 0;
   if (!(text.listeners instanceof Set)) text.listeners = new Set();
   if (text.markers === undefined || text.markers === null || typeof text.markers !== "object") text.markers = createMarkers();
@@ -218,7 +224,7 @@ function markContent(content, marker) {
   return Object.freeze({ ...content, nodes });
 }
 export function marked(value, catalog, messageKey, localeOf) {
-  const markers = globalThis[key]?.markers;
+  const markers = existing()?.markers;
   if (markers?.enabled !== true || typeof markers.marker !== "function") return value;
   try {
     if (typeof value === "string") return markers.marker(catalog, messageKey, localeOf() ?? "") + value;

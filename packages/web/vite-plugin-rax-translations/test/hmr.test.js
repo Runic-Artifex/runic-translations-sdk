@@ -448,8 +448,12 @@ test("the dev client resolves only in development and the transform never runs w
 // Values of the sandbox's realm, as plain values of this one.
 const plain = value => JSON.parse(JSON.stringify(value));
 
+// The text-change channel's name before the Runic Artifex rename, which Runic Translations before 0.17 and Runic SDK 0.24's
+// Views and Inspect use.
+const formerTextKey = Symbol.for("runic.translations.text"); // rax-rename: keep
+
 // Runs the dev client in a sandbox: a browser (window, location, Vite's hot context) or a server-side runner (neither).
-function loadDevClient({ browser }) {
+function loadDevClient({ browser, formerChannel }) {
   const handlers = new Map(), reloads = [], timers = [], logged = [];
   const hot = { on: (event, handler) => handlers.set(event, handler) };
   const context = vm.createContext({
@@ -458,6 +462,8 @@ function loadDevClient({ browser }) {
     ...(browser ? { window: {}, document: {}, location: { reload: () => reloads.push(1) } } : {}),
   });
   context.globalThis = context;
+  // A channel that a package from before the Runic Artifex rename created under the former name (D096.8).
+  if (formerChannel) context[formerTextKey] = formerChannel;
   // The module as a function of its hot context that returns its export.
   const source = devClientCode.replaceAll("import.meta.hot", "hot").replaceAll("export function ", "function ");
   const { textChanged, marked } = vm.runInContext(`(hot => {\n${source}\nreturn { textChanged, marked };\n})`, context)(hot);
@@ -505,6 +511,26 @@ test("the dev client bumps the text-change channel once per update and reloads w
   const lonely = loadDevClient({ browser: false });
   lonely.textChanged(); lonely.timers[0]();
   assert.equal(lonely.reloads.length, 0);
+});
+
+test("the dev client publishes the text-change channel under its former name too, and keeps one that only that name holds (D096.8)", () => {
+  const page = loadDevClient({ browser: true });
+  assert.equal(page.context[formerTextKey], page.channel, "one object under both names");
+  // A listener of a package from before the rename hears the update; nothing is copied, so it runs once.
+  const seen = [];
+  page.context[formerTextKey].listeners.add(() => seen.push(page.channel.revision));
+  page.textChanged(); page.afterUpdate();
+  assert.deepEqual(seen, [1]);
+  assert.deepEqual(page.reloads, [], "a listener under the former name counts");
+  // Marker mode turned on through the former name, as Runic SDK 0.24's Inspect does, marks text.
+  page.context[formerTextKey].markers.set(true);
+  assert.notEqual(page.marked("Hello", "app", "title", () => "en"), "Hello");
+
+  const listeners = new Set([() => {}]);
+  const adopted = loadDevClient({ browser: true, formerChannel: { version: 1, revision: 4, listeners } });
+  assert.equal(adopted.channel.listeners, listeners, "the existing channel is kept");
+  assert.equal(adopted.channel.revision, 4);
+  assert.equal(adopted.context[formerTextKey], adopted.channel);
 });
 
 test("marker mode wraps a message module's formatMessage call with the columns kept", () => {

@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 import { createSvelteLocale, useMessageLocale, type MutableLocaleSource } from "../src/translations/index.js";
 import MessageLocaleFixture from "./MessageLocaleFixture.svelte";
 import SharedLocaleFixture from "./SharedLocaleFixture.svelte";
-import { configureLocaleResolver, getLocale, library, texts } from "./message-runtime.js";
+import { configureLocaleResolver, formerLibrary, getLocale, library, texts } from "./message-runtime.js";
 
 // The development text-change channel, as @runic-artifex/vite-plugin-rax-translations writes it after an edited
 // message's table was swapped in.
@@ -200,6 +200,44 @@ describe("useMessageLocale", () => {
     await unmount(first);
     flushSync();
     expect(textChannel().listeners.size).toBe(0);
+  });
+
+  test("publishes the shared channels under their former names too, for libraries generated before 0.17 (D096.8)", async () => {
+    const host = globalThis as Record<symbol, unknown>;
+    const formerLocale = Symbol.for("runic.translations.locale"), formerText = Symbol.for("runic.translations.text"); // rax-rename: keep
+    const component = mount(SharedLocaleFixture, { target: document.body, props: { state: { locale: "de" } } });
+    flushSync();
+    // A library generated before the rename follows the application's locale: one channel object under both names.
+    expect(formerLibrary.empty()).toBe("Keine Zeilen");
+    expect(host[formerLocale]).toBe(host[Symbol.for("rax.translations.locale")]);
+    // The text-change channel too, which Runic SDK 0.24's Views and Inspect use under its former name.
+    expect(host[Symbol.for("rax.translations.text")]).toBeDefined();
+    expect(host[formerText]).toBe(host[Symbol.for("rax.translations.text")]);
+    await unmount(component);
+    expect(formerLibrary.empty()).toBe("No rows");
+  });
+
+  test("keeps a shared channel that only its former name holds", async () => {
+    const host = globalThis as Record<symbol, unknown>;
+    const current = Symbol.for("rax.translations.locale"), former = Symbol.for("runic.translations.locale"); // rax-rename: keep
+    const saved = [host[current], host[former]] as const;
+    // As a runtime generated before the rename leaves it when it is the first on the page.
+    const channel = { version: 1, resolver: null, storage: null, resolvers: [] };
+    delete host[current];
+    host[former] = channel;
+    try {
+      const component = mount(SharedLocaleFixture, { target: document.body, props: { state: { locale: "de" } } });
+      flushSync();
+      expect(host[current]).toBe(channel);
+      expect(channel.resolvers).toHaveLength(1);
+      expect(library.empty()).toBe("Keine Zeilen");
+      expect(formerLibrary.empty()).toBe("Keine Zeilen");
+      await unmount(component);
+      expect(channel.resolvers).toHaveLength(0);
+    } finally {
+      host[current] = saved[0];
+      host[former] = saved[1];
+    }
   });
 
   test("replaces a channel value that is not an object", async () => {
