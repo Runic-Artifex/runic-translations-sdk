@@ -103,6 +103,36 @@ internal sealed class Ramf2CatalogFormatTests
         Assert.Equal<string?>(null, TranslationCatalogFormats.FormerFormatWarning("acme-grid", "Acme.Grid", TranslationCatalogFormat.Rax, TranslationCatalogFormat.Rax));
     }
 
+    // A catalog with Runic's built-in markup (paired, standalone, functional and block, with slots) beside a custom name
+    // that sorts between the current and the former namespace, and an input of a built-in function.
+    private const string PinnedProject = """
+        { "schemaVersion": 1, "catalog": "pinned", "code": { "namespace": "Pinned", "className": "PinnedText" }, "baseLocale": "en",
+          "markup": { "contracts": [ { "name": "rb:badge", "kind": "paired", "interactive": false, "plainText": "children", "children": "inline" } ] } }
+        """;
+    private const string PinnedEnglish = "badge = {#rb:badge}New{/rb:badge} and {#strong}bold{/strong}{#br/}\ndoc = {#p}One {#em}paragraph{/em}{/p}\nhelp = Read {#link}the guide{/link} or {#rax:action}retry{/rax:action}\nid = Row {$id :rax:uuid}\n";
+    // The contract fingerprint Translations 0.16.0 computes for the same catalog in its own format, before the Runic Artifex
+    // rename (the compiler of the published 0.16.0 Tooling package, run on the former spelling of these sources).
+    private const string PinnedFingerprint = "sha256:dee0788b4991e338b291063829a77e14500bf6befe23f05dda1835237374dad5";
+
+    [Test, DisplayName("the contract fingerprint is the one 0.16 computed: built-in markup is fingerprinted with its former names (D096.1)")]
+    public void StableContractFingerprint()
+    {
+        Ramf2ProjectCompilation current = TranslationCompiler.CompileRamf2ProjectV5(
+            new TranslationSource("translations/rax.json", Encoding.UTF8.GetBytes(PinnedProject)),
+            [new TranslationSource("translations/en.ramf2", Encoding.UTF8.GetBytes(PinnedEnglish))]);
+        Assert.True(current.Success, Describe(current));
+        Assert.Equal(PinnedFingerprint, current.Project!.CallerFingerprint, "the fingerprint of 0.16");
+        // The same catalog packed before the rename, read in the former format, has the same contract.
+        string FormerSpelling(string source) => source.Replace("rax:", "runic:", StringComparison.Ordinal);  // rax-rename: keep
+        Ramf2ProjectCompilation former = TranslationCompiler.CompileRamf2ProjectV5(
+            new TranslationSource("packages/pinned/runic/pinned/runic.json", Encoding.UTF8.GetBytes(PinnedProject)),  // rax-rename: keep
+            [new TranslationSource("packages/pinned/runic/pinned/en.rmf2", Encoding.UTF8.GetBytes(FormerSpelling(PinnedEnglish)))]);  // rax-rename: keep
+        Assert.True(former.Success, Describe(former));
+        Assert.Equal(PinnedFingerprint, former.Project!.CallerFingerprint, "the former format");
+        // The shipped markup contract keeps the current names; only the fingerprint's contract spells the former ones.
+        Assert.True(current.Project.MarkupContract.Contains("\"rax:strong\"", StringComparison.Ordinal), current.Project.MarkupContract);
+    }
+
     private static string Describe(Ramf2ProjectCompilation result) =>
         string.Join("; ", result.Diagnostics.Select(diagnostic => diagnostic.Id + " " + diagnostic.Location.Path + " " + diagnostic.Message));
 }
