@@ -41,6 +41,10 @@
     <!-- obj/rax-bridge/bootstrap is the SDK's bootstrap build of the Views frontend. -->
     <RaxTranslationsOutputPath Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">obj/rax-bridge/bootstrap/obj/$(Configuration)/$(TargetFramework)/translations</RaxTranslationsOutputPath>
     <RaxEditorUpdateChannel Condition="'$(RaxEditorUpdateChannel)' == ''">preview</RaxEditorUpdateChannel>
+    <!-- The SDK restores the tool manifest before a Translations build (RAXBRIDGE097 when that fails). The manifest pins the
+         Translations version this commit builds, which nuget.org has only after its release, and the editor runs the tool
+         of RaxTranslationsToolCommand, so it restores no tools. -->
+    <RaxApplicationToolRestoreEnabled>false</RaxApplicationToolRestoreEnabled>
   </PropertyGroup>
 
   <!-- The native provider follows the RID, then the build machine's OS. The Views bootstrap build evaluates the
