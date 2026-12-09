@@ -150,10 +150,11 @@ public sealed class Ramf2SourceDiscovery : ITask
         return chosen;
     }
 
+    // The current format: a project's own catalog, its override sources and a catalog it packs.
     internal static void Discover(string root, string projectRoot, SortedSet<string> files) =>
-        Discover(root, projectRoot, files, TranslationCatalogFormat.Runic);
+        Discover(root, projectRoot, files, TranslationCatalogFormats.Current);
 
-    /// <summary>Adds the sources of a catalog in <paramref name="format"/> below <paramref name="root"/>: <c>.mf2</c>, and <c>.ramf2</c> or <c>.ramf2</c>.</summary>
+    /// <summary>Adds the sources of a catalog in <paramref name="format"/> below <paramref name="root"/>: <c>.mf2</c>, and that format's resource extension.</summary>
     internal static void Discover(string root, string projectRoot, SortedSet<string> files, TranslationCatalogFormat format)
     {
         ValidateNoReparseAncestors(root, projectRoot);

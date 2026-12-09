@@ -19,7 +19,7 @@
        NuGet prefers buildTransitive/<PackageId>.props over build/<PackageId>.props, so the generated file imports the
        library's own build/<PackageId>.props when it packs one. RaxTranslationsPackCatalogProps=false leaves out the props
        file for a library that packs its own buildTransitive/<PackageId>.props (RAXTR0104 otherwise); that file then imports
-       runic/<catalog>/catalog.props. -->
+       rax/<catalog>/catalog.props. -->
   <UsingTask TaskName="RunicArtifex.Translations.Build.Ramf2PackCatalog" AssemblyFile="$(_RaxTranslationsPackTaskAssembly)" Condition="Exists('$(_RaxTranslationsPackTaskAssembly)')" />
   <Target Name="_RaxTranslationsPackCatalog"
           BeforeTargets="_GetPackageFiles"
