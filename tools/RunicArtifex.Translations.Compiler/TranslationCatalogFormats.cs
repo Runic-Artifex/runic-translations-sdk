@@ -10,10 +10,10 @@ namespace RunicArtifex.Translations.Compiler;
 #endif
 
 /// <summary>
-/// The two spellings of a catalog. <see cref="Runic"/> is today's: the project file <c>rax.json</c>, RAMF2 sources
-/// <c>*.ramf2</c>, the MF2 namespace <c>rax:</c> and the package folder <c>runic/&lt;catalog&gt;/</c>.
-/// <see cref="Rax"/> is the Runic Artifex rename's (D079.26, D079.28, D079.29): <c>rax.json</c>, <c>*.ramf2</c>,
-/// <c>rax:</c> and <c>rax/&lt;catalog&gt;/</c>. The content is the same.
+/// The two spellings of a catalog. <see cref="Rax"/> is the current one, since the Runic Artifex rename (D079.26,
+/// D079.28, D079.29): <c>rax.json</c>, <c>*.ramf2</c>, <c>rax:</c> and <c>rax/&lt;catalog&gt;/</c>.
+/// <see cref="Runic"/> is the former one, which packages built before the rename ship; the members below spell its
+/// names. The content is the same.
 /// </summary>
 internal enum TranslationCatalogFormat
 {
@@ -24,22 +24,21 @@ internal enum TranslationCatalogFormat
 /// <summary>
 /// The catalog formats a package may ship (rename plan §6.4, P6). A library catalog is read in either format: a
 /// package built before the rename ships the former one, and Command Line, whose package carries the
-/// <c>rax-command-line</c> catalog, moves to the new one before Translations does. Each name tells its format, so a
-/// <c>.ramf2</c> source spells the namespace <c>rax:</c> and is read as if it spelled the current one. When a package
+/// <c>rax-command-line</c> catalog, moved to the new one before Translations did. Each name tells its format, so a
+/// source with the former extension spells the former namespace and is read as if it spelled the current one. When a package
 /// ships both, the new names are preferred (<see cref="PackagePreference"/>). Packing, the project's own catalog and
 /// everything else keep <see cref="Current"/>.
 /// </summary>
 /// <remarks>
-/// 0.24 prepares the rename: <see cref="Current"/> is still <see cref="TranslationCatalogFormat.Runic"/>, so no package
-/// catalog is in the former format and <see cref="FormerFormatWarning"/> reports nothing. The rename changes
-/// <see cref="Current"/> to <see cref="TranslationCatalogFormat.Rax"/>; from then on a package catalog in the
+/// 0.16 prepared the rename with <see cref="Current"/> still <see cref="TranslationCatalogFormat.Runic"/>. The rename
+/// (0.17) changed <see cref="Current"/> to <see cref="TranslationCatalogFormat.Rax"/>; a package catalog in the
 /// <see cref="TranslationCatalogFormat.Runic"/> format is still read, with a warning (the build's <c>RAXTR0109</c>),
-/// through 1.0.x (D080.7). The rename keeps the <c>rax</c> spellings in this file (they name the former format).
+/// through 1.0.x (D080.7). The lines that spell the former names carry the rename script's keep marker.
 /// </remarks>
 internal static class TranslationCatalogFormats
 {
     /// <summary>The format this release writes and the project's own catalog uses.</summary>
-    internal const TranslationCatalogFormat Current = TranslationCatalogFormat.Runic;
+    internal const TranslationCatalogFormat Current = TranslationCatalogFormat.Rax;
 
     /// <summary>The order in which a package's catalog is looked for: the new names first.</summary>
     internal static readonly IReadOnlyList<TranslationCatalogFormat> PackagePreference = [TranslationCatalogFormat.Rax, TranslationCatalogFormat.Runic];
@@ -51,18 +50,18 @@ internal static class TranslationCatalogFormats
     /// <summary>The MF2 namespace of the functions, options and markup Runic defines, with its colon.</summary>
     internal static string Namespace(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax:" : "runic:";  // rax-rename: keep
 
-    /// <summary>The package folder that holds packed catalogs, <c>rax</c> or <c>rax</c>.</summary>
+    /// <summary>The package folder that holds packed catalogs, <c>rax</c> or the former one.</summary>
     internal static string PackageFolder(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax" : "runic";  // rax-rename: keep
 
     /// <summary>The format of a catalog by its project file: <c>rax.json</c> is <see cref="TranslationCatalogFormat.Rax"/>, any other name <see cref="TranslationCatalogFormat.Runic"/>.</summary>
     internal static TranslationCatalogFormat OfProject(string path) =>
         string.Equals(FileName(path), ProjectFileName(TranslationCatalogFormat.Rax), StringComparison.Ordinal) ? TranslationCatalogFormat.Rax : TranslationCatalogFormat.Runic;
 
-    /// <summary>The format of a source by its extension: <c>.ramf2</c> is <see cref="TranslationCatalogFormat.Rax"/>; <c>.ramf2</c> and <c>.mf2</c> are <see cref="TranslationCatalogFormat.Runic"/>.</summary>
+    /// <summary>The format of a source by its extension: <c>.ramf2</c> is <see cref="TranslationCatalogFormat.Rax"/>; the former extension and <c>.mf2</c> are <see cref="TranslationCatalogFormat.Runic"/>.</summary>
     internal static TranslationCatalogFormat OfSource(string path) =>
         path.EndsWith(SourceExtension(TranslationCatalogFormat.Rax), StringComparison.OrdinalIgnoreCase) ? TranslationCatalogFormat.Rax : TranslationCatalogFormat.Runic;
 
-    /// <summary>Whether <paramref name="path"/> is an RAMF2 resource source in either format (<c>.ramf2</c> or <c>.ramf2</c>).</summary>
+    /// <summary>Whether <paramref name="path"/> is an RAMF2 resource source in either format (<c>.ramf2</c> or the former extension).</summary>
     internal static bool IsResourceSource(string path) =>
         path.EndsWith(".rmf2", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase);  // rax-rename: keep
 
@@ -70,7 +69,7 @@ internal static class TranslationCatalogFormats
     internal static bool IsSource(string path, TranslationCatalogFormat format) =>
         path.EndsWith(".mf2", StringComparison.OrdinalIgnoreCase) || path.EndsWith(SourceExtension(format), StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>The file name of an RAMF2 resource source without its extension (<c>en</c> for <c>en.ramf2</c> and <c>en.ramf2</c>); null for another file.</summary>
+    /// <summary>The file name of an RAMF2 resource source without its extension (<c>en</c> for <c>en.ramf2</c> and its former spelling); null for another file.</summary>
     internal static string? ResourceStem(string fileName)
     {
         foreach (TranslationCatalogFormat format in PackagePreference)
@@ -83,8 +82,8 @@ internal static class TranslationCatalogFormats
 
     /// <summary>
     /// A function, option or markup name as the compiler knows it: in a source of the format that is not
-    /// <see cref="Current"/>, that format's namespace becomes the current one (<c>rax:uuid</c> in a <c>.ramf2</c>
-    /// source reads as <c>rax:uuid</c> in 0.24). Every other name is unchanged.
+    /// <see cref="Current"/>, that format's namespace becomes the current one (<c>uuid</c> in the former namespace, in a
+    /// source with the former extension, reads as <c>rax:uuid</c>). Every other name is unchanged.
     /// </summary>
     internal static string CanonicalName(string name, TranslationCatalogFormat sourceFormat)
     {
@@ -99,7 +98,7 @@ internal static class TranslationCatalogFormats
 
     /// <summary>
     /// The warning for a package catalog read in <paramref name="format"/>, or null when
-    /// it is not the former format. Always null in 0.24, where the former format is still <see cref="Current"/>.
+    /// it is not the former format. From the rename (0.17) on, a package catalog in the former format gets one.
     /// </summary>
     internal static string? FormerFormatWarning(string catalog, string? package, TranslationCatalogFormat format, TranslationCatalogFormat current = Current)
     {
