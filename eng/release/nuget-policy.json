@@ -1,5 +1,5 @@
 {
   "owner": "runic-artifex",
-  "packageGlobs": ["RunicArtifex.Translations*", "RunicArtifex.Translations.Tool"],
+  "packageGlobs": ["RunicArtifex.Translations*"],
   "pushNewPackages": true
 }

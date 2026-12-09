@@ -230,9 +230,12 @@ Before releasing a new NuGet package ID:
 1. Sign in to nuget.org as an administrator of `runic-artifex`, open
    **Trusted Publishing**, and edit the policy for `Runic-Artifex/translations`,
    `publish-preview.yml` and the `preview` environment: allow pushing new packages and
-   make a package glob match the new ID. Since 2026-10-12 the globs are
-   `RunicArtifex.Translations*` and `RunicArtifex.Translations.Tool`, which cover every ID the
-   repository publishes; an ID outside them needs a new glob.
+   make a package glob match the new ID. Since the rename's step R6 (2026-12-09) the
+   glob is `RunicArtifex.Translations*`, which covers every ID the repository
+   publishes, `RunicArtifex.Translations.Tool` included; an ID outside it needs a
+   new glob. The former `Runic.Translations*` and <!-- rax-rename: keep -->
+   `dotnet-runic-translations` globs were removed then, after every former ID was <!-- rax-rename: keep -->
+   deprecated and unlisted.
 2. Update `nuget-policy.json` in the same pull request that adds the package, so it
    stays an exact copy of the policy.
 3. Run **Publish preview** with **dry-run**; it reports the new ID with a notice.
