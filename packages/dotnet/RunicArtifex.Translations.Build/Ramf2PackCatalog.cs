@@ -30,7 +30,7 @@ namespace RunicArtifex.Translations.Build;
 /// <c>buildTransitive/&lt;PackageId&gt;.props</c> imports the library's own <c>build/&lt;PackageId&gt;.props</c> when the
 /// project packs one (its settings then reach transitive consumers as well). A project that packs its own
 /// <c>buildTransitive/&lt;PackageId&gt;.props</c> must set <c>RaxTranslationsPackCatalogProps</c> to false and import
-/// <c>runic/&lt;catalog&gt;/catalog.props</c> from it (RAXTR0104).
+/// <c>rax/&lt;catalog&gt;/catalog.props</c> from it (RAXTR0104).
 /// </para>
 /// </remarks>
 public sealed class Ramf2PackCatalog : ITask
@@ -57,7 +57,7 @@ public sealed class Ramf2PackCatalog : ITask
     public string PackageId { get; set; } = string.Empty;
     [Required]
     public string OutputDirectory { get; set; } = string.Empty;
-    /// <summary>Whether to write <c>buildTransitive/&lt;PackageId&gt;.props</c>; false when the library packs its own, which then imports <c>runic/&lt;catalog&gt;/catalog.props</c>.</summary>
+    /// <summary>Whether to write <c>buildTransitive/&lt;PackageId&gt;.props</c>; false when the library packs its own, which then imports <c>rax/&lt;catalog&gt;/catalog.props</c>.</summary>
     public bool EmitPackageProps { get; set; } = true;
     /// <summary>The project's packed files (<c>None</c> and <c>Content</c> items with <c>Pack</c> true), to find its own build props.</summary>
     public ITaskItem[] PackItems { get; set; } = Array.Empty<ITaskItem>();
@@ -130,7 +130,8 @@ public sealed class Ramf2PackCatalog : ITask
                 "  </ItemGroup>\n" +
                 "</Project>\n");
 
-            string packageRoot = "runic/" + catalog + "/";
+            // The current format's package folder (rax/ since the Runic Artifex rename); consumers read the former one too (P6).
+            string packageRoot = TranslationCatalogFormats.PackageFolder(TranslationCatalogFormats.Current) + "/" + catalog + "/";
             var items = new List<ITaskItem>
             {
                 Item(config, packageRoot + "rax.json"),
