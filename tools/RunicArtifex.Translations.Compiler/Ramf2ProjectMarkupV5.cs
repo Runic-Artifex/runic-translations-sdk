@@ -122,7 +122,7 @@ internal sealed class Ramf2ProjectMarkupV5
                 bool functional = name is "rax:link" or "rax:action" or "rax:icon";
                 if (functional)
                 {
-                    var reference = options.GetValueOrDefault("ref") ?? new("string-literal", name == "rax:icon" ? "" : name.Substring(6));
+                    var reference = options.GetValueOrDefault("ref") ?? new("string-literal", name == "rax:icon" ? "" : name.Substring(4));
                     if (reference.Kind != "string-literal" || !Ramf2MarkupRegistry.Name.IsMatch(reference.Value)) Error("Functional markup ref requires a static slot ID; icon requires an explicit ref.");
                     else
                     {

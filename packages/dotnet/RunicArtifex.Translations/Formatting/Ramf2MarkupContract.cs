@@ -368,7 +368,7 @@ public sealed class Ramf2MarkupContract
             throw new Ramf2DocumentPlanException("Document text is not normalized.", structure: false);
     }
 
-    private static string SkeletonName(string name) => name.StartsWith("rax:", StringComparison.Ordinal) ? name.Substring(6) : name;
+    private static string SkeletonName(string name) => name.StartsWith("rax:", StringComparison.Ordinal) ? name.Substring(4) : name;
 
     // The same encoding as the compiler: every option in ordinal key order, literals as their
     // canonical text with the skeleton metacharacters escaped, variables as $name.
