@@ -76,7 +76,7 @@ export function listFiles(directory) {
 // metadata), then Channel:, Commit: and Runtime:.
 export function parseVersionText(text) {
   const lines = text.split(/\r?\n/);
-  const head = /^Runic Translations Editor (\d+\.\d+\.\d+)(?:\+([0-9a-f]{40}))?$/.exec(lines[0] ?? "");
+  const head = /^Runic Artifex Translations Editor (\d+\.\d+\.\d+)(?:\+([0-9a-f]{40}))?$/.exec(lines[0] ?? "");
   const field = name => lines.find(line => line.startsWith(`${name}: `))?.slice(name.length + 2);
   if (!head) throw new Error(`Not the editor's version output: ${lines[0]}`);
   return { version: head[1], channel: field("Channel"), commit: field("Commit"), runtimeIdentifier: field("Runtime") };
@@ -88,7 +88,7 @@ export function createManifest(directory, { version, channel, runtimeIdentifier,
     return { path: file, size: statSync(path).size, sha256: sha256(path) };
   });
   return {
-    schema: MANIFEST_SCHEMA, product: "Runic Translations Editor", version, channel, runtimeIdentifier,
+    schema: MANIFEST_SCHEMA, product: "Runic Artifex Translations Editor", version, channel, runtimeIdentifier,
     repository: REPOSITORY, repositoryCommit: commit, repositoryTree: tree, files,
   };
 }

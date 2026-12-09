@@ -1,7 +1,7 @@
-# Runic Translations Editor availability and limits
+# Runic Artifex Translations Editor availability and limits
 
 The editor has releases of its own, with its own version, tagged `editor-v<version>`
-in the Runic Translations SDK repository: deb, rpm, AppImage and `.tar.gz` packages
+in the Runic Artifex Translations repository: deb, rpm, AppImage and `.tar.gz` packages
 for Linux, a disk image for macOS and a zip for Windows, each with a `.sha256` file.
 They are unsigned and not notarized, and the editor has no automatic update. You can
 also build and run the editor from the SDK source as described in [README.md](README.md).

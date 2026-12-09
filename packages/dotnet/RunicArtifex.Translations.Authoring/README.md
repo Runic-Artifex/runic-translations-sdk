@@ -48,7 +48,7 @@ This assembly targets .NET 10. Before 1.0 a minor release may contain breaking c
 - [Project creation example](https://github.com/Runic-Artifex/translations/blob/main/tests/dotnet/RunicArtifex.Translations.Authoring.Tests/ProjectCreationTests.cs)
 - [Workspace authoring examples](https://github.com/Runic-Artifex/translations/tree/main/tests/dotnet/RunicArtifex.Translations.Authoring.Tests)
 - [RAMF2 project guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/ramf2.md)
-- [Runic Translations Editor](https://github.com/Runic-Artifex/translations/tree/main/apps/translations-editor): built from source; the editor is a separate product with its own releases.
+- [Runic Artifex Translations Editor](https://github.com/Runic-Artifex/translations/tree/main/apps/translations-editor): built from source; the editor is a separate product with its own releases.
 - [Issues and support](https://github.com/Runic-Artifex/translations/issues)
 
 Licensed under the [MIT License](https://github.com/Runic-Artifex/translations/blob/main/LICENSE). See [Third-Party Notices](https://github.com/Runic-Artifex/translations/blob/main/specs/translations/THIRD-PARTY-NOTICES.md) for attribution.

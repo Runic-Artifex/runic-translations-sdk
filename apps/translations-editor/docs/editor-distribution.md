@@ -1,6 +1,6 @@
 # Downloads, packages and releases
 
-Runic Translations Editor has releases of its own, built from this repository's source
+Runic Artifex Translations Editor has releases of its own, built from this repository's source
 by [`release-editor.yml`](../../../.github/workflows/release-editor.yml) and attached to
 a GitHub release tagged `editor-v<version>` (D078). Each release has packages for
 `linux-x64`, `osx-arm64` and `win-x64`, each with a sibling `.sha256` file. You can
@@ -19,7 +19,7 @@ before 1.0), the source revision and the runtime identifier:
 
 ```text
 $ rax-translations-editor --version
-Runic Translations Editor 0.1.0+<commit>
+Runic Artifex Translations Editor 0.1.0+<commit>
 Channel: preview
 Commit: <commit>
 Runtime: linux-x64
@@ -37,7 +37,7 @@ are in `eng/release/notes/editor/` ([Release notes](../../../eng/release/README.
 | `rax-translations-editor-<version>-1.x86_64.rpm` | `dotnet rax package rpm` | The same files. Requires `webkitgtk6.0` (Fedora). |
 | `rax-translations-editor-<version>-x86_64.AppImage` | `dotnet rax package appimage` | The same files in an AppImage, which uses the system's GTK 4 and WebKitGTK 6. |
 | `rax-translations-editor-<version>-linux-x64.tar.gz` | the deb's files | The application folder with the `rax-translations-editor` launcher and `package-manifest.json`. |
-| `rax-translations-editor-<version>-osx-arm64.dmg` | `dotnet rax package macos` | `Runic Translations Editor.app`, ad-hoc signed, for Apple silicon. |
+| `rax-translations-editor-<version>-osx-arm64.dmg` | `dotnet rax package macos` | `Runic Artifex Translations Editor.app`, ad-hoc signed, for Apple silicon. |
 | `rax-translations-editor-<version>-win-x64.zip` | `dotnet publish --self-contained` | The application folder with the `rax-translations-editor.cmd` launcher and `package-manifest.json`. |
 
 The Linux and macOS editors are NativeAOT executables, made by sdk's
@@ -96,16 +96,16 @@ tar -xzf rax-translations-editor-0.1.0-linux-x64.tar.gz
 ./rax-translations-editor-0.1.0-linux-x64/rax-translations-editor desktop-entry install
 ```
 
-**macOS:** open the disk image and drag **Runic Translations Editor** to
+**macOS:** open the disk image and drag **Runic Artifex Translations Editor** to
 Applications. The bundle is ad-hoc signed, not with a Developer ID, and not
 notarized, so Gatekeeper refuses the first start of a downloaded copy ("cannot be
 opened because Apple cannot check it for malicious software"). After checking the
 checksum, either open **System Settings → Privacy & Security**, find the message
-about Runic Translations Editor and choose **Open Anyway** (macOS asks once more),
+about Runic Artifex Translations Editor and choose **Open Anyway** (macOS asks once more),
 or remove the quarantine attribute:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Runic Translations Editor.app"
+xattr -dr com.apple.quarantine "/Applications/Runic Artifex Translations Editor.app"
 ```
 
 **Windows:** extract the zip (in PowerShell,

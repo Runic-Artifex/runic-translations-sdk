@@ -25,7 +25,7 @@ internal static class EditorDiagnostics
         metadata.TryGetValue("RepositoryCommit", out string? commit);
         if (string.IsNullOrWhiteSpace(commit)) commit = CommitFromVersion(version);
         return new EditorAbout(
-            "Runic Translations Editor",
+            "Runic Artifex Translations Editor",
             version,
             string.IsNullOrWhiteSpace(channel) ? "preview" : channel,
             string.IsNullOrWhiteSpace(commit) ? null : commit,

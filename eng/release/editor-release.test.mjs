@@ -23,9 +23,9 @@ test("an editor release tag names the editor's own version", () => {
 });
 
 test("the editor's --version gives its version, channel, commit and runtime", () => {
-  expect(parseVersionText(`Runic Translations Editor 0.1.0+${commit}\nChannel: preview\nCommit: ${commit}\nRuntime: linux-x64\n`))
+  expect(parseVersionText(`Runic Artifex Translations Editor 0.1.0+${commit}\nChannel: preview\nCommit: ${commit}\nRuntime: linux-x64\n`))
     .toEqual({ version: "0.1.0", channel: "preview", commit, runtimeIdentifier: "linux-x64" });
-  expect(parseVersionText("Runic Translations Editor 0.1.0\r\nChannel: preview\r\nCommit: development\r\nRuntime: win-x64\r\n").runtimeIdentifier).toBe("win-x64");
+  expect(parseVersionText("Runic Artifex Translations Editor 0.1.0\r\nChannel: preview\r\nCommit: development\r\nRuntime: win-x64\r\n").runtimeIdentifier).toBe("win-x64");
   expect(() => parseVersionText("Runic Translations 0.15.0\n")).toThrow();
 });
 

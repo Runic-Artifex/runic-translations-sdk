@@ -150,8 +150,8 @@ jobs:
           mkdir -p "$out"
           cp "artifacts/package/deb/rax-translations-editor_${VERSION}_amd64.deb" "$out/"
           cp "artifacts/package/rpm/rax-translations-editor-${VERSION}-1.x86_64.rpm" "$out/"
-          # appimagetool names the AppImage after the desktop entry's Name, the product name "Runic Translations Editor"
-          cp "artifacts/package/appimage/Runic_Translations_Editor-${VERSION}-x86_64.AppImage" "$out/rax-translations-editor-${VERSION}-x86_64.AppImage"  # rax-rename: keep
+          # appimagetool names the AppImage after the desktop entry's Name, the product name "Runic Artifex Translations Editor"
+          cp "artifacts/package/appimage/Runic_Artifex_Translations_Editor-${VERSION}-x86_64.AppImage" "$out/rax-translations-editor-${VERSION}-x86_64.AppImage"
           chmod +x "$out/rax-translations-editor-${VERSION}-x86_64.AppImage"
       # The archive holds the deb's application folder with package-manifest.json; the launcher and
       # `desktop-entry install` make it a desktop application.
@@ -220,7 +220,7 @@ jobs:
           mkdir -p "$clean"
           tar -C "$clean" -xzf "artifacts/editor-release/$name.tar.gz"
           bun eng/release/editor-release.mjs verify-manifest "$clean/$name"
-          "$clean/$name/rax-translations-editor" --version | head -n 1 | grep -qx "Runic Translations Editor ${VERSION}+$(git rev-parse HEAD)"
+          "$clean/$name/rax-translations-editor" --version | head -n 1 | grep -qx "Runic Artifex Translations Editor ${VERSION}+$(git rev-parse HEAD)"
           GDK_BACKEND=x11 GSETTINGS_BACKEND=memory xvfb-run -a dbus-run-session -- bash eng/ci/editor-native-canary.sh "$clean/$name" gtk4-webkitgtk6 artifacts/editor-canary/tar "$VERSION"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -295,7 +295,7 @@ jobs:
           pwsh -NoProfile -Command "Expand-Archive -LiteralPath 'artifacts/editor-release/$name.zip' -DestinationPath '$clean'"
           bun eng/release/editor-release.mjs verify-manifest "$clean/$name"
           cmd //c "$(cygpath -w "$clean/$name/rax-translations-editor.cmd")" --version | head -n 1 | tr -d '\r' \
-            | grep -qx "Runic Translations Editor ${VERSION}+$(git rev-parse HEAD)"
+            | grep -qx "Runic Artifex Translations Editor ${VERSION}+$(git rev-parse HEAD)"
           bash eng/ci/editor-native-canary.sh "$clean/$name" webview2 artifacts/editor-canary "$VERSION"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -339,7 +339,7 @@ jobs:
           "$RUNNER_TEMP/RunicArtifex.Tool/rax" package macos --project apps/translations-editor/RunicArtifex.Translations.Editor.csproj \
             --output-directory artifacts/package/macos
           mkdir -p artifacts/editor-release
-          cp "artifacts/package/macos/Runic Translations Editor-${VERSION}.dmg" "artifacts/editor-release/rax-translations-editor-${VERSION}-osx-arm64.dmg"
+          cp "artifacts/package/macos/Runic Artifex Translations Editor-${VERSION}.dmg" "artifacts/editor-release/rax-translations-editor-${VERSION}-osx-arm64.dmg"
           cd artifacts/editor-release
           bun ../../eng/release/editor-release.mjs checksum ./*.dmg
           cat ./*.sha256
@@ -352,9 +352,9 @@ jobs:
           hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$dmg"
           applications="$RUNNER_TEMP/Applications"
           mkdir -p "$applications"
-          ditto "$mount/Runic Translations Editor.app" "$applications/Runic Translations Editor.app"
+          ditto "$mount/Runic Artifex Translations Editor.app" "$applications/Runic Artifex Translations Editor.app"
           hdiutil detach "$mount"
-          app="$applications/Runic Translations Editor.app"
+          app="$applications/Runic Artifex Translations Editor.app"
           codesign --verify --deep --strict "$app"
           codesign -dv "$app" 2>&1 | grep -q 'Signature=adhoc'
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")" = eu.runicartifex.TranslationsEditor

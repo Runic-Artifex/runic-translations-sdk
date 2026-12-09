@@ -629,7 +629,7 @@ async function saveReview(request: EditorReviewSaveRequest) {
 
 async function about() {
   return {
-    product: "Runic Translations Editor",
+    product: "Runic Artifex Translations Editor",
     version: "1.0.0+mock",
     updateChannel: "preview",
     commit: "mock",

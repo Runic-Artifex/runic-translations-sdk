@@ -9,10 +9,10 @@
   <developer id="{{DeveloperId}}">
     <name>Runic Artifex</name>
   </developer>
-  <summary>A focused desktop editor for Runic Translations workspaces</summary>{{LocalizedSummaries}}
+  <summary>A focused desktop editor for Runic Artifex Translations workspaces</summary>{{LocalizedSummaries}}
   <description>
     <p>
-      Runic Translations Editor edits the translations of a Runic Translations workspace: the MF2 and RAMF2 messages of
+      Runic Artifex Translations Editor edits the translations of a Runic Artifex Translations workspace: the MF2 and RAMF2 messages of
       each language beside their source, with placeholders, plural forms and markup, a live preview, the review state
       of every translation, and XLIFF export and import. It saves through the same compiler that builds the
       application, so what it saves is valid.

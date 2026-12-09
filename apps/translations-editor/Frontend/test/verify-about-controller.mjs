@@ -6,7 +6,7 @@ const { AboutController } = await import("../src/lib/state/about-controller.svel
 
 const BUNDLE = "/work/diagnostics/bundle.zip";
 const about = {
-  product: "Runic Translations Editor", version: "0.9.0", updateChannel: "stable", runtime: ".NET 10",
+  product: "Runic Artifex Translations Editor", version: "0.9.0", updateChannel: "stable", runtime: ".NET 10",
   runtimeIdentifier: "linux-x64", operatingSystem: "Linux", architecture: "x64",
 };
 const summaryOf = (entries) => ({ entries, bytes: entries * 10, preferenceEntries: entries, recentProjectEntries: 0, draftEntries: 0, recovered: false });
