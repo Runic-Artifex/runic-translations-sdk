@@ -40,8 +40,8 @@ are in `eng/release/notes/editor/` ([Release notes](../../../eng/release/README.
 | `rax-translations-editor-<version>-osx-arm64.dmg` | `dotnet rax package macos` | `Runic Translations Editor.app`, ad-hoc signed, for Apple silicon. |
 | `rax-translations-editor-<version>-win-x64.zip` | `dotnet publish --self-contained` | The application folder with the `rax-translations-editor.cmd` launcher and `package-manifest.json`. |
 
-The Linux and macOS editors are NativeAOT executables, made by rax-sdk's
-`dotnet rax package` at the rax-sdk version the editor is built on
+The Linux and macOS editors are NativeAOT executables, made by sdk's
+`rax package` at the sdk version the editor is built on
 (`RaxSdkDependencyVersion`). The Windows editor is a self-contained .NET
 application. None needs an SDK, Node.js or a separate .NET runtime. Every package
 carries the static editor frontend, the example workspace, the licence, the

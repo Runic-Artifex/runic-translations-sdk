@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs rax-sdk's RunicArtifex.Tool tool at the rax-sdk release the Translations Editor is built on
+# Installs sdk's tool, RunicArtifex.Tool (command rax), at the sdk release the Translations Editor is built on
 # (RaxSdkDependencyVersion in eng/Versions.props) into a tool path, for dotnet rax package in
 # .github/workflows/release-editor.yml. Usage: install-dotnet-rax.sh <tool-path>
 set -euo pipefail

@@ -53,7 +53,7 @@ let rememberedDocuments: readonly EditorDocument[] = [];
 
 // A result lists the documents in the order of the root snapshot's `documents` references. The editor updates the
 // root's documents in a model turn that runs before the command replies, and since Runic SDK 0.11 (read-your-writes,
-// rax-sdk #585) the reply reaches the page only after that turn's state frames on every View of the window. The
+// sdk #585) the reply reaches the page only after that turn's state frames on every View of the window. The
 // root snapshot is therefore current when the result arrives, and the paths are mapped onto its references at once.
 function rememberDocuments(result: unknown, view: EditorClient): void {
   if (typeof result !== "object" || result === null) return;

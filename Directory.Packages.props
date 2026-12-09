@@ -25,8 +25,8 @@
     <PackageVersion Include="RunicArtifex.Platform.Linux.Portal" Version="$(RaxSdkDependencyVersion)" />
     <PackageVersion Include="RunicArtifex.Platform.Windows" Version="$(RaxSdkDependencyVersion)" />
     <PackageVersion Include="RunicArtifex.Platform.MacOS" Version="$(RaxSdkDependencyVersion)" />
-    <!-- The editor's spell checker (D074.10, D086.2): a preview package of rax-sdk on a version line of its own,
-         outside the 1.0 promise, released with rax-sdk 0.24.0. -->
+    <!-- The editor's spell checker (D074.10, D086.2): a preview package of sdk on a version line of its own,
+         outside the 1.0 promise, released with Runic Artifex SDK 0.25.0. -->
     <PackageVersion Include="RunicArtifex.Spelling" Version="0.25.0-preview.1" />
     <!-- TUnit test projects (see CONTRIBUTING.md); keep TUnit.Core and TUnit.Engine on one version. -->
     <PackageVersion Include="TUnit.Core" Version="1.90.6" />
