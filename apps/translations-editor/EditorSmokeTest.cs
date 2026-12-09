@@ -1276,11 +1276,11 @@ internal static partial class EditorSmokeTest
             "The routed feature did not publish a result.");
     }
 
-    // A page connection that, like @runic-artifex/views 0.16, follows the window's locale (translation-text/1).
+    // A page connection that, like @runic-artifex/views 0.25, follows the window's locale (translation-text/1).
     private static void HelloWithTranslatedText(InMemoryBridgeTransport transport, string connection)
     {
         string reply = transport.Request(
-            $$"""{"kind":"hello","protocol":4,"session":"session-{{connection}}","client":{"name":"editor-smoke","version":"1.0.0"},"features":["translation-text/1"]}""",
+            $$"""{"kind":"hello","protocol":5,"session":"session-{{connection}}","client":{"name":"editor-smoke","version":"1.0.0"},"features":["translation-text/1"]}""",
             connection, $"client-{connection}");
         Require(reply.StartsWith("{\"ok\":true", StringComparison.Ordinal), $"The window refused the page's hello: {reply}");
     }

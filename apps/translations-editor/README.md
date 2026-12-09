@@ -520,8 +520,8 @@ Line and the Runic SDK packages (Views with its Runic Desktop host
 `RunicArtifex.Application.Views.Desktop`, `RunicArtifex.Desktop.Gtk4` and the native server
 `RunicArtifex.Desktop.NativeServer`, the ReactiveUI adapter, Navigation, Platform) and their
 npm counterparts resolve from independently pinned published packages; the editor is
-built on Runic SDK 0.24.0, NuGet and npm, which move together: the page and the host
-speak Bridge protocol 4, and the generated Views clients in `Frontend/src/generated`
+built on Runic Artifex SDK 0.25.0, NuGet and npm, which move together: the page and the host
+speak Bridge protocol 5, and the generated Views clients in `Frontend/src/generated`
 are rewritten by each SDK update. No sibling SDK checkout is needed; the packages
 resolve through the repository's ordinary NuGet.org configuration. Runic Desktop
 serves each window below a path of its own, so the page names its files relative to
