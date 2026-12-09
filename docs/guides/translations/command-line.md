@@ -219,6 +219,7 @@ from that release's `CommandTextKeys`.
 
 | RunicArtifex.Translations.CommandLine | RunicArtifex.CommandLine |
 | --- | --- |
+| 0.17.x | 0.16.x |
 | 0.16.x | 0.15.x |
 | 0.15.x | 0.14.x |
 | 0.14.x | 0.13.x |
