@@ -6,7 +6,7 @@ import { join } from "node:path";
 // locale's messages in tree order under namespace headers with the source text beside them, a row is edited in place
 // and saved through the one save, a missing row starts empty beside its source text and Tab goes on to the next row,
 // and a plural message opens in the workbench. The palette switches the view too, and a row with unsaved work (text or
-// a review change) is marked until it is saved or edited back. Adds a `listing` namespace to the base locale (de.rmf2) and restores
+// a review change) is marked until it is saved or edited back. Adds a `listing` namespace to the base locale (de.ramf2) and restores
 // both files at the end. Leaves the workbench, English, files.selected selected, nothing unsaved.
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function listView(context) {
@@ -64,7 +64,7 @@ export default async function listView(context) {
   assert.equal(await listButton.getAttribute("aria-pressed"), "true");
   assert.equal(await page.getByTestId("workbench").count(), 0, "The workbench is still shown beside the list.");
   assert.equal(await selectedRow(), "common_cancel", "The selection did not carry over to the list.");
-  await waitFor(async () => sentLocalState.some(entries => entries.some(entry => entry.key === "runic-translations.workspace-layout" && entry.value === "list")),
+  await waitFor(async () => sentLocalState.some(entries => entries.some(entry => entry.key === "rax-translations.workspace-layout" && entry.value === "list")),
     "the list view is stored");
   const headers = (await grid.getByRole("columnheader").allTextContents()).map(text => text.trim());
   assert.deepEqual(headers, ["Path", "German", "English", "State"]);

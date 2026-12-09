@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-Only the latest minor release of the `Runic.Translations*` NuGet packages, the
-`@runic-artifex/*translations*` npm packages and the `dotnet-runic-translations`
+Only the latest minor release of the `RunicArtifex.Translations*` NuGet packages, the
+`@runic-artifex/*translations*` npm packages and the `RunicArtifex.Translations.Tool`
 tool is supported. Fixes ship in a patch of that minor or in the next release;
 earlier minors are not patched. See
 [Versions before 1.0](eng/release/README.md#versions-before-10) and, from 1.0,
@@ -15,7 +15,7 @@ The Translations Editor is a separate product with its own releases (see
 
 Report vulnerabilities privately through GitHub:
 
-**[Report a vulnerability](https://github.com/Runic-Artifex/runic-translations-sdk/security/advisories/new)**
+**[Report a vulnerability](https://github.com/Runic-Artifex/translations/security/advisories/new)**
 
 Do not open a public issue, pull request or discussion for a security report.
 
@@ -33,9 +33,9 @@ Every published NuGet package, npm package and GitHub release asset has a signed
 build-provenance attestation, and each release has a CycloneDX SBOM that is
 attached to the release and attested for its packages. The VS Code and Visual
 Studio extensions release from
-[runic-editors](https://github.com/Runic-Artifex/runic-editors) (until 0.11.0
+[rax-editors](https://github.com/Runic-Artifex/editors) (until 0.11.0
 their VSIX files were attested release assets here). Verify a file with
-`gh attestation verify <file> -R Runic-Artifex/runic-translations-sdk --signer-workflow Runic-Artifex/runic-translations-sdk/.github/workflows/publish-preview.yml`.
+`gh attestation verify <file> -R Runic-Artifex/translations --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml`.
 The attestation shows that the publish workflow of this repository, which runs
 only on `main`, published those bytes. It does not build them: it takes the
 packages from a successful CI run of the same commit and checks them by hash

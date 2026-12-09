@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "profile": "runic.xliff21.closed-text",
+  "profile": "rax.xliff21.closed-text",
   "profileVersion": 3,
   "project": "project",
   "locale": "de",
@@ -27,7 +27,7 @@
       "notices": [
         "XLIFF21-NOTE-IGNORED /farewell"
       ],
-      "result": "expected/crowdin.de.rmf2"
+      "result": "expected/crowdin.de.ramf2"
     },
     {
       "id": "weblate",
@@ -47,7 +47,7 @@
         "search_placeholder": "applied:translated"
       },
       "notices": [],
-      "result": "expected/weblate.de.rmf2"
+      "result": "expected/weblate.de.ramf2"
     },
     {
       "id": "phrase",
@@ -70,7 +70,7 @@
         "XLIFF21-MARKER-IGNORED /checkout_note",
         "XLIFF21-SUBSTATE-IGNORED /checkout_note"
       ],
-      "result": "expected/phrase.de.rmf2"
+      "result": "expected/phrase.de.ramf2"
     },
     {
       "id": "lokalise",
@@ -96,7 +96,7 @@
         "XLIFF21-STATE-MISSING /greeting",
         "XLIFF21-STATE-MISSING /search_placeholder"
       ],
-      "result": "expected/lokalise.de.rmf2"
+      "result": "expected/lokalise.de.ramf2"
     },
     {
       "id": "partial",
@@ -116,7 +116,7 @@
         "search_placeholder": "applied:translated"
       },
       "notices": [],
-      "result": "expected/partial.de.rmf2"
+      "result": "expected/partial.de.ramf2"
     },
     {
       "id": "stale-approval",
@@ -138,7 +138,7 @@
       "notices": [
         "XLIFF21-SOURCE-CHANGED /farewell"
       ],
-      "result": "expected/stale-approval.de.rmf2",
+      "result": "expected/stale-approval.de.ramf2",
       "sourceChanged": [
         "farewell"
       ]
@@ -162,13 +162,13 @@
         "search_placeholder": "skipped:XLIFF21-UNTRANSLATED"
       },
       "notices": [],
-      "result": "expected/stale-approval.de.rmf2"
+      "result": "expected/stale-approval.de.ramf2"
     },
     {
       "id": "nested-groups",
       "file": "files/nested-groups.de.xliff",
       "modeledOn": "a TMS that groups units by key path",
-      "description": "Nested <group> elements around the cart keys, which de.rmf2 lacks; they are added inside its existing cart group.",
+      "description": "Nested <group> elements around the cart keys, which de.ramf2 lacks; they are added inside its existing cart group.",
       "units": {
         "cart_checkout_title": "applied:translated",
         "cart_checkout_total": "applied:translated",
@@ -176,7 +176,7 @@
         "greeting": "applied:translated"
       },
       "notices": [],
-      "result": "expected/nested-groups.de.rmf2"
+      "result": "expected/nested-groups.de.ramf2"
     },
     {
       "id": "profile-v2",
@@ -189,7 +189,7 @@
         "search_placeholder": "applied:needs-review"
       },
       "notices": [],
-      "result": "expected/profile-v2.de.rmf2",
+      "result": "expected/profile-v2.de.ramf2",
       "profileVersion": 2
     },
     {
@@ -236,7 +236,7 @@
         "search_placeholder": "skipped:XLIFF21-UNTRANSLATED"
       },
       "notices": [],
-      "result": "expected/selectors.de.rmf2"
+      "result": "expected/selectors.de.ramf2"
     }
   ]
 }

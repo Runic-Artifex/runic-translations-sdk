@@ -31,7 +31,7 @@ export interface EditorReviewMock extends MockTypedView<EditorReviewMockState, E
 const spec: MockTypedViewSpec = {
   kind: "editorReview",
   route: "editorReview",
-  contract: "Runic.Translations.Editor.EditorReviewViewModel:8853F11C4A60A4A2DD5DCFACD567F6366B1C1DECBC2E844528F814726FA03BE0",
+  contract: "RunicArtifex.Translations.Editor.EditorReviewViewModel:8853F11C4A60A4A2DD5DCFACD567F6366B1C1DECBC2E844528F814726FA03BE0",
   fields: {
     saveReviewResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
   },

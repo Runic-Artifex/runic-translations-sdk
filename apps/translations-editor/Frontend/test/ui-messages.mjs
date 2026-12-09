@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-/** Read the real RMF2 resource source without applying an English fallback. */
+/** Read the real RAMF2 resource source without applying an English fallback. */
 export async function readUiMessages(locale) {
-  const content = await readFile(new URL(`../../EditorResources/${locale}.rmf2`, import.meta.url), "utf8");
+  const content = await readFile(new URL(`../../EditorResources/${locale}.ramf2`, import.meta.url), "utf8");
   return parseUiMessages(content, locale);
 }
 
@@ -15,7 +15,7 @@ export function parseUiMessages(content, locale = "fixture") {
   const commit = () => {
     if (active === undefined) return;
     const key = [...active.path, active.name].join("_");
-    assert.ok(!Object.hasOwn(messages, key), `${locale}: RMF2 paths collide at ${key}.`);
+    assert.ok(!Object.hasOwn(messages, key), `${locale}: RAMF2 paths collide at ${key}.`);
     messages[key] = active.lines.join("\n").replace(/^\s+/, "").trimEnd();
     active = undefined;
   };

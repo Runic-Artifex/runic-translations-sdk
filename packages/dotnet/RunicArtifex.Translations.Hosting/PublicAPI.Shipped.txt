@@ -1,0 +1,22 @@
+#nullable enable
+Microsoft.Extensions.DependencyInjection.RaxTranslationsServiceCollectionExtensions
+Microsoft.Extensions.DependencyInjection.RaxTranslationsServiceProviderExtensions
+RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder
+RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder.AddCatalog(RunicArtifex.Translations.TranslationCatalogRegistration! registration, RunicArtifex.Translations.TranslationOptions? options = null) -> RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder!
+RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder.AddOverlay(RunicArtifex.Translations.TranslationOverlay! overlay) -> RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder!
+RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RunicArtifex.Translations.Hosting.ITranslationContextFactory
+RunicArtifex.Translations.Hosting.ITranslationContextFactory.CreateAsync(string? initialLocale = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.TranslationContext!>
+RunicArtifex.Translations.Hosting.RaxTranslationsBuilderExtensions
+RunicArtifex.Translations.Hosting.RaxTranslationsOptions
+RunicArtifex.Translations.Hosting.RaxTranslationsOptions.InitialLocale.get -> string?
+RunicArtifex.Translations.Hosting.RaxTranslationsOptions.InitialLocale.set -> void
+RunicArtifex.Translations.Hosting.RaxTranslationsOptions.Lifetime.get -> Microsoft.Extensions.DependencyInjection.ServiceLifetime
+RunicArtifex.Translations.Hosting.RaxTranslationsOptions.Lifetime.set -> void
+RunicArtifex.Translations.Hosting.RaxTranslationsOptions.RaxTranslationsOptions() -> void
+RunicArtifex.Translations.Hosting.RaxTranslationsOptions.ValueFormatter.get -> RunicArtifex.Translations.ITextValueFormatter?
+RunicArtifex.Translations.Hosting.RaxTranslationsOptions.ValueFormatter.set -> void
+static Microsoft.Extensions.DependencyInjection.RaxTranslationsServiceCollectionExtensions.AddRaxTranslations(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<RunicArtifex.Translations.Hosting.RaxTranslationsOptions!>? configure = null) -> RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder!
+static Microsoft.Extensions.DependencyInjection.RaxTranslationsServiceProviderExtensions.InitializeRaxTranslationsAsync(this System.IServiceProvider! services, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static RunicArtifex.Translations.Hosting.RaxTranslationsBuilderExtensions.AddCatalog<TText>(this RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder! builder, RunicArtifex.Translations.TranslationCatalogRegistration! registration, System.Func<RunicArtifex.Translations.ITranslationContext!, TText!>! textFactory, RunicArtifex.Translations.TranslationOptions? options = null) -> RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder!
+static RunicArtifex.Translations.Hosting.RaxTranslationsBuilderExtensions.AddOverlays(this RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder! builder, System.Collections.Generic.IEnumerable<RunicArtifex.Translations.TranslationOverlay!>! overlays) -> RunicArtifex.Translations.Hosting.IRaxTranslationsBuilder!

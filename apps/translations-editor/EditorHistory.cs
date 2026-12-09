@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// Session-local, bounded history for editor-owned document and workflow changes.

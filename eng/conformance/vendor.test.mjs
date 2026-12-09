@@ -1,5 +1,5 @@
 // The vendored conformance driver core (eng/conformance/README.md): the copy in this repository matches its stamp, and
-// the stamp check, the upstream comparison and the update work, against a local stand-in for runic-sdk. No network.
+// the stamp check, the upstream comparison and the update work, against a local stand-in for rax-sdk. No network.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -28,7 +28,7 @@ function copy(dir) {
   return target;
 }
 
-// A git repository with runic-sdk's layout: each commit holds the given eng/conformance/core files.
+// A git repository with rax-sdk's layout: each commit holds the given eng/conformance/core files.
 function fakeSdk(dir, ...versions) {
   const repo = join(dir, "sdk");
   const git = (...args) => execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", ...args]).toString().trim();
@@ -64,7 +64,7 @@ test("a one-byte edit, an added file and a removed file fail the check", () =>
     rmSync(join(target, "core/names.ts"));
     assert.deepEqual(check(target).map((p) => p.split(":")[0]), [
       "core/local.ts is not in core.vendor.json",
-      "core/results.ts differs from runic-sdk " + JSON.parse(readFileSync(join(target, "core.vendor.json"), "utf8")).commit.slice(0, 12),
+      "core/results.ts differs from rax-sdk " + JSON.parse(readFileSync(join(target, "core.vendor.json"), "utf8")).commit.slice(0, 12),
       "core/names.ts is missing",
     ]);
   }));
@@ -96,5 +96,5 @@ test("update vendors a commit, and the upstream comparison finds a stamp edited 
     stamp.files["a.ts"] = fileHash(readFileSync(join(target, "core/a.ts")));
     writeFileSync(join(target, "core.vendor.json"), JSON.stringify(stamp));
     assert.deepEqual(check(target), []);
-    assert.deepEqual(compareUpstream(target, undefined, { sdk: repo }), [`core/a.ts: the stamp differs from runic-sdk ${commits[1].slice(0, 12)}`]);
+    assert.deepEqual(compareUpstream(target, undefined, { sdk: repo }), [`core/a.ts: the stamp differs from rax-sdk ${commits[1].slice(0, 12)}`]);
   }));

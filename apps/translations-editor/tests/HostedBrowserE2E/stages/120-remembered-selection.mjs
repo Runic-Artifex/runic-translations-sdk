@@ -7,12 +7,12 @@ export default async function rememberedSelection(context) {
   await page.getByRole("button", { name: /^fr / }).first().click();
   await select("common_save");
   await waitFor(async () => sentLocalState.some(entries => entries.some(entry =>
-    entry.key === "runic-translations:catalog-selection:1" && entry.value.includes('"locale":"fr","key":"common_save"'))), "native save of the selection");
+    entry.key === "rax-translations:catalog-selection:1" && entry.value.includes('"locale":"fr","key":"common_save"'))), "native save of the selection");
   // Its group is collapsed when the window closes: the restored message is revealed in the tree on the next launch.
   await groupRow("common").click();
   await waitFor(async () => await messageRow("common_save").count() === 0, "a click collapses the selected message's group");
   await waitFor(async () => sentLocalState.some(entries => entries.some(entry =>
-    entry.key === "runic-translations:message-tree:1" && /"collapsed":\[[^\]]*"common"/.test(entry.value))), "native save of the collapsed group");
+    entry.key === "rax-translations:message-tree:1" && /"collapsed":\[[^\]]*"common"/.test(entry.value))), "native save of the collapsed group");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { level: 2, name: "common.save", exact: true }).waitFor();
   assert.equal(await page.getByRole("button", { name: /^fr / }).first().getAttribute("aria-pressed"), "true", "The locale was not restored.");

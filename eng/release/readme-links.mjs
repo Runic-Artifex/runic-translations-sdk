@@ -1,6 +1,6 @@
 // Links in packed READMEs name the release tag, v<version>, never the main
 // branch. eng/build/release-links.targets applies the same rules to NuGet
-// packages; keep the two in step. runic-sdk keeps the same file.
+// packages; keep the two in step. rax-sdk keeps the same file.
 
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

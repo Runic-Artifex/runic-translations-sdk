@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 // State and SourceFingerprint are read only from a version 1 file (for the move to the SDK review file); version 2
 // keeps notes and samples, and Save ignores both.

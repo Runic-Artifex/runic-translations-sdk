@@ -13,7 +13,7 @@ import type {
   EditorLibraryView,
 } from "./contracts";
 
-const manifest = document("runic.json", undefined, undefined, {
+const manifest = document("rax.json", undefined, undefined, {
   $schema: "https://runic-artifex.eu/schemas/translations/project-v1.schema.json",
   schemaVersion: 1,
   catalog: "customer-product",
@@ -35,7 +35,7 @@ let snapshot: WorkspaceSnapshot = {
   },
   catalogs: [{
     id: "customer-product",
-    manifestPaths: ["runic.json"],
+    manifestPaths: ["rax.json"],
     documentCount: 12,
     localeCount: 3,
     messageCount: 4,
@@ -58,9 +58,9 @@ let snapshot: WorkspaceSnapshot = {
     mf2Document("fr/dashboard_welcome.mf2", "fr", ".input {$name :string}\nBienvenue, {$name}"),
     mf2Document("fr/files_selected.mf2", "fr", ".input {$count :integer select=plural}\n.match $count\none {{Un fichier sélectionné}}\n* {{{$count} fichiers sélectionnés}}"),
   ],
-  // The SDK's per-message diagnostics carry their row: a stale review state (RTR0090).
+  // The SDK's per-message diagnostics carry their row: a stale review state (RAXTR0090).
   diagnostics: [
-    { id: "RTR0090", severity: "warning", message: "The 'de' translation of 'common_save' (approved) predates a change to its source; review it, then record it with runic-translations review mark --key common_save --locale de --state <state>.", path: "de/common_save.mf2", line: 1, column: 1, endLine: 1, endColumn: 10, key: "common_save", locale: "de", messagePath: ["common_save"] },
+    { id: "RAXTR0090", severity: "warning", message: "The 'de' translation of 'common_save' (approved) predates a change to its source; review it, then record it with rax-translations review mark --key common_save --locale de --state <state>.", path: "de/common_save.mf2", line: 1, column: 1, endLine: 1, endColumn: 10, key: "common_save", locale: "de", messagePath: ["common_save"] },
   ],
   success: true,
   review: {
@@ -322,9 +322,9 @@ function mockLibraryView(): EditorLibraryView {
     }),
     messages: mockLibraryMessages.map(message => ({ ...message, texts: { ...message.texts },
       overrides: mockOverrides.filter(item => item.key === message.key).map(item => ({ locale: item.locale, text: item.text,
-        path: `overrides/acme.table/${item.locale}.rmf2`, revision: `mock-${item.locale}-${item.text}`, changed: item.changed, known: true })) })),
-    diagnostics: mockOverrides.filter(item => item.changed).map(item => ({ id: "RTR0090", severity: "warning", message: `The library text of '${item.key}' changed since this override was written.`,
-      path: `overrides/acme.table/${item.locale}.rmf2`, line: 1, column: 1, endLine: 1, endColumn: 1, key: item.key, locale: item.locale })),
+        path: `overrides/acme.table/${item.locale}.ramf2`, revision: `mock-${item.locale}-${item.text}`, changed: item.changed, known: true })) })),
+    diagnostics: mockOverrides.filter(item => item.changed).map(item => ({ id: "RAXTR0090", severity: "warning", message: `The library text of '${item.key}' changed since this override was written.`,
+      path: `overrides/acme.table/${item.locale}.ramf2`, line: 1, column: 1, endLine: 1, endColumn: 1, key: item.key, locale: item.locale })),
   };
 }
 
@@ -359,7 +359,7 @@ async function pickWorkspace() {
 
 async function previewMutation(request: MockMutationRequest) {
   const path = request.kind.includes("locale") || request.kind === "set-fallback"
-    ? "runic.json"
+    ? "rax.json"
     : `de/${request.sourceKey ?? request.targetKey ?? "message"}.mf2`;
   const requiresIrreversibleConfirmation = true;
   const confirmationToken = crypto.randomUUID();
@@ -547,7 +547,7 @@ function applyMockMessageDraftOperation(key: string, locale: string, text: strin
 async function previewMessage(path: string, content: string, locale: string, key: string, samplesJson?: string, requestedLocale?: string, timeZone?: string) {
   try {
     const inputs = mockPreviewInputs(content);
-    const astJson = JSON.stringify({ astVersion: 5, profile: "rmf2-execution-v2", inputs });
+    const astJson = JSON.stringify({ astVersion: 5, profile: "ramf2-execution-v2", inputs });
     const formatting = {
       requestedLocale: requestedLocale ?? locale,
       resolution: requestedLocale === undefined || requestedLocale === locale ? "exact" : requestedLocale.startsWith(`${locale}-`) ? "parent" : "related",
@@ -615,7 +615,7 @@ async function saveReview(request: EditorReviewSaveRequest) {
   }
   const before = structuredClone(snapshot.review);
   snapshot.review = {
-    path: snapshot.review?.path ?? ".runic-translations/customer-product.editor-state.json",
+    path: snapshot.review?.path ?? ".rax-translations/customer-product.editor-state.json",
     revision: crypto.randomUUID(),
     entries: structuredClone(request.entries),
     terminology: structuredClone(request.terminology),
@@ -641,7 +641,7 @@ async function about() {
 }
 
 async function createDiagnosticBundle() {
-  return { ok: true, path: "/mock/state/RunicArtifex/Runic.Translations.Editor/Diagnostics/runic-translations-editor-diagnostics-mock.zip" };
+  return { ok: true, path: "/mock/state/RunicArtifex/RunicArtifex.Translations.Editor/Diagnostics/rax-translations-editor-diagnostics-mock.zip" };
 }
 
 async function revealDiagnosticBundle() {
@@ -735,7 +735,7 @@ async function applyReviewJsonImport(confirmationToken: string) {
   const entries = structuredClone(snapshot.review?.entries ?? []).map((entry) =>
     entry.key === "Dashboard.Welcome" && entry.locale === "en" ? { ...entry, state: "approved" as const } : entry);
   snapshot.review = {
-    path: snapshot.review?.path ?? ".runic-translations/customer-product.editor-state.json",
+    path: snapshot.review?.path ?? ".rax-translations/customer-product.editor-state.json",
     revision: crypto.randomUUID(), entries, terminology: structuredClone(snapshot.review?.terminology ?? []),
   };
   recordReviewHistory(before, snapshot.review);
@@ -769,7 +769,7 @@ async function previewProject(request: EditorProjectCreationRequest) {
     catalogId: request.catalogId,
     locales,
     files: [
-      "runic.json",
+      "rax.json",
       ...(request.includeStarterMessage ? locales.map((locale) => `${locale.tag}/application_title.mf2`) : []),
     ].sort(),
   };
@@ -787,7 +787,7 @@ async function createProject(request: EditorProjectCreationRequest) {
       ? { tag: locale.tag, fallback: locale.fallback }
       : locale.tag),
   };
-  const nextManifest = document("runic.json", undefined, undefined, manifestValue);
+  const nextManifest = document("rax.json", undefined, undefined, manifestValue);
   nextManifest.isManifest = true;
   snapshot = {
     root: request.directory,
@@ -800,7 +800,7 @@ async function createProject(request: EditorProjectCreationRequest) {
     },
     catalogs: [{
       id: request.catalogId,
-      manifestPaths: ["runic.json"],
+      manifestPaths: ["rax.json"],
       documentCount: request.includeStarterMessage ? locales.length : 0,
       localeCount: locales.length,
       messageCount: request.includeStarterMessage ? 1 : 0,
@@ -835,8 +835,8 @@ async function openWorkspace(request: { readonly directory: string; readonly cat
     choice.root = request.directory;
     choice.catalog = undefined;
     choice.catalogs = [
-      { id: "storefront", manifestPaths: ["storefront/runic.json"], documentCount: 36, localeCount: 2, messageCount: 18, errorCount: 0, warningCount: 0, success: true },
-      { id: "backoffice", manifestPaths: ["admin/runic.json"], documentCount: 9, localeCount: 1, messageCount: 9, errorCount: 1, warningCount: 0, success: false },
+      { id: "storefront", manifestPaths: ["storefront/rax.json"], documentCount: 36, localeCount: 2, messageCount: 18, errorCount: 0, warningCount: 0, success: true },
+      { id: "backoffice", manifestPaths: ["admin/rax.json"], documentCount: 9, localeCount: 1, messageCount: 9, errorCount: 1, warningCount: 0, success: false },
     ];
     snapshot = choice;
     clearHistory();
@@ -916,7 +916,7 @@ export async function mockExecute(operation: string, argument: unknown): Promise
       ok: true, confirmationToken: "mock-catalog-import", from: value.from, source: value.source,
       locales: [{ locale: "en", added: 2, changed: 0, unchanged: 0, kept: 0 }],
       entries: [{ locale: "en", key: "greeting", outcome: "added" }, { locale: "en", key: "farewell", outcome: "added" }],
-      entriesOverflowed: false, files: ["en.rmf2"], skipped: 0, refused: 0, diagnostics: [],
+      entriesOverflowed: false, files: ["en.ramf2"], skipped: 0, refused: 0, diagnostics: [],
     };
     case "ApplyCatalogImport": return { ok: false, kind: "catalog-import", message: { code: "ui_backend_import_messages_invalid", args: [] } };
     case "DescribeLocale": return describeMockLocale(value.tag as string | undefined);

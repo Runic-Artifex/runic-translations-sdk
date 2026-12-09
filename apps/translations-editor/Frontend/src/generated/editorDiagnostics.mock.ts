@@ -40,7 +40,7 @@ export interface EditorDiagnosticsMock extends MockTypedView<EditorDiagnosticsMo
 const spec: MockTypedViewSpec = {
   kind: "editorDiagnostics",
   route: "editorDiagnostics",
-  contract: "Runic.Translations.Editor.EditorDiagnosticsViewModel:58ECC16240CA23922822EEF5EB8F183BBD04BA8C0B91A77274953945F45A1405",
+  contract: "RunicArtifex.Translations.Editor.EditorDiagnosticsViewModel:58ECC16240CA23922822EEF5EB8F183BBD04BA8C0B91A77274953945F45A1405",
   fields: {
     aboutResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     createDiagnosticBundleResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

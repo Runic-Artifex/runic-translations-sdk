@@ -5,12 +5,12 @@ import "./svelte-modules.mjs";
 const { PreferencesController } = await import("../src/lib/state/preferences-controller.svelte.ts");
 
 const keys = {
-  mode: "runic-translations.theme-mode",
-  density: "runic-translations.density",
-  retiredPalette: "runic-translations.theme-palette",
-  locale: "runic-translations.ui-locale",
-  pseudo: "runic-translations.pseudo-localization",
-  direction: "runic-translations.ui-direction",
+  mode: "rax-translations.theme-mode",
+  density: "rax-translations.density",
+  retiredPalette: "rax-translations.theme-palette",
+  locale: "rax-translations.ui-locale",
+  pseudo: "rax-translations.pseudo-localization",
+  direction: "rax-translations.ui-direction",
 };
 
 // `storage` is a plain map; `windowRequests` records the locales sent to the window; `applied` records theme applies,

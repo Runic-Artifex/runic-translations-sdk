@@ -10,10 +10,10 @@ export default async function diagnosticSpanAndSharedFix(context) {
   const invalidBytes = "# 🦊 Unicode before the diagnostic\n" + repairedText.replace("cancel = Queued cancel from the real editor", "cancel = ");
   await writeFile(diskPath, invalidBytes);
   await reloadFiles();
-  await page.getByRole("button", { name: "Repair de.rmf2", exact: true }).click();
+  await page.getByRole("button", { name: "Repair de.ramf2", exact: true }).click();
   const diagnosticDialog = page.getByRole("dialog");
   const diagnosticInput = diagnosticDialog.getByRole("textbox", { name: "Malformed source document", exact: true });
-  await diagnosticDialog.getByRole("button", { name: /RTR0050.*assignment without a body/i }).click();
+  await diagnosticDialog.getByRole("button", { name: /RAXTR0050.*assignment without a body/i }).click();
   const nameOffset = invalidBytes.indexOf("cancel = ");
   // The compiler points at the complete incomplete assignment, including its
   // equals sign and trailing space. UTF-16 selection must retain that span.

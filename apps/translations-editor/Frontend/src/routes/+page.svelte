@@ -3,7 +3,7 @@
   // and to the host bridge, and lays out the screens and dialogs. Behaviour lives in the controllers; layout in the
   // screens (src/lib/screens/) and dialogs (src/lib/dialogs/).
   import { onMount } from "svelte";
-  import { baseLocale as uiBaseLocale, locales as uiLocales } from "virtual:runic-translations/editor/runtime";
+  import { baseLocale as uiBaseLocale, locales as uiLocales } from "virtual:rax-translations/editor/runtime";
   import { onBridgeConnection, onWindowLocale, windowLocale } from "@runic-artifex/views";
   import { createWindowLocaleSync, matchUiLocale, negotiateUiLocale, preferredLanguages, uiLocaleName, uiLocaleStateKey } from "#lib/ui-locale.js";
   import type { EditorLocaleCatalog, WorkspaceSnapshot } from "#lib/contracts.js";
@@ -113,7 +113,7 @@
     snapshot,
     validated: (path, result) => diagnosticsStore.record("save", path, result),
     install: (next) => workspace.install(next, false),
-    // RTR0090 follows the review file: after a save of review data the diagnostics are requested again.
+    // RAXTR0090 follows the review file: after a save of review data the diagnostics are requested again.
     refreshed: (saved, diagnostics) => diagnosticsStore.refreshWorkspace(saved, diagnostics),
   });
   const previewController: PreviewController = new PreviewController({

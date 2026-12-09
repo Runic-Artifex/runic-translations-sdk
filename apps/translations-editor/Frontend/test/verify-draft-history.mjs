@@ -112,7 +112,7 @@ const clock = () => {
 }
 
 // --- The draft store: steps of composer edits, authoring operations, raw edits, quick fixes and recovery. ---
-const path = "en.rmf2";
+const path = "en.ramf2";
 const saved = "home_greeting = Hi\nhome_farewell = Bye\n";
 const entriesOf = (content) => content.split("\n").filter((line) => line.includes(" = ")).map((line) => {
   const [key, value] = line.split(" = ");
@@ -124,7 +124,7 @@ const workspace = (content = saved) => ({
   catalogs: [],
   documents: [
     { path, locale: "en", layer: "base", isManifest: false, isMalformed: false, revision: `rev-${content.length}`, content, entries: entriesOf(content) },
-    { path: "de.rmf2", locale: "de", layer: "base", isManifest: false, isMalformed: false, revision: "rev-de", content: "home_greeting = Hallo\n", entries: entriesOf("home_greeting = Hallo\n") },
+    { path: "de.ramf2", locale: "de", layer: "base", isManifest: false, isMalformed: false, revision: "rev-de", content: "home_greeting = Hallo\n", entries: entriesOf("home_greeting = Hallo\n") },
   ],
   diagnostics: [],
   success: true,
@@ -137,7 +137,7 @@ function createHost() {
     const broken = content.includes("{$oops");
     return {
       success: !broken, content, entries: entriesOf(content),
-      diagnostics: broken ? [{ id: "RTR0001", severity: "error", message: "Unclosed placeholder.", path: document, line: 1, column: 1, endLine: 1, endColumn: 2 }] : [],
+      diagnostics: broken ? [{ id: "RAXTR0001", severity: "error", message: "Unclosed placeholder.", path: document, line: 1, column: 1, endLine: 1, endColumn: 2 }] : [],
     };
   };
   const replace = (content, key, value) => content.replace(new RegExp(`^${key} = .*$`, "m"), `${key} = ${value}`);
@@ -297,18 +297,18 @@ const noop = () => undefined;
 {
   const { store, setSnapshot } = createStore();
   await store.transform(path, saved, "home_greeting", "Hello", noop);
-  await store.transform("de.rmf2", "home_greeting = Hallo\n", "home_greeting", "Servus", noop);
-  assert.deepEqual(store.history.paths().sort(), ["de.rmf2", "en.rmf2"]);
+  await store.transform("de.ramf2", "home_greeting = Hallo\n", "home_greeting", "Servus", noop);
+  assert.deepEqual(store.history.paths().sort(), ["de.ramf2", "en.ramf2"]);
   const savedText = store.drafts[path];
   setSnapshot(workspace(savedText));
   store.prune();
   store.drop(path);
   assert.deepEqual(store.history.depth(path), { undo: 0, redo: 0 }, "A save clears the saved document's stacks.");
-  assert.equal(store.history.depth("de.rmf2").undo, 1, "Another document keeps its stacks.");
-  store.undo("de.rmf2");
+  assert.equal(store.history.depth("de.ramf2").undo, 1, "Another document keeps its stacks.");
+  store.undo("de.ramf2");
   setSnapshot(workspace(savedText));
   store.prune();
-  assert.deepEqual(store.history.depth("de.rmf2"), { undo: 0, redo: 1 }, "An unchanged saved text keeps the redo step.");
+  assert.deepEqual(store.history.depth("de.ramf2"), { undo: 0, redo: 1 }, "An unchanged saved text keeps the redo step.");
 
   await store.transform(path, savedText, "home_farewell", "Ciao", noop);
   setSnapshot(workspace(saved));
@@ -365,7 +365,7 @@ const noop = () => undefined;
 // --- Starters of missing translations take part: undoing the insert of a starter returns to the empty starter. ---
 await mockExecute("LoadWorkspace", {});
 {
-  const frPath = "fr.rmf2";
+  const frPath = "fr.ramf2";
   const frSaved = "files {\n  open = Ouvrir\n}\n";
   const snapshot = {
     ...workspace(),

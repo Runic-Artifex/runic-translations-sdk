@@ -1,5 +1,5 @@
 // The writing direction of a locale: its explicit script subtag, else the likely script Intl.Locale's maximize() gives,
-// is one of CLDR 48.2's right-to-left scripts (specs/translations/cldr/runic-subset-48.2.json; a test keeps the list in
+// is one of CLDR 48.2's right-to-left scripts (specs/translations/cldr/rax-subset-48.2.json; a test keeps the list in
 // step). The generated ESM runtime's localeDirection gives the same for a catalog's own languages, from pinned CLDR data.
 const rightToLeftScripts: ReadonlySet<string> = new Set(["Adlm", "Arab", "Armi", "Avst", "Chrs", "Cprt", "Elym", "Gara", "Hatr", "Hebr", "Hung", "Khar", "Lydi", "Mand", "Mani", "Mend", "Merc", "Mero", "Narb", "Nbat", "Nkoo", "Orkh", "Ougr", "Palm", "Phli", "Phlp", "Phnx", "Prti", "Rohg", "Samr", "Sarb", "Sidt", "Sogd", "Sogo", "Syrc", "Thaa", "Yezi"]);
 

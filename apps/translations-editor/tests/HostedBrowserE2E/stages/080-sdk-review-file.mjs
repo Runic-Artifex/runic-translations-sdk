@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-// Review states live in the SDK review file beside runic.json, the same file runic-translations review mark and
-// xliff import write. An entry recorded for another source is stale (RTR0090) in the row's quality checks;
+// Review states live in the SDK review file beside rax.json, the same file rax-translations review mark and
+// xliff import write. An entry recorded for another source is stale (RAXTR0090) in the row's quality checks;
 // approving it in the workflow records the source the editor loaded, and the note goes onto the review entry.
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function sdkReviewFile(context) {
@@ -11,7 +11,7 @@ export default async function sdkReviewFile(context) {
   const { reviewPath } = context.paths;
   const { staleFingerprint } = context.fixture;
   await writeFile(reviewPath, JSON.stringify({
-    $schema: "runic.translations.interchange-review/2", catalog: "runic-hosted-e2e",
+    $schema: "rax.translations.interchange-review/2", catalog: "rax-hosted-e2e",
     entries: [{ key: "common_save", locale: "en", state: "needs-review", sourceFingerprint: staleFingerprint }],
   }, null, 2) + "\n");
   await reloadFiles();
@@ -20,8 +20,8 @@ export default async function sdkReviewFile(context) {
   const workflow = page.getByRole("button", { name: /^Workflow/ }).first();
   await workflow.getByText("Source changed", { exact: true }).waitFor();
   await workflow.click();
-  // The quality check names the editor's actions instead of the diagnostic's `runic-translations review mark` (#225 P20).
-  const staleCheck = page.getByRole("region", { name: "Quality checks", exact: true }).getByRole("button", { name: /^RTR0090/ });
+  // The quality check names the editor's actions instead of the diagnostic's `rax-translations review mark` (#225 P20).
+  const staleCheck = page.getByRole("region", { name: "Quality checks", exact: true }).getByRole("button", { name: /^RAXTR0090/ });
   await staleCheck.getByText(/confirm it or mark it for review in the workflow panel/).waitFor();
   assert.doesNotMatch(await staleCheck.innerText(), /review mark/, "The workflow's quality check repeats the command-line instruction.");
   await page.locator("#workflow-status").click();
@@ -39,7 +39,7 @@ export default async function sdkReviewFile(context) {
   await workflow.getByText("Source changed", { exact: true }).waitFor({ state: "detached" });
   const saved = JSON.parse(await readFile(reviewPath, "utf8")).entries.find(item => item.key === "common_save" && item.locale === "en");
   assert.equal(saved?.note, "Checked against the new source", "The note of a row with a review entry is not on the review entry.");
-  const editorStatePath = join(workspace, ".runic-translations", "runic-hosted-e2e.editor-state.json");
+  const editorStatePath = join(workspace, ".rax-translations", "rax-hosted-e2e.editor-state.json");
   const editorState = await readFile(editorStatePath, "utf8").catch(() => "");
   assert.ok(!editorState.includes('"state"') && !editorState.includes("Checked against"),
     "Review states or the review entry's note were written to the editor state.");

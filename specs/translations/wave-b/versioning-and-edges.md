@@ -5,10 +5,10 @@ The following identifiers are independent compatibility selectors:
 | Contract | Current writer |
 |---|---:|
 | Project schema | 1 |
-| Resource syntax | `rmf2-v1` |
-| Execution contract | `rmf2-execution-v2` |
+| Resource syntax | `ramf2-v1` |
+| Execution contract | `ramf2-execution-v2` |
 | Message grammar / normalized AST | 5 |
-| RMF2 runtime/generated ABI | 2 |
+| RAMF2 runtime/generated ABI | 2 |
 | Locale artifact / external-pack payload | 5 |
 | ESM ABI | 4 |
 | Web module manifest | 3 |

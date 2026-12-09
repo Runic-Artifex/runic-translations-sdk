@@ -15,9 +15,9 @@ const root = resolve(fileURLToPath(import.meta.url), "../../..");
 const budgetsFile = resolve(root, "tests/aot-size/budgets.json");
 const probe = resolve(root, "tests/aot-size/Probe/AotSizeProbe.csproj");
 const reader = resolve(root, "tests/aot-size/MstatReader/MstatReader.csproj");
-// The build's task assembly (CldrLocaleSubset for RunicTranslationsCldrSubset builds): the probe imports the targets
+// The build's task assembly (CldrLocaleSubset for RaxTranslationsCldrSubset builds): the probe imports the targets
 // from source, which register the task only when the assembly exists as the probe is evaluated, as a package's does.
-const buildTasks = resolve(root, "packages/dotnet/Runic.Translations.Build/Runic.Translations.Build.csproj");
+const buildTasks = resolve(root, "packages/dotnet/RunicArtifex.Translations.Build/RunicArtifex.Translations.Build.csproj");
 const output = resolve(root, "artifacts/aot-size");
 const rid = "linux-x64";
 const mstat = resolve(root, `tests/aot-size/Probe/obj/Release/net10.0/${rid}/native/AotSizeProbe.mstat`);
@@ -38,10 +38,10 @@ export function measurement(executableBytes, records) {
     // that Delegate.Method, MethodInfo and Type members need.
     if (name.startsWith("System.Reflection.Runtime.")) result.reflectionRuntimeBytes += bytes;
     // The overlay composition, which only an application that creates an overlay needs.
-    if (name.includes("Runic.Translations.OverlayTranslationProvider")) result.overlayProviderBytes += bytes;
+    if (name.includes("RunicArtifex.Translations.OverlayTranslationProvider")) result.overlayProviderBytes += bytes;
     // Frozen strings of 4 KB or more: a catalog's markup contract as a UTF-16 literal would be one.
     if (kind === "FrozenObjects" && name === "System.String" && bytes >= 4096) result.largeStringBytes += bytes;
-    // Embedded manifest resources: Runic.Translations' CLDR data, or with RunicTranslationsCldrSubset the probe's subset.
+    // Embedded manifest resources: RunicArtifex.Translations' CLDR data, or with RaxTranslationsCldrSubset the probe's subset.
     if (kind === "ManifestResources") result.resourceBytes += bytes;
     if (owner === "AotSizeProbe" && !isProbeCode(name)) {
       result.catalogBytes += bytes;
@@ -64,7 +64,7 @@ export const metrics = {
   "aot/translations/reflection-runtime-bytes": (entry, builds) => [builds[entry.build].reflectionRuntimeBytes],
   "aot/translations/overlay-provider-bytes": (entry, builds) => [builds[entry.build].overlayProviderBytes],
   "aot/translations/large-string-bytes": (entry, builds) => [builds[entry.build].largeStringBytes],
-  // The embedded resources with RunicTranslationsCldrSubset: the subset of the catalog's languages, without the full data.
+  // The embedded resources with RaxTranslationsCldrSubset: the subset of the catalog's languages, without the full data.
   "aot/translations/cldr-subset-resource-bytes": (entry, builds) => [builds[entry.build].resourceBytes],
 };
 
@@ -110,7 +110,7 @@ function publish(name, { messages, locales, properties = {} }, keep) {
   const started = Date.now();
   run("dotnet", ["publish", probe, "-c", "Release", "-r", rid, "--self-contained", "true", "-p:PublishAot=true",
     "-p:IlcTreatWarningsAsErrors=true",
-    // As a CI (Verification) build: a catalog diagnostic such as RTR0095 fails the publish locally too.
+    // As a CI (Verification) build: a catalog diagnostic such as RAXTR0095 fails the publish locally too.
     "-p:TreatWarningsAsErrors=true", `-p:AotSizeCatalogDirectory=${catalog}`, ...Object.entries(properties).map(([key, value]) => `-p:${key}=${value}`),
     "-o", resolve(directory, "bin"), "--nologo", "-v:q"]);
   const seconds = Math.round((Date.now() - started) / 1000);

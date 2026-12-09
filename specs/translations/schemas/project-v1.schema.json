@@ -78,7 +78,7 @@
     "formats": {
       "type": "object",
       "additionalProperties": false,
-      "description": "The currencies and units that a :currency currency or :unit unit option may take from a variable at run time (RTR0102 without them). The compiler embeds their pinned CLDR data; a run-time value outside the set is a formatting error. Literal codes and units need no entry.",
+      "description": "The currencies and units that a :currency currency or :unit unit option may take from a variable at run time (RAXTR0102 without them). The compiler embeds their pinned CLDR data; a run-time value outside the set is a formatting error. Literal codes and units need no entry.",
       "properties": {
         "currencies": {
           "type": "array",
@@ -95,7 +95,7 @@
             "type": "string",
             "pattern": "^[a-z]+(?:-[a-z0-9]+)*$"
           },
-          "description": "Simple units that Intl.NumberFormat accepts (kilometer, hour, megabyte, …) or X-per-Y of two of them; RTR0101 reports others."
+          "description": "Simple units that Intl.NumberFormat accepts (kilometer, hour, megabyte, …) or X-per-Y of two of them; RAXTR0101 reports others."
         }
       }
     },
@@ -104,7 +104,7 @@
     },
     "overrides": {
       "type": "array",
-      "description": "Library catalogs this application overrides. The overrides of a catalog are translations/overrides/<catalog>/<locale>.rmf2 beside runic.json, keyed by the library's full logical keys; they may replace messages of the library's locales and add locales. The build validates them against the catalog the package packs (RunicTranslationsPackCatalog, package.json runicTranslations) and compiles them into the application.",
+      "description": "Library catalogs this application overrides. The overrides of a catalog are translations/overrides/<catalog>/<locale>.ramf2 beside rax.json, keyed by the library's full logical keys; they may replace messages of the library's locales and add locales. The build validates them against the catalog the package packs (RaxTranslationsPackCatalog, package.json raxTranslations) and compiles them into the application.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -116,7 +116,7 @@
             "description": "The library's catalog ID, such as acme.grid."
           },
           "from": {
-            "description": "The package that ships the catalog: a NuGet package ID or an npm package name, such as Acme.Grid or @acme/grid. A library shipped both as a NuGet and an npm package lists both, [\"Acme.Grid\", \"@acme/grid\"], so one runic.json serves the .NET and the Vite build; each build matches the packages of its own ecosystem.",
+            "description": "The package that ships the catalog: a NuGet package ID or an npm package name, such as Acme.Grid or @acme/grid. A library shipped both as a NuGet and an npm package lists both, [\"Acme.Grid\", \"@acme/grid\"], so one rax.json serves the .NET and the Vite build; each build matches the packages of its own ecosystem.",
             "oneOf": [
               {
                 "type": "string",
@@ -352,37 +352,37 @@
         "translationCompleteness": {
           "$ref": "#/$defs/policy",
           "default": "error",
-          "description": "A base-locale message the locale does not translate (RTR0010)."
+          "description": "A base-locale message the locale does not translate (RAXTR0010)."
         },
         "extraLocaleKeys": {
           "$ref": "#/$defs/policy",
           "default": "error",
-          "description": "A locale defines a message the base locale does not (RTR0011)."
+          "description": "A locale defines a message the base locale does not (RAXTR0011)."
         },
         "emptyValues": {
           "$ref": "#/$defs/policy",
           "default": "allow",
-          "description": "A message has an empty variant (RTR0021)."
+          "description": "A message has an empty variant (RAXTR0021)."
         },
         "pluralCategories": {
           "$ref": "#/$defs/policy",
           "default": "warning",
-          "description": "A plural or ordinal key the locale never selects (RTR0094), or categories the locale needs that fall to the * variant (RTR0095)."
+          "description": "A plural or ordinal key the locale never selects (RAXTR0094), or categories the locale needs that fall to the * variant (RAXTR0095)."
         },
         "inputParity": {
           "$ref": "#/$defs/policy",
           "default": "warning",
-          "description": "A translation displays no input the base displays, in any variant (RTR0096)."
+          "description": "A translation displays no input the base displays, in any variant (RAXTR0096)."
         },
         "formattedBooleans": {
           "$ref": "#/$defs/policy",
           "default": "warning",
-          "description": "A boolean formatted as text, which reads true or false in every locale (RTR0097)."
+          "description": "A boolean formatted as text, which reads true or false in every locale (RAXTR0097)."
         },
         "maxLength": {
           "$ref": "#/$defs/policy",
           "default": "warning",
-          "description": "A message's text is longer than its @maxLength (RTR0098)."
+          "description": "A message's text is longer than its @maxLength (RAXTR0098)."
         }
       },
       "additionalProperties": false

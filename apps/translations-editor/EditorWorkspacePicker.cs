@@ -1,15 +1,15 @@
 using System.Diagnostics;
 using Runic.Platform;
 using Runic.Platform.Runtime;
-#if RUNIC_PLATFORM_Linux
+#if RAX_PLATFORM_Linux
 using Runic.Platform.Linux.Portal;
-#elif RUNIC_PLATFORM_Windows
+#elif RAX_PLATFORM_Windows
 using Runic.Platform.Windows;
-#elif RUNIC_PLATFORM_MacOS
+#elif RAX_PLATFORM_MacOS
 using Runic.Platform.MacOS;
 #endif
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// Chooses a workspace directory through the editor window's <see cref="IFileDialogs"/>, so the folder dialog belongs
@@ -102,11 +102,11 @@ internal sealed class EditorWorkspacePicker : IDisposable
 
         private static IPickerBackend? Create()
         {
-#if RUNIC_PLATFORM_Linux
+#if RAX_PLATFORM_Linux
             if (OperatingSystem.IsLinux()) return new PortalApplication().CreateUnparentedFileDialogs();
-#elif RUNIC_PLATFORM_Windows
+#elif RAX_PLATFORM_Windows
             if (OperatingSystem.IsWindowsVersionAtLeast(8)) return WindowsPlatformProvider.CreateUnownedFileDialogs();
-#elif RUNIC_PLATFORM_MacOS
+#elif RAX_PLATFORM_MacOS
             if (OperatingSystem.IsMacOS()) return MacOSPlatformProvider.CreateUnownedFileDialogs();
 #endif
             return null;

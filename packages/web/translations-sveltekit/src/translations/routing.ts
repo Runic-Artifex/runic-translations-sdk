@@ -212,7 +212,7 @@ export function parseAcceptLanguage(value: string | null | undefined): readonly 
     .map(({ locale }) => locale);
 }
 
-// The development pseudo-locales of runic.json pseudoLocales, normalized; see the generated runtime's pseudoLocaleTags.
+// The development pseudo-locales of rax.json pseudoLocales, normalized; see the generated runtime's pseudoLocaleTags.
 const pseudoLocaleTags: ReadonlySet<string> = new Set(["en-xa", "ar-xb"]);
 
 function normalizeLocale(locale: string): string {
@@ -238,7 +238,7 @@ function joinBasePath(basePath: string, pathname: string): string {
 }
 
 function toUrl(value: string | URL): URL {
-  return value instanceof URL ? new URL(value) : new URL(value, "https://runic.invalid");
+  return value instanceof URL ? new URL(value) : new URL(value, "https://rax.invalid");
 }
 
 function formatUrl(original: string | URL, url: URL): string {

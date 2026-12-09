@@ -33,37 +33,37 @@ eng/Versions.props
 # that the comparisons hold against the platform's ICU, the corpora and divergence lists those comparisons read, and the
 # tests. The rest of Formatting/ (plural operands, selectors, markup, document rendering, validation) has no platform
 # branch.
-packages/dotnet/Runic.Translations/Formatting/DefaultTextValueFormatter.cs
-packages/dotnet/Runic.Translations/Formatting/Rmf2LocalizedFormats.cs
-packages/dotnet/Runic.Translations/Formatting/Rmf2CldrFormats.cs
-packages/dotnet/Runic.Translations/Formatting/Rmf2NumberFormats.cs
-packages/dotnet/Runic.Translations/Formatting/Rmf2RuntimeEvaluator.cs
-packages/dotnet/Runic.Translations/Formatting/Rmf2FormatData.cs
-packages/dotnet/Runic.Translations/Formatting/TextPatternFormatter.cs
-packages/dotnet/Runic.Translations/Formatting/TextRelativeTimeFormatter.cs
-packages/dotnet/Runic.Translations/Formatting/CompiledTextMessage.cs
-packages/dotnet/Runic.Translations/Formatting/GeneratedLocale*
-tools/Runic.Translations.Compiler/Generation/Rmf2EsmRuntimeV5.js
-tools/Runic.Translations.Compiler/GeneratedFormatData.bin
-tools/Runic.Translations.Compiler/Rmf2FormatDataV1.cs
-specs/translations/corpus/rmf2-date-percent-conformance.json
-specs/translations/corpus/rmf2-currency-unit-conformance.json
+packages/dotnet/RunicArtifex.Translations/Formatting/DefaultTextValueFormatter.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/Ramf2LocalizedFormats.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/Ramf2CldrFormats.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/Ramf2NumberFormats.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/Ramf2RuntimeEvaluator.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/Ramf2FormatData.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/TextPatternFormatter.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/TextRelativeTimeFormatter.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/CompiledTextMessage.cs
+packages/dotnet/RunicArtifex.Translations/Formatting/GeneratedLocale*
+tools/RunicArtifex.Translations.Compiler/Generation/Ramf2EsmRuntimeV5.js
+tools/RunicArtifex.Translations.Compiler/GeneratedFormatData.bin
+tools/RunicArtifex.Translations.Compiler/Ramf2FormatDataV1.cs
+specs/translations/corpus/ramf2-date-percent-conformance.json
+specs/translations/corpus/ramf2-currency-unit-conformance.json
 specs/translations/corpus/localized-format-divergences.json
 specs/translations/corpus/localized-format-engine-coverage.json
 specs/translations/corpus/currency-unit-divergences.json
-tests/dotnet/Runic.Translations.Compiler.Tests/Runic.Translations.Compiler.Tests.csproj
-tests/dotnet/Runic.Translations.Compiler.Tests/Rmf2DatePercentConformanceTests.cs
-tests/dotnet/Runic.Translations.Compiler.Tests/Rmf2EsmLocalizedFormattingTests.cs
-tests/dotnet/Runic.Translations.Compiler.Tests/LocalizedFormatComparisonTests.cs
-tests/dotnet/Runic.Translations.Compiler.Tests/Rmf2CurrencyUnitConformanceTests.cs
-tests/dotnet/Runic.Translations.Compiler.Tests/CurrencyUnitComparisonTests.cs
-tests/dotnet/Runic.Translations.Runtime.Tests/Runic.Translations.Runtime.Tests.csproj
-tests/dotnet/Runic.Translations.Runtime.Tests/LocalizedFormattingTests.cs
+tests/dotnet/RunicArtifex.Translations.Compiler.Tests/RunicArtifex.Translations.Compiler.Tests.csproj
+tests/dotnet/RunicArtifex.Translations.Compiler.Tests/Ramf2DatePercentConformanceTests.cs
+tests/dotnet/RunicArtifex.Translations.Compiler.Tests/Ramf2EsmLocalizedFormattingTests.cs
+tests/dotnet/RunicArtifex.Translations.Compiler.Tests/LocalizedFormatComparisonTests.cs
+tests/dotnet/RunicArtifex.Translations.Compiler.Tests/Ramf2CurrencyUnitConformanceTests.cs
+tests/dotnet/RunicArtifex.Translations.Compiler.Tests/CurrencyUnitComparisonTests.cs
+tests/dotnet/RunicArtifex.Translations.Runtime.Tests/RunicArtifex.Translations.Runtime.Tests.csproj
+tests/dotnet/RunicArtifex.Translations.Runtime.Tests/LocalizedFormattingTests.cs
 
 # Editor / native window / osx-arm64: the editor's native host published for osx-arm64 and opened in WKWebView (window,
 # placements, the native folder picker, per-user state paths, the desktop entry), and the publish and version commands.
 # The frontend and the workspace services are platform-neutral; Linux opens the same page in WebKitGTK (editor-e2e).
-apps/translations-editor/Runic.Translations.Editor.csproj
+apps/translations-editor/RunicArtifex.Translations.Editor.csproj
 apps/translations-editor/Directory.Build.props
 apps/translations-editor/Program.cs
 apps/translations-editor/EditorCommandModule.cs

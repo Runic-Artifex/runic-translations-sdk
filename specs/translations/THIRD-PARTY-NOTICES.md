@@ -7,7 +7,7 @@ Locale Data Repository (CLDR) 48.2 data.
 
 - Copyright © 2019–2025 Unicode, Inc.
 - License: Unicode License v3 (`Unicode-3.0`)
-- Pinned source and digest: `specs/translations/cldr/runic-subset-48.2.json`
+- Pinned source and digest: `specs/translations/cldr/rax-subset-48.2.json`
 - Complete license text: `specs/translations/cldr/LICENSE` in the source tree and
   `licenses/LICENSE` in packages that embed the generated data or compiler
 

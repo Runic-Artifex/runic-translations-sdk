@@ -3,7 +3,7 @@
 	import { getLocalEditorState, setLocalEditorState, subscribeLocalEditorState } from "./local-state";
 	import { getUiText } from "#lib/ui-text.js";
 
-	const storageKey = "runic.sidebar.languages-share";
+	const storageKey = "rax.sidebar.languages-share";
 	// The most of the panels' height the language list takes: it takes the height it needs up to this share, so a long
 	// list scrolls and leaves the message tree most of the height. The resizer changes it; it is stored.
 	const defaultShare = 0.4;

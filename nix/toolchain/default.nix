@@ -1,5 +1,5 @@
 # The repository's pinned .NET SDK and Node for the development shell (global.json disables SDK roll-forward and
-# CI installs `.node-version`). Copied from runic-sdk's nix/toolchain (D050).
+# CI installs `.node-version`). Copied from rax-sdk's nix/toolchain (D050).
 #
 # The locked nixpkgs still has .NET SDK 10.0.401 (runtime 10.0.12) and Node 24.21.0, older than the security releases
 # the repository pins (D050; SDK 10.0.404 and Node 24.22.3 of 2026-11-10). Until it catches up, both come from the official binaries: the SDK

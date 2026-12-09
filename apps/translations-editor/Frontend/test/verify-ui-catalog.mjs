@@ -4,10 +4,10 @@ import { parse } from "svelte/compiler";
 import { parseUiMessages, readUiMessages } from "./ui-messages.mjs";
 
 assert.deepEqual(Object.keys(parseUiMessages("notifications {\n}\n")), [],
-  "An empty RMF2 group must not invent messages or rows.");
+  "An empty RAMF2 group must not invent messages or rows.");
 assert.equal(parseUiMessages("notifications {\n  saved = Saved\n}\n").notifications_saved, "Saved");
 assert.throws(() => parseUiMessages("notifications {\n  saved = First\n  saved = Second\n}\n"),
-  "Duplicate RMF2 message paths must be rejected.");
+  "Duplicate RAMF2 message paths must be rejected.");
 
 const [english, german] = await Promise.all([
   readUiMessages("en"),

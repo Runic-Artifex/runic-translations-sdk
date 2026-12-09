@@ -21,7 +21,7 @@ def nupkg(name, nuspec_extra='', files={}):
         z.writestr(f'{name}.nuspec', f'''<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd"><metadata>
 <id>{name}</id><version>{version}</version><license type="expression">MIT</license>
-<repository type="git" url="https://github.com/Runic-Artifex/runic-translations-sdk" commit="{source}" />{nuspec_extra}</metadata></package>''')
+<repository type="git" url="https://github.com/Runic-Artifex/translations" commit="{source}" />{nuspec_extra}</metadata></package>''')
         for path, content in files.items(): z.writestr(path, content)
 nupkg('Runic.Fixture.Core')
 nupkg('Runic.Fixture', f'<dependencies><group targetFramework="net10.0"><dependency id="Runic.Fixture.Core" version="[{version}]" /><dependency id="Third.Party" version="1.2.3" /></group></dependencies>')
@@ -37,12 +37,12 @@ nupkg('dotnet-fixture', '<packageTypes><packageType name="DotnetTool" /></packag
 os.makedirs(f'{out}/npm', exist_ok=True)
 with tarfile.open(f'{out}/npm/runic-artifex-fixture-{version}.tgz', 'w:gz') as t:
     data = json.dumps({'name': '@runic-artifex/fixture', 'version': version, 'license': 'MIT', 'gitHead': source,
-                       'repository': {'type': 'git', 'url': 'git+https://github.com/Runic-Artifex/runic-translations-sdk.git'},
+                       'repository': {'type': 'git', 'url': 'git+https://github.com/Runic-Artifex/translations.git'},
                        'dependencies': {'@runic-artifex/other': '^1.0.0'}, 'peerDependencies': {'svelte': '>=5 <6'}}).encode()
     info = tarfile.TarInfo('package/package.json'); info.size = len(data); t.addfile(info, io.BytesIO(data))
 `;
 function withFixtures(check) {
-  const directory = mkdtempSync(join(tmpdir(), 'runic-sbom-test-'));
+  const directory = mkdtempSync(join(tmpdir(), 'rax-sbom-test-'));
   try {
     execFileSync(python, ['-c', fixtures, join(directory, 'packages'), VERSION, source]);
     check(directory);
@@ -73,13 +73,13 @@ test('the SBOM describes each artifact by hash with its declared and bundled dep
   expect(components[core].hashes).toEqual([{alg: 'SHA-256', content: sha256(join(directory, 'packages', nuget('Runic.Fixture.Core')))}]);
   expect(components[npm].hashes[0].content).toBe(sha256(join(directory, 'packages', npmFile)));
   expect(components[fixture]).toMatchObject({type: 'library', licenses: [{expression: 'MIT'}]});
-  expect(components[fixture].properties).toContainEqual({name: 'runic:source-commit', value: source});
+  expect(components[fixture].properties).toContainEqual({name: 'rax:source-commit', value: source});
   expect(components[tool].type).toBe('application');
   expect(components[npm]).toMatchObject({group: '@runic-artifex', name: 'fixture'});
   // An exact pin on another artifact links to it; other ranges stay requested ranges.
   expect(edges[fixture]).toEqual([core, 'pkg:nuget/Third.Party#1.2.3']);
   expect(components['pkg:nuget/Third.Party#1.2.3']).toMatchObject({name: 'Third.Party', purl: 'pkg:nuget/Third.Party',
-    properties: [{name: 'runic:requested-range', value: '1.2.3'}]});
+    properties: [{name: 'rax:requested-range', value: '1.2.3'}]});
   expect(edges[npm]).toEqual(['pkg:npm/%40runic-artifex/other#^1.0.0', 'pkg:npm/svelte#>=5 <6']);
   // Bundled libraries come from deps.json, with the NuGet package SHA-512; runtime packs are left out.
   expect(components['pkg:nuget/Bundled.Lib@2.0.0'].hashes).toEqual([{alg: 'SHA-512', content: Buffer.from([...Array(64).keys()]).toString('hex')}]);
@@ -130,7 +130,7 @@ with tarfile.open(f'{out}/npm/large-{version}.tgz', 'w:gz') as t:
     info = tarfile.TarInfo('package/package.json'); info.size = len(data); t.addfile(info, io.BytesIO(data))
 `;
 test('the SBOM refuses oversized entries and document types and accepts versionless dependencies', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'runic-sbom-edge-'));
+  const directory = mkdtempSync(join(tmpdir(), 'rax-sbom-edge-'));
   try {
     execFileSync(python, ['-c', edgeFixtures, join(directory, 'packages'), VERSION]);
     for (const [file, message] of [[nuget('Large'), 'Large.deps.json is larger than 16777216 bytes'],

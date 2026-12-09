@@ -65,7 +65,7 @@ export class DiagnosticsStore {
   /**
    * The saved workspace's diagnostics, requested again for `snapshot` after it was loaded: they replace the snapshot's
    * while it stays the open one, and the panel shows them instead of the results of earlier requests, which were
-   * computed against the review file as it was. A save of review data changes what RTR0090 reports (#225 P20).
+   * computed against the review file as it was. A save of review data changes what RAXTR0090 reports (#225 P20).
    */
   refreshWorkspace(snapshot: WorkspaceSnapshot, diagnostics: EditorDiagnostic[]): void {
     if (this.#snapshot() !== snapshot) return;

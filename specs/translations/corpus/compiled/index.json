@@ -3,52 +3,52 @@
   "generator": "bun eng/generate-corpus.mjs",
   "groups": [
     {
-      "id": "rmf2-v1/de",
-      "corpus": "rmf2-v1/index.json",
-      "artifact": "rmf2-v1/de.json",
-      "contract": "rmf2-v1/de.contract.json",
+      "id": "ramf2-v1/de",
+      "corpus": "ramf2-v1/index.json",
+      "artifact": "ramf2-v1/de.json",
+      "contract": "ramf2-v1/de.contract.json",
       "sha256": "sha256:33cde1aabe1227403f5bc8f8d5314c4371049ca6423dde0e87af542ab98060fa"
     },
     {
-      "id": "rmf2-v1/en",
-      "corpus": "rmf2-v1/index.json",
-      "artifact": "rmf2-v1/en.json",
-      "contract": "rmf2-v1/en.contract.json",
+      "id": "ramf2-v1/en",
+      "corpus": "ramf2-v1/index.json",
+      "artifact": "ramf2-v1/en.json",
+      "contract": "ramf2-v1/en.contract.json",
       "sha256": "sha256:fc184ee19eae039bb002ba2a344c966debe0325552e8a6a85c8f6ef5c30a5715"
     },
     {
-      "id": "rmf2-v1/fr",
-      "corpus": "rmf2-v1/index.json",
-      "artifact": "rmf2-v1/fr.json",
-      "contract": "rmf2-v1/fr.contract.json",
+      "id": "ramf2-v1/fr",
+      "corpus": "ramf2-v1/index.json",
+      "artifact": "ramf2-v1/fr.json",
+      "contract": "ramf2-v1/fr.contract.json",
       "sha256": "sha256:b49cdafac81ce1b8b162510957cc50316afeea81f8e7e77f6e3085557db74151"
     },
     {
-      "id": "rmf2-v1/fr-FR",
-      "corpus": "rmf2-v1/index.json",
-      "artifact": "rmf2-v1/fr-FR.json",
-      "contract": "rmf2-v1/fr-FR.contract.json",
+      "id": "ramf2-v1/fr-FR",
+      "corpus": "ramf2-v1/index.json",
+      "artifact": "ramf2-v1/fr-FR.json",
+      "contract": "ramf2-v1/fr-FR.contract.json",
       "sha256": "sha256:36490e70684d35a64f9adf0e795ba90c94609bbeb29ebd557da22f7aa4c132dc"
     },
     {
-      "id": "rmf2-document-v1/de",
-      "corpus": "rmf2-document-v1/index.json",
-      "artifact": "rmf2-document-v1/de.json",
-      "contract": "rmf2-document-v1/de.contract.json",
+      "id": "ramf2-document-v1/de",
+      "corpus": "ramf2-document-v1/index.json",
+      "artifact": "ramf2-document-v1/de.json",
+      "contract": "ramf2-document-v1/de.contract.json",
       "sha256": "sha256:97dd9414d3aa6bd434452d078f8d1a8cff55f65ba32e0172e873b9dd385353c3"
     },
     {
-      "id": "rmf2-document-v1/en",
-      "corpus": "rmf2-document-v1/index.json",
-      "artifact": "rmf2-document-v1/en.json",
-      "contract": "rmf2-document-v1/en.contract.json",
+      "id": "ramf2-document-v1/en",
+      "corpus": "ramf2-document-v1/index.json",
+      "artifact": "ramf2-document-v1/en.json",
+      "contract": "ramf2-document-v1/en.contract.json",
       "sha256": "sha256:8cdd4a75b59063f7c31849c6d15c3988fcf10a309bd0f568c704a58421a5d3de"
     },
     {
-      "id": "rmf2-document-v1/fr",
-      "corpus": "rmf2-document-v1/index.json",
-      "artifact": "rmf2-document-v1/fr.json",
-      "contract": "rmf2-document-v1/fr.contract.json",
+      "id": "ramf2-document-v1/fr",
+      "corpus": "ramf2-document-v1/index.json",
+      "artifact": "ramf2-document-v1/fr.json",
+      "contract": "ramf2-document-v1/fr.contract.json",
       "sha256": "sha256:b5102be90ce28ea37627e1ab3da15e6af5a043ef29c032646be4e8676f7edc38"
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "id": "format-data-invalid/en",
-      "corpus": "rmf2-format-data-invalid.json",
+      "corpus": "ramf2-format-data-invalid.json",
       "artifact": "format-data-invalid/en.json",
       "contract": "format-data-invalid/en.contract.json",
       "sha256": "sha256:204139dc445e21222a3f5fe17fdd63a5c7a3b235ac3151bc4d03bf394c8159ca"
@@ -102,7 +102,7 @@
     },
     {
       "id": "list/en",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/en.json",
       "contract": "list/en.contract.json",
       "sha256": "sha256:eba67fa3156619cd0b91d1f7e779fdc4d81808ff04a7f4badf06a3150d69d3f9",
@@ -127,7 +127,7 @@
     },
     {
       "id": "list/de",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/de.json",
       "contract": "list/de.contract.json",
       "sha256": "sha256:24b2dbf3bef690debae67f781d58d48f1997981d85a3e4a43cb12287b55b5059",
@@ -140,7 +140,7 @@
     },
     {
       "id": "list/fr",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/fr.json",
       "contract": "list/fr.contract.json",
       "sha256": "sha256:636a85bc26abf5aa0138622f47fa9147972e9e4346eedae059ee7545a1663584",
@@ -153,7 +153,7 @@
     },
     {
       "id": "list/es",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/es.json",
       "contract": "list/es.contract.json",
       "sha256": "sha256:1a744f256b1888a7f37cbd30461d764165cbc9df47847762545c1736e66a1a6f",
@@ -178,7 +178,7 @@
     },
     {
       "id": "list/es-MX",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/es-MX.json",
       "contract": "list/es-MX.contract.json",
       "sha256": "sha256:669e37475f66545d066a8f11c6970b70d082f02ec9f23eea7cd4fed83c80d889",
@@ -190,7 +190,7 @@
     },
     {
       "id": "list/ja",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ja.json",
       "contract": "list/ja.contract.json",
       "sha256": "sha256:726029d6b39101d6c3f49dc462ab0bf355c6364c39bda95ae73f82943b6fab2a",
@@ -204,7 +204,7 @@
     },
     {
       "id": "list/cs",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/cs.json",
       "contract": "list/cs.contract.json",
       "sha256": "sha256:87f67e8335466ad56fb1f5a4706dfb364bb3bd79da730baeba3024782401c10b",
@@ -215,7 +215,7 @@
     },
     {
       "id": "list/da",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/da.json",
       "contract": "list/da.contract.json",
       "sha256": "sha256:f1643279833fa0162983eddce5b2df9c486567e5aeebf72d99b8b592c813fff7",
@@ -225,7 +225,7 @@
     },
     {
       "id": "list/it",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/it.json",
       "contract": "list/it.contract.json",
       "sha256": "sha256:978b829e2c8a80e4e1da8e8cd9e784cb37c28d3a436bcab9d3a66cb8641b99c7",
@@ -235,7 +235,7 @@
     },
     {
       "id": "list/nb",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/nb.json",
       "contract": "list/nb.contract.json",
       "sha256": "sha256:40384e2225448b79a6440271ddf993b63898821dfd284b64b659536fca1d7839",
@@ -245,7 +245,7 @@
     },
     {
       "id": "list/nl",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/nl.json",
       "contract": "list/nl.contract.json",
       "sha256": "sha256:8552459b03a2a516cb4a4e9a2a4def23f5d66e78724b069364fb6fc0b958fbd6",
@@ -255,7 +255,7 @@
     },
     {
       "id": "list/nn",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/nn.json",
       "contract": "list/nn.contract.json",
       "sha256": "sha256:5142cb8578ac6b93c2dbf8a446b0a093626aac1a174d4d5e1d350d233cc24c7d",
@@ -265,7 +265,7 @@
     },
     {
       "id": "list/no",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/no.json",
       "contract": "list/no.contract.json",
       "sha256": "sha256:dcbe24f9ef574cfe5cf07e3e36ad58f8fefd6fe04282b77de50e1d2b76270842",
@@ -275,7 +275,7 @@
     },
     {
       "id": "list/sv",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/sv.json",
       "contract": "list/sv.contract.json",
       "sha256": "sha256:4fb00f64a327407070433ff3a7106110bf781fba5b1cab2e63308b0a4bcdb476",
@@ -285,7 +285,7 @@
     },
     {
       "id": "list/pl",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/pl.json",
       "contract": "list/pl.contract.json",
       "sha256": "sha256:f744c87604b39ab243a52ca97d27fa64c73fde0eecd382eb3c2498f9700d63e1",
@@ -298,7 +298,7 @@
     },
     {
       "id": "list/ru",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ru.json",
       "contract": "list/ru.contract.json",
       "sha256": "sha256:d502d03672266b4060dacef68475a2aa2b51c36b429b693c11d857444168d266",
@@ -309,7 +309,7 @@
     },
     {
       "id": "list/uk",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/uk.json",
       "contract": "list/uk.contract.json",
       "sha256": "sha256:798b1de0a26559f5fc8093f1b313b5d48078f5d272e522e833c81f5c91201fa6",
@@ -320,7 +320,7 @@
     },
     {
       "id": "list/pt",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/pt.json",
       "contract": "list/pt.contract.json",
       "sha256": "sha256:477035af4a9bac42253b410893d2728a6be2e7a8b0c7d5cd3d636c7a74cf81c6",
@@ -331,7 +331,7 @@
     },
     {
       "id": "list/pt-PT",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/pt-PT.json",
       "contract": "list/pt-PT.contract.json",
       "sha256": "sha256:97cc3af51533f029a0d68b6f18587f69b9cbfe22104270dddd2f6131c0bb5a18",
@@ -342,7 +342,7 @@
     },
     {
       "id": "list/ar",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ar.json",
       "contract": "list/ar.contract.json",
       "sha256": "sha256:1fc1c19438837186d24a8845742cc9f6ab76ce0d64679beed594f2fce55f59a2",
@@ -355,7 +355,7 @@
     },
     {
       "id": "list/he",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/he.json",
       "contract": "list/he.contract.json",
       "sha256": "sha256:d5e7a8b4d0c23aa18a97cf649f3e3acfce6f7ac8505eec01303aa3b859f3aaf6",
@@ -368,7 +368,7 @@
     },
     {
       "id": "list/zh",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/zh.json",
       "contract": "list/zh.contract.json",
       "sha256": "sha256:dee7554360245d7c08a70ea0600b0f1f71f77a028e2a14f66e8cfae5b5be437e",
@@ -379,7 +379,7 @@
     },
     {
       "id": "list/zh-Hant",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/zh-Hant.json",
       "contract": "list/zh-Hant.contract.json",
       "sha256": "sha256:48d9787da16ec1da7565e55345a9902b8a5070a8d7f85b9576e4dbc41513804b",
@@ -390,7 +390,7 @@
     },
     {
       "id": "list/ko",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ko.json",
       "contract": "list/ko.contract.json",
       "sha256": "sha256:edeaca6d361a01ed9a974ccab22fa7f02f211d257d3c5e2c675df9cdbcfc6020",
@@ -401,7 +401,7 @@
     },
     {
       "id": "list/tr",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/tr.json",
       "contract": "list/tr.contract.json",
       "sha256": "sha256:2c1db7c0040e0d372ba151bcb58d7a03f1f067bfe1f6931bf909f897638dce1b",
@@ -412,7 +412,7 @@
     },
     {
       "id": "list/fi",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/fi.json",
       "contract": "list/fi.contract.json",
       "sha256": "sha256:b8bc0af011466faa4498b44428b09397117950251587a4edb2cbe032882a6abf",
@@ -423,7 +423,7 @@
     },
     {
       "id": "list/el",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/el.json",
       "contract": "list/el.contract.json",
       "sha256": "sha256:b024406bea83b4b8f50bc57585ceb486b0e9a661997337477c24fa8dd1ce5fee",
@@ -434,7 +434,7 @@
     },
     {
       "id": "list/hu",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/hu.json",
       "contract": "list/hu.contract.json",
       "sha256": "sha256:ea9570ada5d04959cb0fbfa2356cc0f7dde30be9a0f7d4421bbf76d01d257c34",
@@ -445,7 +445,7 @@
     },
     {
       "id": "list/ro",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ro.json",
       "contract": "list/ro.contract.json",
       "sha256": "sha256:77835d61d162737f62ffbf70c018843f64ee670162f02bc7ab17466d12e8c562",
@@ -456,7 +456,7 @@
     },
     {
       "id": "list/vi",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/vi.json",
       "contract": "list/vi.contract.json",
       "sha256": "sha256:deb026e94efa24953011152ffbd7a8b1d3258cb027ace6ac2cdfe5ff0b6c84c9",
@@ -467,7 +467,7 @@
     },
     {
       "id": "list/th",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/th.json",
       "contract": "list/th.contract.json",
       "sha256": "sha256:a6c5e491a4c3cec015505b4cfdeaf0276ef0edac1b65b0fb7c314aa0807160cf",
@@ -478,7 +478,7 @@
     },
     {
       "id": "list/id",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/id.json",
       "contract": "list/id.contract.json",
       "sha256": "sha256:a50ffbb35fd6f3e0c53f5969272e94092f450cbd1e0b115dba371b204c73fd5e",
@@ -489,7 +489,7 @@
     },
     {
       "id": "list/sr-Latn",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/sr-Latn.json",
       "contract": "list/sr-Latn.contract.json",
       "sha256": "sha256:84a6424e334d2b90b02b8030f1132821eac861ef140c505172ae31c39c25413f",
@@ -500,7 +500,7 @@
     },
     {
       "id": "list/sr",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/sr.json",
       "contract": "list/sr.contract.json",
       "sha256": "sha256:162eee0ea1f1a9ea53dd09537a98d9e02a9a5aa19de52dff9d58100eaf429d36",
@@ -511,7 +511,7 @@
     },
     {
       "id": "list/mi",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/mi.json",
       "contract": "list/mi.contract.json",
       "sha256": "sha256:f3539788061c81aa4b426ff3097bbddbc2a466c4caa3c2fc2106c9c09a0d4c0a",
@@ -522,7 +522,7 @@
     },
     {
       "id": "list/ti",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/ti.json",
       "contract": "list/ti.contract.json",
       "sha256": "sha256:c02c0e96d2e81b829c58ff6eb5462923ae12a7b4b18df7a1530e43e571d4cfcf",
@@ -533,7 +533,7 @@
     },
     {
       "id": "list/mn",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/mn.json",
       "contract": "list/mn.contract.json",
       "sha256": "sha256:b79875aa793df0f07e004f0107ce65d6b5b65fed2e42e048ee28c38cb42dbc3a",
@@ -544,7 +544,7 @@
     },
     {
       "id": "list/hi",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/hi.json",
       "contract": "list/hi.contract.json",
       "sha256": "sha256:1171ef0db646430d6da56c8a808b76cafa593839ccd4e2bbbd73d42f8e47192a",
@@ -555,7 +555,7 @@
     },
     {
       "id": "list/en-GB",
-      "corpus": "rmf2-list-conformance.json",
+      "corpus": "ramf2-list-conformance.json",
       "artifact": "list/en-GB.json",
       "contract": "list/en-GB.contract.json",
       "sha256": "sha256:04f1f98b702768931aa7c03e45b0cf7170785d2218ee4570c3cf287095be03a9",
@@ -566,7 +566,7 @@
     },
     {
       "id": "grouping/cs",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/cs.json",
       "contract": "grouping/cs.contract.json",
       "sha256": "sha256:9c0a3d3591fbdf72065672d9109285894685135bd42f890f7207f86daa685948",
@@ -579,7 +579,7 @@
     },
     {
       "id": "grouping/da",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/da.json",
       "contract": "grouping/da.contract.json",
       "sha256": "sha256:622c90add9d777919d952d0d5f5c0651892a7da7671519b0916f6051d6db2f4e",
@@ -592,7 +592,7 @@
     },
     {
       "id": "grouping/de",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/de.json",
       "contract": "grouping/de.contract.json",
       "sha256": "sha256:bed769b3a9c3a15c2eb191732c99f8260eed5e760e19c2256c2fd8f5b664a135",
@@ -638,7 +638,7 @@
     },
     {
       "id": "grouping/en",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/en.json",
       "contract": "grouping/en.contract.json",
       "sha256": "sha256:44c6ff4904cbd05b77fa23d843973006687fc23f54614652f3167dec2a3af8c6",
@@ -690,7 +690,7 @@
     },
     {
       "id": "grouping/es",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/es.json",
       "contract": "grouping/es.contract.json",
       "sha256": "sha256:84060bcad7764d7ac8e45bd1aa8e9defbc8ba279f356839db381cbb8b8a5073e",
@@ -736,7 +736,7 @@
     },
     {
       "id": "grouping/fr",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/fr.json",
       "contract": "grouping/fr.contract.json",
       "sha256": "sha256:ff0ee8dd55f34750f6fa18d878173806bcabd1629a7c3bb5785e2d24e2e9cc95",
@@ -749,7 +749,7 @@
     },
     {
       "id": "grouping/it",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/it.json",
       "contract": "grouping/it.contract.json",
       "sha256": "sha256:0e2190d6b30c96f3858cb188ffb72018dbda41578661996f6cd27a69f1b2eafc",
@@ -794,7 +794,7 @@
     },
     {
       "id": "grouping/ja",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/ja.json",
       "contract": "grouping/ja.contract.json",
       "sha256": "sha256:c1bdfaae19e1f2243884d4c8509a19402ccf2b13173ce42f9699e06724d52bd9",
@@ -807,7 +807,7 @@
     },
     {
       "id": "grouping/nb",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/nb.json",
       "contract": "grouping/nb.contract.json",
       "sha256": "sha256:ddea2046bafe56d2bf9cd19e0ea707389775e5fa9b5ab9e95b518e53be566bf2",
@@ -820,7 +820,7 @@
     },
     {
       "id": "grouping/nl",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/nl.json",
       "contract": "grouping/nl.contract.json",
       "sha256": "sha256:1b5958f3b7cf87e55788e1589a3e5a4f17030a7f6996f2f9d0eb336000bb8398",
@@ -833,7 +833,7 @@
     },
     {
       "id": "grouping/nn",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/nn.json",
       "contract": "grouping/nn.contract.json",
       "sha256": "sha256:072c69df70404c0d1982c32f86f4f6f7746ae23605bd736e3eb67e8ce34a8af6",
@@ -846,7 +846,7 @@
     },
     {
       "id": "grouping/no",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/no.json",
       "contract": "grouping/no.contract.json",
       "sha256": "sha256:dc07aef7c06c908d728e77bab2b4ccf69a6662a795bcd748afc0ccc7e3f15da4",
@@ -859,7 +859,7 @@
     },
     {
       "id": "grouping/sv",
-      "corpus": "rmf2-grouping-conformance.json",
+      "corpus": "ramf2-grouping-conformance.json",
       "artifact": "grouping/sv.json",
       "contract": "grouping/sv.contract.json",
       "sha256": "sha256:7d9ab758b19344ede9565c31e2fa435457661f7ba33ba1dc54c729d6bc098c76",
@@ -874,7 +874,7 @@
     },
     {
       "id": "date-percent/cs",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/cs.json",
       "contract": "date-percent/cs.contract.json",
       "sha256": "sha256:b61e87899552f0f1b5e0adda3dce43cdb88e8131232c43194b9d13ad91aa08e8",
@@ -895,7 +895,7 @@
     },
     {
       "id": "date-percent/da",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/da.json",
       "contract": "date-percent/da.contract.json",
       "sha256": "sha256:a43ad06da5de378927c84cb0ccf81ca65cdeba9ca3ad321405b7f056ae26d013",
@@ -916,7 +916,7 @@
     },
     {
       "id": "date-percent/de",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/de.json",
       "contract": "date-percent/de.contract.json",
       "sha256": "sha256:ff43ddf77535f0a6581c365460894e007761b4a746a6b4d3172224cad6bb1407",
@@ -946,7 +946,7 @@
     },
     {
       "id": "date-percent/en",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/en.json",
       "contract": "date-percent/en.contract.json",
       "sha256": "sha256:4bf63b2545ed716f2a715cc3f5a4c9e1f1de5345c9944e30062cb35d2c713b7d",
@@ -979,7 +979,7 @@
     },
     {
       "id": "date-percent/es",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/es.json",
       "contract": "date-percent/es.contract.json",
       "sha256": "sha256:9c0e64de432b547f7d1d9376d6e7b274b6b03123577986a2e2651b75c4d5240f",
@@ -1000,7 +1000,7 @@
     },
     {
       "id": "date-percent/fr",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/fr.json",
       "contract": "date-percent/fr.contract.json",
       "sha256": "sha256:2145ebc6f823c92153f7a5dd6e4f373cd0b9701718e582eca43f2d45482e04b9",
@@ -1023,7 +1023,7 @@
     },
     {
       "id": "date-percent/it",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/it.json",
       "contract": "date-percent/it.contract.json",
       "sha256": "sha256:0f1bb6e6f6c8926d796f265d5010a69791329f7ba86a3acad5792617227b6d80",
@@ -1044,7 +1044,7 @@
     },
     {
       "id": "date-percent/ja",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ja.json",
       "contract": "date-percent/ja.contract.json",
       "sha256": "sha256:709d97b39c78ee50badddd1680337a9383e0538bb6ce5413be1efb73c0420064",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "date-percent/nb",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/nb.json",
       "contract": "date-percent/nb.contract.json",
       "sha256": "sha256:35b4b6dd1936c452d3ac9f9f2f21c29143afe60bb40e102f51f3557b15e3c31d",
@@ -1087,7 +1087,7 @@
     },
     {
       "id": "date-percent/nl",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/nl.json",
       "contract": "date-percent/nl.contract.json",
       "sha256": "sha256:b3e173d2a8d35bda2c6ac572f21c7f9ced9a4df1aacf7e2caaa0479d39ab3313",
@@ -1108,7 +1108,7 @@
     },
     {
       "id": "date-percent/nn",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/nn.json",
       "contract": "date-percent/nn.contract.json",
       "sha256": "sha256:b7b196a0dd2dfca038ec5ce8e4027d6b6cacc16d2d7aa3d6dabe0f6a0aefbd93",
@@ -1129,7 +1129,7 @@
     },
     {
       "id": "date-percent/no",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/no.json",
       "contract": "date-percent/no.contract.json",
       "sha256": "sha256:551f22ee7d8d3dedb876f12f4087355af702e5122d79db158108e32afcc0059d",
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "date-percent/sv",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/sv.json",
       "contract": "date-percent/sv.contract.json",
       "sha256": "sha256:878c19e191ef3d058fb0b50bf08168fafb126651bef47bcdf876d7e85115cd15",
@@ -1172,7 +1172,7 @@
     },
     {
       "id": "date-percent/sr",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/sr.json",
       "contract": "date-percent/sr.contract.json",
       "sha256": "sha256:72d7a80893ae063e409a67b619dab2356ad430b239795933646386bbb2a8a7c4",
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "date-percent/sr-Latn",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/sr-Latn.json",
       "contract": "date-percent/sr-Latn.contract.json",
       "sha256": "sha256:dae3a2ef0af2bdaea42ef0242cf15a3452bcd464f1c53070b0741824b3a42822",
@@ -1194,7 +1194,7 @@
     },
     {
       "id": "date-percent/zh",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/zh.json",
       "contract": "date-percent/zh.contract.json",
       "sha256": "sha256:0efe11f58b02606816b55eb7571fb7ee5b019f456fab7a2f4c97dd87798a57e8",
@@ -1206,7 +1206,7 @@
     },
     {
       "id": "date-percent/zh-Hant",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/zh-Hant.json",
       "contract": "date-percent/zh-Hant.contract.json",
       "sha256": "sha256:11d469a57e9d8aa279af65cbfce163ea194bd98934b75dabb302eaa4fe4402e5",
@@ -1224,7 +1224,7 @@
     },
     {
       "id": "date-percent/ar",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ar.json",
       "contract": "date-percent/ar.contract.json",
       "sha256": "sha256:b4521cf0ba85e420cf7146e7d0746a0301379ce53fcde642c5961839166f2bdc",
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "date-percent/th",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/th.json",
       "contract": "date-percent/th.contract.json",
       "sha256": "sha256:adae3aaf278a311ff931236f2b560f9787617d086394ad582880ae6bed953501",
@@ -1248,7 +1248,7 @@
     },
     {
       "id": "date-percent/bn",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/bn.json",
       "contract": "date-percent/bn.contract.json",
       "sha256": "sha256:a83aec478d74e17b38049872917e6cdcc6dbf427925e3f18337077953cda1c84",
@@ -1265,7 +1265,7 @@
     },
     {
       "id": "date-percent/fa",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/fa.json",
       "contract": "date-percent/fa.contract.json",
       "sha256": "sha256:c465dec1b77b86c3b23283d49d41d3894ae6527314834b27921cad5505a691c4",
@@ -1286,7 +1286,7 @@
     },
     {
       "id": "date-percent/mr",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/mr.json",
       "contract": "date-percent/mr.contract.json",
       "sha256": "sha256:4f0fa0187aa90dd9621954734aff0dcc23225bc7fa19fde850ff3c2c5baaa19d",
@@ -1300,7 +1300,7 @@
     },
     {
       "id": "date-percent/my",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/my.json",
       "contract": "date-percent/my.contract.json",
       "sha256": "sha256:f56366df41b926a84d8fc5a450506cc53f3d4d0182182507b42852244b3dc2bf",
@@ -1314,7 +1314,7 @@
     },
     {
       "id": "date-percent/ne",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ne.json",
       "contract": "date-percent/ne.contract.json",
       "sha256": "sha256:002bde248e4fcc89f9f0ad19d68d553b4e4a553bf9e855a77c79b7721e2ee5e8",
@@ -1328,7 +1328,7 @@
     },
     {
       "id": "date-percent/ps",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ps.json",
       "contract": "date-percent/ps.contract.json",
       "sha256": "sha256:22d0bfac8eab44d9a5e38d72738f4624e0fbbd4b606227e94a2f1293865b7aec",
@@ -1342,7 +1342,7 @@
     },
     {
       "id": "date-percent/ar-EG",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/ar-EG.json",
       "contract": "date-percent/ar-EG.contract.json",
       "sha256": "sha256:e325dee71f887ad4e3968a8fde81674851286ab39d3658be2bb216887d63367a",
@@ -1358,7 +1358,7 @@
     },
     {
       "id": "date-percent/lv",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/lv.json",
       "contract": "date-percent/lv.contract.json",
       "sha256": "sha256:ea00c12d63198d4a379d8c8dfa628e95e0e479ebef87ecceeed096ff3098ea48",
@@ -1368,7 +1368,7 @@
     },
     {
       "id": "date-percent/mn",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/mn.json",
       "contract": "date-percent/mn.contract.json",
       "sha256": "sha256:e0f5d2d8d483304cd14871fa430b359f7a8ed3b05b6d6fe17c9cc86997cad975",
@@ -1378,7 +1378,7 @@
     },
     {
       "id": "date-percent/km",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/km.json",
       "contract": "date-percent/km.contract.json",
       "sha256": "sha256:ceb5dc6f305e57841a08c3eab12620d707656e19924a0511465d8775d05cbb2e",
@@ -1388,7 +1388,7 @@
     },
     {
       "id": "date-percent/tk",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/tk.json",
       "contract": "date-percent/tk.contract.json",
       "sha256": "sha256:8ca1c57207a6fbc39a9bbd202d16b1a1c66b8d001714cf151045a51ac8b0e9f4",
@@ -1398,7 +1398,7 @@
     },
     {
       "id": "date-percent/yo",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/yo.json",
       "contract": "date-percent/yo.contract.json",
       "sha256": "sha256:e96790fce452e3034131a2517f524e0b49de147808eccab292f39d3de68dac7d",
@@ -1408,7 +1408,7 @@
     },
     {
       "id": "date-percent/oc",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/oc.json",
       "contract": "date-percent/oc.contract.json",
       "sha256": "sha256:758318788029c9133f7a8c88813d9e22d8848cde096c40dd3fdddb5228fc4958",
@@ -1418,7 +1418,7 @@
     },
     {
       "id": "date-percent/hi",
-      "corpus": "rmf2-date-percent-conformance.json",
+      "corpus": "ramf2-date-percent-conformance.json",
       "artifact": "date-percent/hi.json",
       "contract": "date-percent/hi.contract.json",
       "sha256": "sha256:8fb1b711453024e785a84a0d93dae9d933d066ce73f0782a8e05a006f1b38c90",
@@ -1428,7 +1428,7 @@
     },
     {
       "id": "bidi/en.on",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/en.on.json",
       "contract": "bidi/en.on.contract.json",
       "sha256": "sha256:f849db6e9d3789a144c6f9ea886799bb0250484d3856d0732395510e04c2ce58",
@@ -1458,7 +1458,7 @@
     },
     {
       "id": "bidi/ar.on",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/ar.on.json",
       "contract": "bidi/ar.on.contract.json",
       "sha256": "sha256:ba3560b719cddf84ca4c4e48ce62ea22665a385550a3eabfaa0b9c18772b4665",
@@ -1476,7 +1476,7 @@
     },
     {
       "id": "bidi/he.on",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/he.on.json",
       "contract": "bidi/he.on.contract.json",
       "sha256": "sha256:a6f2d30e41e7a4badda48c58f60a34e3f0f1263e13dfe09a457310ab4fcede21",
@@ -1486,7 +1486,7 @@
     },
     {
       "id": "bidi/en.off",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/en.off.json",
       "contract": "bidi/en.off.contract.json",
       "sha256": "sha256:8d8f38c052f729c895c75145e84aa817dde0408b5521245f262f4ea9933bde1e",
@@ -1500,7 +1500,7 @@
     },
     {
       "id": "bidi/ar.off",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/ar.off.json",
       "contract": "bidi/ar.off.contract.json",
       "sha256": "sha256:0330aa0cb22cca49d8260e2fc207c2fac8821c0b40ff7e971539eeb6888384ac",
@@ -1511,7 +1511,7 @@
     },
     {
       "id": "bidi/en.default",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/en.default.json",
       "contract": "bidi/en.default.contract.json",
       "sha256": "sha256:d7b101d97b461d0fccc6d374c2cd75ff858ca55c02dc020241b353b59bc68670",
@@ -1526,7 +1526,7 @@
     },
     {
       "id": "bidi/ar.default",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/ar.default.json",
       "contract": "bidi/ar.default.contract.json",
       "sha256": "sha256:471bb9f2a393972c6abea5d97a34b4f88de4e638a1eacce3429ef35306256f08",
@@ -1540,7 +1540,7 @@
     },
     {
       "id": "bidi/he.default",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/he.default.json",
       "contract": "bidi/he.default.contract.json",
       "sha256": "sha256:d196a0e630b3c66a481719f4335cc6dc1cd8d2f2aa7f860d44184847c6529720",
@@ -1553,7 +1553,7 @@
     },
     {
       "id": "bidi/fa.default",
-      "corpus": "rmf2-bidi-conformance.json",
+      "corpus": "ramf2-bidi-conformance.json",
       "artifact": "bidi/fa.default.json",
       "contract": "bidi/fa.default.contract.json",
       "sha256": "sha256:c40f6f0e2453ff994f8a9d98c906b912a62c3092601b0e25c513894d5fb9b41f",
@@ -1564,7 +1564,7 @@
     },
     {
       "id": "currency-unit/en",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/en.json",
       "contract": "currency-unit/en.contract.json",
       "sha256": "sha256:8f6c520f1f2592af054972197f111ebce17bd95a051a6edca1ec1734838d9e26",
@@ -1862,7 +1862,7 @@
     },
     {
       "id": "currency-unit/de",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/de.json",
       "contract": "currency-unit/de.contract.json",
       "sha256": "sha256:39fc32ad838f7a3984fa2546f367b952bccda71c8ade76537d008ff340499213",
@@ -2150,7 +2150,7 @@
     },
     {
       "id": "currency-unit/fr",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/fr.json",
       "contract": "currency-unit/fr.contract.json",
       "sha256": "sha256:220214a97a70341e252ad91d80a1ffcaf6b350cc71cb219f85bce3dc67b40bf7",
@@ -2348,7 +2348,7 @@
     },
     {
       "id": "currency-unit/es",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/es.json",
       "contract": "currency-unit/es.contract.json",
       "sha256": "sha256:593a8bb4c481776cc1808f9816b9f0cdb64d92790753566f5a0cc933706b4f74",
@@ -2541,7 +2541,7 @@
     },
     {
       "id": "currency-unit/it",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/it.json",
       "contract": "currency-unit/it.contract.json",
       "sha256": "sha256:26b5a004ceadec6154f09d16b7c491f485b0972584f4bdd77fd8e238445f5869",
@@ -2642,7 +2642,7 @@
     },
     {
       "id": "currency-unit/pt",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/pt.json",
       "contract": "currency-unit/pt.contract.json",
       "sha256": "sha256:524fe1349d40d4b06fc6fd19e95aeb98fa1c039e777d24b4c9553c1f475a36e7",
@@ -2835,7 +2835,7 @@
     },
     {
       "id": "currency-unit/nl",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/nl.json",
       "contract": "currency-unit/nl.contract.json",
       "sha256": "sha256:681e94112a2fa2c8a17602109fc85a9f243923883b5cc8b01c6ae166467382ed",
@@ -2936,7 +2936,7 @@
     },
     {
       "id": "currency-unit/sv",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/sv.json",
       "contract": "currency-unit/sv.contract.json",
       "sha256": "sha256:983ad8781310d9cf482a6f83b233c727f8326f9144425f15caefe42b0bd916e9",
@@ -3037,7 +3037,7 @@
     },
     {
       "id": "currency-unit/pl",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/pl.json",
       "contract": "currency-unit/pl.contract.json",
       "sha256": "sha256:c2f09667494156a717e4d4b1fc059f077f448823ea6e69bc2795badfb4c79859",
@@ -3138,7 +3138,7 @@
     },
     {
       "id": "currency-unit/cs",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/cs.json",
       "contract": "currency-unit/cs.contract.json",
       "sha256": "sha256:799c7af8ef99f9b43c23b2b8c94958a043850981ec9963fdb291242e0c9968f0",
@@ -3239,7 +3239,7 @@
     },
     {
       "id": "currency-unit/ru",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ru.json",
       "contract": "currency-unit/ru.contract.json",
       "sha256": "sha256:116b086b6730d3055e064d8cde9179c9a308a5110dfc0f9cf7626436e58dfda1",
@@ -3340,7 +3340,7 @@
     },
     {
       "id": "currency-unit/uk",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/uk.json",
       "contract": "currency-unit/uk.contract.json",
       "sha256": "sha256:b1840e65ef4a8c9f84086d8830acb35faf77b2cc91120fb3968bd6b0d2aec522",
@@ -3441,7 +3441,7 @@
     },
     {
       "id": "currency-unit/tr",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/tr.json",
       "contract": "currency-unit/tr.contract.json",
       "sha256": "sha256:758c100b4917838762a678438d826a53fe514e925a25b56732898a9d78c6b994",
@@ -3542,7 +3542,7 @@
     },
     {
       "id": "currency-unit/ja",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ja.json",
       "contract": "currency-unit/ja.contract.json",
       "sha256": "sha256:e7037732a6d0ca24c55e451b43a342adf8b95981c3d4783ee467f6e0493f2457",
@@ -3643,7 +3643,7 @@
     },
     {
       "id": "currency-unit/zh",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/zh.json",
       "contract": "currency-unit/zh.contract.json",
       "sha256": "sha256:f96c35b329cb20855e09dbc7e1edbc7f989c2a63ccb1d3ccb7712dbbf0b76381",
@@ -3744,7 +3744,7 @@
     },
     {
       "id": "currency-unit/ko",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ko.json",
       "contract": "currency-unit/ko.contract.json",
       "sha256": "sha256:5510b647eec0329430fd6980d9f2122526af8ce88f80d86a482b3c6800f37f41",
@@ -3845,7 +3845,7 @@
     },
     {
       "id": "currency-unit/hi",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/hi.json",
       "contract": "currency-unit/hi.contract.json",
       "sha256": "sha256:37c32c4df5e6b7f6a8e82e71a6e9fc70a2ee2afdfc01a8573eb1eb40e346e364",
@@ -3946,7 +3946,7 @@
     },
     {
       "id": "currency-unit/bn",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/bn.json",
       "contract": "currency-unit/bn.contract.json",
       "sha256": "sha256:c9d50f460bf73af49ae1b508fc34b9597699461e3d814df9d9dd755c7a39bef8",
@@ -4047,7 +4047,7 @@
     },
     {
       "id": "currency-unit/ar",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ar.json",
       "contract": "currency-unit/ar.contract.json",
       "sha256": "sha256:1334d039010f32deb8c70e4d98acb7e0350e0c29a39cfaa34401690acfc705b3",
@@ -4241,7 +4241,7 @@
     },
     {
       "id": "currency-unit/fa",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/fa.json",
       "contract": "currency-unit/fa.contract.json",
       "sha256": "sha256:6979542ff4ed4fbf4aca447d7b63797f5f91153538818fe01efb7f1ed6de6f8c",
@@ -4342,7 +4342,7 @@
     },
     {
       "id": "currency-unit/he",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/he.json",
       "contract": "currency-unit/he.contract.json",
       "sha256": "sha256:0280ea63200e2304627094a28949dab83b90052b8f84325b7efcd7e7bce48944",
@@ -4443,7 +4443,7 @@
     },
     {
       "id": "currency-unit/ur",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ur.json",
       "contract": "currency-unit/ur.contract.json",
       "sha256": "sha256:1a2f47dc3658c83a09e6dca11ccb5caabbe4d858e43298c4df8858230b5aa761",
@@ -4544,7 +4544,7 @@
     },
     {
       "id": "currency-unit/my",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/my.json",
       "contract": "currency-unit/my.contract.json",
       "sha256": "sha256:8c299fa6a7fac6cbd1cac95874b45572c22a4936d67b75dfa1c21c29a5b2db3f",
@@ -4645,7 +4645,7 @@
     },
     {
       "id": "currency-unit/mr",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/mr.json",
       "contract": "currency-unit/mr.contract.json",
       "sha256": "sha256:348a0025c81d6ba957d781d6127ac3df191dfd17ca46a64470849a7e4b03f416",
@@ -4746,7 +4746,7 @@
     },
     {
       "id": "currency-unit/sw",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/sw.json",
       "contract": "currency-unit/sw.contract.json",
       "sha256": "sha256:af12a39e2f38fbc0d758d0cdb5950b13114a2e357a147529e8f40ed1348a66df",
@@ -4847,7 +4847,7 @@
     },
     {
       "id": "currency-unit/th",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/th.json",
       "contract": "currency-unit/th.contract.json",
       "sha256": "sha256:0a833728b77c9d11009c720f478cd80a5c7ed6512ee8d2925c61d37e6575f7f2",
@@ -4948,7 +4948,7 @@
     },
     {
       "id": "currency-unit/id",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/id.json",
       "contract": "currency-unit/id.contract.json",
       "sha256": "sha256:1405ddffe0baeb3809b263cdd7af85c34af6e6b877eb8b5151c3f37d4249b758",
@@ -5049,7 +5049,7 @@
     },
     {
       "id": "currency-unit/vi",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/vi.json",
       "contract": "currency-unit/vi.contract.json",
       "sha256": "sha256:8fbd523da47b63d287d6a274330d1b0cc4e813020c89ec90b88da59a196e7944",
@@ -5150,7 +5150,7 @@
     },
     {
       "id": "currency-unit/el",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/el.json",
       "contract": "currency-unit/el.contract.json",
       "sha256": "sha256:ae8f94ea14093aaba716c7998ca8d4ccb6c50d29bcb274f6ae2c73be86c46a1a",
@@ -5251,7 +5251,7 @@
     },
     {
       "id": "currency-unit/ro",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ro.json",
       "contract": "currency-unit/ro.contract.json",
       "sha256": "sha256:9bdeb8d72d01835b98aa796f1ab37e669ffbfb0728a0d4852988d863762a0be7",
@@ -5352,7 +5352,7 @@
     },
     {
       "id": "currency-unit/lt",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/lt.json",
       "contract": "currency-unit/lt.contract.json",
       "sha256": "sha256:d62f38e69dc473dc4503a245927c6db020542cd7acbc8f30698d474f61fc93b7",
@@ -5453,7 +5453,7 @@
     },
     {
       "id": "currency-unit/ga",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/ga.json",
       "contract": "currency-unit/ga.contract.json",
       "sha256": "sha256:1bb2161d11f7d67b2dc5a40a6acc0b43ce3a0c7c1c82db8e4ca808573101abfa",
@@ -5554,7 +5554,7 @@
     },
     {
       "id": "currency-unit/cy",
-      "corpus": "rmf2-currency-unit-conformance.json",
+      "corpus": "ramf2-currency-unit-conformance.json",
       "artifact": "currency-unit/cy.json",
       "contract": "currency-unit/cy.contract.json",
       "sha256": "sha256:bb3dc8bf1a85b3abdd8339f61a5ee732f67afca5c340c9bf1faf3175c74dea98",

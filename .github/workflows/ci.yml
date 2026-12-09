@@ -4,7 +4,7 @@ name: CI
 # and for a version or release commit on main (eng/ci/full-run-paths.txt); on a pull request or another push to main,
 # each platform's jobs run only when it changes a path that can behave differently there (eng/ci/macos-paths.txt,
 # eng/ci/windows-paths.txt). A run that runs both runs every job and uploads the ci-full-run artifact; Publish preview
-# and the runic-sdk train take a commit's packages only from such a full green run on main (CONTRIBUTING.md, "CI
+# and the rax-sdk train take a commit's packages only from such a full green run on main (CONTRIBUTING.md, "CI
 # triggers and platform jobs").
 on:
   push:
@@ -57,7 +57,7 @@ jobs:
             event=push-range
           fi
           bash eng/ci/platform-changes.sh --event "$event" HEAD^1 HEAD
-      # Publish preview and the runic-sdk train take a commit's packages only from a full green run on main and find it
+      # Publish preview and the rax-sdk train take a commit's packages only from a full green run on main and find it
       # by this artifact (CONTRIBUTING.md, "CI triggers and platform jobs").
       - name: Mark the full run
         if: steps.paths.outputs.full == 'true' && github.event_name != 'pull_request'
@@ -66,7 +66,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ci-full-run"
           jq -n --arg event "$EVENT" --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
-            '{schema: "runic.ci.full-run/1", event: $event, sha: $sha, run: $run}' > "$RUNNER_TEMP/ci-full-run/full-run.json"
+            '{schema: "rax.ci.full-run/1", event: $event, sha: $sha, run: $run}' > "$RUNNER_TEMP/ci-full-run/full-run.json"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: steps.paths.outputs.full == 'true' && github.event_name != 'pull_request'
         with:
@@ -99,11 +99,11 @@ jobs:
       - name: Test the platform path rule
         run: bun test eng/ci/platform-changes.test.mjs
       # The vendored conformance driver core (eng/conformance/README.md). Offline, on every run: the copy matches its
-      # stamp. The comparison with runic-sdk at the pinned commit needs the network, so it runs only when the copy or the
+      # stamp. The comparison with rax-sdk at the pinned commit needs the network, so it runs only when the copy or the
       # stamp changes, as the Cargo.lock checks run only on lock changes (R1 section 7).
       - name: Test the vendored conformance driver core
         run: bun test eng/conformance/vendor.test.mjs
-      - name: Compare the vendored conformance driver core with runic-sdk
+      - name: Compare the vendored conformance driver core with rax-sdk
         run: |
           if git diff --quiet HEAD^1 HEAD -- eng/conformance/core eng/conformance/core.vendor.json; then
             echo "The vendored core and its stamp are unchanged; the offline check covers them."
@@ -118,7 +118,7 @@ jobs:
           bun eng/conformance/cli.ts lint
       - name: Check rendered capability documentation
         run: bun eng/render-capabilities.mjs --check
-      # runic-sdk's flake provides the same actionlint version for local runs.
+      # rax-sdk's flake provides the same actionlint version for local runs.
       - name: Lint workflows
         env:
           ACTIONLINT_VERSION: 1.7.12
@@ -130,7 +130,7 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint" -color
   # The train feed (eng/train-feed.mjs): while the Runic Command Line release in eng/Versions.props is not on nuget.org,
-  # the managed jobs build against its candidate, which this job takes from runic-cli-sdk's CI or packs from its source.
+  # the managed jobs build against its candidate, which this job takes from rax-cli-sdk's CI or packs from its source.
   # Such a run uploads the train-feed artifact, and Publish preview refuses it. Once Command Line is published, active is
   # false and nothing else changes.
   train-feed:
@@ -202,9 +202,9 @@ jobs:
       # The ESM half of the localized formatting corpus ran under Bun (JavaScriptCore) above; this runs it under Node (V8).
       - name: Run the localized formatting conformance under Node
         run: |
-          dotnet run --project tests/dotnet/Runic.Translations.Compiler.Tests/Runic.Translations.Compiler.Tests.csproj --configuration Release -- --treenode-filter "/*/*/Rmf2DatePercentConformanceTests/Esm" --test-parameter esm-host=node --minimum-expected-tests 1
-          dotnet run --project tests/dotnet/Runic.Translations.Compiler.Tests/Runic.Translations.Compiler.Tests.csproj --configuration Release -- --treenode-filter "/*/*/Rmf2EsmLocalizedFormattingTests/*" --test-parameter esm-host=node --minimum-expected-tests 1
-          dotnet run --project tests/dotnet/Runic.Translations.Compiler.Tests/Runic.Translations.Compiler.Tests.csproj --configuration Release -- --treenode-filter "/*/*/LocalizedFormatComparisonTests/*" --test-parameter esm-host=node --minimum-expected-tests 1
+          dotnet run --project tests/dotnet/RunicArtifex.Translations.Compiler.Tests/RunicArtifex.Translations.Compiler.Tests.csproj --configuration Release -- --treenode-filter "/*/*/Ramf2DatePercentConformanceTests/Esm" --test-parameter esm-host=node --minimum-expected-tests 1
+          dotnet run --project tests/dotnet/RunicArtifex.Translations.Compiler.Tests/RunicArtifex.Translations.Compiler.Tests.csproj --configuration Release -- --treenode-filter "/*/*/Ramf2EsmLocalizedFormattingTests/*" --test-parameter esm-host=node --minimum-expected-tests 1
+          dotnet run --project tests/dotnet/RunicArtifex.Translations.Compiler.Tests/RunicArtifex.Translations.Compiler.Tests.csproj --configuration Release -- --treenode-filter "/*/*/LocalizedFormatComparisonTests/*" --test-parameter esm-host=node --minimum-expected-tests 1
       # The component-library example's hydration check launches the runner image's Chrome through playwright-core,
       # which saves the minutes of installing the locked Chromium in this job.
       - name: Verify the packages and examples
@@ -215,7 +215,7 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: runic-translations-packages
+          name: rax-translations-packages
           path: artifacts/packages
           if-no-files-found: ignore
           # Publish preview reuses this artifact of a successful full run on main (the changes job's ci-full-run).
@@ -224,11 +224,11 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: runic-translations-test-results
+          name: rax-translations-test-results
           path: artifacts/test-results
           if-no-files-found: ignore
   # The oldest supported SDK band (D088.6): 10.0.1xx, whose compiler is Roslyn 5.0. A consumer of the packed packages
-  # builds and runs there with the typed catalog and no CS8032 or CS9057, and an older compiler fails with RTR0112
+  # builds and runs there with the typed catalog and no CS8032 or CS9057, and an older compiler fails with RAXTR0112
   # (eng/verify-sdk-band.mjs). The repository's own builds use global.json's newer SDK.
   sdk-band-consumer:
     name: Packed consumer / SDK 10.0.115
@@ -239,14 +239,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The consumer uses only Runic.Translations and its Build package, which need no Command Line; the feed keeps the
+      # The consumer uses only RunicArtifex.Translations and its Build package, which need no Command Line; the feed keeps the
       # rule that every managed job can build against a train's candidates.
       - uses: ./.github/actions/train-feed
         with:
           active: ${{ needs.train-feed.outputs.active }}
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: runic-translations-packages
+          name: rax-translations-packages
           path: artifacts/packages
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
@@ -300,8 +300,8 @@ jobs:
       - name: Verify inline and document SSR identity and real browser hydration
         working-directory: packages/web/translations-svelte
         run: bun run --bun test:inline-browser
-  rmf2-document-example:
-    name: RMF2 document example / Chromium
+  ramf2-document-example:
+    name: RAMF2 document example / Chromium
     needs: train-feed
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -357,13 +357,13 @@ jobs:
           working-directory: packages/web/translations-svelte
       - name: Build the Vite plugin and translations-svelte
         run: |
-          (cd packages/web/vite-plugin-runic-translations && bun run --bun build)
+          (cd packages/web/vite-plugin-rax-translations && bun run --bun build)
           (cd packages/web/translations-svelte && bun run --bun build)
       - name: Edit messages under a dev server and verify in-place updates in Chromium
         working-directory: packages/web/translations-svelte
         run: bun run --bun test:hmr
-  rmf2-native-aot:
-    name: RMF2 NativeAOT / linux-x64
+  ramf2-native-aot:
+    name: RAMF2 NativeAOT / linux-x64
     needs: train-feed
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -404,21 +404,21 @@ jobs:
       # The results directory is absolute: MTP resolves a relative one for TRX against the output directory.
       - name: Run the WPF adapter tests
         run: >-
-          dotnet run --project tests/dotnet/Runic.Translations.Wpf.Tests/Runic.Translations.Wpf.Tests.csproj --configuration Release --
+          dotnet run --project tests/dotnet/RunicArtifex.Translations.Wpf.Tests/RunicArtifex.Translations.Wpf.Tests.csproj --configuration Release --
           --minimum-expected-tests 49
-          --results-directory "${{ github.workspace }}/artifacts/test-results/Runic.Translations.Wpf.Tests"
-          --report-trx --report-trx-filename Runic.Translations.Wpf.Tests.trx
-          --coverage --coverage-output-format cobertura --coverage-output Runic.Translations.Wpf.Tests.cobertura.xml
+          --results-directory "${{ github.workspace }}/artifacts/test-results/RunicArtifex.Translations.Wpf.Tests"
+          --report-trx --report-trx-filename RunicArtifex.Translations.Wpf.Tests.trx
+          --coverage --coverage-output-format cobertura --coverage-output RunicArtifex.Translations.Wpf.Tests.cobertura.xml
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: runic-translations-wpf-test-results
+          name: rax-translations-wpf-test-results
           path: artifacts/test-results
           if-no-files-found: ignore
       - name: Build the interactive WPF document sample
-        run: dotnet build examples/wpf/document-sample/Runic.Translations.Wpf.DocumentSample.csproj --configuration Release
+        run: dotnet build examples/wpf/document-sample/RunicArtifex.Translations.Wpf.DocumentSample.csproj --configuration Release
       - name: Verify real WPF Page translation diagnostics
-        run: dotnet run --project tests/dotnet/Runic.Translations.Build.Tests/Runic.Translations.Build.Tests.csproj --configuration Release -- --treenode-filter "/*/*/XamlBuildTests/*" --test-parameter xaml-wpf=true --minimum-expected-tests 3
+        run: dotnet run --project tests/dotnet/RunicArtifex.Translations.Build.Tests/RunicArtifex.Translations.Build.Tests.csproj --configuration Release -- --treenode-filter "/*/*/XamlBuildTests/*" --test-parameter xaml-wpf=true --minimum-expected-tests 3
   # Localized dates, times, zones and percentages come from platform data: .NET reads Windows' icu.dll or Apple's ICU
   # there, and the ESM half runs in Bun and Node. Only the formatting tests run, one job per platform.
   formatting-windows:
@@ -447,13 +447,13 @@ jobs:
       - name: Run the localized formatting tests and conformance corpus
         shell: bash
         run: bash eng/ci/localized-formatting.sh
-      # Windows path rules (WIN-04): the path containment and RMF2 workspace cases, which attribute files to source
+      # Windows path rules (WIN-04): the path containment and RAMF2 workspace cases, which attribute files to source
       # roots. Linux runs them in the full suite.
-      - name: Run the path containment and RMF2 workspace tests
+      - name: Run the path containment and RAMF2 workspace tests
         shell: bash
         run: >-
-          dotnet run --project tests/dotnet/Runic.Translations.Authoring.Tests --configuration Release --
-          --treenode-filter "/*/*/(PathContainmentTests)|(Rmf2AuthoringTests)/*" --minimum-expected-tests 41
+          dotnet run --project tests/dotnet/RunicArtifex.Translations.Authoring.Tests --configuration Release --
+          --treenode-filter "/*/*/(PathContainmentTests)|(Ramf2AuthoringTests)/*" --minimum-expected-tests 41
   formatting-macos:
     name: Localized formatting / macOS
     needs: [changes, train-feed]
@@ -492,7 +492,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # runic-sdk I-176: each embedded window creates a fresh WebView2 profile under TEMP, and its first request waits for
+      # rax-sdk I-176: each embedded window creates a fresh WebView2 profile under TEMP, and its first request waits for
       # the profile's cookie database, which on hosted windows-2025 can take seconds on C:. RUNNER_TEMP is on D:.
       - name: Temporary files on the runner's local disk
         shell: pwsh
@@ -544,7 +544,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Publish the editor for osx-arm64
         run: bun eng/run.mjs publish-editor osx-arm64
-      # The hosted runner's logged-in GUI session shows the window, as in runic-sdk's macOS native leg.
+      # The hosted runner's logged-in GUI session shows the window, as in rax-sdk's macOS native leg.
       - name: Open and close the native editor window (WKWebView)
         timeout-minutes: 5
         run: bash eng/ci/editor-native-canary.sh artifacts/editor-osx-arm64 wkwebview artifacts/editor-canary "$(bun eng/release/editor-release.mjs version)"
@@ -556,7 +556,7 @@ jobs:
           path: artifacts/editor-canary
           if-no-files-found: ignore
   editor-e2e:
-    name: Editor / hosted RMF2 E2E
+    name: Editor / hosted RAMF2 E2E
     needs: train-feed
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -577,8 +577,8 @@ jobs:
       - name: Build Translations and the editor
         run: bun eng/run.mjs build
       - name: Validate the example translation workspace
-        run: dotnet apps/translations-editor/bin/Release/net10.0/Runic.Translations.Editor.dll validate apps/translations-editor/ExampleWorkspace
-      # The editor's Runic Desktop host on Linux: GTK 4 with WebKitGTK 6, under Xvfb (runic-sdk's native leg does the same).
+        run: dotnet apps/translations-editor/bin/Release/net10.0/RunicArtifex.Translations.Editor.dll validate apps/translations-editor/ExampleWorkspace
+      # The editor's Runic Desktop host on Linux: GTK 4 with WebKitGTK 6, under Xvfb (rax-sdk's native leg does the same).
       - name: Install the GTK 4 and WebKitGTK 6 runtime
         uses: ./.github/actions/apt-install
         with:
@@ -587,7 +587,7 @@ jobs:
         run: eng/ci/permit-webkit-sandbox.sh
       - name: Open and close the native editor window (GTK 4 / WebKitGTK 6)
         timeout-minutes: 3
-        run: GDK_BACKEND=x11 xvfb-run -a dotnet apps/translations-editor/bin/Release/net10.0/Runic.Translations.Editor.dll edit --native-shell-canary
+        run: GDK_BACKEND=x11 xvfb-run -a dotnet apps/translations-editor/bin/Release/net10.0/RunicArtifex.Translations.Editor.dll edit --native-shell-canary
       - name: Install the locked E2E harness
         working-directory: apps/translations-editor/tests/HostedBrowserE2E
         run: bun install --frozen-lockfile
@@ -595,16 +595,16 @@ jobs:
         uses: ./.github/actions/install-chromium
         with:
           working-directory: apps/translations-editor/tests/HostedBrowserE2E
-      - name: Verify real hosted editor RMF2 editing and recovery
-        run: bun apps/translations-editor/tests/HostedBrowserE2E/run-hosted-rmf2-ui.mjs apps/translations-editor/bin/Release/net10.0/Runic.Translations.Editor.dll
+      - name: Verify real hosted editor RAMF2 editing and recovery
+        run: bun apps/translations-editor/tests/HostedBrowserE2E/run-hosted-ramf2-ui.mjs apps/translations-editor/bin/Release/net10.0/RunicArtifex.Translations.Editor.dll
         env:
-          RUNIC_EDITOR_HOSTED_E2E_REPORT_DIR: ${{ github.workspace }}/artifacts/editor-hosted-rmf2-ui
+          RAX_EDITOR_HOSTED_E2E_REPORT_DIR: ${{ github.workspace }}/artifacts/editor-hosted-ramf2-ui
       - name: Retain hosted editor browser evidence
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: editor-hosted-rmf2-ui
-          path: artifacts/editor-hosted-rmf2-ui
+          name: editor-hosted-ramf2-ui
+          path: artifacts/editor-hosted-ramf2-ui
           if-no-files-found: ignore
   editor-packed:
     name: Editor / packed Translations packages
@@ -637,9 +637,9 @@ jobs:
         with:
           working-directory: apps/translations-editor/tests/HostedBrowserE2E
       - name: Verify real hosted editing with the packed editor build
-        run: bun apps/translations-editor/tests/HostedBrowserE2E/run-hosted-rmf2-ui.mjs apps/translations-editor/bin/Release/net10.0/Runic.Translations.Editor.dll
+        run: bun apps/translations-editor/tests/HostedBrowserE2E/run-hosted-ramf2-ui.mjs apps/translations-editor/bin/Release/net10.0/RunicArtifex.Translations.Editor.dll
         env:
-          RUNIC_EDITOR_HOSTED_E2E_REPORT_DIR: ${{ github.workspace }}/artifacts/editor-hosted-packed
+          RAX_EDITOR_HOSTED_E2E_REPORT_DIR: ${{ github.workspace }}/artifacts/editor-hosted-packed
       - name: Retain packed editor browser evidence
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -648,7 +648,7 @@ jobs:
           path: artifacts/editor-hosted-packed
           if-no-files-found: ignore
   # A minimal stdio LSP client, as Neovim or Helix is one, against the packed tool installed as a local tool and
-  # started with `dotnet tool run runic-translations -- lsp`, without initializationOptions (eng/lsp-smoke.mjs).
+  # started with `dotnet tool run rax-translations -- lsp`, without initializationOptions (eng/lsp-smoke.mjs).
   lsp-generic-client:
     name: Language server / generic client
     needs: train-feed
@@ -699,7 +699,7 @@ jobs:
   verify:
     name: verify
     if: always()
-    needs: [changes, source-checks, train-feed, build-and-test, sdk-band-consumer, node-26, inline-browser, rmf2-document-example, vite-hmr, rmf2-native-aot, wpf, formatting-windows, formatting-macos, editor-windows, editor-macos, editor-e2e, editor-packed, lsp-generic-client, lsp-budget]
+    needs: [changes, source-checks, train-feed, build-and-test, sdk-band-consumer, node-26, inline-browser, ramf2-document-example, vite-hmr, ramf2-native-aot, wpf, formatting-windows, formatting-macos, editor-windows, editor-macos, editor-e2e, editor-packed, lsp-generic-client, lsp-budget]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

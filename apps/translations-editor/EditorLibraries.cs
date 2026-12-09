@@ -5,21 +5,21 @@ using ReactiveUI;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
 using Runic.Application.Views;
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
-using Runic.Translations.Tooling;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
+using RunicArtifex.Translations.Tooling;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 // Library catalogs in the editor (T5d: L5-5, L5-15, L5-16). A library catalog that an installed package packs is shown in
 // two layers: layer 0 is the library itself, read-only, from the packed sources and contract; layer 1 is the application's
-// override sources (translations/overrides/<catalog>/<locale>.rmf2). Everything is resolved, compiled and planned by Tooling
+// override sources (translations/overrides/<catalog>/<locale>.ramf2). Everything is resolved, compiled and planned by Tooling
 // (TranslationDependencyCatalogs, TranslationLibraryCatalog, TranslationOverrideChanges), as the build, the language server
-// and runic-translations overrides do; the editor resolves no NuGet package or node_modules itself.
+// and rax-translations overrides do; the editor resolves no NuGet package or node_modules itself.
 
 /// <summary>A library catalog the open project can override, in the workspace snapshot.</summary>
-/// <param name="Overridden">Whether runic.json <c>overrides</c> lists it.</param>
-/// <param name="Problem">Why the build cannot use it (RTR0104), or null.</param>
+/// <param name="Overridden">Whether rax.json <c>overrides</c> lists it.</param>
+/// <param name="Problem">Why the build cannot use it (RAXTR0104), or null.</param>
 /// <param name="OverrideSources">The number of override sources the application has for it.</param>
 internal sealed record EditorLibrarySummary(string Catalog, string? Package, string? Version, string? Origin, bool Overridden, string? Problem, int OverrideSources);
 
@@ -40,12 +40,12 @@ internal sealed record EditorLibraryMessage(string Key, string Path, IReadOnlyLi
 
 /// <summary>A library catalog with the application's overrides.</summary>
 /// <param name="Layers">Layer 0 <c>library</c> (read-only), layer 1 <c>override</c>.</param>
-/// <param name="Diagnostics">The build's diagnostics of the override sources, with RTR0090 for overrides whose library text changed.</param>
+/// <param name="Diagnostics">The build's diagnostics of the override sources, with RAXTR0090 for overrides whose library text changed.</param>
 internal sealed record EditorLibraryView(string Catalog, string? Package, string? Version, string? Origin, bool Listed, string? Problem, string BaseLocale,
     IReadOnlyList<EditorLayer> Layers, IReadOnlyList<EditorLibraryLocale> Locales, IReadOnlyList<EditorLibraryMessage> Messages, IReadOnlyList<EditorDiagnostic> Diagnostics,
     string? LibraryError);
 
-/// <param name="ProjectChanged">Whether runic.json changed (the catalog was added to <c>overrides</c>), so the workspace should reload.</param>
+/// <param name="ProjectChanged">Whether rax.json changed (the catalog was added to <c>overrides</c>), so the workspace should reload.</param>
 /// <param name="Locale">The canonical tag of the locale the operation added or wrote (<c>fr-ca</c> → <c>fr-CA</c>), or null.</param>
 /// <param name="Conflict">Whether the operation was refused because a file changed since the dialog loaded it: reload the library.</param>
 internal sealed record EditorLibraryResult(bool Ok, EditorNotice? Message, EditorLibraryView? Library, bool ProjectChanged = false, string? Locale = null, bool Conflict = false);
@@ -71,7 +71,7 @@ internal sealed partial class EditorSession
 
     /// <summary>
     /// Override: adds the message to the locale's override source with the text the user saved (the library's text when
-    /// null), records the library text it was written for, and lists the catalog in runic.json when needed, all in one plan.
+    /// null), records the library text it was written for, and lists the catalog in rax.json when needed, all in one plan.
     /// </summary>
     public Task<EditorLibraryResult> OverrideLibraryMessageAsync(EditorLibraryOverrideRequest request, CancellationToken cancellationToken = default) =>
         WithLibraryAsync(request.Catalog, (context, token) =>
@@ -92,7 +92,7 @@ internal sealed partial class EditorSession
             TranslationLibraryOverride item = context.Override(request);
             TranslationSource source = context.Catalog.OverrideSources.Single(candidate => candidate.Path == item.Path);
             string text = (request.Text ?? throw new ArgumentException("Text is required.")).Replace("\r\n", "\n", StringComparison.Ordinal);
-            var plan = new TranslationOverridePlan(Path.GetFullPath(item.Path), Rmf2ResourceWriter.SetMessage(source, request.Key, text), source.GetUtf8Bytes());
+            var plan = new TranslationOverridePlan(Path.GetFullPath(item.Path), Ramf2ResourceWriter.SetMessage(source, request.Key, text), source.GetUtf8Bytes());
             LibraryContext.RequireParses(plan, token);
             context.Apply(plan);
             return Task.FromResult(context.Reload(token).Result() with { Locale = item.Locale });
@@ -199,13 +199,13 @@ internal sealed partial class EditorSession
         // A text the user typed must leave the override source parseable.
         internal static void RequireParses(TranslationOverridePlan plan, CancellationToken cancellationToken)
         {
-            Rmf2ResourceDocument check = Rmf2ResourceReader.Analyze(new TranslationSource(plan.Path, plan.Bytes ?? []), null, cancellationToken);
+            Ramf2ResourceDocument check = Ramf2ResourceReader.Analyze(new TranslationSource(plan.Path, plan.Bytes ?? []), null, cancellationToken);
             if (!check.Success) throw new EditorUserException(EditorNotice.Create("ui_backend_library_invalid_text", ("detail", check.Diagnostics[0].Message)));
         }
 
-        // Writes a plan, listing the catalog in runic.json "overrides" in the same plan when it is not yet. Every file is
-        // written only inside the workspace, and the editor records runic.json as its own write, not an external change.
-        // Returns whether runic.json changed.
+        // Writes a plan, listing the catalog in rax.json "overrides" in the same plan when it is not yet. Every file is
+        // written only inside the workspace, and the editor records rax.json as its own write, not an external change.
+        // Returns whether rax.json changed.
         internal bool Apply(TranslationOverridePlan plan)
         {
             plan = TranslationOverrideChanges.Declaring(plan, config, Target);

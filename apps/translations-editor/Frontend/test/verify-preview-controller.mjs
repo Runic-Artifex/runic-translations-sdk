@@ -5,7 +5,7 @@ import { settle } from "./svelte-modules.mjs";
 
 const { PreviewController, previewFailure } = await import("../src/lib/state/preview-controller.svelte.ts");
 
-const ast = JSON.stringify({ astVersion: 5, profile: "rmf2-execution-v2", inputs: [{ name: "name", type: "string" }], declarations: [], selectors: [], variants: [] });
+const ast = JSON.stringify({ astVersion: 5, profile: "ramf2-execution-v2", inputs: [{ name: "name", type: "string" }], declarations: [], selectors: [], variants: [] });
 const rendered = (text, locale = "de") => JSON.stringify({ key: "welcome", locale, runs: [{ text }] });
 const requests = [];
 const bridge = {
@@ -31,7 +31,7 @@ const fire = () => { const pending = timers.splice(0).filter(Boolean); for (cons
 // A scheduled preview is busy until the debounced host requests finish; a saved sample is kept.
 preview.useSamples({ name: "Ada" });
 preview.setFormatting("de-CH", "Europe/Zurich");
-preview.schedule("de.rmf2", "welcome = Hallo {$name}\n", "welcome", "de");
+preview.schedule("de.ramf2", "welcome = Hallo {$name}\n", "welcome", "de");
 assert.equal(preview.busy, true);
 assert.equal(preview.request.requestedLocale, "de-CH");
 assert.deepEqual(fire().map((timer) => timer.delay), [450]);
@@ -56,7 +56,7 @@ assert.equal(requests.at(-1).timeZone, "Europe/Zurich", "Only the time zone carr
 assert.equal(preview.simulatedResult, preview.pseudoResult);
 
 // A reset (a new selection) cancels the pending preview and clears the shown one.
-preview.schedule("de.rmf2", "welcome = Neu\n", "welcome", "de");
+preview.schedule("de.ramf2", "welcome = Neu\n", "welcome", "de");
 preview.reset();
 assert.deepEqual([preview.busy, preview.ast, preview.result, preview.request], [false, undefined, undefined, undefined]);
 const before = requests.length;
@@ -76,15 +76,15 @@ const failing = new PreviewController({
   setTimer: (callback) => { callback(); return 0; },
   clearTimer: () => undefined,
 });
-failing.schedule("de.rmf2", "x", "welcome", "de");
+failing.schedule("de.ramf2", "x", "welcome", "de");
 await settle();
 assert.equal(failing.error, "failed: offline");
 assert.equal(failing.busy, false);
 
 // The preview error is the previewed message's primary diagnostic, not the first of the catalog (issue #225, P5): a
 // syntax error in the message is shown, not "Locale 'de' does not translate 'common.delete'".
-const unrelated = { id: "RTR0010", severity: "error", message: "Locale 'de' does not translate 'common.delete'.", path: "de.rmf2", line: 1, column: 1, endLine: 1, endColumn: 1, key: "common_delete", locale: "de" };
-const own = { id: "RTR0001", severity: "error", message: "Expected '}}'.", path: "de.rmf2", line: 4, column: 3, endLine: 4, endColumn: 9 };
+const unrelated = { id: "RAXTR0010", severity: "error", message: "Locale 'de' does not translate 'common.delete'.", path: "de.ramf2", line: 1, column: 1, endLine: 1, endColumn: 1, key: "common_delete", locale: "de" };
+const own = { id: "RAXTR0001", severity: "error", message: "Expected '}}'.", path: "de.ramf2", line: 4, column: 3, endLine: 4, endColumn: 9 };
 const broken = new PreviewController({
   bridge: { previewMessage: async () => ({ success: false, diagnostics: [unrelated, own], primaryDiagnostic: own }) },
   pseudoLocalization: () => false,
@@ -93,7 +93,7 @@ const broken = new PreviewController({
   setTimer: (callback) => { callback(); return 0; },
   clearTimer: () => undefined,
 });
-broken.schedule("de.rmf2", "x", "welcome", "de");
+broken.schedule("de.ramf2", "x", "welcome", "de");
 await settle();
 assert.equal(broken.error, own.message, "The preview must show its primary diagnostic.");
 assert.equal(previewFailure({ success: false, diagnostics: [{ ...own, severity: "warning" }, unrelated] }), unrelated.message,

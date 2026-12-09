@@ -1,14 +1,14 @@
 # Releasing Runic Translations SDK
 
-Runic Translations releases eight NuGet packages together: `Runic.Translations`,
-`Runic.Translations.Build`, `Runic.Translations.CommandLine`, `Runic.Translations.Hosting`, `Runic.Translations.Tooling`,
-`Runic.Translations.Wpf`, `Runic.Translations.Templates`, and
-`dotnet-runic-translations`. It also releases the Vite, Svelte, and SvelteKit
+Runic Translations releases eight NuGet packages together: `RunicArtifex.Translations`,
+`RunicArtifex.Translations.Build`, `RunicArtifex.Translations.CommandLine`, `RunicArtifex.Translations.Hosting`, `RunicArtifex.Translations.Tooling`,
+`RunicArtifex.Translations.Wpf`, `RunicArtifex.Translations.Templates`, and
+`RunicArtifex.Translations.Tool`. It also releases the Vite, Svelte, and SvelteKit
 packages listed in `eng/workspace.json`. The Translations Editor is verified with the
 release source but is not released by this workflow: it has its own version, notes and
 releases, tagged `editor-v<version>` and built by `release-editor.yml` (D078; see
 [Editor releases](#editor-releases)). The VS Code and Visual Studio
-extensions release from [Runic-Artifex/runic-editors](https://github.com/Runic-Artifex/runic-editors)
+extensions release from [Runic-Artifex/editors](https://github.com/Runic-Artifex/editors)
 on their own schedule; since 0.12.0 a Translations release carries no `.vsix` assets.
 
 ## Release notes
@@ -39,7 +39,7 @@ One directory per section, one file per entry:
 | `ci/` | `## Release engineering`, a list. |
 | `known-issues/` | `## Known issues`, a list. |
 
-This is runic-sdk's layout, except that Translations lists its feature sections
+This is rax-sdk's layout, except that Translations lists its feature sections
 before Upgrading and calls the CI section Release engineering, as its notes did
 before.
 
@@ -140,12 +140,12 @@ environment) runs `eng/release/ci-artifact.mjs`:
 - `find-ci` finds the newest successful full `ci.yml` run on `main` for the
   dispatched commit (its push, nightly or dispatched run with the `ci-full-run`
   artifact: every job ran, the macOS and Windows jobs included) and its
-  `runic-translations-packages` artifact. It fails clearly when there is no such
+  `rax-translations-packages` artifact. It fails clearly when there is no such
   run, the run is still in progress or failed, or the artifact expired (CI keeps it
   30 days; rerun all jobs of that CI run to upload it again). When the commit's
   only green run is an ordinary push run that skipped platform jobs, it fails and
   names the command that starts a full run, `gh workflow run ci.yml -R
-  Runic-Artifex/runic-translations-sdk --ref main`; dispatch Publish preview again
+  Runic-Artifex/translations --ref main`; dispatch Publish preview again
   after that run succeeds. The job has only `actions: read`, so it never dispatches
   CI itself.
 - `actions/download-artifact` downloads it by id (`artifact-ids`, `run-id`,
@@ -153,7 +153,7 @@ environment) runs `eng/release/ci-artifact.mjs`:
 - `prepare` requires exactly the `eng/workspace.json` packages at the requested
   version, packed from the dispatched commit for this repository. It records
   their hashes.
-- `describe` writes `runic-translations-sdk-<version>.cdx.json`, a CycloneDX 1.6
+- `describe` writes `rax-translations-sdk-<version>.cdx.json`, a CycloneDX 1.6
   SBOM of exactly those files (`sbom.py`, standard library only; it reads package metadata
   and executes nothing). Every file must declare the release version. It is
   deterministic for a commit. The inventory and SBOM
@@ -212,7 +212,7 @@ only IDs that match the policy's package glob, a new ID only if the policy may p
 new packages, and an existing ID only if `runic-artifex` owns it. Otherwise nuget.org
 answers 403 during `dotnet nuget push`: 0.6.0-preview.6 stopped that way after two
 of its packages were published, because the glob did not cover the new
-`Runic.Translations.CommandLine`.
+`RunicArtifex.Translations.CommandLine`.
 
 [`nuget-policy.json`](nuget-policy.json) mirrors the policy: the owner, its package
 globs (`*` matches any run of characters, case-insensitively, as on nuget.org) and
@@ -228,10 +228,10 @@ package in `eng/workspace.json` matches none of the mirrored globs.
 Before releasing a new NuGet package ID:
 
 1. Sign in to nuget.org as an administrator of `runic-artifex`, open
-   **Trusted Publishing**, and edit the policy for `Runic-Artifex/runic-translations-sdk`,
+   **Trusted Publishing**, and edit the policy for `Runic-Artifex/translations`,
    `publish-preview.yml` and the `preview` environment: allow pushing new packages and
    make a package glob match the new ID. Since 2026-10-12 the globs are
-   `Runic.Translations*` and `dotnet-runic-translations`, which cover every ID the
+   `RunicArtifex.Translations*` and `RunicArtifex.Translations.Tool`, which cover every ID the
    repository publishes; an ID outside them needs a new glob.
 2. Update `nuget-policy.json` in the same pull request that adds the package, so it
    stays an exact copy of the policy.
@@ -254,77 +254,77 @@ Version") unless its version and both bounds of every dependency range are
 SemVer 2.0 (a dotted prerelease label such as `0.10.0-0.0`, or build metadata,
 which a dependency bound must not carry) or match the NuGet 2.x pattern, whose
 prerelease label starts with a letter (`0.10.0-preview`). It checks the `.nupkg`
-and the `.snupkg`. 0.9.0 stopped this way after `Runic.Translations` and
-`Runic.Translations.Build` were published: the Build package had written the
-upper bound `0.10.0-0` into `Runic.Translations.CommandLine`. Since 0.9.1 the
+and the `.snupkg`. 0.9.0 stopped this way after `RunicArtifex.Translations` and
+`RunicArtifex.Translations.Build` were published: the Build package had written the
+upper bound `0.10.0-0` into `RunicArtifex.Translations.CommandLine`. Since 0.9.1 the
 bound is `-0.0`.
 
 [`nuget-manifest.mjs`](nuget-manifest.mjs) reproduces these rules from
 NuGetGallery's `ManifestValidator`. `verify-packages.mjs` applies them in CI to
 every candidate package and to the libraries it packs with the candidate
-`Runic.Translations.Build`, and `publish.mjs publish` applies them, also in the
+`RunicArtifex.Translations.Build`, and `publish.mjs publish` applies them, also in the
 dry run, before any registry lookup or push.
 
 The same check enforces one range form for dependencies released in lockstep
-(`Runic.Translations`, `Runic.Translations.Hosting`, `Runic.CommandLine*`):
+(`RunicArtifex.Translations`, `RunicArtifex.Translations.Hosting`, `RunicArtifex.CommandLine*`):
 `[F, next minor-0.0)` before 1.0 and `[F, next major-0.0)` from 1.0. The
-Command Line floor is `RunicCommandLineVersion` in `eng/Versions.props`. Every
-upper bound is written by one helper, `Runic.Translations.Build`'s
+Command Line floor is `RaxCommandLineVersion` in `eng/Versions.props`. Every
+upper bound is written by one helper, `RunicArtifex.Translations.Build`'s
 `RuntimeDependencyRange`, into the packed `.nuspec` after NuGet generated it:
-`Runic.Translations.CommandLine` (on `Runic.Translations`, `.Hosting` and
-`Runic.CommandLine`), `.Hosting` and `.Wpf` (on `Runic.Translations`), and every
-library packed with `Runic.Translations.Build`. The project files name only the
+`RunicArtifex.Translations.CommandLine` (on `RunicArtifex.Translations`, `.Hosting` and
+`RunicArtifex.CommandLine`), `.Hosting` and `.Wpf` (on `RunicArtifex.Translations`), and every
+library packed with `RunicArtifex.Translations.Build`. The project files name only the
 floor. A `-0.0` bound in a `PackageReference` would be NU5104 at pack time ("a
 stable release of a package should not have a prerelease dependency"), an error
 in Verification builds (`CI=true`); after the `.nuspec` is generated NuGet no
 longer checks it, and nuget.org accepts the bound (0.9.1 shipped
-`[0.9.1, 0.10.0-0.0)` this way). runic-sdk's train gate (`eng/train/checks.mjs`,
+`[0.9.1, 0.10.0-0.0)` this way). rax-sdk's train gate (`eng/train/checks.mjs`,
 `lintRanges`) expects the same form.
 
 ## Release trains
 
 Runic Command Line, Runic Translations and Runic SDK release as one train, in
-that order (D060). `Runic.Translations.CommandLine` supports exactly one Command
-Line minor, so a Translations release that moves `RunicCommandLineVersion`
+that order (D060). `RunicArtifex.Translations.CommandLine` supports exactly one Command
+Line minor, so a Translations release that moves `RaxCommandLineVersion`
 follows a Command Line release.
 
 **Before Command Line is published (the train feed).** While the version in
-`RunicCommandLineVersion` is not on nuget.org, the CI job **Train feed** runs
+`RaxCommandLineVersion` is not on nuget.org, the CI job **Train feed** runs
 [`eng/train-feed.mjs`](../train-feed.mjs) `prepare`: it takes the Command Line
-packages of that version from a successful runic-cli-sdk `main` CI run, or packs
-runic-cli-sdk at its newest successful `main` commit with its own `eng/pack.sh`,
+packages of that version from a successful rax-cli-sdk `main` CI run, or packs
+rax-cli-sdk at its newest successful `main` commit with its own `eng/pack.sh`,
 and uploads them as the `train-feed` artifact. Every managed job then restores
-through it (`RUNIC_TRAIN_FEED`, read by `Directory.Build.props` and by the
+through it (`RAX_TRAIN_FEED`, read by `Directory.Build.props` and by the
 consumer `NuGet.config` files of the verify scripts), unlocked and against a lock
 file in `obj/`, because those bytes are not the package nuget.org will publish
 (a committed lock file would fail with NU1403). **Publish preview refuses a CI
 run with a `train-feed` artifact.** Locally:
 
 ```sh
-# in runic-cli-sdk: eng/pack.sh 0.12.0 /tmp/cli-feed
+# in rax-cli-sdk: eng/pack.sh 0.12.0 /tmp/cli-feed
 direnv exec . bun eng/train-feed.mjs prepare --from /tmp/cli-feed
-RUNIC_TRAIN_FEED=$PWD/artifacts/train-feed/nuget direnv exec . bun run test
+RAX_TRAIN_FEED=$PWD/artifacts/train-feed/nuget direnv exec . bun run test
 ```
 
 **After Command Line is published.** Refresh the lock files against nuget.org
 (`dotnet restore <project> --force-evaluate` for each project with a
-`packages.lock.json`, without `RUNIC_TRAIN_FEED`, after removing the candidate
+`packages.lock.json`, without `RAX_TRAIN_FEED`, after removing the candidate
 from the package cache) and merge that. Its CI run has no train feed. NuGet's
 content hash leaves out the repository signature that nuget.org adds, so when the
 train feed used the very Command Line CI run that was published, the refresh
 changes nothing (0.11.0). Any other change merged to `main` then gives the
 publishable run.
 
-**The gate.** Publish preview's `train` job calls runic-sdk's
-`train-compat.yml` (row **P-tr**: Command Line `published:<RunicCommandLineVersion>`,
-Translations `run:<the CI run being published>`, SDK `run@<runic-sdk commit>`:
-the newest green runic-sdk `main` run at or after that commit, never simply the
-newest), pinned to a runic-sdk commit, and `publish` needs it; a dry run runs it
+**The gate.** Publish preview's `train` job calls rax-sdk's
+`train-compat.yml` (row **P-tr**: Command Line `published:<RaxCommandLineVersion>`,
+Translations `run:<the CI run being published>`, SDK `run@<rax-sdk commit>`:
+the newest green rax-sdk `main` run at or after that commit, never simply the
+newest), pinned to a rax-sdk commit, and `publish` needs it; a dry run runs it
 too. Before building, the gate refuses the publish if Translations `main` moved
-since the commit runic-sdk's train feed served, unless every package is
+since the commit rax-sdk's train feed served, unless every package is
 byte-identical. A release pull request moves the pin (the `uses` SHA, `gate-ref`
 and `sdk: run@`) itself, and during a train `main` stays frozen from the release
-pull request until the publish. See runic-sdk's `eng/train/README.md`,
+pull request until the publish. See rax-sdk's `eng/train/README.md`,
 "Choreography".
 
 ## Verifying a release
@@ -332,23 +332,23 @@ pull request until the publish. See runic-sdk's `eng/train/README.md`,
 Every package and the SBOM of a release have a signed build-provenance
 attestation from `publish-preview.yml` on `main`; the packages also have an SBOM
 attestation. Releases up to 0.11 also attached and attested the two `.vsix` files;
-the extensions now release from runic-editors. Verify with the GitHub CLI (`gh auth login` first):
+the extensions now release from rax-editors. Verify with the GitHub CLI (`gh auth login` first):
 
 ```sh
 version=0.8.0
-gh release download "v$version" -R Runic-Artifex/runic-translations-sdk
-gh attestation verify "Runic.Translations.$version.nupkg" -R Runic-Artifex/runic-translations-sdk \
-  --signer-workflow Runic-Artifex/runic-translations-sdk/.github/workflows/publish-preview.yml
-gh attestation verify "runic-translations-sdk-$version.cdx.json" -R Runic-Artifex/runic-translations-sdk \
-  --signer-workflow Runic-Artifex/runic-translations-sdk/.github/workflows/publish-preview.yml
-# The SBOM attestation (CycloneDX); the release asset runic-translations-sdk-<version>.cdx.json is the same document.
-gh attestation verify "Runic.Translations.$version.nupkg" -R Runic-Artifex/runic-translations-sdk \
+gh release download "v$version" -R Runic-Artifex/translations
+gh attestation verify "RunicArtifex.Translations.$version.nupkg" -R Runic-Artifex/translations \
+  --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml
+gh attestation verify "rax-translations-sdk-$version.cdx.json" -R Runic-Artifex/translations \
+  --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml
+# The SBOM attestation (CycloneDX); the release asset rax-translations-sdk-<version>.cdx.json is the same document.
+gh attestation verify "RunicArtifex.Translations.$version.nupkg" -R Runic-Artifex/translations \
   --predicate-type https://cyclonedx.org/bom \
-  --signer-workflow Runic-Artifex/runic-translations-sdk/.github/workflows/publish-preview.yml
+  --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml
 # npm serves the published bytes unchanged, so a registry tarball verifies directly.
 npm pack "@runic-artifex/translations-svelte@$version"
-gh attestation verify "runic-artifex-translations-svelte-$version.tgz" -R Runic-Artifex/runic-translations-sdk \
-  --signer-workflow Runic-Artifex/runic-translations-sdk/.github/workflows/publish-preview.yml
+gh attestation verify "runic-artifex-translations-svelte-$version.tgz" -R Runic-Artifex/translations \
+  --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml
 ```
 
 Pass `--signer-workflow` for every file. The provenance names `publish-preview.yml`,
@@ -364,7 +364,7 @@ attested one and does not verify by itself. Verify the copy attached to the GitH
 release; every entry of the NuGet.org package except `.signature.p7s` is identical
 to it, and `dotnet nuget verify --all <package>` checks the NuGet.org signature.
 
-After publication, update the documentation catalog in `runic-site` (see
+After publication, update the documentation catalog in `site` (see
 "Release catalogs" in its `docs/README.md`). The workflow does not push to other
 repositories; the publish summary repeats this reminder.
 
@@ -382,7 +382,7 @@ inputs**, not the commit the build ran on (D069.2). Bun packs with fixed mtimes,
 modes and entry order, and the stamped archive is re-gzipped with a zero mtime and
 no host operating system in its header, so the bytes depend only on those inputs and
 the stamped version. A commit outside them (a workflow, a .NET project, the editor,
-a document) leaves every npm archive and its integrity unchanged, so runic-sdk's
+a document) leaves every npm archive and its integrity unchanged, so rax-sdk's
 template locks and train candidates stay valid while `main` moves.
 
 `eng/release/npm-inputs.mjs` defines the inputs of each package: its directory, the
@@ -402,7 +402,7 @@ The release check (`ci-artifact.mjs` `scan`, run by `prepare`, `verify` and
 `describe`) accepts an npm archive whose `gitHead` is the release commit or an
 ancestor of it with the same inputs, and refuses any other commit. NuGet packages
 still name the release commit. In the SBOM, an npm component's
-`runic:source-commit` is this `gitHead`; the document's own `runic:source-commit`
+`rax:source-commit` is this `gitHead`; the document's own `rax:source-commit`
 and npm's provenance attestation name the release commit.
 
 Packed READMEs, and npm `homepage` fields, link to the release tag `v<version>`
@@ -413,16 +413,16 @@ through its package page or the documentation portal. Nothing else in a README
 changes; `eng/release/readme-pack.test.mjs` packs READMEs and compares them with
 their source, so shell line continuations survive on Linux.
 `eng/build/release-links.targets` does this for NuGet packages and
-`eng/release/readme-links.mjs` for npm packages; runic-sdk keeps the same files.
+`eng/release/readme-links.mjs` for npm packages; rax-sdk keeps the same files.
 The C# generator's diagnostic help links also name the tag
-(`RunicDiagnosticsCatalog` in `Directory.Build.props`).
+(`RaxDiagnosticsCatalog` in `Directory.Build.props`).
 
 Because the npm archives are now re-gzipped after stamping, their bytes differ from
 archives packed by the earlier flow. Rerunning publish (or a dry run) for a version that was
 already published with that flow reports a content mismatch; new versions are unaffected.
 
 After publishing, move each library's `PublicAPI.Unshipped.txt` entries into
-`PublicAPI.Shipped.txt`, set `RunicTranslationsPackageValidationBaselineVersion`
+`PublicAPI.Shipped.txt`, set `RaxTranslationsPackageValidationBaselineVersion`
 in `eng/Versions.props` to the published version, and delete any
 `CompatibilitySuppressions.xml` files, which describe breaks from the old
 baseline. See [Public API](../../CONTRIBUTING.md#public-api). When `main` moves to
@@ -438,7 +438,7 @@ Command Line and before Runic SDK. An rc is a routine release, except:
 - **Validate version** accepts `1.0.0-rc.N` and `1.0.0` (see
   [Release versions](#release-versions)).
 - After an rc, move the PublicAPI entries as above, but leave
-  `RunicTranslationsPackageValidationBaselineVersion` at the last `0.y.z` release:
+  `RaxTranslationsPackageValidationBaselineVersion` at the last `0.y.z` release:
   from 1.0 the baseline is never a prerelease (`ci-artifact.test.mjs` fails
   otherwise). An rc takes no API or behaviour changes, so it needs no
   `CompatibilitySuppressions.xml`.
@@ -449,7 +449,7 @@ Command Line and before Runic SDK. An rc is a routine release, except:
   guides and package READMEs; release notes and `AnalyzerReleases` stay as they are).
 
 Before the first standalone release, configure NuGet and npm trusted publishers
-for `Runic-Artifex/runic-translations-sdk`, `publish-preview.yml`, and the
+for `Runic-Artifex/translations`, `publish-preview.yml`, and the
 `preview` environment. Each npm trusted publisher also needs **Allow npm dist-tag**
 enabled. New repository ownership does not inherit trusted publisher
 configuration from the former SDK repository.
@@ -471,7 +471,7 @@ Releases before 1.0 use plain `0.y.z` versions, as Runic SDK does from 0.9.0
 ## Versioning and support from 1.0
 
 This policy takes effect with 1.0.0. The
-[Runic SDK release guide](https://github.com/Runic-Artifex/runic-sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
+[Runic SDK release guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
 has the shared policy for the three SDKs: SemVer rules and what counts as
 breaking, enforcement, package tiers, .NET versions, deprecation and fixes. The
 [documentation portal](https://docs.runic-artifex.eu/support/policy/) states the
@@ -483,56 +483,56 @@ same policy. For Translations:
   `1.0.0-rc.N` ([Release versions](#release-versions)). The Translations
   Editor is a separate product on its own timeline and is not released here
   ([Editor releases](#editor-releases)).
-- `Runic.Translations.Tooling` is a stable package. Its public API is the
+- `RunicArtifex.Translations.Tooling` is a stable package. Its public API is the
   compiler (`TranslationCompiler` and its source, options, diagnostic and
   compilation types), XLIFF interchange with the review sidecar, artifact
   inspection and project scaffolding. The command plumbing of the tool, the
   workspace transactions, the MF2 syntax tree and the language service are
   internal: they serve the tool and the editor, built from the same commit, and may
   be published later as additive API. There is no experimental API family.
-- The `lsp` command of `dotnet-runic-translations` (hidden from help) is covered
+- The `lsp` command of `RunicArtifex.Translations.Tool` (hidden from help) is covered
   by these rules: the standard LSP surface it advertises in `initialize` and the
-  `experimental.runic` protocol, including that capability key, with its `runic.*`
+  `experimental.rax` protocol, including that capability key, with its `runic.*`
   commands and `runic/*` requests. A change to the Runic protocol is a new revision
   that a client asks for, and removing a revision needs a major release (see
   [the language server's compatibility](../../docs/guides/translations/language-server.md#compatibility)).
   Runic DevKit, the VS Code and Visual Studio extensions that launch it, is
   versioned and released by
-  [runic-editors](https://github.com/Runic-Artifex/runic-editors), not here.
-- `Runic.Translations.CommandLine` depends on Runic Command Line. Translations
+  [rax-editors](https://github.com/Runic-Artifex/editors), not here.
+- `RunicArtifex.Translations.CommandLine` depends on Runic Command Line. Translations
   ships 1.0.0 after Command Line 1.0.0 and before Runic SDK 1.0.0 in one release
   train. Until 1.0 it references the Command Line minor it was tested with
   (`[0.y.0, 0.(y+1))`), and from 1.0 the tested major (`[1.y.0, 2.0)`); a plain
   Translations release never depends on a Command Line prerelease. Its release notes
   name the Command Line version it was tested with.
 - Contracts covered by the breaking-change rules, besides the C# API of each
-  package's `PublicAPI.Shipped.txt`, the `Runic.Translations.Build` MSBuild
-  properties and the `dotnet-runic-translations` commands and options: the JSON
-  contract `runic.translations.interchange-review/2` (schema `interchange-review-v2`,
+  package's `PublicAPI.Shipped.txt`, the `RunicArtifex.Translations.Build` MSBuild
+  properties and the `RunicArtifex.Translations.Tool` commands and options: the JSON
+  contract `rax.translations.interchange-review/2` (schema `interchange-review-v2`,
   also the optional `<catalog>.review.json`; readers keep reading `/1`), its
-  companion `runic.translations.review-sources/1` (schema `review-sources-v1`, the
+  companion `rax.translations.review-sources/1` (schema `review-sources-v1`, the
   optional `<catalog>.review-sources.json`; readers ignore unknown members) and the
-  XLIFF profile `runic.xliff21.closed-text` version 3 (import keeps reading
+  XLIFF profile `rax.xliff21.closed-text` version 3 (import keeps reading
   version 2); the
-  `runic.translations.editor-diagnostics/1` bundle only as input of
-  `runic-translations support`, which keeps reading every `/1` bundle; the packed
+  `rax.translations.editor-diagnostics/1` bundle only as input of
+  `rax-translations support`, which keeps reading every `/1` bundle; the packed
   schemas `project-v1`, `message-ast-v5`, `locale-artifact-v5`, `external-pack-v5`
   and `web-module-manifest-v3`, with the Vite plugin's virtual module IDs; the
-  tool payloads `runic.translations.tool/1` and `runic.translations.support/1`
+  tool payloads `rax.translations.tool/1` and `rax.translations.support/1`
   (schemas `translations-tool-v1` and `translations-support-v1`; `output` and
   `error` are display text, and new members may be added); and the
   translations transport: a 1.x reader must read every message any 1.x writer
   produced, including persisted messages, and writers emit a new transport
   version only on request until every supported reader accepts it. The editor's
-  own state file (`runic.translations.editor-state/2`) belongs to the editor
+  own state file (`rax.translations.editor-state/2`) belongs to the editor
   product and is not an SDK contract. The `serve` protocol
-  (`runic-translations-serve/1`, schema `translations-serve-v1`) is a contract
+  (`rax-translations-serve/1`, schema `translations-serve-v1`) is a contract
   between the Vite plugin and the tool of the same release only.
-- Open and closed sets: the RMF2 document block set (`runic:p`, `runic:h`,
-  `runic:ul`, `runic:ol`, `runic:li` today) is open, so a later minor may add
+- Open and closed sets: the RAMF2 document block set (`rax:p`, `rax:h`,
+  `rax:ul`, `rax:ol`, `rax:li` today) is open, so a later minor may add
   blocks; renderers and custom document or WPF markup factories must handle an
   unknown block name, by failing or falling back (the built-in renderers fail
-  closed). The inline binding kinds (`runic:link`, `runic:action`, `runic:icon`) are
+  closed). The inline binding kinds (`rax:link`, `rax:action`, `rax:icon`) are
   closed. Open enums, which a minor release may extend (keep a default case):
   `TranslationPackFailureReason`, `TranslationReferenceDiagnosticReason`,
   `TextArgumentType`, `TextArgumentFormat`, `LocalizedTextContentNodeKind`, and the
@@ -551,30 +551,30 @@ same policy. For Translations:
   encoded `r_<hex>` members, the typed slot types, and the `<Class>Catalog` factory
   methods (`CreateProvider`, `CreateManager`, `CreateManagerAsync` and the external
   pack methods) with `CatalogId`, `DefaultLocale` and `ContractFingerprint`. The
-  other `<Class>Catalog` members (`SourceHash`, `Rmf2MarkupContract`, `GeneratorVersion`,
+  other `<Class>Catalog` members (`SourceHash`, `Ramf2MarkupContract`, `GeneratorVersion`,
   the ABI, grammar, profile and name versions) describe the build and are
   diagnostics, not contract. The versions are `const`, so code that reads them sees
-  the value it was compiled against; `SourceHash` and `Rmf2MarkupContract` are
+  the value it was compiled against; `SourceHash` and `Ramf2MarkupContract` are
   static properties (since 0.9), because they change with a text-only catalog edit
   and .NET Hot Reload cannot change a constant. For ESM the contract is the exported names of the
   generated modules and their declarations (for example `localeDirection`) and the
   Vite plugin's virtual module IDs. File names, private and
-  `Runic.Translations.Generated` members and formatting are not part of the
+  `RunicArtifex.Translations.Generated` members and formatting are not part of the
   contract. Code generated by a 1.x release runs on every later 1.x runtime; the
   runtime ABI check (`TranslationsCompatibility`) reports a mismatch explicitly.
-- Package validation runs against `RunicTranslationsPackageValidationBaselineVersion`
+- Package validation runs against `RaxTranslationsPackageValidationBaselineVersion`
   in `eng/Versions.props`; from 1.0 that is the latest stable release of the
   major line, and a `CompatibilitySuppressions.xml` or a `*REMOVED*` entry is
   allowed only as the shared policy describes.
 - The runtime packages are managed and run wherever .NET 10 does;
-  `Runic.Translations.Wpf` targets `net10.0-windows`.
+  `RunicArtifex.Translations.Wpf` targets `net10.0-windows`.
 - Bug and security fixes ship in a patch of the latest minor only. `[Obsolete]`
   APIs stay for at least one minor release and are removed only in a major.
 
 ## Editor releases
 
 The Translations Editor releases separately from the packages above (D078.2–D078.5):
-its version is `RunicTranslationsEditorVersion` in
+its version is `RaxTranslationsEditorVersion` in
 `apps/translations-editor/Directory.Build.props` (plain `0.y.z`, starting at 0.1.0),
 its notes are in `eng/release/notes/editor/`, and a tag `editor-v<version>` starts
 [`release-editor.yml`](../../.github/workflows/release-editor.yml), which builds the

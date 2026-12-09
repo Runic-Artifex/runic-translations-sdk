@@ -17,26 +17,26 @@ does all of it, with a library shipped both ways, a .NET application and a
 SvelteKit application; CI builds and runs it. The .NET API is described in
 [Catalogs from libraries](composition.md), and the web side in
 [Several catalogs on one page](esm.md#several-catalogs-on-one-page) and the
-[Vite plugin's README](../../../packages/web/vite-plugin-runic-translations/README.md#library-catalogs-from-dependencies).
+[Vite plugin's README](../../../packages/web/vite-plugin-rax-translations/README.md#library-catalogs-from-dependencies).
 
 ## The catalog
 
 A library's catalog is an ordinary Runic Translations project
-(`translations/runic.json` and its `.rmf2` sources), with three rules:
+(`translations/rax.json` and its `.ramf2` sources), with three rules:
 
 - **Name the catalog after the package, in lower case:** `acme.widgets` for the
   NuGet package `Acme.Widgets`. Applications name overrides and packs by catalog
   ID, so it must be unique among the libraries an application uses. A .NET
-  library whose catalog ID differs from its package ID gets warning `RTR0105`
+  library whose catalog ID differs from its package ID gets warning `RAXTR0105`
   when it packs it. Catalog IDs that start with `runic-` are reserved for the
-  Runic packages (`RTR0106`; for npm, for the `@runic-artifex` packages).
+  Runic packages (`RAXTR0106`; for npm, for the `@runic-artifex` packages).
 - **Make the generated code public** for .NET: `"code": { "namespace": "Acme.Widgets", "className": "WidgetsText", "visibility": "public" }`,
   so the application can register `WidgetsTextCatalog.Registration`.
 - **Treat keys and inputs as API.** An application's overrides and packs are
   checked key by key against the library's catalog. Removing a key, renaming
   an input, changing its type, or adding markup to a plain-text message breaks
   the overrides that applications wrote for it: their build fails
-  (`RTR0103`, `RTR0016`, `RTR0065`) until they change them, and packs skip the
+  (`RAXTR0103`, `RAXTR0016`, `RAXTR0065`) until they change them, and packs skip the
   message at run time. Adding messages and changing wording break nothing.
   Give a message a new key when its meaning changes, and list removed or
   changed keys in the library's release notes.
@@ -50,23 +50,23 @@ editor and XLIFF exports of the overrides.
 ```xml
 <PropertyGroup>
   <PackageId>Acme.Widgets</PackageId>
-  <RunicTranslationsPackCatalog>true</RunicTranslationsPackCatalog>
+  <RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog>
 </PropertyGroup>
 <ItemGroup>
-  <PackageReference Include="Runic.Translations" Version="0.16.0" />
-  <PackageReference Include="Runic.Translations.Build" Version="0.16.0" PrivateAssets="all" />
+  <PackageReference Include="RunicArtifex.Translations" Version="0.16.0" />
+  <PackageReference Include="RunicArtifex.Translations.Build" Version="0.16.0" PrivateAssets="all" />
 </ItemGroup>
 ```
 
 `dotnet pack` then:
 
 - compiles the catalog into the library's assembly, as for an application;
-- adds `runic/acme.widgets/` with the catalog's `runic.json`, its sources and
+- adds `runic/acme.widgets/` with the catalog's `rax.json`, its sources and
   `contract.json`, and `buildTransitive/Acme.Widgets.props`, which declares the
   packed catalog to every project that references the package, so the
   application's build can check overrides against it;
-- depends on `Runic.Translations` `[0.16.0, 0.17.0-0.0)` (see [Versions](#versions)),
-  and not on `Runic.Translations.Build`, a development dependency.
+- depends on `RunicArtifex.Translations` `[0.16.0, 0.17.0-0.0)` (see [Versions](#versions)),
+  and not on `RunicArtifex.Translations.Build`, a development dependency.
 
 The library's code takes the application's `ITranslationContext` and never
 creates a manager or switches a locale:
@@ -88,7 +88,7 @@ library's own extension method; only the application passes options:
 ```csharp
 public static IServiceCollection AddAcmeWidgets(this IServiceCollection services)
 {
-    services.AddRunicTranslations().AddCatalog(WidgetsTextCatalog.Registration, context => new WidgetsText(context));
+    services.AddRaxTranslations().AddCatalog(WidgetsTextCatalog.Registration, context => new WidgetsText(context));
     return services;
 }
 ```
@@ -105,14 +105,14 @@ The Runic Artifex rename renames the packed catalog: a package built after it
 ships `rax/<catalog>/rax.json` with `*.ramf2` sources, which spell Runic's MF2
 namespace `rax:` (`:rax:uuid`, `{#rax:link}`), and declares it as a
 `RaxTranslationsPackedCatalog` item. The build, the editor, the language server
-and `runic-translations overrides` read a package's catalog in either format,
+and `rax-translations overrides` read a package's catalog in either format,
 so a library does not have to republish when an application updates, and
-Runic Command Line's `runic-command-line` catalog can move first. The format
+Runic Command Line's `rax-command-line` catalog can move first. The format
 follows the names: `rax:` is read only in `.ramf2` sources, and an
 application's own catalog and its override sources keep the current format.
 When a package ships both, the `rax` one is used. Packing is unchanged. From
 the rename on, a catalog in the former format warns with
-[`RTR0109`](diagnostics.md#rtr0109); in 0.16 the `runic` names are current, so
+[`RAXTR0109`](diagnostics.md#raxtr0109); in 0.16 the `runic` names are current, so
 nothing warns.
 
 ## The web: the npm package
@@ -127,22 +127,22 @@ with its overrides and locales.
   "type": "module",
   "exports": {
     ".": { "types": "./index.d.ts", "default": "./index.js" },
-    "./runic-translations": "./dist/translations/acme.widgets.esm-v5/web-module-manifest-v3.json"
+    "./rax-translations": "./dist/translations/acme.widgets.esm-v5/web-module-manifest-v3.json"
   },
-  "runicTranslations": { "catalog": "acme.widgets", "project": "./translations/runic.json" },
+  "raxTranslations": { "catalog": "acme.widgets", "project": "./translations/rax.json" },
   "files": ["index.js", "index.d.ts", "dist/translations", "translations"],
   "scripts": {
-    "build": "dotnet tool run runic-translations -- generate --project translations --output dist/translations --emit-esm"
+    "build": "dotnet tool run rax-translations -- generate --project translations --output dist/translations --emit-esm"
   }
 }
 ```
 
-- Build the prebuilt catalog before packing (`runic-translations generate
-  --emit-esm`), and export its web module manifest as `./runic-translations`.
-- `runicTranslations.project` names the packed `runic.json`; its sources must be
+- Build the prebuilt catalog before packing (`rax-translations generate
+  --emit-esm`), and export its web module manifest as `./rax-translations`.
+- `raxTranslations.project` names the packed `rax.json`; its sources must be
   in the package.
 - The library imports its catalog by a relative path, never by a
-  `virtual:runic-translations/...` ID, so it builds without the Vite plugin:
+  `virtual:rax-translations/...` ID, so it builds without the Vite plugin:
 
   ```js
   import { m } from "./dist/translations/acme.widgets.esm-v5/messages.js";
@@ -182,7 +182,7 @@ root component; on the server, pass the application's `runWithLocale` to
 SvelteKit's `createLocaleHandle`:
 
 ```ts
-runicTranslations({ dependencies: 'auto' })
+raxTranslations({ dependencies: 'auto' })
 ```
 
 ```svelte
@@ -198,15 +198,15 @@ application and the SvelteKit application share it:
 
 ```text
 translations/
-  runic.json                         "overrides": [{ "catalog": "acme.widgets", "from": ["Acme.Widgets", "@acme/widgets"] }]
-  overrides/acme.widgets/en.rmf2     the application's wording of single messages
-  overrides/acme.widgets/fr.rmf2     a locale the library lacks
+  rax.json                         "overrides": [{ "catalog": "acme.widgets", "from": ["Acme.Widgets", "@acme/widgets"] }]
+  overrides/acme.widgets/en.ramf2     the application's wording of single messages
+  overrides/acme.widgets/fr.ramf2     a locale the library lacks
 ```
 
 `from` names the package that ships the catalog: the NuGet package ID for a
 .NET build, the npm package name for a Vite build, or both in an array. Each
 build matches the packages of its own kind (NuGet IDs never contain `@` or
-`/`), and reports `RTR0104` only when none of them ships the catalog. Each
+`/`), and reports `RAXTR0104` only when none of them ships the catalog. Each
 override is validated against that package's catalog. Overrides apply
 **locale-first**: a German user sees the library's German text even where the
 application overrides the English one. A locale the overrides add falls back
@@ -217,7 +217,7 @@ web. Details: [Build-time overrides](composition.md#build-time-overrides).
 
 **Run-time updates.** An application can also install packs for a library's
 catalog at run time (`TranslationOverlay.FromPacks("acme.widgets", …)` in .NET,
-`installLocalePack` from `virtual:runic-translations/acme.widgets/dynamic` on
+`installLocalePack` from `virtual:rax-translations/acme.widgets/dynamic` on
 the web). They follow the same per-key and locale-first rules; see
 [Ship translation updates without a release](ota.md).
 
@@ -225,11 +225,11 @@ the web). They follow the same per-key and locale-first rules; see
 
 Code generated by release N runs on the runtime of release N or later within
 the same minor before 1.0, and within the same major from 1.0. A library packed
-with `Runic.Translations.Build` 0.16.0 therefore depends on
+with `RunicArtifex.Translations.Build` 0.16.0 therefore depends on
 `[0.16.0, 0.17.0-0.0)`; an application may use a later 0.16 runtime, and gets NuGet
 warning `NU1608` with a runtime outside the range. Release a library update for
 each breaking Runic Translations release. Don't pack with
-`Runic.Translations.Build` 0.9.0: it wrote the upper bound `0.10.0-0`, and
+`RunicArtifex.Translations.Build` 0.9.0: it wrote the upper bound `0.10.0-0`, and
 nuget.org rejects a package with that bound.
 
 On the web, a library's prebuilt modules carry their own runtime. A catalog
@@ -243,7 +243,7 @@ build.
 
 ## Test the library
 
-- Run `runic-translations validate` (and `status`, for translation coverage) in
+- Run `rax-translations validate` (and `status`, for translation coverage) in
   the library's CI, as for an application.
 - Test the text through a context with the catalog registered, the way an
   application uses it, in every locale the library ships:
@@ -254,17 +254,17 @@ build.
   ```
 
 - Check the packages: the `.nupkg` contains `runic/<catalog>/contract.json`, and
-  `npm pack --dry-run` lists the prebuilt manifest and the `runic.json` that
-  `runicTranslations.project` names.
+  `npm pack --dry-run` lists the prebuilt manifest and the `rax.json` that
+  `raxTranslations.project` names.
 
 ## Limits
 
 - An application overrides a library it references as a package. A library in
   the same solution, referenced with `ProjectReference`, cannot be overridden
-  yet (`RTR0104`).
+  yet (`RAXTR0104`).
 - On the web, discovery needs `node_modules`: Yarn Plug'n'Play is not supported
   by `dependencies: "auto"`, and a catalog library that the application reaches
-  only through a package without `runicTranslations` is not found; add it to the
+  only through a package without `raxTranslations` is not found; add it to the
   application's dependencies.
 - After changing an installed package, restart the Vite development server;
   Vite does not watch `node_modules`.

@@ -8,7 +8,7 @@ eng/Versions.props
 eng/workspace.json
 
 # A release pull request assembles eng/release/notes/<version>.md from its fragments and moves the train gate's pin in
-# Publish preview (eng/release/README.md; runic-sdk eng/train/README.md, "Choreography", step 2).
+# Publish preview (eng/release/README.md; rax-sdk eng/train/README.md, "Choreography", step 2).
 eng/release/notes/*.md
 !eng/release/notes/*/*
 .github/workflows/publish-preview.yml

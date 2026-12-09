@@ -25,7 +25,7 @@ function requireArchive(directory, name, version, extension) {
 }
 
 function consumerProject(name, version, { framework = "net10.0", wpf = false, build = false, extraPackages = [] } = {}) {
-  return `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>${framework}</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>${wpf ? "<EnableWindowsTargeting>true</EnableWindowsTargeting><UseWPF>true</UseWPF>" : ""}</PropertyGroup><ItemGroup><PackageReference Include="${name}" Version="[${version}]"/>${build ? `<PackageReference Include="Runic.Translations" Version="[${version}]"/>` : ""}${extraPackages.map(([id, extra]) => `<PackageReference Include="${id}" Version="${extra}"/>`).join("")}</ItemGroup></Project>`;
+  return `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>${framework}</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>${wpf ? "<EnableWindowsTargeting>true</EnableWindowsTargeting><UseWPF>true</UseWPF>" : ""}</PropertyGroup><ItemGroup><PackageReference Include="${name}" Version="[${version}]"/>${build ? `<PackageReference Include="RunicArtifex.Translations" Version="[${version}]"/>` : ""}${extraPackages.map(([id, extra]) => `<PackageReference Include="${id}" Version="${extra}"/>`).join("")}</ItemGroup></Project>`;
 }
 
 function dotnetConsumer(directory, name, version, options, program, environment) {
@@ -61,17 +61,17 @@ function assertNoSourceReferences(directory) {
 // depend on [0.15.1, 0.16.0-0.0): against a 0.16.0 candidate that is NU1608 by design, so this check then expects the
 // warning and still runs the library.
 function verifyPreviousReleaseLibrary(directory, nuget, version, environment) {
-  const previous = readFileSync(join(root, "eng/Versions.props"), "utf8").match(/<RunicTranslationsPackageValidationBaselineVersion>([^<]+)</)?.[1];
-  assert.ok(previous, "eng/Versions.props has no RunicTranslationsPackageValidationBaselineVersion");
+  const previous = readFileSync(join(root, "eng/Versions.props"), "utf8").match(/<RaxTranslationsPackageValidationBaselineVersion>([^<]+)</)?.[1];
+  assert.ok(previous, "eng/Versions.props has no RaxTranslationsPackageValidationBaselineVersion");
   const library = join(directory, "previous-release-library");
   const feed = join(directory, "previous-release-feed");
   mkdirSync(join(library, "translations"), { recursive: true });
-  writeFileSync(join(library, "Library.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><PackageId>Acme.Grid</PackageId><Version>1.0.0</Version><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup><PackageReference Include="Runic.Translations" Version="${previous}"/><PackageReference Include="Runic.Translations.Build" Version="${previous}" PrivateAssets="all"/></ItemGroup></Project>`);
-  writeFileSync(join(library, "translations", "runic.json"), JSON.stringify({
+  writeFileSync(join(library, "Library.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><PackageId>Acme.Grid</PackageId><Version>1.0.0</Version><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup><PackageReference Include="RunicArtifex.Translations" Version="${previous}"/><PackageReference Include="RunicArtifex.Translations.Build" Version="${previous}" PrivateAssets="all"/></ItemGroup></Project>`);
+  writeFileSync(join(library, "translations", "rax.json"), JSON.stringify({
     schemaVersion: 1, catalog: "acme-grid", code: { namespace: "Acme.Grid", className: "GridText", visibility: "public" }, baseLocale: "en", locales: ["en", "de"],
   }));
-  writeFileSync(join(library, "translations", "en.rmf2"), "title = Grid\nrows =\n  .input {$count :integer}\n  {{{$count} rows}}\n");
-  writeFileSync(join(library, "translations", "de.rmf2"), "title = Raster\nrows =\n  .input {$count :integer}\n  {{{$count} Zeilen}}\n");
+  writeFileSync(join(library, "translations", "en.ramf2"), "title = Grid\nrows =\n  .input {$count :integer}\n  {{{$count} rows}}\n");
+  writeFileSync(join(library, "translations", "de.ramf2"), "title = Raster\nrows =\n  .input {$count :integer}\n  {{{$count} Zeilen}}\n");
   // The published release comes from nuget.org only, never from the candidate feed.
   const published = join(directory, "previous-release.config");
   writeFileSync(published, `<?xml version="1.0" encoding="utf-8"?>
@@ -83,18 +83,18 @@ function verifyPreviousReleaseLibrary(directory, nuget, version, environment) {
   mkdirSync(app);
   const config = join(directory, "previous-release-app.config");
   writeFileSync(config, `<?xml version="1.0" encoding="utf-8"?>
-<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/><add key="library" value="${quoted(feed)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="Runic.Translations*"/></packageSource><packageSource key="library"><package pattern="Acme.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
+<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/><add key="library" value="${quoted(feed)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="RunicArtifex.Translations*"/></packageSource><packageSource key="library"><package pattern="Acme.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
   // Across a minor the library's range excludes the candidate: restore must say so (NU1608), and the generated code still
   // runs, since the runtime keeps its Minimum*AbiVersion; within one minor nothing may be reported.
   const minor = value => value.split(".").slice(0, 2).join(".");
   const crossesMinor = minor(previous) !== minor(version);
-  writeFileSync(join(app, "App.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>${crossesMinor ? "<WarningsNotAsErrors>NU1608</WarningsNotAsErrors>" : ""}</PropertyGroup><ItemGroup><PackageReference Include="Runic.Translations" Version="[${version}]"/><PackageReference Include="Acme.Grid" Version="1.0.0"/></ItemGroup></Project>`);
+  writeFileSync(join(app, "App.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>${crossesMinor ? "<WarningsNotAsErrors>NU1608</WarningsNotAsErrors>" : ""}</PropertyGroup><ItemGroup><PackageReference Include="RunicArtifex.Translations" Version="[${version}]"/><PackageReference Include="Acme.Grid" Version="1.0.0"/></ItemGroup></Project>`);
   writeFileSync(join(app, "Program.cs"), `using Acme.Grid;
-using Runic.Translations;
+using RunicArtifex.Translations;
 
 // A catalog generated before TranslationCatalogRegistration existed is registered from its generated members.
 var registration = new TranslationCatalogRegistration(GridTextCatalog.CatalogId, GridTextCatalog.DefaultLocale,
-    GridTextCatalog.ContractFingerprint, GridTextCatalog.Rmf2MarkupContract, GridTextCatalog.CreateProvider);
+    GridTextCatalog.ContractFingerprint, GridTextCatalog.Ramf2MarkupContract, GridTextCatalog.CreateProvider);
 TranslationContext context = await TranslationContext.CreateBuilder().AddCatalog(registration).BuildAsync("de-AT");
 var text = new GridText(context.GetManager(GridTextCatalog.CatalogId));
 string german = text.Messages.title + "|" + text.Messages.rows(2) + "|" + context.Catalogs[0].LocaleResolution;
@@ -108,13 +108,13 @@ Console.WriteLine("Library generated by ${previous} runs on runtime " + typeof(T
   const restore = spawnSync("dotnet", ["restore", "App.csproj", "--configfile", config], { cwd: app, encoding: "utf8", env: { ...process.env, ...environment } });
   process.stdout.write(restore.stdout + restore.stderr);
   assert.equal(restore.status, 0, "the previous-release application must restore");
-  const rangeWarning = /NU1608\b.*Acme\.Grid 1\.0\.0 requires Runic\.Translations/.test(restore.stdout + restore.stderr);
+  const rangeWarning = /NU1608\b.*Acme\.Grid 1\.0\.0 requires RunicArtifex\.Translations/.test(restore.stdout + restore.stderr);
   assert.equal(rangeWarning, crossesMinor, crossesMinor
     ? `a library packed with ${previous} must report NU1608 against the ${version} runtime`
     : `a library packed with ${previous} must restore with the ${version} runtime without NU1608`);
   const restored = Object.keys(JSON.parse(readFileSync(join(app, "obj", "project.assets.json"), "utf8")).libraries)
-    .filter(name => name.startsWith("Runic.Translations/"));
-  assert.deepEqual(restored, [`Runic.Translations/${version}`], "the application must run the library on the candidate runtime");
+    .filter(name => name.startsWith("RunicArtifex.Translations/"));
+  assert.deepEqual(restored, [`RunicArtifex.Translations/${version}`], "the application must run the library on the candidate runtime");
   run("dotnet", ["run", "--project", "App.csproj", "--configuration", "Release", "--no-restore"], app, environment);
 }
 
@@ -137,7 +137,7 @@ export function packageEntries(path) {
   return names.sort();
 }
 
-// Version rule (T1g): a library packed with the candidate Build package depends on Runic.Translations
+// Version rule (T1g): a library packed with the candidate Build package depends on RunicArtifex.Translations
 // [N, next minor-0.0) before 1.0 ([N, next major-0.0) from 1.0). A multi-targeted library generates its .nuspec in the
 // outer build, which imports the Build package's buildMultiTargeting targets; the symbol package carries the same range,
 // and nuget.org must accept both (0.9.0 wrote a -0 bound, which it rejects).
@@ -145,83 +145,83 @@ function verifyMultiTargetedLibrary(directory, version, environment) {
   const library = join(directory, "multi-targeted-library");
   const output = join(library, "packages");
   mkdirSync(join(library, "translations"), { recursive: true });
-  writeFileSync(join(library, "Library.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFrameworks>net10.0;net10.0-windows</TargetFrameworks><EnableWindowsTargeting>true</EnableWindowsTargeting><PackageId>Acme.Toolbar</PackageId><Version>1.0.0</Version><TreatWarningsAsErrors>true</TreatWarningsAsErrors><IncludeSymbols>true</IncludeSymbols><SymbolPackageFormat>snupkg</SymbolPackageFormat><RunicTranslationsPackCatalog>true</RunicTranslationsPackCatalog></PropertyGroup><ItemGroup><PackageReference Include="Runic.Translations" Version="${version}"/><PackageReference Include="Runic.Translations.Build" Version="${version}" PrivateAssets="all"/></ItemGroup></Project>`);
-  writeFileSync(join(library, "translations", "runic.json"), JSON.stringify({
+  writeFileSync(join(library, "Library.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFrameworks>net10.0;net10.0-windows</TargetFrameworks><EnableWindowsTargeting>true</EnableWindowsTargeting><PackageId>Acme.Toolbar</PackageId><Version>1.0.0</Version><TreatWarningsAsErrors>true</TreatWarningsAsErrors><IncludeSymbols>true</IncludeSymbols><SymbolPackageFormat>snupkg</SymbolPackageFormat><RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog></PropertyGroup><ItemGroup><PackageReference Include="RunicArtifex.Translations" Version="${version}"/><PackageReference Include="RunicArtifex.Translations.Build" Version="${version}" PrivateAssets="all"/></ItemGroup></Project>`);
+  writeFileSync(join(library, "translations", "rax.json"), JSON.stringify({
     schemaVersion: 1, catalog: "acme.toolbar", code: { namespace: "Acme.Toolbar", className: "ToolbarText", visibility: "public" }, baseLocale: "en", locales: ["en"],
   }));
-  writeFileSync(join(library, "translations", "en.rmf2"), "save = Save\n");
+  writeFileSync(join(library, "translations", "en.ramf2"), "save = Save\n");
   run("dotnet", ["pack", "Library.csproj", "--configuration", "Release", "--output", output], library, environment);
   const [major, minor] = version.split(/[.+-]/).map(Number);
   const range = `[${version}, ${major === 0 ? `0.${minor + 1}.0-0.0` : `${major + 1}.0.0-0.0`})`;
   for (const file of ["Acme.Toolbar.1.0.0.nupkg", "Acme.Toolbar.1.0.0.snupkg"]) {
-    const ranges = [...packageNuspec(join(output, file)).matchAll(/<dependency id="Runic\.Translations" version="([^"]*)"/g)].map(match => match[1]);
-    assert.deepEqual(ranges, [range, range], `${file} requires Runic.Translations ${range} for both target frameworks`);
+    const ranges = [...packageNuspec(join(output, file)).matchAll(/<dependency id="RunicArtifex\.Translations" version="([^"]*)"/g)].map(match => match[1]);
+    assert.deepEqual(ranges, [range, range], `${file} requires RunicArtifex.Translations ${range} for both target frameworks`);
   }
   checkNugetManifests([join(output, "Acme.Toolbar.1.0.0.nupkg"), join(output, "Acme.Toolbar.1.0.0.snupkg")]);
-  // The outer build packs the catalog once (RunicTranslationsPackCatalog), from translations/runic.json.
+  // The outer build packs the catalog once (RaxTranslationsPackCatalog), from translations/rax.json.
   const listing = packageEntries(join(output, "Acme.Toolbar.1.0.0.nupkg"));
-  for (const entry of ["buildTransitive/Acme.Toolbar.props", "runic/acme.toolbar/catalog.props", "runic/acme.toolbar/contract.json", "runic/acme.toolbar/en.rmf2", "runic/acme.toolbar/runic.json"])
+  for (const entry of ["buildTransitive/Acme.Toolbar.props", "runic/acme.toolbar/catalog.props", "runic/acme.toolbar/contract.json", "runic/acme.toolbar/en.ramf2", "runic/acme.toolbar/rax.json"])
     assert.ok(listing.includes(entry), `Acme.Toolbar packs ${entry}: ${listing.join(", ")}`);
 }
 
-// Build-time overrides (T1d): a component library packs its catalog (RunicTranslationsPackCatalog) and an application
+// Build-time overrides (T1d): a component library packs its catalog (RaxTranslationsPackCatalog) and an application
 // overrides one of its keys and adds French in translations/overrides/<catalog>/, validated against the packed catalog at
-// build time and compiled into AppTextCatalog.Overlays. The library package does not depend on Runic.Translations.Build,
+// build time and compiled into AppTextCatalog.Overlays. The library package does not depend on RunicArtifex.Translations.Build,
 // and its own build/<id>.props still reaches the application through the generated buildTransitive/<id>.props. The
-// application also overrides runic-command-line, which Runic.Translations.CommandLine packs.
+// application also overrides rax-command-line, which RunicArtifex.Translations.CommandLine packs.
 function verifyLibraryOverrides(directory, nuget, version, environment) {
   const library = join(directory, "override-library");
   const feed = join(library, "packages");
   mkdirSync(join(library, "translations"), { recursive: true });
   mkdirSync(join(library, "build"), { recursive: true });
-  writeFileSync(join(library, "Library.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><PackageId>Acme.Table</PackageId><Version>1.0.0</Version><TreatWarningsAsErrors>true</TreatWarningsAsErrors><RunicTranslationsPackCatalog>true</RunicTranslationsPackCatalog></PropertyGroup><ItemGroup><PackageReference Include="Runic.Translations" Version="${version}"/><PackageReference Include="Runic.Translations.Build" Version="${version}"/><None Include="build/Acme.Table.props" Pack="true" PackagePath="build/"/></ItemGroup></Project>`);
+  writeFileSync(join(library, "Library.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><PackageId>Acme.Table</PackageId><Version>1.0.0</Version><TreatWarningsAsErrors>true</TreatWarningsAsErrors><RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog></PropertyGroup><ItemGroup><PackageReference Include="RunicArtifex.Translations" Version="${version}"/><PackageReference Include="RunicArtifex.Translations.Build" Version="${version}"/><None Include="build/Acme.Table.props" Pack="true" PackagePath="build/"/></ItemGroup></Project>`);
   writeFileSync(join(library, "build", "Acme.Table.props"), "<Project><PropertyGroup><AcmeTableBuildProps>true</AcmeTableBuildProps></PropertyGroup></Project>\n");
-  writeFileSync(join(library, "translations", "runic.json"), JSON.stringify({
+  writeFileSync(join(library, "translations", "rax.json"), JSON.stringify({
     schemaVersion: 1, catalog: "acme.table", code: { namespace: "Acme.Table", className: "TableText", visibility: "public" }, baseLocale: "en", locales: ["en", "de"],
   }));
-  writeFileSync(join(library, "translations", "en.rmf2"), "empty = No rows\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{One row}}\n  * {{{$count} rows}}\n");
-  writeFileSync(join(library, "translations", "de.rmf2"), "empty = Keine Zeilen\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Zeile}}\n  * {{{$count} Zeilen}}\n");
+  writeFileSync(join(library, "translations", "en.ramf2"), "empty = No rows\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{One row}}\n  * {{{$count} rows}}\n");
+  writeFileSync(join(library, "translations", "de.ramf2"), "empty = Keine Zeilen\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Zeile}}\n  * {{{$count} Zeilen}}\n");
   run("dotnet", ["pack", "Library.csproj", "--configuration", "Release", "--output", feed], library, environment);
   checkNugetManifests(join(feed, "Acme.Table.1.0.0.nupkg"));
   const nuspec = packageNuspec(join(feed, "Acme.Table.1.0.0.nupkg"));
-  assert.ok(!nuspec.includes("Runic.Translations.Build"), "a library must not depend on the development dependency Runic.Translations.Build");
+  assert.ok(!nuspec.includes("RunicArtifex.Translations.Build"), "a library must not depend on the development dependency RunicArtifex.Translations.Build");
   const listing = packageEntries(join(feed, "Acme.Table.1.0.0.nupkg"));
-  for (const entry of ["build/Acme.Table.props", "buildTransitive/Acme.Table.props", "runic/acme.table/catalog.props", "runic/acme.table/contract.json", "runic/acme.table/de.rmf2", "runic/acme.table/en.rmf2", "runic/acme.table/runic.json"])
+  for (const entry of ["build/Acme.Table.props", "buildTransitive/Acme.Table.props", "runic/acme.table/catalog.props", "runic/acme.table/contract.json", "runic/acme.table/de.ramf2", "runic/acme.table/en.ramf2", "runic/acme.table/rax.json"])
     assert.ok(listing.includes(entry), `Acme.Table packs ${entry}: ${listing.join(", ")}`);
 
   // A library that packs its own buildTransitive/<id>.props must import the catalog props itself.
   const own = join(directory, "override-library-own-props");
   mkdirSync(join(own, "translations"), { recursive: true });
-  writeFileSync(join(own, "Library.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><PackageId>Acme.Chart</PackageId><Version>1.0.0</Version><RunicTranslationsPackCatalog>true</RunicTranslationsPackCatalog></PropertyGroup><ItemGroup><PackageReference Include="Runic.Translations" Version="${version}"/><PackageReference Include="Runic.Translations.Build" Version="${version}"/><None Include="Acme.Chart.props" Pack="true" PackagePath="buildTransitive/"/></ItemGroup></Project>`);
+  writeFileSync(join(own, "Library.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><PackageId>Acme.Chart</PackageId><Version>1.0.0</Version><RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog></PropertyGroup><ItemGroup><PackageReference Include="RunicArtifex.Translations" Version="${version}"/><PackageReference Include="RunicArtifex.Translations.Build" Version="${version}"/><None Include="Acme.Chart.props" Pack="true" PackagePath="buildTransitive/"/></ItemGroup></Project>`);
   writeFileSync(join(own, "Acme.Chart.props"), "<Project />\n");
-  writeFileSync(join(own, "translations", "runic.json"), JSON.stringify({
+  writeFileSync(join(own, "translations", "rax.json"), JSON.stringify({
     schemaVersion: 1, catalog: "acme.chart", code: { namespace: "Acme.Chart", className: "ChartText", visibility: "public" }, baseLocale: "en", locales: ["en"],
   }));
-  writeFileSync(join(own, "translations", "en.rmf2"), "title = Chart\n");
+  writeFileSync(join(own, "translations", "en.ramf2"), "title = Chart\n");
   const collided = spawnSync("dotnet", ["pack", "Library.csproj", "--configuration", "Release", "--output", join(own, "packages")], { cwd: own, env: { ...process.env, ...environment }, encoding: "utf8" });
   assert.notEqual(collided.status, 0, "packing a library's own buildTransitive props with the generated ones must fail");
-  assert.match(collided.stdout, /error RTR0104: The project packs its own buildTransitive\/Acme\.Chart\.props.*RunicTranslationsPackCatalogProps/);
+  assert.match(collided.stdout, /error RAXTR0104: The project packs its own buildTransitive\/Acme\.Chart\.props.*RaxTranslationsPackCatalogProps/);
 
   const app = join(directory, "override-app");
   mkdirSync(join(app, "translations", "overrides", "acme.table"), { recursive: true });
   const config = join(directory, "override-app.config");
   writeFileSync(config, `<?xml version="1.0" encoding="utf-8"?>
-<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/><add key="library" value="${quoted(feed)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="Runic.Translations*"/></packageSource><packageSource key="library"><package pattern="Acme.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
-  writeFileSync(join(app, "App.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup><PackageReference Include="Runic.Translations" Version="[${version}]"/><PackageReference Include="Runic.Translations.Build" Version="[${version}]" PrivateAssets="all"/><PackageReference Include="Runic.Translations.CommandLine" Version="[${version}]"/><PackageReference Include="Acme.Table" Version="1.0.0"/></ItemGroup><Target Name="CheckLibraryProps" BeforeTargets="Build"><Error Condition="'$(AcmeTableBuildProps)' != 'true'" Text="build/Acme.Table.props was not imported"/></Target></Project>`);
-  writeFileSync(join(app, "translations", "runic.json"), JSON.stringify({
+<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/><add key="library" value="${quoted(feed)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="RunicArtifex.Translations*"/></packageSource><packageSource key="library"><package pattern="Acme.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
+  writeFileSync(join(app, "App.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup><PackageReference Include="RunicArtifex.Translations" Version="[${version}]"/><PackageReference Include="RunicArtifex.Translations.Build" Version="[${version}]" PrivateAssets="all"/><PackageReference Include="RunicArtifex.Translations.CommandLine" Version="[${version}]"/><PackageReference Include="Acme.Table" Version="1.0.0"/></ItemGroup><Target Name="CheckLibraryProps" BeforeTargets="Build"><Error Condition="'$(AcmeTableBuildProps)' != 'true'" Text="build/Acme.Table.props was not imported"/></Target></Project>`);
+  writeFileSync(join(app, "translations", "rax.json"), JSON.stringify({
     schemaVersion: 1, catalog: "shop", code: { namespace: "Shop", className: "ShopText" }, baseLocale: "en", locales: ["en", "fr"],
-    overrides: [{ catalog: "acme.table", from: "Acme.Table" }, { catalog: "runic-command-line", from: "Runic.Translations.CommandLine" }],
+    overrides: [{ catalog: "acme.table", from: "Acme.Table" }, { catalog: "rax-command-line", from: "RunicArtifex.Translations.CommandLine" }],
   }));
-  mkdirSync(join(app, "translations", "overrides", "runic-command-line"), { recursive: true });
-  writeFileSync(join(app, "translations", "overrides", "runic-command-line", "en.rmf2"), "help {\n  usage = How to use\n}\n");
-  writeFileSync(join(app, "translations", "en.rmf2"), "title = Shop\n");
-  writeFileSync(join(app, "translations", "fr.rmf2"), "title = Boutique\n");
-  writeFileSync(join(app, "translations", "overrides", "acme.table", "en.rmf2"), "empty = Nothing to show\n");
-  writeFileSync(join(app, "translations", "overrides", "acme.table", "fr.rmf2"),
+  mkdirSync(join(app, "translations", "overrides", "rax-command-line"), { recursive: true });
+  writeFileSync(join(app, "translations", "overrides", "rax-command-line", "en.ramf2"), "help {\n  usage = How to use\n}\n");
+  writeFileSync(join(app, "translations", "en.ramf2"), "title = Shop\n");
+  writeFileSync(join(app, "translations", "fr.ramf2"), "title = Boutique\n");
+  writeFileSync(join(app, "translations", "overrides", "acme.table", "en.ramf2"), "empty = Nothing to show\n");
+  writeFileSync(join(app, "translations", "overrides", "acme.table", "fr.ramf2"),
     "empty = Aucune ligne\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{Une ligne}}\n  many {{{$count} de lignes}}\n  * {{{$count} lignes}}\n");
   writeFileSync(join(app, "Program.cs"), `using Acme.Table;
-using Runic.Translations;
-using Runic.Translations.CommandLine;
+using RunicArtifex.Translations;
+using RunicArtifex.Translations.CommandLine;
 using Shop;
 
 // The overrides are compiled into the application: no packs, and Build composes synchronously.
@@ -231,7 +231,7 @@ TranslationContext context = TranslationContext.CreateBuilder()
     .AddCatalog(TranslationCommandTextResolver.CatalogRegistration)
     .AddOverlays(ShopTextCatalog.Overlays)
     .Build("en");
-Check(string.Join(",", ShopTextCatalog.Overlays.Select(overlay => overlay.Catalog)), "acme.table,runic-command-line");
+Check(string.Join(",", ShopTextCatalog.Overlays.Select(overlay => overlay.Catalog)), "acme.table,rax-command-line");
 Check(new TranslationCommandTextResolver(context, "shop").Resolve("help.usage", System.Globalization.CultureInfo.GetCultureInfo("en"), []) ?? "(none)", "How to use");
 var table = new TableText(context);
 var shop = new ShopText(context);
@@ -248,40 +248,40 @@ static void Check(string actual, string expected) { if (actual != expected) thro
   run("dotnet", ["run", "--project", "App.csproj", "--configuration", "Release", "--no-restore"], app, environment);
 
   // An override of a key the library does not have fails the build in the override source.
-  writeFileSync(join(app, "translations", "overrides", "acme.table", "en.rmf2"), "emtpy = Nothing to show\n");
+  writeFileSync(join(app, "translations", "overrides", "acme.table", "en.ramf2"), "emtpy = Nothing to show\n");
   const rejected = spawnSync("dotnet", ["build", "App.csproj", "--configuration", "Release", "--no-restore"], { cwd: app, env: { ...process.env, ...environment }, encoding: "utf8" });
   assert.notEqual(rejected.status, 0, "an unknown override key must fail the build");
-  assert.match(rejected.stdout, /overrides[\\/]acme\.table[\\/]en\.rmf2\(1,1\): error RTR0103: Catalog 'acme\.table' has no message 'emtpy'/);
+  assert.match(rejected.stdout, /overrides[\\/]acme\.table[\\/]en\.ramf2\(1,1\): error RAXTR0103: Catalog 'acme\.table' has no message 'emtpy'/);
 
-  // A framework key in the application's own catalog has no effect since 0.15 (the second override path is gone): RTR0107,
+  // A framework key in the application's own catalog has no effect since 0.15 (the second override path is gone): RAXTR0107,
   // a warning that this project's TreatWarningsAsErrors turns into an error, in the application's source, names the key.
-  writeFileSync(join(app, "translations", "overrides", "acme.table", "en.rmf2"), "empty = Nothing to show\n");
-  writeFileSync(join(app, "translations", "en.rmf2"), "title = Shop\nhelp {\n  usage = Synopsis\n}\n");
-  writeFileSync(join(app, "translations", "fr.rmf2"), "title = Boutique\nhelp {\n  usage = Synopsis\n}\n");
+  writeFileSync(join(app, "translations", "overrides", "acme.table", "en.ramf2"), "empty = Nothing to show\n");
+  writeFileSync(join(app, "translations", "en.ramf2"), "title = Shop\nhelp {\n  usage = Synopsis\n}\n");
+  writeFileSync(join(app, "translations", "fr.ramf2"), "title = Boutique\nhelp {\n  usage = Synopsis\n}\n");
   const frameworkKey = spawnSync("dotnet", ["build", "App.csproj", "--configuration", "Release", "--no-restore"], { cwd: app, env: { ...process.env, ...environment }, encoding: "utf8" });
-  assert.notEqual(frameworkKey.status, 0, "RTR0107 is a warning, and TreatWarningsAsErrors fails the build");
-  assert.match(frameworkKey.stdout, /translations[\\/]en\.rmf2\(3,3\): error RTR0107: Message 'help\.usage' has no effect: 'help\.usage' is a runic-command-line key/);
+  assert.notEqual(frameworkKey.status, 0, "RAXTR0107 is a warning, and TreatWarningsAsErrors fails the build");
+  assert.match(frameworkKey.stdout, /translations[\\/]en\.ramf2\(3,3\): error RAXTR0107: Message 'help\.usage' has no effect: 'help\.usage' is a rax-command-line key/);
 }
 
-// Vite dependencies: "auto" (T1e): an npm library packs its catalog (package.json#runicTranslations, the packed runic.json and
-// exports["./runic-translations"]); an application's Vite build regenerates it with the application's override of one key
+// Vite dependencies: "auto" (T1e): an npm library packs its catalog (package.json#raxTranslations, the packed rax.json and
+// exports["./rax-translations"]); an application's Vite build regenerates it with the application's override of one key
 // and its added French, filtered to the application's locales, and the library's own import of its catalog uses that.
 function verifyNpmLibraryOverrides(directory, frontend, npmArchives, environment) {
   const library = join(directory, "npm-library");
-  mkdirSync(join(library, "runic", "acme.table"), { recursive: true });
+  mkdirSync(join(library, "rax", "acme.table"), { recursive: true });
   writeFileSync(join(library, "package.json"), JSON.stringify({
     name: "@acme/table", version: "1.0.0", type: "module",
-    exports: { ".": "./index.js", "./runic-translations": "./translations/acme.table.esm-v5/web-module-manifest-v3.json" },
-    runicTranslations: { catalog: "acme.table", project: "./runic/acme.table/runic.json" },
-    files: ["index.js", "runic", "translations"],
+    exports: { ".": "./index.js", "./rax-translations": "./translations/acme.table.esm-v5/web-module-manifest-v3.json" },
+    raxTranslations: { catalog: "acme.table", project: "./rax/acme.table/rax.json" },
+    files: ["index.js", "rax", "translations"],
   }, null, 2));
-  writeFileSync(join(library, "runic", "acme.table", "runic.json"), JSON.stringify({
+  writeFileSync(join(library, "rax", "acme.table", "rax.json"), JSON.stringify({
     schemaVersion: 1, catalog: "acme.table", code: { namespace: "Acme.Table", className: "TableText" }, baseLocale: "en", locales: ["en", "de"],
   }));
-  writeFileSync(join(library, "runic", "acme.table", "en.rmf2"), "empty = No rows\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{One row}}\n  * {{{$count} rows}}\n");
-  writeFileSync(join(library, "runic", "acme.table", "de.rmf2"), "empty = Keine Zeilen\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Zeile}}\n  * {{{$count} Zeilen}}\n");
+  writeFileSync(join(library, "rax", "acme.table", "en.ramf2"), "empty = No rows\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{One row}}\n  * {{{$count} rows}}\n");
+  writeFileSync(join(library, "rax", "acme.table", "de.ramf2"), "empty = Keine Zeilen\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Zeile}}\n  * {{{$count} Zeilen}}\n");
   writeFileSync(join(library, "index.js"), 'import { m } from "./translations/acme.table.esm-v5/messages.js";\nexport const empty = () => m.empty();\nexport const rows = count => m.rows({ count });\n');
-  run("dotnet", ["tool", "run", "runic-translations", "--", "generate", "--project", join(library, "runic", "acme.table"), "--output", join(library, "translations"), "--emit-esm"], frontend, environment);
+  run("dotnet", ["tool", "run", "rax-translations", "--", "generate", "--project", join(library, "rax", "acme.table"), "--output", join(library, "translations"), "--emit-esm"], frontend, environment);
   const archives = join(directory, "npm-library-archives");
   mkdirSync(archives);
   run("bun", ["pm", "pack", "--destination", archives, "--quiet"], library);
@@ -294,24 +294,24 @@ function verifyNpmLibraryOverrides(directory, frontend, npmArchives, environment
     name: "npm-override-app", private: true, type: "module",
     dependencies: {
       "@acme/table": `file:${join(archives, readdirSync(archives).find(name => name.endsWith(".tgz")))}`,
-      "@runic-artifex/vite-plugin-runic-translations": `file:${npmArchives.find(([name]) => name === "@runic-artifex/vite-plugin-runic-translations")[1]}`,
+      "@runic-artifex/vite-plugin-rax-translations": `file:${npmArchives.find(([name]) => name === "@runic-artifex/vite-plugin-rax-translations")[1]}`,
       vite: "8.4.1",
     },
   }, null, 2));
   run("bun", ["install", "--ignore-scripts"], app);
   run("dotnet", ["tool", "restore", "--configfile", join(directory, "NuGet.config")], app, environment);
-  writeFileSync(join(app, "translations", "runic.json"), JSON.stringify({
+  writeFileSync(join(app, "translations", "rax.json"), JSON.stringify({
     schemaVersion: 1, catalog: "shop", code: { namespace: "Shop", className: "ShopText" }, baseLocale: "en", locales: ["en", "fr"],
     overrides: [{ catalog: "acme.table", from: "@acme/table" }],
   }));
-  writeFileSync(join(app, "translations", "en.rmf2"), "title = Shop\n");
-  writeFileSync(join(app, "translations", "fr.rmf2"), "title = Boutique\n");
-  writeFileSync(join(app, "translations", "overrides", "acme.table", "en.rmf2"), "empty = Nothing to show\n");
-  writeFileSync(join(app, "translations", "overrides", "acme.table", "fr.rmf2"),
+  writeFileSync(join(app, "translations", "en.ramf2"), "title = Shop\n");
+  writeFileSync(join(app, "translations", "fr.ramf2"), "title = Boutique\n");
+  writeFileSync(join(app, "translations", "overrides", "acme.table", "en.ramf2"), "empty = Nothing to show\n");
+  writeFileSync(join(app, "translations", "overrides", "acme.table", "fr.ramf2"),
     "empty = Aucune ligne\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{Une ligne}}\n  many {{{$count} de lignes}}\n  * {{{$count} lignes}}\n");
   writeFileSync(join(app, "app.js"), `import { empty, rows } from "@acme/table";
-import { m } from "virtual:runic-translations/shop";
-import { configureSharedLocaleResolver } from "virtual:runic-translations/shop/runtime";
+import { m } from "virtual:rax-translations/shop";
+import { configureSharedLocaleResolver } from "virtual:rax-translations/shop/runtime";
 let locale = "en";
 configureSharedLocaleResolver(() => locale);
 export const english = [m.title(), empty(), rows(3)].join("|");
@@ -319,8 +319,8 @@ locale = "fr";
 export const french = [m.title(), empty(), rows(3)].join("|");
 `);
   writeFileSync(join(app, "vite.config.js"), `import { defineConfig } from "vite";
-import { runicTranslations } from "@runic-artifex/vite-plugin-runic-translations";
-export default defineConfig({ plugins: [runicTranslations({ dependencies: "auto", persistentCompiler: false })],
+import { raxTranslations } from "@runic-artifex/vite-plugin-rax-translations";
+export default defineConfig({ plugins: [raxTranslations({ dependencies: "auto", persistentCompiler: false })],
   build: { minify: false, lib: { entry: "app.js", formats: ["es"], fileName: () => "bundle.js" } } });
 `);
   run("bun", ["x", "vite", "build"], app, environment);
@@ -333,7 +333,7 @@ assert.equal(french, "Boutique|Aucune ligne|3 lignes");
 console.log("npm library overrides: " + french);
 `);
   run("bun", ["check.mjs"], app);
-  assert.ok(existsSync(join(app, ".runic", "translations", "dependencies", "acme.table.d.ts")), "declarations of the dependency catalog");
+  assert.ok(existsSync(join(app, ".rax", "translations", "dependencies", "acme.table.d.ts")), "declarations of the dependency catalog");
 }
 
 export async function verifyPackages(version = workspace.version) {
@@ -345,7 +345,7 @@ export async function verifyPackages(version = workspace.version) {
   // nuget.org's version rules for every candidate package, before the consumers; publish.mjs repeats the check.
   checkNugetManifests(nuget);
   const npmArchives = workspace.npm.map(entry => [entry.name, requireArchive(npm, entry.name, version, "tgz")]);
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-consumer-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-consumer-"));
   console.log(`Package-only consumers: ${directory}`);
   const environment = {
     NUGET_PACKAGES: join(directory, "nuget-cache"),
@@ -353,55 +353,55 @@ export async function verifyPackages(version = workspace.version) {
   };
   try {
     writeFileSync(join(directory, "NuGet.config"), `<?xml version="1.0" encoding="utf-8"?>
-<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="Runic.Translations*"/><package pattern="dotnet-runic-translations"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
+<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="RunicArtifex.Translations*"/><package pattern="RunicArtifex.Translations.Tool"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
     environment.NUGET_CONFIG_FILE = join(directory, "NuGet.config");
 
-    dotnetConsumer(directory, "Runic.Translations", version, {},
-      "using Runic.Translations; Console.WriteLine(new TranslationReference(\"catalog\", \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\", \"greeting\").Catalog);", environment);
-    dotnetConsumer(directory, "Runic.Translations.Tooling", version, {},
-      "using Runic.Translations.Tooling; Console.WriteLine(typeof(ArtifactInspector).Assembly.GetName().Name);", environment);
-    // Runic.CommandLine itself restores from nuget.org (or the train feed); the built-in German text proves the bundled catalog loads.
-    dotnetConsumer(directory, "Runic.Translations.CommandLine", version, {},
-      "using System.Globalization; using Runic.Translations.CommandLine; var text = new TranslationCommandTextResolver().Resolve(\"help.usage\", CultureInfo.GetCultureInfo(\"de\"), []); if (text != \"Aufruf\") throw new InvalidOperationException(text); Console.WriteLine(text);", environment);
-    // A project that adds only the adapter must restore the fixed Runic.CommandLine, not an older one; the tooling
-    // package does not depend on Runic.CommandLine at all (its command plumbing is internal to the tool).
+    dotnetConsumer(directory, "RunicArtifex.Translations", version, {},
+      "using RunicArtifex.Translations; Console.WriteLine(new TranslationReference(\"catalog\", \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\", \"greeting\").Catalog);", environment);
+    dotnetConsumer(directory, "RunicArtifex.Translations.Tooling", version, {},
+      "using RunicArtifex.Translations.Tooling; Console.WriteLine(typeof(ArtifactInspector).Assembly.GetName().Name);", environment);
+    // RunicArtifex.CommandLine itself restores from nuget.org (or the train feed); the built-in German text proves the bundled catalog loads.
+    dotnetConsumer(directory, "RunicArtifex.Translations.CommandLine", version, {},
+      "using System.Globalization; using RunicArtifex.Translations.CommandLine; var text = new TranslationCommandTextResolver().Resolve(\"help.usage\", CultureInfo.GetCultureInfo(\"de\"), []); if (text != \"Aufruf\") throw new InvalidOperationException(text); Console.WriteLine(text);", environment);
+    // A project that adds only the adapter must restore the fixed RunicArtifex.CommandLine, not an older one; the tooling
+    // package does not depend on RunicArtifex.CommandLine at all (its command plumbing is internal to the tool).
     // The consumers build with warnings as errors, so a floor below the restored version (NU1603) fails above.
-    const commandLineFloor = readFileSync(join(root, "eng/Versions.props"), "utf8").match(/<RunicCommandLineVersion>([^<]+)</)?.[1];
-    assert.ok(commandLineFloor, "eng/Versions.props has no RunicCommandLineVersion");
+    const commandLineFloor = readFileSync(join(root, "eng/Versions.props"), "utf8").match(/<RaxCommandLineVersion>([^<]+)</)?.[1];
+    assert.ok(commandLineFloor, "eng/Versions.props has no RaxCommandLineVersion");
     const restoredCommandLine = consumer => Object.keys(JSON.parse(readFileSync(join(directory, consumer, "obj", "project.assets.json"), "utf8")).libraries)
-      .filter(name => name.startsWith("Runic.CommandLine"));
-    assert.deepEqual(restoredCommandLine("runic-translations-commandline"), [`Runic.CommandLine/${commandLineFloor}`],
-      "runic-translations-commandline must restore the Runic.CommandLine floor");
-    assert.deepEqual(restoredCommandLine("runic-translations-tooling"), [], "runic-translations-tooling must not restore Runic.CommandLine");
+      .filter(name => name.startsWith("RunicArtifex.CommandLine"));
+    assert.deepEqual(restoredCommandLine("rax-translations-commandline"), [`RunicArtifex.CommandLine/${commandLineFloor}`],
+      "rax-translations-commandline must restore the RunicArtifex.CommandLine floor");
+    assert.deepEqual(restoredCommandLine("rax-translations-tooling"), [], "rax-translations-tooling must not restore RunicArtifex.CommandLine");
     // Lockstep (#168): the adapter next to the newest Command Line of its minor restores without NU1608 (warnings are
     // errors) and translates the help hint that Command Line 0.10 added.
     const [major, minor] = commandLineFloor.split(".");
-    const newest = join(directory, "runic-translations-commandline-newest");
+    const newest = join(directory, "rax-translations-commandline-newest");
     mkdirSync(newest);
-    writeFileSync(join(newest, "Consumer.csproj"), consumerProject("Runic.Translations.CommandLine", version, { extraPackages: [["Runic.CommandLine", `${major}.${minor}.*`]] }));
-    writeFileSync(join(newest, "Program.cs"), "using System.Globalization; using Runic.Translations.CommandLine; " +
+    writeFileSync(join(newest, "Consumer.csproj"), consumerProject("RunicArtifex.Translations.CommandLine", version, { extraPackages: [["RunicArtifex.CommandLine", `${major}.${minor}.*`]] }));
+    writeFileSync(join(newest, "Program.cs"), "using System.Globalization; using RunicArtifex.Translations.CommandLine; " +
       "var text = new TranslationCommandTextResolver().Resolve(\"hints.usage\", CultureInfo.GetCultureInfo(\"de\"), [\"tool --help\"]); " +
       "if (text != \"Weitere Informationen erhalten Sie mit \\\"tool --help\\\".\") throw new InvalidOperationException(text); Console.WriteLine(text);");
     run("dotnet", ["run", "--project", "Consumer.csproj", "--configuration", "Release"], newest, environment);
-    const newestCommandLine = restoredCommandLine("runic-translations-commandline-newest");
-    assert.equal(newestCommandLine.length, 1, `runic-translations-commandline-newest restored ${newestCommandLine.join(", ")}`);
-    assert.ok(newestCommandLine[0].startsWith(`Runic.CommandLine/${major}.${minor}.`), `The newest Command Line of ${major}.${minor} is ${newestCommandLine[0]}`);
+    const newestCommandLine = restoredCommandLine("rax-translations-commandline-newest");
+    assert.equal(newestCommandLine.length, 1, `rax-translations-commandline-newest restored ${newestCommandLine.join(", ")}`);
+    assert.ok(newestCommandLine[0].startsWith(`RunicArtifex.CommandLine/${major}.${minor}.`), `The newest Command Line of ${major}.${minor} is ${newestCommandLine[0]}`);
     // The shared context from dependency injection, over a catalog built from compiled data.
     const dependencyInjection = readFileSync(join(root, "Directory.Packages.props"), "utf8")
       .match(/<PackageVersion Include="Microsoft\.Extensions\.DependencyInjection" Version="([^"]+)"/)?.[1];
     assert.ok(dependencyInjection, "Directory.Packages.props pins no Microsoft.Extensions.DependencyInjection");
-    dotnetConsumer(directory, "Runic.Translations.Hosting", version, { extraPackages: [["Microsoft.Extensions.DependencyInjection", dependencyInjection]] },
-      "using Microsoft.Extensions.DependencyInjection; using Runic.Translations; " +
+    dotnetConsumer(directory, "RunicArtifex.Translations.Hosting", version, { extraPackages: [["Microsoft.Extensions.DependencyInjection", dependencyInjection]] },
+      "using Microsoft.Extensions.DependencyInjection; using RunicArtifex.Translations; " +
       "var catalog = new CompiledTranslationCatalog(\"app\", \"en\", [new CompiledTranslationDefinition(\"title\", [])], [new CompiledTranslationLocale(\"de\", \"en\", [new(0, \"Titel\")]), new CompiledTranslationLocale(\"en\", null, [new(0, \"Title\")])]); " +
       "var registration = new TranslationCatalogRegistration(\"app\", \"en\", \"sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\", \"{}\", (formatter, factory, options) => new CompiledTranslationProvider(catalog.WithOptions(options), formatter, factory)); " +
-      "var services = new ServiceCollection(); services.AddRunicTranslations(o => o.InitialLocale = \"de\").AddCatalog(registration); " +
-      "var provider = services.BuildServiceProvider(); await provider.InitializeRunicTranslationsAsync(); var context = provider.GetRequiredService<ITranslationContext>(); " +
+      "var services = new ServiceCollection(); services.AddRaxTranslations(o => o.InitialLocale = \"de\").AddCatalog(registration); " +
+      "var provider = services.BuildServiceProvider(); await provider.InitializeRaxTranslationsAsync(); var context = provider.GetRequiredService<ITranslationContext>(); " +
       "var snapshot = context.GetManager(\"app\").Current; snapshot.TryGetKey(\"title\", out TranslationKey key); var text = snapshot.Get(key); " +
       "if (text != \"Titel\") throw new InvalidOperationException(text); Console.WriteLine(text);", environment);
-    dotnetConsumer(directory, "Runic.Translations.Build", version, { build: true },
+    dotnetConsumer(directory, "RunicArtifex.Translations.Build", version, { build: true },
       "Console.WriteLine(\"Build package restored.\");", environment);
-    dotnetConsumer(directory, "Runic.Translations.Wpf", version, { framework: "net10.0-windows", wpf: true },
-      "using Runic.Translations.Wpf; _ = typeof(WpfInlineRenderer); _ = typeof(WpfDocumentRenderer);", environment);
+    dotnetConsumer(directory, "RunicArtifex.Translations.Wpf", version, { framework: "net10.0-windows", wpf: true },
+      "using RunicArtifex.Translations.Wpf; _ = typeof(WpfInlineRenderer); _ = typeof(WpfDocumentRenderer);", environment);
     verifyPreviousReleaseLibrary(directory, nuget, version, environment);
     verifyMultiTargetedLibrary(directory, version, environment);
     verifyLibraryOverrides(directory, nuget, version, environment);
@@ -411,10 +411,10 @@ export async function verifyPackages(version = workspace.version) {
     }
 
     const templateHome = join(directory, "template-home");
-    run("dotnet", ["new", "install", `Runic.Translations.Templates@${version}`, "--nuget-source", nuget, "--force"], directory,
+    run("dotnet", ["new", "install", `RunicArtifex.Translations.Templates@${version}`, "--nuget-source", nuget, "--force"], directory,
       { ...environment, DOTNET_CLI_HOME: templateHome });
     // The namespace follows --name; --emit-esm exercises the packaged tool during the build.
-    run("dotnet", ["new", "runic-translations-project", "--name", "GeneratedTranslations",
+    run("dotnet", ["new", "rax-translations-project", "--name", "GeneratedTranslations",
       "--catalog", "app", "--class-name", "AppText", "--emit-esm"], directory,
       { ...environment, DOTNET_CLI_HOME: templateHome });
     const generatedProject = join(directory, "GeneratedTranslations", "GeneratedTranslations.csproj");
@@ -428,24 +428,24 @@ export async function verifyPackages(version = workspace.version) {
     run("dotnet", ["tool", "restore", "--configfile", join(directory, "NuGet.config")], join(directory, "GeneratedTranslations"), environment);
     run("dotnet", ["build", generatedProject, "--configuration", "Release", "--no-restore"], directory, environment);
     assertNoSourceReferences(join(directory, "GeneratedTranslations"));
-    const generatedRunic = JSON.parse(readFileSync(join(directory, "GeneratedTranslations", "translations", "runic.json"), "utf8"));
-    assert.equal(generatedRunic.code.namespace, "GeneratedTranslations", "Template namespace does not follow --name");
+    const generatedRax = JSON.parse(readFileSync(join(directory, "GeneratedTranslations", "translations", "rax.json"), "utf8"));
+    assert.equal(generatedRax.code.namespace, "GeneratedTranslations", "Template namespace does not follow --name");
     assert.ok(existsSync(join(directory, "GeneratedTranslations", "obj", "Release", "net10.0", "translations", "app.esm-v5", "web-module-manifest-v3.json")),
       "Template --emit-esm did not emit ESM output");
     // The item template takes the kebab-case options; the camelCase aliases of earlier releases are gone.
     const kebabItem = join(directory, "kebab-item");
     mkdirSync(kebabItem);
-    run("dotnet", ["new", "runic-translations", "--output", ".", "--default-locale", "de", "--class-name", "KebabText", "--locales", "en"], kebabItem,
+    run("dotnet", ["new", "rax-translations", "--output", ".", "--default-locale", "de", "--class-name", "KebabText", "--locales", "en"], kebabItem,
       { ...environment, DOTNET_CLI_HOME: templateHome });
-    const kebabRunic = JSON.parse(readFileSync(join(kebabItem, "translations", "runic.json"), "utf8"));
-    assert.deepEqual([kebabRunic.baseLocale, kebabRunic.code.className, kebabRunic.locales], ["de", "KebabText", ["de", "en"]]);
+    const kebabRax = JSON.parse(readFileSync(join(kebabItem, "translations", "rax.json"), "utf8"));
+    assert.deepEqual([kebabRax.baseLocale, kebabRax.code.className, kebabRax.locales], ["de", "KebabText", ["de", "en"]]);
     const generatedProjectFile = readFileSync(join(directory, "GeneratedTranslations", "GeneratedTranslations.csproj"), "utf8");
-    assert.ok(generatedProjectFile.includes("<RunicTranslationsEmitEsm>true</RunicTranslationsEmitEsm>") && !/<TranslationsEmitEsm>/.test(generatedProjectFile),
-      "The project template must write the renamed RunicTranslationsEmitEsm property");
+    assert.ok(generatedProjectFile.includes("<RaxTranslationsEmitEsm>true</RaxTranslationsEmitEsm>") && !/<TranslationsEmitEsm>/.test(generatedProjectFile),
+      "The project template must write the renamed RaxTranslationsEmitEsm property");
     for (const alias of ["--defaultLocale", "--className", "--packageVersion"]) {
       const legacyItem = join(directory, `legacy-item${alias}`);
       mkdirSync(legacyItem);
-      const legacy = spawnSync("dotnet", ["new", "runic-translations", "--output", ".", alias, "x"], { cwd: legacyItem, env: { ...process.env, ...environment, DOTNET_CLI_HOME: templateHome }, encoding: "utf8" });
+      const legacy = spawnSync("dotnet", ["new", "rax-translations", "--output", ".", alias, "x"], { cwd: legacyItem, env: { ...process.env, ...environment, DOTNET_CLI_HOME: templateHome }, encoding: "utf8" });
       assert.notEqual(legacy.status, 0, `dotnet new accepted the removed alias ${alias}`);
     }
 
@@ -455,7 +455,7 @@ export async function verifyPackages(version = workspace.version) {
     mkdirSync(consoleApp);
     writeFileSync(join(consoleApp, "Consumer.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><ProjectReference Include="../GeneratedTranslations/GeneratedTranslations.csproj"/></ItemGroup></Project>`);
     writeFileSync(join(consoleApp, "Program.cs"), `using GeneratedTranslations;
-using Runic.Translations;
+using RunicArtifex.Translations;
 ITranslationManager manager = await AppTextCatalog.CreateManagerAsync();
 var text = new AppText(manager);
 if (text.r_6170706c69636174696f6e_r_7469746c65 != "AppText") throw new Exception("Template message did not render.");
@@ -464,18 +464,18 @@ Console.WriteLine(text.r_6170706c69636174696f6e_r_7469746c65);
     run("dotnet", ["run", "--project", "Consumer.csproj", "--configuration", "Release"], consoleApp, environment);
 
     const tools = join(directory, "tools");
-    run("dotnet", ["tool", "install", "dotnet-runic-translations", "--version", version, "--configfile", join(directory, "NuGet.config"), "--tool-path", tools], directory, environment);
-    const toolAssembly = join(tools, ".store", "dotnet-runic-translations", version,
-      "dotnet-runic-translations", version, "tools", "net10.0", "any", "dotnet-runic-translations.dll");
+    run("dotnet", ["tool", "install", "RunicArtifex.Translations.Tool", "--version", version, "--configfile", join(directory, "NuGet.config"), "--tool-path", tools], directory, environment);
+    const toolAssembly = join(tools, ".store", "RunicArtifex.Translations.Tool", version,
+      "RunicArtifex.Translations.Tool", version, "tools", "net10.0", "any", "RunicArtifex.Translations.Tool.dll");
     run("dotnet", [toolAssembly, "--help"], directory, environment);
     // --version, serve and SARIF reports carry the package version (it printed a fixed 0.2 up to 0.9.x).
     const toolVersion = execFileSync("dotnet", [toolAssembly, "--version"], { cwd: directory, env: { ...process.env, ...environment }, encoding: "utf8" }).trim();
-    assert.equal(toolVersion, `runic-translations ${version}`, "dotnet-runic-translations --version");
+    assert.equal(toolVersion, `rax-translations ${version}`, "RunicArtifex.Translations.Tool --version");
 
     const frontend = join(directory, "frontend");
     mkdirSync(frontend);
     writeFileSync(join(frontend, "package.json"), JSON.stringify({
-      name: "runic-translations-package-consumer", private: true, type: "module",
+      name: "rax-translations-package-consumer", private: true, type: "module",
       scripts: { build: "vite build" },
       dependencies: {
         ...Object.fromEntries(npmArchives.map(([name, archive]) => [name, `file:${archive}`])),
@@ -491,38 +491,38 @@ Console.WriteLine(text.r_6170706c69636174696f6e_r_7469746c65);
     }
     writeFileSync(join(frontend, "consumer.mjs"), `
 import assert from "node:assert/strict";
-import { runicTranslations } from "@runic-artifex/vite-plugin-runic-translations";
+import { raxTranslations } from "@runic-artifex/vite-plugin-rax-translations";
 import * as svelte from "@runic-artifex/translations-svelte";
 import * as sveltekit from "@runic-artifex/translations-sveltekit";
-assert.equal(typeof runicTranslations, "function");
+assert.equal(typeof raxTranslations, "function");
 assert.ok(Object.keys(svelte).length > 0);
 assert.ok(Object.keys(sveltekit).length > 0);
 console.log("Packaged npm imports passed.");`);
     run("bun", ["consumer.mjs"], frontend);
 
-    // Fresh-checkout Vite owns ignored .runic output. Validate authoring first,
+    // Fresh-checkout Vite owns ignored .rax output. Validate authoring first,
     // then build: byte verification cannot precede generation of ignored files.
     run("dotnet", ["new", "tool-manifest", "--output", ".config"], frontend, environment);
-    run("dotnet", ["tool", "install", "dotnet-runic-translations", "--version", version,
+    run("dotnet", ["tool", "install", "RunicArtifex.Translations.Tool", "--version", version,
       "--configfile", join(directory, "NuGet.config")], frontend, environment);
     mkdirSync(join(frontend, "translations"));
-    writeFileSync(join(frontend, "translations", "runic.json"), JSON.stringify({
+    writeFileSync(join(frontend, "translations", "rax.json"), JSON.stringify({
       schemaVersion: 1, catalog: "app", code: { namespace: "Example", className: "AppText" },
       baseLocale: "en", locales: ["en", "de"],
     }, null, 2));
-    writeFileSync(join(frontend, "translations", "en.rmf2"), "application {\n  title = Runic application\n}\n");
-    writeFileSync(join(frontend, "translations", "de.rmf2"), "application {\n  title = Runic-Anwendung\n}\n");
+    writeFileSync(join(frontend, "translations", "en.ramf2"), "application {\n  title = Runic application\n}\n");
+    writeFileSync(join(frontend, "translations", "de.ramf2"), "application {\n  title = Runic-Anwendung\n}\n");
     writeFileSync(join(frontend, "index.html"), '<!doctype html><html lang="en"><meta charset="utf-8"><div id="app"></div><script type="module" src="/main.js"></script></html>\n');
-    writeFileSync(join(frontend, "main.js"), `import { m } from 'virtual:runic-translations/app';\ndocument.querySelector('#app').textContent = m.application_title();\n`);
+    writeFileSync(join(frontend, "main.js"), `import { m } from 'virtual:rax-translations/app';\ndocument.querySelector('#app').textContent = m.application_title();\n`);
     writeFileSync(join(frontend, "vite.config.js"), `import { defineConfig } from 'vite';
-import { runicTranslations } from '@runic-artifex/vite-plugin-runic-translations';
-export default defineConfig({ plugins: [runicTranslations()] });
+import { raxTranslations } from '@runic-artifex/vite-plugin-rax-translations';
+export default defineConfig({ plugins: [raxTranslations()] });
 `);
-    assert.ok(!existsSync(join(frontend, ".runic")), "Fresh Vite consumer already has generated output");
-    run("dotnet", ["tool", "run", "runic-translations", "--", "validate", "--project", "translations"], frontend, environment);
+    assert.ok(!existsSync(join(frontend, ".rax")), "Fresh Vite consumer already has generated output");
+    run("dotnet", ["tool", "run", "rax-translations", "--", "validate", "--project", "translations"], frontend, environment);
     run("bun", ["run", "build"], frontend, environment);
-    assert.ok(existsSync(join(frontend, ".runic", "translations", "app.esm-v5", "web-module-manifest-v3.json")));
-    assert.ok(existsSync(join(frontend, ".runic", "translations", "virtual.d.ts")));
+    assert.ok(existsSync(join(frontend, ".rax", "translations", "app.esm-v5", "web-module-manifest-v3.json")));
+    assert.ok(existsSync(join(frontend, ".rax", "translations", "virtual.d.ts")));
     assert.ok(existsSync(join(frontend, "dist", "index.html")));
     const bundles = readdirSync(join(frontend, "dist", "assets")).filter(name => name.endsWith(".js"));
     assert.ok(bundles.some(name => readFileSync(join(frontend, "dist", "assets", name), "utf8").includes("Runic application")),
@@ -531,18 +531,18 @@ export default defineConfig({ plugins: [runicTranslations()] });
     // Retained artifacts are a separate, compiler-owned tree. Vite's ambient
     // declarations stay outside it so extra-file verification remains useful.
     const compilerArguments = ["--project", "translations", "--output", "generated/translations", "--emit-esm"];
-    run("dotnet", ["tool", "run", "runic-translations", "--", "generate", ...compilerArguments], frontend, environment);
+    run("dotnet", ["tool", "run", "rax-translations", "--", "generate", ...compilerArguments], frontend, environment);
     writeFileSync(join(frontend, "vite.config.js"), `import { defineConfig } from 'vite';
-import { runicTranslations } from '@runic-artifex/vite-plugin-runic-translations';
-export default defineConfig({ plugins: [runicTranslations({
+import { raxTranslations } from '@runic-artifex/vite-plugin-rax-translations';
+export default defineConfig({ plugins: [raxTranslations({
   manifest: 'generated/translations/app.esm-v5/web-module-manifest-v3.json',
-  typeDeclarations: '.runic/translations/virtual.d.ts',
-  sourceFiles: ['translations/runic.json', 'translations/en.rmf2', 'translations/de.rmf2'],
+  typeDeclarations: '.rax/translations/virtual.d.ts',
+  sourceFiles: ['translations/rax.json', 'translations/en.ramf2', 'translations/de.ramf2'],
 })] });
 `);
-    run("dotnet", ["tool", "run", "runic-translations", "--", "verify", ...compilerArguments], frontend, environment);
+    run("dotnet", ["tool", "run", "rax-translations", "--", "verify", ...compilerArguments], frontend, environment);
     run("bun", ["run", "build"], frontend, environment);
-    run("dotnet", ["tool", "run", "runic-translations", "--", "verify", ...compilerArguments], frontend, environment);
+    run("dotnet", ["tool", "run", "rax-translations", "--", "verify", ...compilerArguments], frontend, environment);
     verifyNpmLibraryOverrides(directory, frontend, npmArchives, environment);
 
     await verifySvelteKitQuickStart({ directory, npmArchives, nugetConfig: join(directory, "NuGet.config"), version, environment });

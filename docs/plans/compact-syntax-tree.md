@@ -12,7 +12,7 @@ compile, with the trims of the memory PR applied:
 | Part | per message | at 20k |
 | --- | ---: | ---: |
 | The compiled result: the lowered model and the MF2 syntax without its token stream | 1,808 B | 344 MiB |
-| The session's own: the RMF2 parse nodes, byte maps, the extracted messages and the memos | 1,277 B | 243 MiB |
+| The session's own: the RAMF2 parse nodes, byte maps, the extracted messages and the memos | 1,277 B | 243 MiB |
 | Total | 3,086 B | 588 MiB |
 
 Before the memory PR the session held 4,686 B per message (893 MiB). The token stream (7.2 tokens per message) is
@@ -41,7 +41,7 @@ integers) and a shared line index, and create the `TextSourceLocation` a member 
 ## Option B: a compact syntax model (breaking); on hold
 
 The syntax records (`Mf2SyntaxToken`, `Mf2OperandSyntax`, `Mf2PropertySyntax`, `Mf2ExpressionSyntax`,
-`Mf2DeclarationSyntax`, `Mf2VariantSyntax`, `Mf2MatchSyntax`, `Rmf2ResourceNode`) expose a value-type span, such as
+`Mf2DeclarationSyntax`, `Mf2VariantSyntax`, `Mf2MatchSyntax`, `Ramf2ResourceNode`) expose a value-type span, such as
 `Mf2Span { int StartByte; int LengthBytes; }`, instead of `TextSourceLocation`. Lines and columns come from the
 document (`document.LineColumn(span)`). The token stream becomes an array of structs. `Raw`/`Value` would be
 slices of the message text, read through the document.
@@ -49,14 +49,14 @@ slices of the message text, read through the document.
 - **Saves** an estimated 600–900 B per message (120–170 MiB at 20k), and the allocation of the first compile
   (shorter GC, a faster open).
 - **Breaks:** every consumer that reads a syntax location. As of this commit:
-  - **Language server** (`tools/dotnet-runic-translations`): `Rmf2LanguageServer.cs`,
-    `Rmf2LanguageServer.Refactoring.cs`, `Rmf2LanguageServer.Libraries.cs`. These cover hover, completion, references,
+  - **Language server** (`tools/RunicArtifex.Translations.Tool`): `Ramf2LanguageServer.cs`,
+    `Ramf2LanguageServer.Refactoring.cs`, `Ramf2LanguageServer.Libraries.cs`. These cover hover, completion, references,
     rename, semantic tokens and code actions: `.Location`, `.NameLocation`, `.Tokens`, `.Expressions`,
     `.Declarations`, `VariableReferences`, `MessageByteMap`.
   - **Translations Editor** (`apps/translations-editor`): `PreviewService.cs`, `ReviewService.cs`,
     `EntryProjector.cs`, `EditorMessageDrafts.cs`, `MutationPlanner.cs`, `DiagnosticProjector.cs`,
     `EditorDocumentViewModel.cs`.
-  - **Authoring and Tooling** (mine): `Rmf2Workspace.cs`, `Rmf2ResourceWriter.cs`, `TranslationInterchangePattern.cs`,
+  - **Authoring and Tooling** (mine): `Ramf2Workspace.cs`, `Ramf2ResourceWriter.cs`, `TranslationInterchangePattern.cs`,
     `TranslationInterchangeProjection.cs`, `TranslationCatalogImport.cs`, `TranslationLibraryCatalog.cs`,
     `TranslationReviewFile.cs`, `TranslationXliffReader.cs`; and `MessageEditing.cs` in the tool.
   - **Unchanged:** `TextSourceLocation` itself, a public type in the compiler's PublicAPI that diagnostics use. So are

@@ -13,7 +13,7 @@
   const retireLink: Attachment<HTMLAnchorElement> = node => () => node.removeAttribute("href");
   const retireAction: Attachment<HTMLButtonElement> = node => { live.add(node); return () => { live.delete(node); node.disabled = true; }; };
   function activate(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }, binding: InlineBinding | undefined): void {
-    if (live.has(event.currentTarget) && binding?.kind === "runic:action") binding.onActivate();
+    if (live.has(event.currentTarget) && binding?.kind === "rax:action") binding.onActivate();
   }
   // Keys include the element name and slot ref, so a different element or slot at the same occurrence gets a new
   // element and the previous control is retired instead of being reused with another binding.
@@ -30,7 +30,7 @@
     return value as Snippet;
   }
   function iconLabel(node: InlineElement): string | undefined {
-    if (node.binding?.kind !== "runic:icon" || node.binding.decorative) return undefined;
+    if (node.binding?.kind !== "rax:icon" || node.binding.decorative) return undefined;
     const cached = iconLabels.get(node);
     if (cached !== undefined) return cached;
     const label = node.binding.accessibleName?.(node.locale);
@@ -44,26 +44,26 @@
   {#each items as node (key(node))}
     {#if node.kind === "text"}
       {node.value}
-    {:else if node.name === "runic:strong"}
-      <strong data-runic-occurrence={node.occurrence}>{@render renderNodes(node.children)}</strong>
-    {:else if node.name === "runic:em"}
-      <em data-runic-occurrence={node.occurrence}>{@render renderNodes(node.children)}</em>
-    {:else if documentMode && node.name === "runic:bold"}
-      <b data-runic-occurrence={node.occurrence}>{@render renderNodes(node.children)}</b>
-    {:else if documentMode && node.name === "runic:italic"}
-      <i data-runic-occurrence={node.occurrence}>{@render renderNodes(node.children)}</i>
-    {:else if node.name === "runic:bold" || node.name === "runic:italic"}
-      <span class={{ bold: node.name === "runic:bold", italic: node.name === "runic:italic" }} data-runic-occurrence={node.occurrence}>{@render renderNodes(node.children)}</span>
-    {:else if node.name === "runic:code"}
-      <code data-runic-occurrence={node.occurrence}>{@render renderNodes(node.children)}</code>
-    {:else if node.name === "runic:br"}
-      <br data-runic-occurrence={node.occurrence} />
-    {:else if node.binding?.kind === "runic:link"}
-      <a href={node.binding.href} data-runic-occurrence={node.occurrence} {@attach retireLink}>{@render renderNodes(node.children)}</a>
-    {:else if node.binding?.kind === "runic:action"}
-      <button type="button" onclick={event => activate(event, node.binding)} data-runic-occurrence={node.occurrence} {@attach retireAction}>{@render renderNodes(node.children)}</button>
-    {:else if node.binding?.kind === "runic:icon"}
-      <span role={node.binding.decorative ? undefined : "img"} aria-hidden={node.binding.decorative ? "true" : undefined} aria-label={iconLabel(node)} data-runic-occurrence={node.occurrence}>
+    {:else if node.name === "rax:strong"}
+      <strong data-rax-occurrence={node.occurrence}>{@render renderNodes(node.children)}</strong>
+    {:else if node.name === "rax:em"}
+      <em data-rax-occurrence={node.occurrence}>{@render renderNodes(node.children)}</em>
+    {:else if documentMode && node.name === "rax:bold"}
+      <b data-rax-occurrence={node.occurrence}>{@render renderNodes(node.children)}</b>
+    {:else if documentMode && node.name === "rax:italic"}
+      <i data-rax-occurrence={node.occurrence}>{@render renderNodes(node.children)}</i>
+    {:else if node.name === "rax:bold" || node.name === "rax:italic"}
+      <span class={{ bold: node.name === "rax:bold", italic: node.name === "rax:italic" }} data-rax-occurrence={node.occurrence}>{@render renderNodes(node.children)}</span>
+    {:else if node.name === "rax:code"}
+      <code data-rax-occurrence={node.occurrence}>{@render renderNodes(node.children)}</code>
+    {:else if node.name === "rax:br"}
+      <br data-rax-occurrence={node.occurrence} />
+    {:else if node.binding?.kind === "rax:link"}
+      <a href={node.binding.href} data-rax-occurrence={node.occurrence} {@attach retireLink}>{@render renderNodes(node.children)}</a>
+    {:else if node.binding?.kind === "rax:action"}
+      <button type="button" onclick={event => activate(event, node.binding)} data-rax-occurrence={node.occurrence} {@attach retireAction}>{@render renderNodes(node.children)}</button>
+    {:else if node.binding?.kind === "rax:icon"}
+      <span role={node.binding.decorative ? undefined : "img"} aria-hidden={node.binding.decorative ? "true" : undefined} aria-label={iconLabel(node)} data-rax-occurrence={node.occurrence}>
         {#if typeof node.binding.asset === "string"}{node.binding.asset}{:else}{@render icon(node.binding.asset)()}{/if}
       </span>
     {:else}
@@ -75,8 +75,8 @@
 {@render renderNodes(nodes)}
 
 <style>
-  .bold { font-weight: var(--runic-inline-bold-weight, bold); }
+  .bold { font-weight: var(--rax-inline-bold-weight, bold); }
   .italic { font-style: italic; }
-  a { color: var(--runic-inline-link-color, LinkText); }
+  a { color: var(--rax-inline-link-color, LinkText); }
   button { font: inherit; }
 </style>

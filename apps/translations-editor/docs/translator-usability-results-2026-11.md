@@ -2,7 +2,7 @@
 
 Results of a pilot run of the [study protocol](translator-usability-test.md). The
 findings, their causes and the fixes are tracked in
-[#225](https://github.com/Runic-Artifex/runic-translations-sdk/issues/225).
+[#225](https://github.com/Runic-Artifex/translations/issues/225).
 
 ## Build and method
 
@@ -22,7 +22,7 @@ participants the protocol asks for. It tests the setup and finds problems early.
 | --- | --- | --- |
 | 1 Start the build | yes | |
 | 2 Open the workspace | yes | |
-| 3 Find incomplete German messages, translate a plain one | yes | The Missing filter (6) matches `runic-translations status`. The missing message opened as raw MF2 pre-filled with the English text. |
+| 3 Find incomplete German messages, translate a plain one | yes | The Missing filter (6) matches `rax-translations status`. The missing message opened as raw MF2 pre-filled with the English text. |
 | 4 Plural message with an input, inspect the preview | yes | Raw MF2 had to be written by hand. The preview was correct for 1 and 2. |
 | 5 Invalid edit, explain, recover without saving | yes | Save was disabled and nothing invalid was written. Undo did not revert the draft, so the text was fixed by hand. |
 | 6 Mark reviewed, save, identify the diffs | yes, with a wrong turn | Ctrl+S did not save the review state; a separate "Save workflow" did. |

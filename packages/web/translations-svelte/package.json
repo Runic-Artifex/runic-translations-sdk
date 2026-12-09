@@ -1,17 +1,17 @@
 {
   "name": "@runic-artifex/translations-svelte",
   "version": "0.16.0",
-  "description": "Svelte 5 localization and RMF2 inline and document content helpers for Runic Translations",
-  "homepage": "https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/packages/web/translations-svelte#readme",
+  "description": "Svelte 5 localization and RAMF2 inline and document content helpers for Runic Translations",
+  "homepage": "https://github.com/Runic-Artifex/translations/tree/main/packages/web/translations-svelte#readme",
   "bugs": {
-    "url": "https://github.com/Runic-Artifex/runic-translations-sdk/issues"
+    "url": "https://github.com/Runic-Artifex/translations/issues"
   },
   "keywords": [
     "runic-artifex",
     "translations",
     "svelte",
     "svelte-5",
-    "rmf2"
+    "ramf2"
   ],
   "license": "MIT",
   "type": "module",
@@ -65,7 +65,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Runic-Artifex/runic-translations-sdk.git",
+    "url": "git+https://github.com/Runic-Artifex/translations.git",
     "directory": "packages/web/translations-svelte"
   },
   "packageManager": "bun@1.4.4",

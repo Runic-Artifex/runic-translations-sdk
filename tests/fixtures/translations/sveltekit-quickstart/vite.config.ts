@@ -1,11 +1,11 @@
 import adapter from '@sveltejs/adapter-node';
-import { runicTranslations } from '@runic-artifex/vite-plugin-runic-translations';
+import { raxTranslations } from '@runic-artifex/vite-plugin-rax-translations';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [
-		runicTranslations(),
+		raxTranslations(),
 		sveltekit({
 			compilerOptions: {
 				runes: ({ filename }) =>

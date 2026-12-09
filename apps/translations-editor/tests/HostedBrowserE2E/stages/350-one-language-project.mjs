@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 // D074.2: a project with one language is a content-editing project. A German-only workspace beside the fixture
-// (runic.json declares de and the pseudo-locale en-XA, and a review file is kept from an earlier translation project)
+// (rax.json declares de and the pseudo-locale en-XA, and a review file is kept from an earlier translation project)
 // opens with the content wording and without the translation parts: no coverage, no Missing filter or Next missing,
 // no source panel or Copy source, no review workflow. A text is edited and saved under its length limit, Save and next
 // goes to the next text in tree order, and the review file stays untouched. Adding English switches the editor to
@@ -13,12 +13,12 @@ import { dirname, join } from "node:path";
 export default async function oneLanguageProject(context) {
   const { page, workspace, reportDirectory, pageErrors, waitFor, editor, saveState, messageRow } = context;
   const content = join(dirname(workspace), "one-language");
-  const dePath = join(content, "de.rmf2");
-  const reviewPath = join(content, "runic-content-e2e.review.json");
+  const dePath = join(content, "de.ramf2");
+  const reviewPath = join(content, "rax-content-e2e.review.json");
   await mkdir(content);
-  await writeFile(join(content, "runic.json"), JSON.stringify({
+  await writeFile(join(content, "rax.json"), JSON.stringify({
     schemaVersion: 1,
-    catalog: "runic-content-e2e",
+    catalog: "rax-content-e2e",
     code: { namespace: "Runic.HostedBrowserProof.Content", className: "Texts" },
     baseLocale: "de", locales: ["de"], pseudoLocales: ["en-XA"],
   }, null, 2) + "\n");
@@ -41,7 +41,7 @@ export default async function oneLanguageProject(context) {
   ].join("\n"));
   // A review file the project kept from the time it was translated: hidden in a content-editing project, never changed.
   const review = JSON.stringify({
-    $schema: "runic.translations.interchange-review/2", catalog: "runic-content-e2e",
+    $schema: "rax.translations.interchange-review/2", catalog: "rax-content-e2e",
     entries: [{ key: "settings_title", locale: "de", state: "needs-review" }],
   }, null, 2) + "\n";
   await writeFile(reviewPath, review);
@@ -69,7 +69,7 @@ export default async function oneLanguageProject(context) {
   const sidebar = page;
 
   assert.equal(await saveState(), "Saved");
-  await openWorkspace(content, "runic-content-e2e");
+  await openWorkspace(content, "rax-content-e2e");
 
   // The project header names the language and the number of texts; the language list is one label with the add action
   // and the pseudo-locale, without coverage or marks.
@@ -121,7 +121,7 @@ export default async function oneLanguageProject(context) {
   await shot("workbench-dark");
   await page.keyboard.press("Control+s");
   await waitFor(async () => await saveState() === "Saved", "the text is saved");
-  assert.match(await readFile(dePath, "utf8"), /^ {2}language = Anzeigesprache$/m, "de.rmf2 lacks the edited text.");
+  assert.match(await readFile(dePath, "utf8"), /^ {2}language = Anzeigesprache$/m, "de.ramf2 lacks the edited text.");
   assert.equal(await readFile(reviewPath, "utf8"), review, "Saving a text changed the review file.");
 
   // Save and next goes to the next text in tree order (settings.language → settings.title); Alt+↓ is not bound.
@@ -208,12 +208,12 @@ export default async function oneLanguageProject(context) {
   await page.getByRole("heading", { name: "Translate the message", exact: true }).waitFor();
   await page.getByTestId("source-text").waitFor();
   await page.getByRole("button", { name: /^Workflow/ }).first().waitFor();
-  assert.ok(JSON.parse(await readFile(join(content, "runic.json"), "utf8")).locales.includes("en"), "runic.json lacks the added language.");
+  assert.ok(JSON.parse(await readFile(join(content, "rax.json"), "utf8")).locales.includes("en"), "rax.json lacks the added language.");
   assert.equal(await readFile(reviewPath, "utf8").then(text => JSON.parse(text).entries.some(entry => entry.key === "settings_title" && entry.locale === "de")), true,
     "Adding a language dropped the kept review entry.");
 
   // Back to the fixture workspace as 340 left it.
-  await openWorkspace(workspace, "runic-hosted-e2e");
+  await openWorkspace(workspace, "rax-hosted-e2e");
   await page.getByRole("button", { name: /^en / }).first().click();
   await messageRow("common_cancel").click();
   await page.locator('[data-pattern-box] textarea[data-draft-field]').first().waitFor();

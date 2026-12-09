@@ -8,7 +8,7 @@ export interface ActiveLocale {
 
 // The nearest locale state any application context provided, for components of this package that cannot know the
 // application's typed context, such as LocalizedDocument's default page direction. Not exported from the package.
-const activeLocaleKey = Symbol("runic-translations-svelte.active-locale");
+const activeLocaleKey = Symbol("rax-translations-svelte.active-locale");
 
 export function setActiveLocale(state: ActiveLocale): void {
   setContext(activeLocaleKey, state);

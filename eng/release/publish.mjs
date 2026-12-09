@@ -66,7 +66,7 @@ async function publishedMatches(candidate, version) {
   const url = `https://api.nuget.org/v3-flatcontainer/${identity}/${version}/${identity}.${version}.nupkg`;
   const archive = await response(url);
   if (archive.status === 404) return false;
-  const temporary = mkdtempSync(join(tmpdir(), "runic-translations-registry-"));
+  const temporary = mkdtempSync(join(tmpdir(), "rax-translations-registry-"));
   try {
     const remote = join(temporary, "remote.nupkg");
     writeFileSync(remote, Buffer.from(await archive.arrayBuffer()));

@@ -6,7 +6,7 @@ import { join } from "node:path";
 // the composer edits "the text" ("Edit the text", "Default text", the Text tab), without the review workflow or
 // translation state marks, and the palette offers no review states for it; English is still a translation. Then two
 // stale review states of English are settled with "Confirm translation" and "Mark needs review": after the one save the
-// issues rail no longer lists RTR0090 for them, without a reload. Leaves English, common.cancel selected, nothing
+// issues rail no longer lists RAXTR0090 for them, without a reload. Leaves English, common.cancel selected, nothing
 // unsaved, and the review file as it found it.
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function sourceLanguageAndReviewDiagnostics(context) {
@@ -49,7 +49,7 @@ export default async function sourceLanguageAndReviewDiagnostics(context) {
   await page.getByTestId("source-text").waitFor();
   assert.ok(await page.getByRole("tree").locator("[data-state-mark]").count() > 0, "A translation's messages show no states.");
 
-  // R5: two stale review states of English, settled in the editor and saved: RTR0090 leaves the issues rail.
+  // R5: two stale review states of English, settled in the editor and saved: RAXTR0090 leaves the issues rail.
   const reviewBefore = await readFile(reviewPath, "utf8");
   const review = JSON.parse(reviewBefore);
   review.entries = review.entries.filter((entry) => !(entry.locale === "en" && ["common_save", "common_cancel"].includes(entry.key)));
@@ -62,15 +62,15 @@ export default async function sourceLanguageAndReviewDiagnostics(context) {
   await page.getByRole("button", { name: /^en / }).first().click();
   // The rail lists the selected message's diagnostics in their own section.
   const messageSection = page.getByTestId("editor-rail").getByTestId("diagnostics-message");
-  const staleShown = async () => await messageSection.getByText("RTR0090", { exact: true }).count() > 0;
+  const staleShown = async () => await messageSection.getByText("RAXTR0090", { exact: true }).count() > 0;
   await select("common_save");
   await page.getByTestId("workflow-stale").waitFor();
-  await waitFor(staleShown, "RTR0090 of common.save in the issues rail");
+  await waitFor(staleShown, "RAXTR0090 of common.save in the issues rail");
   await page.getByTestId("workflow-confirm").click();
   await page.getByTestId("workflow-stale").waitFor({ state: "detached" });
   await select("common_cancel");
   await page.getByTestId("workflow-stale").waitFor();
-  await waitFor(staleShown, "RTR0090 of common.cancel in the issues rail");
+  await waitFor(staleShown, "RAXTR0090 of common.cancel in the issues rail");
   await page.getByTestId("workflow-stale").getByRole("button", { name: "Mark needs review", exact: true }).click();
   await page.getByTestId("workflow-stale").waitFor({ state: "detached" });
   await waitFor(async () => await saveState() === "Unsaved changes: review status", "the review changes are unsaved");
@@ -78,16 +78,16 @@ export default async function sourceLanguageAndReviewDiagnostics(context) {
   assert.ok(await staleShown());
   await page.keyboard.press("Control+s");
   await waitFor(async () => await saveState() === "Saved", "the review changes are saved");
-  await waitFor(async () => !(await staleShown()), "RTR0090 of common.cancel leaves the issues rail after the review save");
+  await waitFor(async () => !(await staleShown()), "RAXTR0090 of common.cancel leaves the issues rail after the review save");
   if (reportDirectory) await page.screenshot({ path: join(reportDirectory, "review-saved-diagnostics.png") });
   // The other settled message, and back: the refreshed diagnostics stay after another selection.
   await select("common_save");
   await messageSection.waitFor();
   await page.waitForTimeout(300);
-  assert.equal(await staleShown(), false, "RTR0090 of common.save stayed after the review save.");
+  assert.equal(await staleShown(), false, "RAXTR0090 of common.save stayed after the review save.");
   await select("common_cancel");
   await page.waitForTimeout(300);
-  assert.equal(await staleShown(), false, "RTR0090 of common.cancel came back after another selection.");
+  assert.equal(await staleShown(), false, "RAXTR0090 of common.cancel came back after another selection.");
   const saved = JSON.parse(await readFile(reviewPath, "utf8")).entries;
   assert.equal(saved.find((entry) => entry.key === "common_save" && entry.locale === "en")?.state, "approved");
   assert.equal(saved.find((entry) => entry.key === "common_cancel" && entry.locale === "en")?.state, "needs-review");

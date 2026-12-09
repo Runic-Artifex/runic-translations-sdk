@@ -7,9 +7,9 @@ export function paymentNodes(
   const element = (name: string, children: InlineNode[], extra: object = {}): InlineNode => inlineFactory.element({ name, children, options: {}, occurrence: `payment:${name}`, locale: "en", ...extra });
   return [
     inlineFactory.text("<script>inert</script>"),
-    element("runic:link", [inlineFactory.text("Terms")], { binding: { kind: "runic:link", href: "/terms" } }),
-    element("runic:action", [inlineFactory.text("Retry")], { binding: { kind: "runic:action", onActivate } }),
-    element("runic:icon", [], { standalone: true, binding: { kind: "runic:icon", asset: "★", decorative: false, accessibleName } }),
+    element("rax:link", [inlineFactory.text("Terms")], { binding: { kind: "rax:link", href: "/terms" } }),
+    element("rax:action", [inlineFactory.text("Retry")], { binding: { kind: "rax:action", onActivate } }),
+    element("rax:icon", [], { standalone: true, binding: { kind: "rax:icon", asset: "★", decorative: false, accessibleName } }),
     element("shop:badge", [inlineFactory.text("Available")], { options: { tone: "positive" } }),
   ];
 }

@@ -1,10 +1,10 @@
 using System.Collections.Concurrent;
-using Runic.Translations.Internal;
-using Runic.Translations.Compiler;
-using static Runic.Translations.Editor.WorkspaceFiles;
-using static Runic.Translations.Editor.WorkspaceStateReader;
+using RunicArtifex.Translations.Internal;
+using RunicArtifex.Translations.Compiler;
+using static RunicArtifex.Translations.Editor.WorkspaceFiles;
+using static RunicArtifex.Translations.Editor.WorkspaceStateReader;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The external-change check: the file system watcher's queued events and the inventory baseline (the revision of each
@@ -100,7 +100,7 @@ internal sealed class WorkspaceChangeTracker : IDisposable
             }
 
             // FileSystemWatcher observes the containing workspace, so an edit in
-            // an unrelated RMF2 file can be queued as well.  Only report a
+            // an unrelated RAMF2 file can be queued as well.  Only report a
             // path that is part of the previous or current configured source
             // inventory; otherwise an unrelated file would look like a deletion.
             string[] changed = candidates
@@ -135,7 +135,7 @@ internal sealed class WorkspaceChangeTracker : IDisposable
     }
 
     /// <summary>
-    /// Runs a write of the editor's own outside the document save path (library overrides listing a catalog in runic.json)
+    /// Runs a write of the editor's own outside the document save path (library overrides listing a catalog in rax.json)
     /// and records the files it wrote with their new bytes (null: deleted) as known revisions, so the external-change check
     /// does not report the editor's own change. Holds the workspace gate, so no check runs between the write and the record.
     /// </summary>
@@ -180,7 +180,7 @@ internal sealed class WorkspaceChangeTracker : IDisposable
             [NormalizeRelativePath(Path.GetRelativePath(_root, config))] = ReadSourceBytes(_files.ContainedPath(NormalizeRelativePath(Path.GetRelativePath(_root, config)))),
         };
         foreach (string sourceRoot in sourceRoots)
-            foreach (string path in EnumerateSourceFiles(sourceRoot, ".mf2").Concat(EnumerateSourceFiles(sourceRoot, ".rmf2")).Where(path => !inventoryLayout.IsOverrideSource(path)))
+            foreach (string path in EnumerateSourceFiles(sourceRoot, ".mf2").Concat(EnumerateSourceFiles(sourceRoot, ".ramf2")).Where(path => !inventoryLayout.IsOverrideSource(path)))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string relative = NormalizeRelativePath(Path.GetRelativePath(_root, path));
@@ -216,8 +216,8 @@ internal sealed class WorkspaceChangeTracker : IDisposable
         string? within = PathContainment.RelativeWithin(_root, fullPath);
         if (within is null) return;
         string relativePath = NormalizeRelativePath(within);
-        if (relativePath.StartsWith(".runic-translations/", StringComparison.Ordinal)) return;
-        if (membershipChanged || string.Equals(Path.GetFileName(fullPath), "runic.json", StringComparison.OrdinalIgnoreCase))
+        if (relativePath.StartsWith(".rax-translations/", StringComparison.Ordinal)) return;
+        if (membershipChanged || string.Equals(Path.GetFileName(fullPath), "rax.json", StringComparison.OrdinalIgnoreCase))
             _files.InvalidateDiscoveredProjects();
         _pendingChanges.TryAdd(relativePath, 0);
         Interlocked.Exchange(ref _reconcileRequested, 1);

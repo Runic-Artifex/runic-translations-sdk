@@ -1,0 +1,436 @@
+<Project>
+  <PropertyGroup>
+    <_Ramf2DiscoveryAssembly>$(MSBuildThisFileDirectory)../tools/net10.0/RunicArtifex.Translations.Build.dll</_Ramf2DiscoveryAssembly>
+    <_Ramf2DiscoveryAssembly Condition="!Exists('$(_Ramf2DiscoveryAssembly)')">$(MSBuildThisFileDirectory)../bin/$(Configuration)/net10.0/RunicArtifex.Translations.Build.dll</_Ramf2DiscoveryAssembly>
+  </PropertyGroup>
+  <UsingTask TaskName="RunicArtifex.Translations.Build.Ramf2SourceDiscovery" AssemblyFile="$(_Ramf2DiscoveryAssembly)" Condition="Exists('$(_Ramf2DiscoveryAssembly)')" />
+  <UsingTask TaskName="RunicArtifex.Translations.Build.CldrLocaleSubset" AssemblyFile="$(_Ramf2DiscoveryAssembly)" Condition="Exists('$(_Ramf2DiscoveryAssembly)')" />
+  <!-- The version rule's dependency range for packed libraries; buildMultiTargeting imports it into the outer build. -->
+  <Import Project="RunicArtifex.Translations.Build.Pack.targets" Condition="'$(_RaxTranslationsPackTargetsImported)' != 'true'" />
+  <PropertyGroup>
+    <_TranslationsBuildTargetsPath>$(MSBuildThisFileFullPath)</_TranslationsBuildTargetsPath>
+
+    <_TranslationsEmitAny>false</_TranslationsEmitAny>
+    <_TranslationsEmitAny Condition="'$(RaxTranslationsEmitJson)' == 'true' or '$(RaxTranslationsEmitEsm)' == 'true'">true</_TranslationsEmitAny>
+    <_TranslationsGenerationEnabled>false</_TranslationsGenerationEnabled>
+    <_TranslationsGenerationEnabled Condition="'$(RaxTranslationsGenerateOnBuild)' == 'true' or '$(_TranslationsEmitAny)' == 'true'">true</_TranslationsGenerationEnabled>
+    <_RaxTranslationsBuildTargetsImported>true</_RaxTranslationsBuildTargetsImported>
+  </PropertyGroup>
+
+  <!-- The old-name guards of the Runic Artifex rename (D079.11), generated from eng/rename/old-names.json: an old package
+       ID in the graph (RAXTR0110), an old MSBuild name (RAXTR0086) and an old environment variable (RAXTR0111). -->
+  <Import Project="RunicArtifex.Translations.RenamedNames.targets" Condition="'$(_RaxTranslationsRenamedNamesImported)' != 'true'" />
+
+  <!-- The bundled generator is built against Roslyn 4.14 (D088.6), so every .NET 10 SDK band loads it, including
+       10.0.1xx (Roslyn 5.0). An older compiler, such as Visual Studio 17.13's, cannot load it (CS9057 or CS8032), so
+       the typed catalog would be missing; stop the build with RAXTR0112 instead.
+       CompilerApiVersion (for example roslyn5.0) is the compiler's API version that NuGet also selects analyzers by. -->
+  <Target Name="_RaxTranslationsCheckCompilerVersion" BeforeTargets="CoreCompile"
+          Condition="'$(Language)' == 'C#' And '$(RaxTranslationsSkipCompilerCheck)' != 'true'">
+    <PropertyGroup>
+      <_RaxTranslationsCompilerApi>$([System.Text.RegularExpressions.Regex]::Match('$(CompilerApiVersion)', '^roslyn(\d+\.\d+)$').Groups[1].Value)</_RaxTranslationsCompilerApi>
+    </PropertyGroup>
+    <Error Condition="'$(_RaxTranslationsCompilerApi)' != '' And $([MSBuild]::VersionLessThan('$(_RaxTranslationsCompilerApi)', '4.14'))"
+           Code="RAXTR0112" HelpKeyword="RAXTR0112"
+           Text="RunicArtifex.Translations.Build needs a C# compiler with Roslyn 4.14 or later (any .NET 10 SDK), but this build's compiler is $(CompilerApiVersion). The Translations source generator would not load, so the typed catalog would be missing. Build with a .NET 10 SDK, or Visual Studio 17.14 or later; a project that does not use the generated catalog can set RaxTranslationsSkipCompilerCheck=true." />
+  </Target>
+
+  <!-- Permanent guard (RAXTR0086): the names before the Runic prefix, and the retired emit selections,
+       fail with an error naming the replacement instead of being ignored. -->
+  <Target Name="_RaxTranslationsRejectRetiredNames"
+          BeforeTargets="_RaxTranslationsDiscoverTranslationSources;RaxTranslationsGetXamlCatalogSources;RaxTranslationsCleanTranslationArtifacts">
+    <Error Condition="'$(TranslationsGenerateOnBuild)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsGenerateOnBuild' was renamed to 'RaxTranslationsGenerateOnBuild'." />
+    <Error Condition="'$(TranslationsEmitJson)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitJson' was renamed to 'RaxTranslationsEmitJson'." />
+    <Error Condition="'$(TranslationsEmitEsm)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitEsm' was renamed to 'RaxTranslationsEmitEsm'." />
+    <Error Condition="'$(TranslationsOutputPath)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsOutputPath' was renamed to 'RaxTranslationsOutputPath'." />
+    <Error Condition="'$(TranslationsOutputStamp)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsOutputStamp' was renamed to 'RaxTranslationsOutputStamp'." />
+    <Error Condition="'$(TranslationsWebOutputPath)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsWebOutputPath' was renamed to 'RaxTranslationsWebOutputPath'." />
+    <Error Condition="'$(TranslationsToolCommand)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsToolCommand' was renamed to 'RaxTranslationsToolCommand'." />
+    <Error Condition="'$(TranslationsToolAdditionalArguments)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsToolAdditionalArguments' was renamed to 'RaxTranslationsToolAdditionalArguments'." />
+    <Error Condition="'$(TranslationsXamlCatalog)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsXamlCatalog' was renamed to 'RaxTranslationsXamlCatalog'." />
+    <Error Condition="'$(TranslationsXamlReferencedCatalogs)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsXamlReferencedCatalogs' was renamed to 'RaxTranslationsXamlReferencedCatalogs'." />
+    <Error Condition="'$(TranslationsValidateXaml)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsValidateXaml' was renamed to 'RaxTranslationsValidateXaml'." />
+    <Error Condition="'@(TranslationProject)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild item 'TranslationProject' was renamed to 'RaxTranslationProject'." />
+    <Error Condition="'@(TranslationMf2)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild item 'TranslationMf2' was renamed to 'RaxTranslationMf2'." />
+    <Error Condition="'@(TranslationXaml)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild item 'TranslationXaml' was renamed to 'RaxTranslationXaml'." />
+    <Error Condition="'@(TranslationsToolInput)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild item 'TranslationsToolInput' was renamed to 'RaxTranslationsToolInput'." />
+    <Error Condition="'@(Page->HasMetadata('TranslationsValidateXaml'))' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The Page metadata 'TranslationsValidateXaml' was renamed to 'RaxTranslationsValidateXaml'." />
+    <Error Condition="'@(ApplicationDefinition->HasMetadata('TranslationsValidateXaml'))' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The ApplicationDefinition metadata 'TranslationsValidateXaml' was renamed to 'RaxTranslationsValidateXaml'." />
+    <Error Condition="'@(RaxTranslationXaml->HasMetadata('TranslationsValidateXaml'))' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The RaxTranslationXaml metadata 'TranslationsValidateXaml' was renamed to 'RaxTranslationsValidateXaml'." />
+    <Error Condition="'$(TranslationsEmitTypeScript)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitTypeScript' was removed: Runic Translations has no TypeScript emitter; RaxTranslationsEmitEsm writes the ESM package with its type declarations. Delete the property." />
+    <Error Condition="'$(TranslationsEmitTemplateManifest)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitTemplateManifest' was removed: Runic Translations has no template manifest output. Delete the property." />
+    <Error Condition="'$(TranslationsEmitCpp)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitCpp' was removed: Runic Translations does not generate C++ (C++ is planned for 2.0). Delete the property." />
+  </Target>
+
+  <!-- rax.json pseudoLocales (en-XA, ar-XB) are generated in Debug builds only, so release builds and packages leave
+       them out. Set RaxTranslationsPseudoLocales to true or false to override. -->
+  <PropertyGroup>
+    <RaxTranslationsPseudoLocales Condition="'$(RaxTranslationsPseudoLocales)' == '' and '$(Configuration)' == 'Debug'">true</RaxTranslationsPseudoLocales>
+    <RaxTranslationsPseudoLocales Condition="'$(RaxTranslationsPseudoLocales)' == ''">false</RaxTranslationsPseudoLocales>
+  </PropertyGroup>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="RaxTranslationsPseudoLocales" />
+  </ItemGroup>
+
+  <!-- A Runic project marker is the single declaration; its locale documents are discovered beside the declared marker. -->
+  <ItemGroup Condition="'@(RaxTranslationProject)' == '' and Exists('$(MSBuildProjectDirectory)\translations\rax.json')">
+    <RaxTranslationProject Include="$(MSBuildProjectDirectory)\translations\rax.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Full paths, as discovery reports the sources: a project outside this directory, such as
+         ../Frontend/translations/rax.json, then contains its sources (RAXTR0052 otherwise). -->
+    <AdditionalFiles Include="@(RaxTranslationProject->'%(FullPath)')" RaxTranslationKind="Project" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxTranslationKind" />
+    <!-- RAXTR0100: report the messages no C# code references (opt-in). -->
+    <CompilerVisibleProperty Include="RaxTranslationsReportUnusedMessages" />
+  </ItemGroup>
+
+  <!-- RaxApplicationLocale items from rax.json for Runic packaging; buildMultiTargeting imports it into the outer evaluation. -->
+  <Import Project="RunicArtifex.Translations.Build.Locales.targets" Condition="'$(_RaxTranslationsLocalesTargetsImported)' != 'true'" />
+
+  <!-- At execution time the declared project items exist and transformed wildcard
+       strings can be expanded by a fresh Include. Evaluation-time transforms retain
+       wildcard characters literally. Run before compiler editorconfig generation. -->
+  <Target Name="_RaxTranslationsDiscoverTranslationSources"
+          BeforeTargets="PrepareForBuild;GenerateMSBuildEditorConfigFileShouldRun;CoreCompile">
+    <PropertyGroup>
+      <_TranslationsSourceDiscoveryGlobs>@(RaxTranslationProject->'%(RootDir)%(Directory)**/*')</_TranslationsSourceDiscoveryGlobs>
+    </PropertyGroup>
+    <!-- rax.json "overrides": translations/overrides/<catalog>/ holds the overrides of a library catalog, and each
+         referenced package that packs a catalog (RaxTranslationsPackCatalog) declares it as a RaxTranslationsPackedCatalog
+         item from its buildTransitive props. The overridden catalogs' packed rax.json and sources go to the source
+         generator, which validates the overrides against them and compiles them into XCatalog.Overlays. -->
+    <!-- A package built after the Runic Artifex rename declares its catalog (rax/<catalog>/rax.json) as a
+         RaxTranslationsPackedCatalog item; both are read, the new one preferred (rename plan P6). -->
+    <RunicArtifex.Translations.Build.Ramf2SourceDiscovery Projects="@(RaxTranslationProject)" Condition="'@(RaxTranslationProject)' != '' and Exists('$(_Ramf2DiscoveryAssembly)')"
+                                                 PackedCatalogs="@(RunicTranslationsPackedCatalog);@(RaxTranslationsPackedCatalog)"><!-- rax-rename: keep -->
+      <Output TaskParameter="Sources" ItemName="_TranslationsDiscoveredSource" />
+      <Output TaskParameter="OverrideSources" ItemName="RaxTranslationOverride" />
+      <Output TaskParameter="PackedCatalogFiles" ItemName="_TranslationsPackedCatalogFile" />
+    </RunicArtifex.Translations.Build.Ramf2SourceDiscovery>
+    <ItemGroup Condition="'@(RaxTranslationProject)' != '' and !Exists('$(_Ramf2DiscoveryAssembly)')">
+      <_TranslationsDiscoveredSource Include="$(_TranslationsSourceDiscoveryGlobs)" />
+    </ItemGroup>
+    <!-- XAML stays optional. Catalog is an explicit per-file assertion; the project
+         default only applies where no statically declared source override applies (RAXTR0085).
+         RaxTranslationsValidateXaml="false" on a Page, ApplicationDefinition or RaxTranslationXaml
+         item skips that file, e.g. when its source is inherited from another file or code. -->
+    <ItemGroup Condition="'$(RaxTranslationsValidateXaml)' != 'false'">
+      <RaxTranslationXaml Include="@(Page);@(ApplicationDefinition)" Exclude="@(RaxTranslationXaml)" Condition="'$(UseWPF)' == 'true'" />
+      <RaxTranslationXaml Remove="@(RaxTranslationXaml)" Condition="'%(RaxTranslationXaml.RaxTranslationsValidateXaml)' == 'false'" />
+      <AdditionalFiles Include="@(RaxTranslationXaml)" RaxTranslationKind="Xaml"
+                       RaxTranslationCatalog="%(RaxTranslationXaml.Catalog)"
+                       RaxTranslationDefaultCatalog="$(RaxTranslationsXamlCatalog)" />
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxTranslationCatalog" />
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxTranslationDefaultCatalog" />
+    </ItemGroup>
+    <!-- MSBuild globs are case-sensitive on Linux. Match extensions after discovery
+         with MSBuild's case-insensitive string comparison, matching the compiler contract. -->
+    <ItemGroup Condition="'@(RaxTranslationMf2)' == ''">
+      <RaxTranslationMf2 Include="@(_TranslationsDiscoveredSource)"
+                      Condition="'%(_TranslationsDiscoveredSource.Extension)' == '.mf2' or '%(_TranslationsDiscoveredSource.Extension)' == '.rmf2' or '%(_TranslationsDiscoveredSource.Extension)' == '.ramf2'" /> <!-- rax-rename: keep -->
+    </ItemGroup>
+    <ItemGroup>
+      <AdditionalFiles Include="@(RaxTranslationMf2->'%(FullPath)')" RaxTranslationKind="Mf2" />
+      <AdditionalFiles Include="@(RaxTranslationOverride->'%(FullPath)')" RaxTranslationKind="OverrideSource" RaxTranslationOverrideCatalog="%(RaxTranslationOverride.Catalog)" />
+      <AdditionalFiles Include="@(_TranslationsPackedCatalogFile)" />
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxTranslationOverrideCatalog" />
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxTranslationPackage" />
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxTranslationPackedCatalog" />
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxTranslationProject" Condition="'@(_TranslationsPackedCatalogFile)' != ''" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Returns this project's catalog declaration and sources, so a project that references it can
+       check its XAML against the catalog without generating it again. -->
+  <Target Name="RaxTranslationsGetXamlCatalogSources"
+          DependsOnTargets="_RaxTranslationsDiscoverTranslationSources"
+          Returns="@(_TranslationsXamlCatalogSource)">
+    <PropertyGroup>
+      <_TranslationsXamlCatalogProject>@(RaxTranslationProject->'%(FullPath)')</_TranslationsXamlCatalogProject>
+    </PropertyGroup>
+    <ItemGroup Condition="'@(RaxTranslationProject->Count())' == '1'">
+      <_TranslationsXamlCatalogSource Include="$(_TranslationsXamlCatalogProject)" RaxTranslationKind="XamlCatalogProject" />
+      <_TranslationsXamlCatalogSource Include="@(RaxTranslationMf2->'%(FullPath)')" RaxTranslationKind="XamlCatalogSource"
+                                      RaxTranslationProject="$(_TranslationsXamlCatalogProject)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- XAML can use the catalog of a directly referenced project, for example Views in the WPF
+       application and translations beside the ViewModels in a class library. The referenced
+       catalogs are only linked to check XAML; their projects generate and report them. -->
+  <Target Name="_RaxTranslationsCollectReferencedXamlCatalogs"
+          DependsOnTargets="_RaxTranslationsDiscoverTranslationSources;PrepareProjectReferences"
+          BeforeTargets="GenerateMSBuildEditorConfigFileShouldRun;CoreCompile"
+          Condition="'$(RaxTranslationsValidateXaml)' != 'false' and '$(RaxTranslationsXamlReferencedCatalogs)' != 'false'">
+    <PropertyGroup>
+      <_TranslationsHasXaml>false</_TranslationsHasXaml>
+      <_TranslationsHasXaml Condition="'@(RaxTranslationXaml)' != ''">true</_TranslationsHasXaml>
+    </PropertyGroup>
+    <MSBuild Projects="@(_MSBuildProjectReferenceExistent)"
+             Targets="RaxTranslationsGetXamlCatalogSources"
+             BuildInParallel="$(BuildInParallel)"
+             Properties="%(_MSBuildProjectReferenceExistent.SetConfiguration); %(_MSBuildProjectReferenceExistent.SetPlatform); %(_MSBuildProjectReferenceExistent.SetTargetFramework)"
+             RemoveProperties="%(_MSBuildProjectReferenceExistent.GlobalPropertiesToRemove)$(_GlobalPropertiesToRemoveFromProjectReferences)"
+             SkipNonexistentTargets="true"
+             Condition="'$(_TranslationsHasXaml)' == 'true' and '@(_MSBuildProjectReferenceExistent)' != ''">
+      <Output TaskParameter="TargetOutputs" ItemName="_TranslationsReferencedXamlCatalogSource" />
+    </MSBuild>
+    <ItemGroup>
+      <AdditionalFiles Include="@(_TranslationsReferencedXamlCatalogSource)" />
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxTranslationProject" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_RaxTranslationsValidateTranslationSources"
+          DependsOnTargets="_RaxTranslationsDiscoverTranslationSources"
+          BeforeTargets="CoreCompile;RaxTranslationsGenerateTranslationArtifacts">
+    <ItemGroup>
+      <_TranslationsCheckedSource Include="@(RaxTranslationProject);@(RaxTranslationMf2);@(RaxTranslationOverride)" />
+      <_TranslationsCheckedDirectory Include="@(_TranslationsCheckedSource->'%(RootDir)%(Directory)')" />
+    </ItemGroup>
+    <Error Condition="Exists('%(_TranslationsCheckedSource.Identity)') and $([MSBuild]::BitwiseAnd($([System.Convert]::ToInt32($([System.IO.File]::GetAttributes('%(_TranslationsCheckedSource.Identity)')))), 1024)) != 0" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="Translation source '%(_TranslationsCheckedSource.Identity)' must not be a symbolic link or reparse point." />
+    <Error Condition="Exists('%(_TranslationsCheckedDirectory.Identity)') and $([MSBuild]::BitwiseAnd($([System.Convert]::ToInt32($([System.IO.File]::GetAttributes('%(_TranslationsCheckedDirectory.Identity)')))), 1024)) != 0" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="Translation source directory '%(_TranslationsCheckedDirectory.Identity)' must not be a symbolic link or reparse point." />
+  </Target>
+
+  <Target Name="_RaxTranslationsValidateTranslationsOutputPath">
+    <!-- Defer defaults until target execution: some SDKs finalize IntermediateOutputPath late. -->
+    <PropertyGroup>
+      <RaxTranslationsOutputPath Condition="'$(RaxTranslationsOutputPath)' == '' and '$(RaxTranslationsWebOutputPath)' != ''">$(RaxTranslationsWebOutputPath)</RaxTranslationsOutputPath>
+      <RaxTranslationsOutputPath Condition="'$(RaxTranslationsOutputPath)' == ''">$(IntermediateOutputPath)translations</RaxTranslationsOutputPath>
+      <RaxTranslationsWebOutputPath Condition="'$(RaxTranslationsWebOutputPath)' == ''">$(RaxTranslationsOutputPath)</RaxTranslationsWebOutputPath>
+      <RaxTranslationsOutputStamp Condition="'$(RaxTranslationsOutputStamp)' == ''">$(RaxTranslationsOutputPath)\.generate.stamp</RaxTranslationsOutputStamp>
+    </PropertyGroup>
+    <Error Condition="'$(IntermediateOutputPath)' == ''" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="IntermediateOutputPath must be set before translation artifacts can be generated." />
+    <Error Condition="'$(RaxTranslationsOutputPath)' == ''" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="RaxTranslationsOutputPath must be set before translation artifacts can be generated." />
+
+    <PropertyGroup>
+      <_TranslationsProjectDirectory>$([MSBuild]::EnsureTrailingSlash('$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)'))'))</_TranslationsProjectDirectory>
+      <_TranslationsIntermediateRoot>$([MSBuild]::NormalizeDirectory('$(_TranslationsProjectDirectory)', '$(IntermediateOutputPath)'))</_TranslationsIntermediateRoot>
+      <_TranslationsOutputDirectory>$([MSBuild]::NormalizePath('$(_TranslationsProjectDirectory)', '$(RaxTranslationsOutputPath)', '.'))</_TranslationsOutputDirectory>
+      <_TranslationsOutputRoot>$([MSBuild]::EnsureTrailingSlash('$(_TranslationsOutputDirectory)'))</_TranslationsOutputRoot>
+      <_TranslationsRelativeOutput>$([MSBuild]::MakeRelative('$(_TranslationsIntermediateRoot)', '$(_TranslationsOutputRoot)'))</_TranslationsRelativeOutput>
+      <_TranslationsParentPrefix>..$([System.IO.Path]::DirectorySeparatorChar)</_TranslationsParentPrefix>
+      <_TranslationsOutputStampPath>$([MSBuild]::NormalizePath('$(_TranslationsProjectDirectory)', '$(RaxTranslationsOutputStamp)'))</_TranslationsOutputStampPath>
+      <_TranslationsRelativeStamp>$([MSBuild]::MakeRelative('$(_TranslationsOutputRoot)', '$(_TranslationsOutputStampPath)'))</_TranslationsRelativeStamp>
+      <_TranslationsGenerationStatePath>$(_TranslationsOutputRoot).generate.inputs</_TranslationsGenerationStatePath>
+      <_TranslationsGenerationInventoryPath>$(_TranslationsOutputRoot).generate.outputs</_TranslationsGenerationInventoryPath>
+      <_TranslationsResponseFilePath>$(_TranslationsOutputRoot).generate.rsp</_TranslationsResponseFilePath>
+      <_TranslationsStagingDirectory>$(_TranslationsOutputRoot).generate.staging</_TranslationsStagingDirectory>
+      <_TranslationsStagingRoot>$([MSBuild]::EnsureTrailingSlash('$(_TranslationsStagingDirectory)'))</_TranslationsStagingRoot>
+    </PropertyGroup>
+
+    <Error Condition="$([System.IO.Path]::IsPathRooted('$(_TranslationsRelativeOutput)')) or '$(_TranslationsRelativeOutput)' == '.' or '$(_TranslationsRelativeOutput)' == '..' or $([System.String]::Copy('$(_TranslationsRelativeOutput)').StartsWith('$(_TranslationsParentPrefix)'))" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="RaxTranslationsOutputPath '$(_TranslationsOutputRoot)' must resolve beneath IntermediateOutputPath '$(_TranslationsIntermediateRoot)'." />
+    <Error Condition="$([System.IO.Path]::IsPathRooted('$(_TranslationsRelativeStamp)')) or '$(_TranslationsRelativeStamp)' == '.' or '$(_TranslationsRelativeStamp)' == '..' or $([System.String]::Copy('$(_TranslationsRelativeStamp)').StartsWith('$(_TranslationsParentPrefix)'))" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="RaxTranslationsOutputStamp '$(_TranslationsOutputStampPath)' must resolve beneath RaxTranslationsOutputPath '$(_TranslationsOutputRoot)'." />
+    <Error Condition="Exists('$(_TranslationsOutputDirectory)') and $([MSBuild]::BitwiseAnd($([System.Convert]::ToInt32($([System.IO.File]::GetAttributes('$(_TranslationsOutputDirectory)')))), 1024)) != 0" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="RaxTranslationsOutputPath '$(_TranslationsOutputDirectory)' must not be a symbolic link, junction, or other reparse point." />
+    <Error Condition="Exists('$(_TranslationsStagingDirectory)') and $([MSBuild]::BitwiseAnd($([System.Convert]::ToInt32($([System.IO.File]::GetAttributes('$(_TranslationsStagingDirectory)')))), 1024)) != 0" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="The private translation staging directory must not be a symbolic link, junction, or other reparse point." />
+  </Target>
+
+  <Target Name="_RaxTranslationsReadAndValidateTranslationsInventory"
+          DependsOnTargets="_RaxTranslationsValidateTranslationsOutputPath">
+    <ReadLinesFromFile File="$(_TranslationsGenerationInventoryPath)"
+                       Condition="Exists('$(_TranslationsGenerationInventoryPath)')">
+      <Output TaskParameter="Lines" ItemName="_TranslationsOwnedInventoryEntry" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_TranslationsOwnedInventoryEntry Update="@(_TranslationsOwnedInventoryEntry)">
+        <_OwnedFullPath>$([MSBuild]::NormalizePath('$(_TranslationsOutputRoot)', '%(Identity)'))</_OwnedFullPath>
+        <_OwnedRelativePath>$([MSBuild]::MakeRelative('$(_TranslationsOutputRoot)', '$([MSBuild]::NormalizePath('$(_TranslationsOutputRoot)', '%(Identity)'))'))</_OwnedRelativePath>
+      </_TranslationsOwnedInventoryEntry>
+      <!-- Permit nested ESM modules while rejecting every path outside the owned root. -->
+      <_TranslationsUnsafeInventoryEntry Include="@(_TranslationsOwnedInventoryEntry)"
+                                          Condition="'%(_OwnedRelativePath)' == '.' or '%(_OwnedRelativePath)' == '..' or $([System.IO.Path]::IsPathRooted('%(_OwnedRelativePath)')) or $([System.String]::Copy('%(_OwnedRelativePath)').StartsWith('$(_TranslationsParentPrefix)'))" />
+    </ItemGroup>
+    <Error Condition="'@(_TranslationsUnsafeInventoryEntry)' != ''" Code="RAXTR0020" HelpKeyword="RAXTR0020"
+           Text="The translation output inventory contains a path that is not a direct child of RaxTranslationsOutputPath; the operation stopped before deleting files." />
+  </Target>
+
+  <Target Name="_RaxTranslationsPrepareTranslationsGeneration"
+          DependsOnTargets="_RaxTranslationsDiscoverTranslationSources;_RaxTranslationsReadAndValidateTranslationsInventory">
+    <MakeDir Directories="$(_TranslationsOutputDirectory)" />
+    <RemoveDir Directories="$(_TranslationsStagingDirectory)"
+               Condition="Exists('$(_TranslationsStagingDirectory)')" />
+    <ReadLinesFromFile File="$(_TranslationsGenerationStatePath)"
+                       Condition="Exists('$(_TranslationsGenerationStatePath)')">
+      <Output TaskParameter="Lines" ItemName="_TranslationsExistingStateLine" />
+    </ReadLinesFromFile>
+    <PropertyGroup>
+      <_TranslationsEmitArguments></_TranslationsEmitArguments>
+      <_TranslationsEmitArguments Condition="'$(RaxTranslationsEmitJson)' == 'true'">$(_TranslationsEmitArguments) --emit-json</_TranslationsEmitArguments>
+      <_TranslationsEmitArguments Condition="'$(RaxTranslationsEmitEsm)' == 'true'">$(_TranslationsEmitArguments) --emit-esm</_TranslationsEmitArguments>
+      <_TranslationsEmitArguments Condition="'$(RaxTranslationsGenerateOnBuild)' == 'true' and '$(_TranslationsEmitAny)' != 'true'"> --emit-json --emit-esm</_TranslationsEmitArguments>
+    </PropertyGroup>
+    <ItemGroup>
+      <_TranslationsDesiredStateLine Include="tool-command=$(RaxTranslationsToolCommand)" />
+      <_TranslationsDesiredStateLine Include="emit-arguments=$(_TranslationsEmitArguments)" />
+      <_TranslationsDesiredStateLine Include="additional-arguments=$(RaxTranslationsToolAdditionalArguments)" />
+      <_TranslationsDesiredStateLine Include="output=$(_TranslationsOutputDirectory)" />
+      <_TranslationsDesiredStateLine Include="@(RaxTranslationProject->'project=%(FullPath)')" />
+      <_TranslationsDesiredStateLine Include="@(RaxTranslationMf2->'mf2=%(FullPath)')" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_TranslationsGenerationStatePath)"
+                      Lines="@(_TranslationsDesiredStateLine)"
+                      Overwrite="true"
+                      Encoding="UTF-8"
+                      Condition="'@(_TranslationsExistingStateLine, '|')' != '@(_TranslationsDesiredStateLine, '|')'" />
+    <ReadLinesFromFile File="$(_TranslationsResponseFilePath)"
+                       Condition="Exists('$(_TranslationsResponseFilePath)')">
+      <Output TaskParameter="Lines" ItemName="_TranslationsExistingResponseLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_TranslationsDesiredResponseLine Include="generate" />
+      <_TranslationsDesiredResponseLine Include="--project" />
+      <_TranslationsDesiredResponseLine Include="@(RaxTranslationProject->'&quot;%(FullPath)&quot;')" />
+      <_TranslationsDesiredResponseLine Include="--output" />
+      <_TranslationsDesiredResponseLine Include="&quot;$(_TranslationsStagingDirectory)&quot;" />
+      <_TranslationsDesiredResponseLine Include="--emit-json" Condition="'$(RaxTranslationsEmitJson)' == 'true' or ('$(RaxTranslationsGenerateOnBuild)' == 'true' and '$(_TranslationsEmitAny)' != 'true')" />
+      <_TranslationsDesiredResponseLine Include="--emit-esm" Condition="'$(RaxTranslationsEmitEsm)' == 'true' or ('$(RaxTranslationsGenerateOnBuild)' == 'true' and '$(_TranslationsEmitAny)' != 'true')" />
+      <_TranslationsDesiredResponseLine Include="--pseudo-locales" Condition="'$(RaxTranslationsPseudoLocales)' == 'true'" />
+      <_TranslationsDesiredResponseLine Include="$(RaxTranslationsToolAdditionalArguments)" Condition="'$(RaxTranslationsToolAdditionalArguments)' != ''" />
+      <_TranslationsMissingArtifact Include="@(_TranslationsOwnedInventoryEntry)"
+                                     Condition="!Exists('%(_OwnedFullPath)')" />
+      <_TranslationsExistingArtifact Include="@(_TranslationsOwnedInventoryEntry)"
+                                      Condition="Exists('%(_OwnedFullPath)')" />
+      <FileWrites Include="$(_TranslationsGenerationStatePath);$(_TranslationsGenerationInventoryPath);$(_TranslationsResponseFilePath)" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_TranslationsResponseFilePath)"
+                      Lines="@(_TranslationsDesiredResponseLine)"
+                      Overwrite="true"
+                      Encoding="UTF-8"
+                      Condition="'@(_TranslationsExistingResponseLine, '|')' != '@(_TranslationsDesiredResponseLine, '|')'" />
+    <Delete Files="$(_TranslationsOutputStampPath)"
+            Condition="'@(_TranslationsMissingArtifact)' != '' or !Exists('$(_TranslationsGenerationInventoryPath)')" />
+  </Target>
+
+  <Target Name="RaxTranslationsGenerateTranslationArtifacts"
+          BeforeTargets="BeforeCompile"
+          DependsOnTargets="_RaxTranslationsPrepareTranslationsGeneration;_RaxTranslationsGenerateTranslationArtifactsCore"
+          Condition="'$(_TranslationsGenerationEnabled)' == 'true' and '@(RaxTranslationProject)' != ''" />
+
+  <!-- This target is reached only after deferred path defaults and generation state exist. -->
+  <Target Name="_RaxTranslationsGenerateTranslationArtifactsCore"
+          Inputs="@(RaxTranslationProject);@(RaxTranslationMf2);@(RaxTranslationsToolInput);@(_TranslationsExistingArtifact);$(MSBuildProjectFullPath);$(_TranslationsBuildTargetsPath);$(_TranslationsGenerationStatePath);$(_TranslationsResponseFilePath)"
+          Outputs="$(RaxTranslationsOutputStamp)">
+    <Error Condition="'@(RaxTranslationProject->Count())' &gt; '1'" Code="RAXTR0002" HelpKeyword="RAXTR0002"
+           Text="At most one RaxTranslationProject item is supported." />
+
+    <!-- In a C# build the source generator reports the same compilation diagnostics, with their
+         help links, during CoreCompile. The tool then omits them so each appears once, and a
+         compilation failure (exit code 2) is left to CoreCompile instead of failing here as MSB3073. -->
+    <PropertyGroup>
+      <_TranslationsGeneratorReportsDiagnostics>false</_TranslationsGeneratorReportsDiagnostics>
+      <_TranslationsGeneratorReportsDiagnostics Condition="'$(Language)' == 'C#' and '@(Analyzer->AnyHaveMetadataValue('Filename', 'RunicArtifex.Translations.Generator'))' == 'true'">true</_TranslationsGeneratorReportsDiagnostics>
+      <_TranslationsToolEnvironment Condition="'$(_TranslationsGeneratorReportsDiagnostics)' == 'true'">RAX_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS=true</_TranslationsToolEnvironment>
+      <_TranslationsToolExitCode>0</_TranslationsToolExitCode>
+    </PropertyGroup>
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)"
+          Command="$(RaxTranslationsToolCommand) &quot;@$(_TranslationsResponseFilePath)&quot;"
+          EnvironmentVariables="$(_TranslationsToolEnvironment)"
+          ConsoleToMSBuild="true"
+          IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="_TranslationsToolExitCode" />
+      <Output TaskParameter="ConsoleOutput" ItemName="_TranslationsToolOutputLine" />
+    </Exec>
+    <!-- Exit code 2 means translation diagnostics: either already logged as canonical errors, or
+         left to the source generator. Anything else gets one error instead of MSB3073. -->
+    <PropertyGroup>
+      <_TranslationsToolReportedError Condition="$([System.String]::Copy('%(_TranslationsToolOutputLine.Identity)').Contains(': error '))">true</_TranslationsToolReportedError>
+    </PropertyGroup>
+    <Error Condition="'$(_TranslationsToolExitCode)' != '0' and !('$(_TranslationsToolExitCode)' == '2' and ('$(_TranslationsGeneratorReportsDiagnostics)' == 'true' or '$(_TranslationsToolReportedError)' == 'true'))"
+           Text="The Runic Translations tool exited with code $(_TranslationsToolExitCode)." />
+    <ItemGroup Condition="'$(_TranslationsToolExitCode)' == '0'">
+      <_TranslationsStagedArtifact Include="$(_TranslationsStagingRoot)**\*" />
+      <_TranslationsGeneratedArtifact Include="@(_TranslationsStagedArtifact->'$(_TranslationsOutputRoot)%(RecursiveDir)%(Filename)%(Extension)')" />
+      <_TranslationsStaleArtifact Include="@(_TranslationsOwnedInventoryEntry->'%(_OwnedFullPath)')" />
+      <_TranslationsStaleArtifact Remove="@(_TranslationsGeneratedArtifact)" />
+    </ItemGroup>
+    <!-- Same-volume per-file moves replace current names before stale owned names are deleted. -->
+    <Move Condition="'$(_TranslationsToolExitCode)' == '0'"
+          SourceFiles="@(_TranslationsStagedArtifact)"
+          DestinationFiles="@(_TranslationsGeneratedArtifact)"
+          OverwriteReadOnlyFiles="false" />
+    <Delete Files="@(_TranslationsStaleArtifact)" Condition="'$(_TranslationsToolExitCode)' == '0'" />
+    <WriteLinesToFile Condition="'$(_TranslationsToolExitCode)' == '0'"
+                      File="$(_TranslationsGenerationInventoryPath)"
+                      Lines="@(_TranslationsGeneratedArtifact->'%(FullPath)')"
+                      Overwrite="true"
+                      WriteOnlyWhenDifferent="true"
+                      Encoding="UTF-8" />
+    <RemoveDir Directories="$(_TranslationsStagingDirectory)" />
+    <Touch Condition="'$(_TranslationsToolExitCode)' == '0'" Files="$(_TranslationsOutputStampPath)" AlwaysCreate="true" />
+    <ItemGroup Condition="'$(_TranslationsToolExitCode)' == '0'">
+      <FileWrites Include="$(_TranslationsOutputStampPath);$(_TranslationsGenerationInventoryPath);$(_TranslationsResponseFilePath);@(_TranslationsGeneratedArtifact)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Backstop: CoreCompile succeeded although the tool reported translation errors it left to the
+       source generator, so nothing else would fail the build. -->
+  <Target Name="_RaxTranslationsVerifyDeferredFailure"
+          AfterTargets="CoreCompile"
+          Condition="'$(_TranslationsToolExitCode)' == '2' and '$(_TranslationsGeneratorReportsDiagnostics)' == 'true'">
+    <Error Text="The Runic Translations tool reported translation errors; run 'rax-translations validate --project @(RaxTranslationProject->'%(RootDir)%(Directory)')' for details." />
+  </Target>
+
+  <Target Name="RaxTranslationsCollectTranslationArtifacts"
+          AfterTargets="RaxTranslationsGenerateTranslationArtifacts"
+          Condition="'$(_TranslationsGenerationEnabled)' == 'true'">
+    <ItemGroup>
+      <_TranslationsCurrentArtifact Include="@(_TranslationsExistingArtifact)"
+                                     Condition="'@(_TranslationsGeneratedArtifact)' == '' and Exists('%(_TranslationsExistingArtifact.Identity)')" />
+      <_TranslationsCurrentArtifact Include="@(_TranslationsGeneratedArtifact)"
+                                     Condition="Exists('%(_TranslationsGeneratedArtifact.Identity)')" />
+      <RaxTranslationsGeneratedFile Include="@(_TranslationsCurrentArtifact)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- RaxTranslationsCldrSubset (opt-in, D072.6): embed only the CLDR number, date, list and relative-time data of the
+       catalog's languages, and of the languages CLDR links to them, in this assembly, for an application that never adds
+       a locale of another language at run time. The RunicArtifex.Translations.CldrSubset switch makes the runtime read it from
+       the entry assembly, and a trimmed or NativeAOT publish drops the full data (about 52 KB). A locale outside the
+       subset formats as a locale without CLDR data and is reported once (event source Runic-Translations).
+       RaxTranslationsCldrLocale items add locales, such as those of an overlay or pack added at run time. -->
+  <ItemGroup Condition="'$(RaxTranslationsCldrSubset)' == 'true'">
+    <RuntimeHostConfigurationOption Include="RunicArtifex.Translations.CldrSubset" Value="true" Trim="true" />
+  </ItemGroup>
+  <Target Name="_RaxTranslationsCldrSubset"
+          BeforeTargets="PrepareResourceNames"
+          DependsOnTargets="ResolveAssemblyReferences;_RaxTranslationsDiscoverTranslationSources"
+          Condition="'$(RaxTranslationsCldrSubset)' == 'true'">
+    <PropertyGroup>
+      <_RaxTranslationsCldrSubsetFile>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'RaxTranslations.CldrSubset.bin'))</_RaxTranslationsCldrSubsetFile>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_Ramf2DiscoveryAssembly)')" Code="RAXTR0108" HelpKeyword="RAXTR0108"
+           Text="RaxTranslationsCldrSubset needs the RunicArtifex.Translations.Build task assembly '$(_Ramf2DiscoveryAssembly)': in a source checkout, build packages/dotnet/RunicArtifex.Translations.Build first." />
+    <RunicArtifex.Translations.Build.CldrLocaleSubset Projects="@(RaxTranslationProject)" Sources="@(RaxTranslationMf2)"
+                                                Locales="@(RaxTranslationsCldrLocale)" References="@(ReferencePath)" OutputFile="$(_RaxTranslationsCldrSubsetFile)"
+                                                PackedCatalogs="@(RunicTranslationsPackedCatalog);@(RaxTranslationsPackedCatalog)"><!-- rax-rename: keep -->
+      <Output TaskParameter="Languages" PropertyName="RaxTranslationsCldrSubsetLanguages" />
+    </RunicArtifex.Translations.Build.CldrLocaleSubset>
+    <ItemGroup>
+      <EmbeddedResource Include="$(_RaxTranslationsCldrSubsetFile)" LogicalName="RunicArtifex.Translations.CldrSubset.bin" WithCulture="false" Type="Non-Resx" />
+      <FileWrites Include="$(_RaxTranslationsCldrSubsetFile)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="RaxTranslationsCleanTranslationArtifacts"
+          BeforeTargets="CoreClean"
+          DependsOnTargets="_RaxTranslationsReadAndValidateTranslationsInventory">
+    <Delete Files="@(_TranslationsOwnedInventoryEntry->'%(_OwnedFullPath)')" />
+    <Delete Files="$(_TranslationsOutputStampPath);$(_TranslationsGenerationStatePath);$(_TranslationsGenerationInventoryPath);$(_TranslationsResponseFilePath)" />
+    <RemoveDir Directories="$(_TranslationsStagingDirectory)"
+               Condition="Exists('$(_TranslationsStagingDirectory)')" />
+    <ItemGroup>
+      <_TranslationsRemainingOutput Include="$(_TranslationsOutputRoot)**\*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(_TranslationsOutputDirectory)"
+               Condition="'@(_TranslationsRemainingOutput)' == ''" />
+  </Target>
+</Project>

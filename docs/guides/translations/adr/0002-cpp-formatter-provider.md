@@ -21,7 +21,7 @@ same normalized AST as .NET and ESM.
 
 The dependency-free C++ output described by this decision was removed when the
 translation stack collapsed onto the single v5 contract. The current CLI and
-MSBuild surfaces reject C++ emission with `RTR0065`. ICU4C remains the preferred
+MSBuild surfaces reject C++ emission with `RAXTR0065`. ICU4C remains the preferred
 foundation if a future, explicitly versioned C++ backend is proposed.
 
 ## Consequences

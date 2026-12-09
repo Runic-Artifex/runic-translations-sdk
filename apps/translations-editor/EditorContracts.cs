@@ -1,9 +1,9 @@
 using System.Text.Json.Serialization;
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
-using Runic.Translations.Tooling;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
+using RunicArtifex.Translations.Tooling;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal sealed record EditorCatalog(
     string Id,
@@ -11,7 +11,7 @@ internal sealed record EditorCatalog(
     string DefaultLocale,
     IReadOnlyList<EditorLocale> Locales,
     IReadOnlyList<EditorLayer> Layers,
-    // runic.json pseudoLocales (en-XA, ar-XB): generated from the base locale for previews, never edited.
+    // rax.json pseudoLocales (en-XA, ar-XB): generated from the base locale for previews, never edited.
     IReadOnlyList<string>? PseudoLocales = null);
 
 internal sealed record EditorLocale(string Tag, string? Fallback);
@@ -98,8 +98,8 @@ internal sealed record EditorDiagnostic(
     int EndLine,
     int EndColumn,
     EditorNotice? Notice = null,
-    Rmf2DiagnosticSpan? Span = null, string? SourceRevision = null, IReadOnlyList<Rmf2DiagnosticQuickFix>? QuickFixes = null,
-    // The message row a per-message check is about (RTR0010, RTR0090, RTR0094-RTR0098, or a diagnostic at a message name):
+    Ramf2DiagnosticSpan? Span = null, string? SourceRevision = null, IReadOnlyList<Ramf2DiagnosticQuickFix>? QuickFixes = null,
+    // The message row a per-message check is about (RAXTR0010, RAXTR0090, RAXTR0094-RAXTR0098, or a diagnostic at a message name):
     // its canonical key, its locale and its logical path.
     string? Key = null, string? Locale = null, IReadOnlyList<string>? MessagePath = null);
 
@@ -113,8 +113,8 @@ internal sealed record WorkspaceSnapshot(
     EditorPendingTransaction? PendingTransaction,
     EditorReviewSnapshot? Review,
     EditorHistoryState? History,
-    // runic-translations status for the saved files (TranslationStatus): the same numbers and per-locale completeness
-    // policy as the command line. Null when runic.json, the base locale or a translation's syntax has errors.
+    // rax-translations status for the saved files (TranslationStatus): the same numbers and per-locale completeness
+    // policy as the command line. Null when rax.json, the base locale or a translation's syntax has errors.
     TranslationsStatusProject? Status = null)
 {
     /// <summary>The library catalogs the open project can override (T5d).</summary>
@@ -130,7 +130,7 @@ internal sealed record EditorReviewEntry(
     string? Note,
     string? SourceFingerprint,
     IReadOnlyDictionary<string, string> Samples,
-    // The SDK per-unit fingerprint (SourceFingerprint) no longer matches the current source (RTR0090). Ignored on save.
+    // The SDK per-unit fingerprint (SourceFingerprint) no longer matches the current source (RAXTR0090). Ignored on save.
     // A state the user sets carries the fingerprint of the source the editor loaded (EditorReviewSnapshot.Fingerprints),
     // so an approval is recorded for the text the reviewer saw, never stamped with the source on disk at save time.
     bool Stale = false,
@@ -148,7 +148,7 @@ internal sealed record EditorReviewSnapshot(
     IReadOnlyList<EditorTerminologyEntry> Terminology,
     // A one-time notice, such as the move of version 1 editor approvals into the review file.
     EditorNotice? Notice = null,
-    // The SDK per-unit fingerprint of each base message as loaded (null: runic.json or the base locale has errors, so
+    // The SDK per-unit fingerprint of each base message as loaded (null: rax.json or the base locale has errors, so
     // no review state can be recorded). Computed while translations are incomplete or invalid.
     IReadOnlyDictionary<string, string>? Fingerprints = null,
     // Version 1 editor approvals wait to move into the review file (the base locale has errors): Entries shows them
@@ -344,7 +344,7 @@ internal sealed record EditorXliffImportPlan(
     bool ChangesOverflowed,
     IReadOnlyList<EditorInterchangeRefusal> Refusals);
 
-// Import from .resx or i18next through Tooling's importer (runic-translations import): a dry run first.
+// Import from .resx or i18next through Tooling's importer (rax-translations import): a dry run first.
 internal sealed record EditorCatalogImportRequest(string From, string Source, bool Overwrite = false);
 
 internal sealed record EditorCatalogImportLocale(string Locale, int Added, int Changed, int Unchanged, int Kept);
@@ -442,7 +442,7 @@ internal sealed record PreparedInterchangeDocument(
 [JsonSerializable(typeof(EditorDocumentDraft))]
 [JsonSerializable(typeof(EditorMessageDraft))]
 [JsonSerializable(typeof(EditorMessageOperation))]
-[JsonSerializable(typeof(Rmf2DiagnosticQuickFix))]
+[JsonSerializable(typeof(Ramf2DiagnosticQuickFix))]
 [JsonSerializable(typeof(EditorLocalStateSnapshot))]
 [JsonSerializable(typeof(EditorLocalStateClearResult))]
 [JsonSerializable(typeof(EditorLibraryResult))]

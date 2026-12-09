@@ -27,7 +27,7 @@ every message when its module loads, so the encoding does not change what a
 message formats. Each message module also carries its own contract (inputs,
 content profile and slots), and its data sits in a `/* @__PURE__ */` call, so a
 bundle holds only the contracts and text of the messages it calls. The catalog's
-whole contract tables (`rmf2Contract`, `messageContracts`) are in `dynamic.js`,
+whole contract tables (`ramf2Contract`, `messageContracts`) are in `dynamic.js`,
 which only applications that decode locale artifacts import. The renderers
 (`createInlineRenderer`, `createDocumentRenderer`, `toPlainText`) check content
 against a table of the catalog's structured messages (each key's content kind
@@ -52,7 +52,7 @@ or Cloudflare Workers with `nodejs_compat` enabled. Runtimes without
 `AsyncLocalStorage` are not supported. Only
 server code imports `server.js`; `messages.js` and `runtime.js` have no
 Node.js dependency and run in the browser.
-The optional Vite package maps `virtual:runic-translations/{catalog}`, `/runtime`,
+The optional Vite package maps `virtual:rax-translations/{catalog}`, `/runtime`,
 `/transport`, and `/dynamic` to these ordinary modules and, during development,
 updates an edited message in place (see [Text changes during
 development](#text-changes-during-development)).
@@ -77,7 +77,7 @@ for every catalog:
   resolves it under its own locales and `unsupportedLocale` policy, so a library
   that lacks the locale shows its own fallback. The Svelte adapter's
   `useMessageLocale(locale)` sets it. The channel is an object at
-  `globalThis[Symbol.for("runic.translations.locale")]`, so separate copies of
+  `globalThis[Symbol.for("rax.translations.locale")]`, so separate copies of
   the runtime, bundled into different packages, find the same one. Resolvers
   are kept in installation order and each removal takes out its own, so the
   latest one still installed applies, whatever order they are removed in. The
@@ -106,7 +106,7 @@ locale as well:
   in its base locale on the server and changes at hydration:
 
   ```ts
-  import { runWithLocale as appRun } from 'virtual:runic-translations/app/server';
+  import { runWithLocale as appRun } from 'virtual:rax-translations/app/server';
   import { runWithLocale as libraryRun } from '@acme/grid/translations/server.js'; // 0.8
 
   const runWithLocale = (locale, operation, options) =>
@@ -125,10 +125,10 @@ catalog's transport module and its `m`. A transport module generated before
 `createReferenceResolver` throws a `TypeError` that says so.
 
 ```ts
-import * as appTransport from 'virtual:runic-translations/app/transport';
-import * as gridTransport from 'virtual:runic-translations/acme.grid/transport';
-import { m as app } from 'virtual:runic-translations/app';
-import { m as grid } from 'virtual:runic-translations/acme.grid';
+import * as appTransport from 'virtual:rax-translations/app/transport';
+import * as gridTransport from 'virtual:rax-translations/acme.grid/transport';
+import { m as app } from 'virtual:rax-translations/app';
+import { m as grid } from 'virtual:rax-translations/acme.grid';
 
 const resolve = appTransport.createReferenceResolver([
   { transport: appTransport, messages: app },
@@ -147,18 +147,18 @@ text. A reference of an unlisted catalog shows its fallback text with
 
 ## Text changes during development
 
-`@runic-artifex/vite-plugin-runic-translations` 0.12 or later updates an edited
+`@runic-artifex/vite-plugin-rax-translations` 0.12 or later updates an edited
 message in place under `vite dev` instead of reloading the page (see its
 README). It swaps the message's table into the module the page already holds,
 so a call of `m.key()` formats the new text, and then reports the change on a
 second global channel, so the code that rendered messages can render them again.
 The channel is a protocol between packages, like the shared locale channel, and
-runic-sdk's text helpers follow it too.
+rax-sdk's text helpers follow it too.
 
-The channel is an object at `globalThis[Symbol.for("runic.translations.text")]`:
+The channel is an object at `globalThis[Symbol.for("rax.translations.text")]`:
 
 ```ts
-interface RunicTextChannel {
+interface RaxTextChannel {
   /** The channel's protocol version: 1. */
   version: number;
   /** Incremented once for every update in which message text changed; starts at 0. */
@@ -196,7 +196,7 @@ while a template, `$derived` or `$effect` reads a message through it. A page
 without a framework helper can subscribe itself:
 
 ```ts
-const key = Symbol.for('runic.translations.text');
+const key = Symbol.for('rax.translations.text');
 const channel = ((globalThis as any)[key] ??= { version: 1, revision: 0, listeners: new Set() });
 channel.listeners.add(render); // render() calls m.*() again
 ```
@@ -204,7 +204,7 @@ channel.listeners.add(render); // render() calls m.*() again
 ### Message markers
 
 Under `vite dev`, the plugin (0.12 or later) also adds a `markers` member to the
-channel. While an inspector turns marker mode on, such as runic-sdk's Runic
+channel. While an inspector turns marker mode on, such as rax-sdk's Runic
 Inspect in select mode, every generated message function puts an invisible
 marker in front of the text it returns. The marker names the message's catalog,
 key and locale, so the inspector can tell which message a selected element
@@ -212,7 +212,7 @@ shows. Marker mode is off unless something turns it on, and it does not exist in
 a build.
 
 ```ts
-interface RunicTextChannel {
+interface RaxTextChannel {
   // … version, revision, listeners as above
   /** Present under the plugin's dev server (0.12 or later). */
   markers?: {
@@ -259,22 +259,22 @@ interface RunicTextChannel {
 
 ## In-page translation editing
 
-`@runic-artifex/vite-plugin-runic-translations` 0.12 or later offers an HTTP API
-on the dev server, `/__runic-translations/message`, for editing a translation
+`@runic-artifex/vite-plugin-rax-translations` 0.12 or later offers an HTTP API
+on the dev server, `/__rax-translations/message`, for editing a translation
 from the page: `GET` reads a message in every locale (its text as authored, its
 inputs and plural or selector variants, the source file and line, and a hash per
-file), and `POST` writes one locale's whole message text back to its `.rmf2` or
-`.mf2` source, which then updates in place as described above. runic-sdk's Runic
+file), and `POST` writes one locale's whole message text back to its `.ramf2` or
+`.mf2` source, which then updates in place as described above. rax-sdk's Runic
 Inspect builds its editing card on it. The requests, responses and errors are
 documented in the plugin's README, under "In-page editing API".
 
-The write goes through `runic-translations serve` and the Translations Editor's
+The write goes through `rax-translations serve` and the Translations Editor's
 writer: only the message's text changes, and formatting, comments and the order
 of the file stay. The text is compiled with the rest of the catalog first and
 refused with its diagnostics when it does not compile, and the file's hash must
 match the one read, so an edit saved in an editor meanwhile is never
 overwritten. A library catalog's text goes to the application's override file,
-by the rules of `runic-translations overrides add`.
+by the rules of `rax-translations overrides add`.
 
 Security notes:
 
@@ -284,8 +284,8 @@ Security notes:
   dev server runs on (`127.0.0.0/8`, `::1`), judged by the connection's address,
   never by forwarded headers. Other clients need an explicit allow list:
   `inPageEditing: { allow: ["100.64.0.0/10", "192.168.1.20", "laptop.example"] }`
-  or `RUNIC_DEV_ALLOW="100.64.0.0/10 192.168.1.20"` (the setting Runic Inspect in
-  vite-plugin-runic shares; its former name `RUNIC_TRANSLATIONS_EDIT_ALLOW` was
+  or `RAX_DEV_ALLOW="100.64.0.0/10 192.168.1.20"` (the setting Runic Inspect in
+  vite-plugin-rax shares; its former name `RAX_TRANSLATIONS_EDIT_ALLOW` was
   removed in 0.13) (addresses,
   CIDR networks and host names; an invalid entry stops the dev server). Allow
   only networks whose members may change your sources.
@@ -304,12 +304,12 @@ Security notes:
 
 The generated directory is a set of ordinary ES modules with relative imports and
 `.d.ts` declarations; it uses no `import.meta.glob`, virtual module, file read or
-bundler transform. The `virtual:runic-translations/...` names exist only in the
+bundler transform. The `virtual:rax-translations/...` names exist only in the
 Vite plugin, which re-exports these files. Bun imports the generated files
 directly, for example `import { m } from "./generated/app.esm-v5/messages.js"`,
 from JavaScript or TypeScript, and `bun build` bundles them; Node.js also loads
 them as ES modules. Generate the directory with `dotnet tool run
-runic-translations -- generate --emit-esm` or the build package, and point the
+rax-translations -- generate --emit-esm` or the build package, and point the
 Vite plugin's `manifest` option at its `web-module-manifest-v3.json` so a
 frontend, a server and other processes share one catalogue. The
 [Bun operation-history example](../../../examples/bun/operation-history/README.md)
@@ -321,7 +321,7 @@ runs a Bun server and a separate process this way; CI runs it.
 `messages.d.ts.map`, a declaration map, and ends `messages.d.ts` with
 `//# sourceMappingURL=messages.d.ts.map`. Go to Definition or Peek Definition on
 `m.key()`, or on an input name in its argument object, then opens the
-message's entry in its `.rmf2` or `.mf2` source, at the line of its key. It
+message's entry in its `.ramf2` or `.mf2` source, at the line of its key. It
 needs no extension: it works in every editor whose TypeScript support follows
 declaration maps through `tsserver`, such as VS Code and Visual Studio.
 Navigation from a message back to its callers is not part of the map.
@@ -340,7 +340,7 @@ Navigation from a message back to its callers is not part of the map.
   relative to the catalog, as the `runic/` directory of a packed library does.
 - **Vite.** The plugin copies `messages.d.ts` into its generated `virtual.d.ts`
   and `dependencies/<catalog>.d.ts` and writes the matching `.d.ts.map` beside
-  each, so an import from `virtual:runic-translations/<catalog>` navigates the
+  each, so an import from `virtual:rax-translations/<catalog>` navigates the
   same way. The plugin removes a map left from an earlier generation when the
   catalog has none, since `tsserver` reads `<file>.map` even without a comment.
 - **Nothing else changes.** The JavaScript modules are byte for byte the same.
@@ -354,7 +354,7 @@ key is available through normal property access. Dotted keys retain their exact
 catalog identity and use bracket access:
 
 ```ts
-import { m } from 'virtual:runic-translations/app';
+import { m } from 'virtual:rax-translations/app';
 
 m.application_title();
 m.greeting({ name: 'Ada' }, { locale: 'de' });
@@ -404,7 +404,7 @@ The unsupported-locale policy does not apply to it. .NET has the same rules in
 `ResolveLocale(IEnumerable<string>)`:
 
 ```ts
-import { createLocaleSource, negotiateLocale } from 'virtual:runic-translations/app/runtime';
+import { createLocaleSource, negotiateLocale } from 'virtual:rax-translations/app/runtime';
 
 const source = createLocaleSource({ initialLocale: negotiateLocale(navigator.languages) });
 ```
@@ -427,7 +427,7 @@ adds a listener, called when a message shows the text of a fallback locale
 because `locale` has no translation of it; it returns a function that removes
 the listener. Date-time inputs (`Date | string`) accept a `Date` or an ISO 8601
 string with an optional fraction and `Z` or an offset; sub-second digits are
-dropped. See [the RMF2 guide](rmf2.md) for the date, time and percent styles.
+dropped. See [the RAMF2 guide](ramf2.md) for the date, time and percent styles.
 
 `createLocaleSource({ initialLocale: 'de-CH' })` keeps the requested tag beside
 the catalog locale: `getLocale()` returns `de` and `getRequestedLocale()`
@@ -451,7 +451,7 @@ tag, not only the catalog's locales, so the page can set its direction with
 the language:
 
 ```ts
-import { getLocale, localeDirection } from 'virtual:runic-translations/app/runtime';
+import { getLocale, localeDirection } from 'virtual:rax-translations/app/runtime';
 
 const locale = getLocale();
 document.documentElement.lang = locale;
@@ -464,7 +464,7 @@ CLDR's likely subtags, which the catalog pins for its own languages (as .NET's
 `Intl.Locale.prototype.maximize()` gives for other languages. A
 script is right-to-left when CLDR's script metadata marks it so (Arabic,
 Hebrew, Syriac, Thaana, N'Ko, Adlam and others; the list is pinned in
-`specs/translations/cldr/runic-subset-48.2.json`). So `ar`, `he`, `fa`, `ur`,
+`specs/translations/cldr/rax-subset-48.2.json`). So `ar`, `he`, `fa`, `ur`,
 `pa-PK` and `ku-Arab` are right-to-left, and `ku`, `he-Latn` and `sd-Deva` are
 left-to-right. `Intl.Locale.prototype.getTextInfo()` is not used: it is missing
 in older engines, and JavaScriptCore answers `ltr` for tags such as `en-Arab`
@@ -489,9 +489,9 @@ plain or structured result shapes. A document message returns a
 `LocalizedDocument` (`kind: "localized-document"`); render it with
 `createDocumentRenderer`, which adds a `block` factory to the inline factories,
 render it as semantic HTML with `createDomDocumentRenderer` (see
-[web document adapters](rmf2.md#web-document-adapters)), or project it with `toPlainText(content, {slots, listMarker})`. Both runtimes
+[web document adapters](ramf2.md#web-document-adapters)), or project it with `toPlainText(content, {slots, listMarker})`. Both runtimes
 reject a pack whose document message has a block structure outside the
-generated contract as `RTR0023/document-structure-mismatch`.
+generated contract as `RAXTR0023/document-structure-mismatch`.
 
 ### Overlays
 
@@ -504,7 +504,7 @@ and integrity callback as `decodeLocalePack`; its `locale` option, the locale
 the pack was requested for, is required, so a pack from a misrouted URL can
 neither replace another locale's text nor add a locale; see [Ship translation
 updates without a release](ota.md)). The artifact is the `<catalog>.<locale>.locale-v5.json` that
-`runic-translations generate --emit-json` writes for a project with the
+`rax-translations generate --emit-json` writes for a project with the
 catalog's ID, such as the application's own overlay project. Its contract
 fingerprint is not compared: each message is checked by key against this
 catalog's contract, as the .NET `TranslationOverlay` does, and precedence is
@@ -512,7 +512,7 @@ the same as in .NET, with each install as one overlay
 (`tests/fixtures/translations/overlay-precedence/cases.json` runs on both).
 
 ```ts
-import { installOverlay } from 'virtual:runic-translations/acme.grid/dynamic';
+import { installOverlay } from 'virtual:rax-translations/acme.grid/dynamic';
 
 const result = installOverlay(await (await fetch('/acme.grid.fr.locale-v5.json')).json());
 if (!result.ok) console.error(result.reason);           // structurally invalid: nothing installed
@@ -570,7 +570,7 @@ server they apply to every request.
 
 An integer input (`:integer`) takes a safe-integer JavaScript `number` or a
 `bigint`, which covers the full signed integer contract. A decimal input
-(`:number`, `:runic:relative-time`) takes a finite JavaScript `number`, a
+(`:number`, `:rax:relative-time`) takes a finite JavaScript `number`, a
 decimal string such as `"12.50"`, or the exact coefficient/scale carrier that
 `decimal("...")` returns: `m.hours({ count: 1.5 })`. A `number` stands for the
 decimal that `String(value)` writes, its shortest round-trip form, so `0.1` is

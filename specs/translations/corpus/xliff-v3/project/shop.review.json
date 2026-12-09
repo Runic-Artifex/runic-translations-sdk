@@ -1,5 +1,5 @@
 {
-  "$schema": "runic.translations.interchange-review/2",
+  "$schema": "rax.translations.interchange-review/2",
   "catalog": "shop",
   "entries": [
     {

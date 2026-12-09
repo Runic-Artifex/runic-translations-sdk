@@ -1,7 +1,7 @@
 # SvelteKit quick start
 
 This workflow adds localized routes and request-scoped server rendering to a
-SvelteKit 3 application. The Vite plugin compiles your RMF2 sources, and the
+SvelteKit 3 application. The Vite plugin compiles your RAMF2 sources, and the
 SvelteKit adapter resolves each request's locale from its URL. The workflow
 requires the .NET 10 SDK and Node 24.18 or later, or Node 26.
 Use one exact published Translations version for the tool and all three npm
@@ -18,9 +18,9 @@ npx sv create my-app --template minimal --types ts \
   --add sveltekit-adapter="adapter:node" --install npm
 cd my-app
 dotnet new tool-manifest --output .config
-dotnet tool install dotnet-runic-translations --version <VERSION>
+dotnet tool install RunicArtifex.Translations.Tool --version <VERSION>
 npm install --save-dev --save-exact \
-  @runic-artifex/vite-plugin-runic-translations@<VERSION> \
+  @runic-artifex/vite-plugin-rax-translations@<VERSION> \
   @runic-artifex/translations-sveltekit@<VERSION> \
   @runic-artifex/translations-svelte@<VERSION>
 ```
@@ -36,7 +36,7 @@ lockfile. A clean checkout then restores the same compiler with
 
 ## 2. Add translations
 
-Create `translations/runic.json`:
+Create `translations/rax.json`:
 
 ```json
 {
@@ -48,9 +48,9 @@ Create `translations/runic.json`:
 }
 ```
 
-Create `translations/en.rmf2`:
+Create `translations/en.ramf2`:
 
-```rmf2
+```ramf2
 home {
   title = Welcome to Runic
   greeting = Hello, {$name}!
@@ -60,9 +60,9 @@ home {
 }
 ```
 
-Create `translations/de.rmf2`:
+Create `translations/de.ramf2`:
 
-```rmf2
+```ramf2
 home {
   title = Willkommen bei Runic
   greeting = Hallo, {$name}!
@@ -72,7 +72,7 @@ home {
 }
 ```
 
-Add `.runic/` to `.gitignore`. See the [RMF2 guide](rmf2.md) for the full
+Add `.rax/` to `.gitignore`. See the [RAMF2 guide](ramf2.md) for the full
 authoring syntax.
 
 ## 3. Configure Vite and TypeScript
@@ -81,13 +81,13 @@ Add the Runic plugin before `sveltekit()` in `vite.config.ts`:
 
 ```ts
 import adapter from '@sveltejs/adapter-node';
-import { runicTranslations } from '@runic-artifex/vite-plugin-runic-translations';
+import { raxTranslations } from '@runic-artifex/vite-plugin-rax-translations';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [
-		runicTranslations(),
+		raxTranslations(),
 		sveltekit({
 			adapter: adapter()
 		})
@@ -98,12 +98,12 @@ export default defineConfig({
 Keep the `compilerOptions` block that `sv create` generated. It is omitted here
 for brevity.
 
-The plugin writes typed declarations for the `virtual:runic-translations/app`
-modules to `.runic/translations/virtual.d.ts`. Add that file to the `include`
+The plugin writes typed declarations for the `virtual:rax-translations/app`
+modules to `.rax/translations/virtual.d.ts`. Add that file to the `include`
 list in `tsconfig.json`:
 
 ```json
-"include": ["src", "vite.config.ts", ".runic/translations/virtual.d.ts"]
+"include": ["src", "vite.config.ts", ".rax/translations/virtual.d.ts"]
 ```
 
 The declarations exist only after Vite has run once. On a clean checkout, run
@@ -111,7 +111,7 @@ The declarations exist only after Vite has run once. On a clean checkout, run
 
 ## 4. Define locale routing
 
-Create `src/lib/i18n.ts`. Use the same locales as `runic.json`:
+Create `src/lib/i18n.ts`. Use the same locales as `rax.json`:
 
 ```ts
 import { createLocaleRouting } from '@runic-artifex/translations-sveltekit';
@@ -134,7 +134,7 @@ export type Locale = (typeof routing.locales)[number];
 
 With `'prefixed'`, an unprefixed request is resolved in this order:
 
-1. The `runic_locale` cookie.
+1. The `rax_locale` cookie.
 2. The application locale, if you pass `applicationLocale` to the handle.
 3. `Accept-Language`.
 4. `baseLocale`.
@@ -152,14 +152,14 @@ Create `src/hooks.server.ts`:
 
 ```ts
 import { createLocaleHandle } from '@runic-artifex/translations-sveltekit';
-import { runWithLocale } from 'virtual:runic-translations/app/server';
+import { runWithLocale } from 'virtual:rax-translations/app/server';
 import { routing } from '#lib/i18n.ts';
 
 export const handle = createLocaleHandle(routing, { runWithLocale });
 ```
 
 The handle resolves the locale and stores it in `event.locals.locale`. It
-redirects non-canonical URLs and replaces `%runic.locale%` and `%runic.dir%` in `app.html`.
+redirects non-canonical URLs and replaces `%rax.locale%` and `%rax.dir%` in `app.html`.
 Passing the generated `runWithLocale` gives each request its own locale for
 message calls in the rest of the request. It also stores the tag the visitor
 asked for in `event.locals.requestedLocale`, such as `de-CH` when a
@@ -201,10 +201,10 @@ export {};
 In `src/app.html`, change `<html lang="en">` to:
 
 ```html
-<html lang="%runic.locale%" dir="%runic.dir%">
+<html lang="%rax.locale%" dir="%rax.dir%">
 ```
 
-`%runic.dir%` is `rtl` for a right-to-left locale such as `ar` and `ltr` otherwise;
+`%rax.dir%` is `rtl` for a right-to-left locale such as `ar` and `ltr` otherwise;
 see [right-to-left text](bidi.md).
 
 ## 6. Provide the locale to components
@@ -245,7 +245,7 @@ Replace `src/routes/+layout.svelte`:
 		synchronizeLocaleWithNavigation
 	} from '@runic-artifex/translations-sveltekit/navigation';
 	import { useMessageLocale } from '@runic-artifex/translations-svelte';
-	import { createLocaleSource } from 'virtual:runic-translations/app/runtime';
+	import { createLocaleSource } from 'virtual:rax-translations/app/runtime';
 	import { routing } from '#lib/i18n.ts';
 	import { localeContext } from '#lib/locale.ts';
 	import favicon from '#lib/assets/favicon.svg';
@@ -295,7 +295,7 @@ Replace `src/routes/+page.svelte`:
 ```svelte
 <script lang="ts">
 	import { gotoLocale } from '@runic-artifex/translations-sveltekit/navigation';
-	import { m } from 'virtual:runic-translations/app';
+	import { m } from 'virtual:rax-translations/app';
 	import { routing } from '#lib/i18n.ts';
 	import { localeContext } from '#lib/locale.ts';
 
@@ -330,7 +330,7 @@ in `runWithLocale`, so a plain call in a server `load` uses that request's
 locale. Create `src/routes/about/+page.server.ts`:
 
 ```ts
-import { m } from 'virtual:runic-translations/app';
+import { m } from 'virtual:rax-translations/app';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => ({ title: m.home_title() });
@@ -364,7 +364,7 @@ npm run dev
 ```
 
 Open `/`, `/de`, and `/de/about`, then use the buttons to switch languages.
-Saving an `.rmf2` file recompiles it while the dev server keeps running. An
+Saving an `.ramf2` file recompiles it while the dev server keeps running. An
 edited message's text updates in place: templates that call it through
 `useMessageLocale` render it again and keep their state, and the next server
 render shows it too. Adding, removing or renaming a message, or changing its
@@ -383,14 +383,14 @@ serves the production SSR app on port 3000.
 
 ### Remember the visitor's choice
 
-The handle always reads the `runic_locale` cookie, but it only writes it if you
+The handle always reads the `rax_locale` cookie, but it only writes it if you
 enable `persistLocale`:
 
 ```ts
 export const handle = createLocaleHandle(routing, { runWithLocale, persistLocale: true });
 ```
 
-The handle then sets `runic_locale` on every response it resolves, including
+The handle then sets `rax_locale` on every response it resolves, including
 pages, `__data.json` requests, and error pages. Its own canonical redirects do
 not set the cookie. SvelteKit serializes the cookie as
 `HttpOnly; Secure; SameSite=Lax` because it adds `Secure` by default. Browsers
@@ -434,14 +434,14 @@ or serve `/` with a redirect configured on the host.
 ```bash
 npm ci
 dotnet tool restore
-dotnet tool run runic-translations -- validate --project translations
+dotnet tool run rax-translations -- validate --project translations
 npm run build
 npm run check
 ```
 
 Commit `package.json`, `package-lock.json`, `.config/dotnet-tools.json`, the
 Vite and TypeScript configuration, `src/`, and `translations/`. `npm run build`
-generates `.runic/` before `npm run check` reads its declarations.
+generates `.rax/` before `npm run check` reads its declarations.
 
 ## Troubleshooting
 
@@ -452,17 +452,17 @@ generates `.runic/` before `npm run check` reads its declarations.
   platforms, enable Node.js compatibility (`nodejs_compat`). Runtimes without
   `AsyncLocalStorage` are not supported.
 - **`npm run check` cannot find the generated declarations.** Run
-  `npm run build` first; it generates `.runic/`.
-- **The build reports an `RTR` diagnostic.** See its entry in
+  `npm run build` first; it generates `.rax/`.
+- **The build reports an `RAXTR` diagnostic.** See its entry in
   [Diagnostics](diagnostics.md).
 
 ## Next steps
 
 - [Vite quick start](quickstart-vite.md): retain generated output and verify it
   when another build owns the compiler.
-- [`@runic-artifex/translations-sveltekit`](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/packages/web/translations-sveltekit/README.md):
+- [`@runic-artifex/translations-sveltekit`](https://github.com/Runic-Artifex/translations/blob/main/packages/web/translations-sveltekit/README.md):
   every routing, handle, and navigation option.
 - [ESM backend](esm.md): the generated `/runtime` and `/server` entry points.
-- [RMF2 guide](rmf2.md): plurals, selectors, and inline markup.
+- [RAMF2 guide](ramf2.md): plurals, selectors, and inline markup.
 - [Ship translations in a library](libraries.md): component libraries with their own catalogs, overridden and
   rendered on the server in the request's locale.

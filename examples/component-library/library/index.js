@@ -1,5 +1,5 @@
 // The library imports its own prebuilt catalog by a relative path. An application whose Vite build uses
-// runicTranslations({ dependencies: "auto" }) redirects these imports to the catalog regenerated with its overrides
+// raxTranslations({ dependencies: "auto" }) redirects these imports to the catalog regenerated with its overrides
 // and locales; without it, the prebuilt catalog applies.
 import { m } from "./dist/translations/acme.widgets.esm-v5/messages.js";
 

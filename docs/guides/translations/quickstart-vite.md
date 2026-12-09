@@ -15,8 +15,8 @@ npm init -y
 npm pkg set type=module scripts.dev="vite" scripts.build="vite build"
 npm install --save-dev --save-exact vite@8.4.1
 dotnet new tool-manifest --output .config
-dotnet tool install dotnet-runic-translations --version <VERSION>
-npm install --save-dev --save-exact @runic-artifex/vite-plugin-runic-translations@<VERSION>
+dotnet tool install RunicArtifex.Translations.Tool --version <VERSION>
+npm install --save-dev --save-exact @runic-artifex/vite-plugin-rax-translations@<VERSION>
 ```
 
 Commit `.config/dotnet-tools.json` and the npm lockfile. A clean checkout then
@@ -26,12 +26,12 @@ restores the same compiler with `dotnet tool restore`.
 
 ```text
 translations/
-├── runic.json
-├── en.rmf2
-└── de.rmf2
+├── rax.json
+├── en.ramf2
+└── de.ramf2
 ```
 
-Create `translations/runic.json`:
+Create `translations/rax.json`:
 
 ```json
 {
@@ -43,39 +43,39 @@ Create `translations/runic.json`:
 }
 ```
 
-Locale tags come from the RMF2 filenames; grouped `.rmf2` resources are
-recognized directly. Create `translations/en.rmf2`:
+Locale tags come from the RAMF2 filenames; grouped `.ramf2` resources are
+recognized directly. Create `translations/en.ramf2`:
 
-```rmf2
+```ramf2
 application {
   title = Runic application
 }
 ```
 
-Create `translations/de.rmf2` with the same group and
+Create `translations/de.ramf2` with the same group and
 `title = Runic-Anwendung`.
 
-See the [RMF2 guide](rmf2.md)
-for the complete config and supported authoring syntax. Add `.runic/` to
+See the [RAMF2 guide](ramf2.md)
+for the complete config and supported authoring syntax. Add `.rax/` to
 `.gitignore` when Vite owns generation; also ignore `node_modules/` and `dist/`.
 
 ## 3. Configure Vite
 
 ```js
 // vite.config.js
-import { runicTranslations } from '@runic-artifex/vite-plugin-runic-translations';
+import { raxTranslations } from '@runic-artifex/vite-plugin-rax-translations';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [runicTranslations()],
+  plugins: [raxTranslations()],
 });
 ```
 
-The plugin discovers `translations/runic.json`, runs the pinned local tool before
-Vite loads generated modules, and watches the config and locale `.rmf2` files,
+The plugin discovers `translations/rax.json`, runs the pinned local tool before
+Vite loads generated modules, and watches the config and locale `.ramf2` files,
 including file additions and removals. A
 watched authoring change is compiled before the virtual modules are invalidated.
-During `vite dev` the plugin keeps one `runic-translations serve` compiler
+During `vite dev` the plugin keeps one `rax-translations serve` compiler
 running, so a save recompiles only the edited files instead of starting .NET
 again; production builds run the tool once.
 
@@ -96,22 +96,22 @@ Create `index.html`:
 Create `main.js`:
 
 ```js
-import { m } from 'virtual:runic-translations/app';
+import { m } from 'virtual:rax-translations/app';
 
 document.querySelector('#app').textContent = m.application_title();
 ```
 
-RMF2 resource names produce `m.application_title()`. Run `npm run dev` and open
+RAMF2 resource names produce `m.application_title()`. Run `npm run dev` and open
 the printed URL to see `Runic application`. The production command is
-`npm run build`; the plugin generates `.runic/translations` before bundling.
+`npm run build`; the plugin generates `.rax/translations` before bundling.
 
-For TypeScript, the plugin creates `.runic/translations/virtual.d.ts`. Include
+For TypeScript, the plugin creates `.rax/translations/virtual.d.ts`. Include
 that file in your TypeScript configuration. The plugin writes it when Vite runs,
 and a type checker does not run Vite, so on a clean checkout run Vite first:
 `vite build && tsc --noEmit`, `vite build && svelte-check` or
 `vite build && vue-tsc --noEmit`. The opposite order fails with "Cannot find
-module 'virtual:runic-translations/app'" until the first Vite run. See the
-[adapter guide](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/packages/web/vite-plugin-runic-translations/README.md)
+module 'virtual:rax-translations/app'" until the first Vite run. See the
+[adapter guide](https://github.com/Runic-Artifex/translations/blob/main/packages/web/vite-plugin-rax-translations/README.md)
 for all virtual entry points and options.
 
 ## Svelte without SvelteKit
@@ -133,8 +133,8 @@ message with markup, here a link slot and a project tag, as Svelte elements:
 <script lang="ts">
   import { LocalizedInline, inlineFactory, type InlineElement } from "@runic-artifex/translations-svelte/inline";
   import { useMessageLocale } from "@runic-artifex/translations-svelte";
-  import { m } from "virtual:runic-translations/app";
-  import { configureLocaleResolver, createInlineRenderer, linkBinding } from "virtual:runic-translations/app/runtime";
+  import { m } from "virtual:rax-translations/app";
+  import { configureLocaleResolver, createInlineRenderer, linkBinding } from "virtual:rax-translations/app/runtime";
 
   let locale = $state("en"); // or a ViewModel's state, such as settings.state?.locale
   useMessageLocale(configureLocaleResolver, () => locale);
@@ -156,7 +156,7 @@ message with markup, here a link slot and a project tag, as Svelte elements:
 with `app_terms = Read the {#link ref=terms}terms{/link} before you continue.`,
 `app_hours = About {$count :number} hours left` and
 `app_pending = {#highlight}{$count :integer}{/highlight} updates are waiting.`.
-`highlight` is a tag the project declares in `runic.json`:
+`highlight` is a tag the project declares in `rax.json`:
 
 ```json
 "markup": {
@@ -184,13 +184,13 @@ the request-scoped [SvelteKit quick start](quickstart-sveltekit.md) instead. The
 ```bash
 npm ci
 dotnet tool restore
-dotnet tool run runic-translations -- validate --project translations
+dotnet tool run rax-translations -- validate --project translations
 npm run build
 ```
 
 Commit `package.json`, `package-lock.json`, `.config/dotnet-tools.json`, the Vite
 configuration, application files, and translations. This sequence works when
-ignored `.runic/` output is absent: validation checks the sources, then Vite
+ignored `.rax/` output is absent: validation checks the sources, then Vite
 generates and bundles them. There is no retained output to byte-verify before
 that first build.
 
@@ -199,17 +199,17 @@ that first build.
 If you deliberately commit compiler artifacts, generate a dedicated output tree:
 
 ```bash
-dotnet tool run runic-translations -- generate \
+dotnet tool run rax-translations -- generate \
   --project translations --output generated/translations --emit-esm
 ```
 
 Commit `generated/translations`, and replace the plugin options with:
 
 ```js
-runicTranslations({
+raxTranslations({
   manifest: 'generated/translations/app.esm-v5/web-module-manifest-v3.json',
-  typeDeclarations: '.runic/translations/virtual.d.ts',
-  sourceFiles: ['translations/runic.json', 'translations/en.rmf2', 'translations/de.rmf2'],
+  typeDeclarations: '.rax/translations/virtual.d.ts',
+  sourceFiles: ['translations/rax.json', 'translations/en.ramf2', 'translations/de.ramf2'],
 })
 ```
 
@@ -219,7 +219,7 @@ The owning build must regenerate these retained artifacts after authoring change
 On CI, restore dependencies and the tool, then byte-verify the retained tree:
 
 ```bash
-dotnet tool run runic-translations -- verify \
+dotnet tool run rax-translations -- verify \
   --project translations --output generated/translations --emit-esm
 npm run build
 ```
@@ -235,11 +235,11 @@ For SvelteKit locale routing and request-scoped SSR, continue with the
 
 ## Troubleshooting
 
-- **An edited `.rmf2` file does not change the page in manifest mode.** With
+- **An edited `.ramf2` file does not change the page in manifest mode.** With
   `manifest`, the plugin treats the generated directory as owned by another
   build. A change to `sourceFiles` refreshes Vite, but the plugin cannot
   recompile, so it reloads the old manifest. Run the `generate` command from
   [Retain generated output](#retain-generated-output-when-another-build-owns-it)
   again, or remove `manifest` so the plugin compiles the project itself.
-- **The build reports an `RTR` diagnostic.** See its entry in
+- **The build reports an `RAXTR` diagnostic.** See its entry in
   [Diagnostics](diagnostics.md).

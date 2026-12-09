@@ -5,7 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text.Json;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal static class EditorManualReplacementPreflight
 {
@@ -25,7 +25,7 @@ internal static class EditorManualReplacementPreflight
             return EditorJsonText.Write(writer =>
             {
                 writer.WriteStartObject();
-                writer.WriteString("schema", "runic.manual-replacement-preflight/1");
+                writer.WriteString("schema", "rax.manual-replacement-preflight/1");
                 writer.WriteString("result", "manual-replacement-eligible");
                 writer.WriteString("runtimeIdentifier", current.RuntimeIdentifier);
                 writer.WriteString("guidance", "Verify the displayed archives and perform the replacement yourself; this command does not replace, install, delete, download, or roll back anything.");
@@ -50,11 +50,11 @@ internal static class EditorManualReplacementPreflight
         using JsonDocument receipt = JsonDocument.Parse(File.ReadAllText(Path.Combine(stagingPath, "upstream-receipt.template.json")));
         JsonElement root = release.RootElement, artifact = root.GetProperty("artifacts").EnumerateArray().Single();
         string archiveName = Path.GetFileName(archivePath), archiveHash = Hash(archivePath), rid = root.GetProperty("runtimeIdentifier").GetString()!;
-        if (root.GetProperty("schema").GetString() != "runic.translations.editor-release/1" || artifact.GetProperty("path").GetString() != archiveName || artifact.GetProperty("sha256").GetString() != archiveHash || artifact.GetProperty("identity").GetString() != "Runic.Translations.Editor" || artifact.GetProperty("product").GetString() != "editor" || artifact.GetProperty("type").GetString() != "distribution") throw new PreflightException("ARCHIVE-RECEIPT-MISMATCH");
+        if (root.GetProperty("schema").GetString() != "rax.translations.editor-release/1" || artifact.GetProperty("path").GetString() != archiveName || artifact.GetProperty("sha256").GetString() != archiveHash || artifact.GetProperty("identity").GetString() != "RunicArtifex.Translations.Editor" || artifact.GetProperty("product").GetString() != "editor" || artifact.GetProperty("type").GetString() != "distribution") throw new PreflightException("ARCHIVE-RECEIPT-MISMATCH");
         if (File.ReadAllText(archivePath + ".sha256").Trim() != $"{archiveHash}  {archiveName}") throw new PreflightException("ARCHIVE-CHECKSUM-MISMATCH");
         VerifyChecksums(stagingPath, archiveName, archiveHash);
         string revision = root.GetProperty("repositoryCommit").GetString()!, tree = root.GetProperty("repositoryTree").GetString()!;
-        if (!IsGit(revision) || !IsGit(tree) || package.RootElement.GetProperty("schema").GetString() != "runic.translations.editor-package/1" || package.RootElement.GetProperty("runtimeIdentifier").GetString() != rid || package.RootElement.GetProperty("repositoryCommit").GetString() != revision || package.RootElement.GetProperty("repositoryTree").GetString() != tree || provenance.RootElement.GetProperty("schema").GetString() != "runic.translations.editor-provenance/1" || provenance.RootElement.GetProperty("source").GetProperty("revision").GetString() != revision || provenance.RootElement.GetProperty("source").GetProperty("tree").GetString() != tree || sbom.RootElement.GetProperty("spdxVersion").GetString() != "SPDX-2.3" || !receipt.RootElement.TryGetProperty("attestationBundle", out JsonElement attestation) || attestation.GetProperty("path").GetString() != "REPLACE_WITH_GITHUB_ATTESTATION_BUNDLE") throw new PreflightException("STAGING-PROVENANCE-MISMATCH");
+        if (!IsGit(revision) || !IsGit(tree) || package.RootElement.GetProperty("schema").GetString() != "rax.translations.editor-package/1" || package.RootElement.GetProperty("runtimeIdentifier").GetString() != rid || package.RootElement.GetProperty("repositoryCommit").GetString() != revision || package.RootElement.GetProperty("repositoryTree").GetString() != tree || provenance.RootElement.GetProperty("schema").GetString() != "rax.translations.editor-provenance/1" || provenance.RootElement.GetProperty("source").GetProperty("revision").GetString() != revision || provenance.RootElement.GetProperty("source").GetProperty("tree").GetString() != tree || sbom.RootElement.GetProperty("spdxVersion").GetString() != "SPDX-2.3" || !receipt.RootElement.TryGetProperty("attestationBundle", out JsonElement attestation) || attestation.GetProperty("path").GetString() != "REPLACE_WITH_GITHUB_ATTESTATION_BUNDLE") throw new PreflightException("STAGING-PROVENANCE-MISMATCH");
         return new Candidate(rid, root.GetProperty("channel").GetString()!, revision, tree, provenance.RootElement.GetProperty("source").GetProperty("repository").GetString()!, archiveName, archiveHash, Hash(Path.Combine(stagingPath, "SHA256SUMS")), RequiredStaging.Where(static name => name != "SHA256SUMS").ToDictionary(static name => name, name => Hash(Path.Combine(stagingPath, name)), StringComparer.Ordinal));
     }
 
@@ -73,10 +73,10 @@ internal static class EditorManualReplacementPreflight
         using JsonDocument authority = JsonDocument.Parse(File.ReadAllText(path));
         using JsonDocument receipt = JsonDocument.Parse(File.ReadAllText(candidateReceipt));
         JsonElement journeys = receipt.RootElement.GetProperty("journeys");
-        if (receipt.RootElement.GetProperty("schema").GetString() != "runic.unsigned-candidate-set-consumer-repeat/1" || journeys.GetArrayLength() != 2 || journeys[0].GetRawText() != journeys[1].GetRawText()) throw new PreflightException("CANDIDATE-MODEL-STALE");
+        if (receipt.RootElement.GetProperty("schema").GetString() != "rax.unsigned-candidate-set-consumer-repeat/1" || journeys.GetArrayLength() != 2 || journeys[0].GetRawText() != journeys[1].GetRawText()) throw new PreflightException("CANDIDATE-MODEL-STALE");
         JsonElement journey = journeys[0], candidateSet = journey.GetProperty("candidateSet");
         JsonElement releaseAuthority = candidateSet.GetProperty("releaseAuthority"), distributionFacts = releaseAuthority.GetProperty("distribution"), platforms = candidateSet.GetProperty("platforms");
-        if (journey.GetProperty("schema").GetString() != "runic.unsigned-candidate-set-consumer/1" || journey.GetProperty("isolation").GetProperty("workingDirectory").GetString() != "temporary-empty" || journey.GetProperty("noProductProjectReference").ValueKind != JsonValueKind.True || candidateSet.GetProperty("schema").GetString() != "runic.unsigned-candidate-set/1" || candidateSet.GetProperty("publication").GetString() != "forbidden" || candidateSet.GetProperty("productEvidence").GetArrayLength() != 0 || releaseAuthority.GetProperty("path").GetString() != "runic.release.json" || !IsGit(releaseAuthority.GetProperty("revision").GetString()!) || !IsGit(releaseAuthority.GetProperty("tree").GetString()!) || releaseAuthority.GetProperty("sha256").GetString() != Hash(path) || distributionFacts.GetProperty("id").GetString() != "translations-editor-archive" || distributionFacts.GetProperty("product").GetString() != "editor" || distributionFacts.GetProperty("kind").GetString() != "application-archive" || distributionFacts.GetProperty("identity").GetString() != "Runic.Translations.Editor" || distributionFacts.GetProperty("version").GetProperty("state").GetString() != "unassigned" || distributionFacts.GetProperty("version").GetProperty("value").ValueKind != JsonValueKind.Null || platforms.GetArrayLength() != 3) throw new PreflightException("CANDIDATE-MODEL-STALE");
+        if (journey.GetProperty("schema").GetString() != "rax.unsigned-candidate-set-consumer/1" || journey.GetProperty("isolation").GetProperty("workingDirectory").GetString() != "temporary-empty" || journey.GetProperty("noProductProjectReference").ValueKind != JsonValueKind.True || candidateSet.GetProperty("schema").GetString() != "rax.unsigned-candidate-set/1" || candidateSet.GetProperty("publication").GetString() != "forbidden" || candidateSet.GetProperty("productEvidence").GetArrayLength() != 0 || releaseAuthority.GetProperty("path").GetString() != "rax.release.json" || !IsGit(releaseAuthority.GetProperty("revision").GetString()!) || !IsGit(releaseAuthority.GetProperty("tree").GetString()!) || releaseAuthority.GetProperty("sha256").GetString() != Hash(path) || distributionFacts.GetProperty("id").GetString() != "translations-editor-archive" || distributionFacts.GetProperty("product").GetString() != "editor" || distributionFacts.GetProperty("kind").GetString() != "application-archive" || distributionFacts.GetProperty("identity").GetString() != "RunicArtifex.Translations.Editor" || distributionFacts.GetProperty("version").GetProperty("state").GetString() != "unassigned" || distributionFacts.GetProperty("version").GetProperty("value").ValueKind != JsonValueKind.Null || platforms.GetArrayLength() != 3) throw new PreflightException("CANDIDATE-MODEL-STALE");
         JsonElement candidateSource = candidateSet.GetProperty("source");
         string[] expectedRids = ["linux-x64", "osx-arm64", "win-x64"];
         if (!MatchesSource(candidateSource, current) || !MatchesSource(candidateSource, replacement) || !platforms.EnumerateArray().All(platform => MatchesSource(platform.GetProperty("source"), current)) || !platforms.EnumerateArray().Select(platform => platform.GetProperty("runtimeIdentifier").GetString()).OrderBy(static rid => rid, StringComparer.Ordinal).SequenceEqual(expectedRids, StringComparer.Ordinal) || !MatchesPlatform(platforms, current) || !MatchesPlatform(platforms, replacement)) throw new PreflightException("CANDIDATE-PLATFORM-MISMATCH");
@@ -113,7 +113,7 @@ internal static class EditorManualReplacementPreflight
     private static string Ineligible(string code) => EditorJsonText.Write(writer =>
     {
         writer.WriteStartObject();
-        writer.WriteString("schema", "runic.manual-replacement-preflight/1");
+        writer.WriteString("schema", "rax.manual-replacement-preflight/1");
         writer.WriteString("result", "manual-replacement-ineligible");
         writer.WriteStartArray("diagnostics");
         writer.WriteStringValue(code);

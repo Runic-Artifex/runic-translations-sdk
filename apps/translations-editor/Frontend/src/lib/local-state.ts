@@ -13,31 +13,31 @@ export interface LocalStateSummary {
 }
 
 const exactKeys = new Set([
-  "runic-translations.theme-mode",
+  "rax-translations.theme-mode",
   // Comfortable or compact (appearance.ts `densityKey`).
-  "runic-translations.density",
+  "rax-translations.density",
   // The workbench or the list (list-view.ts `workspaceLayoutKey`).
-  "runic-translations.workspace-layout",
-  "runic-translations.pseudo-localization",
-  "runic-translations.ui-direction",
-  "runic-translations.ui-locale",
+  "rax-translations.workspace-layout",
+  "rax-translations.pseudo-localization",
+  "rax-translations.ui-direction",
+  "rax-translations.ui-locale",
   // Spell checking on or off, and whether the system language's dictionary downloads on its own (state/spelling.svelte.ts).
-  "runic-translations.spelling",
-  "runic-translations.spelling-download",
-  "runic-translations:recent:1",
+  "rax-translations.spelling",
+  "rax-translations.spelling-download",
+  "rax-translations:recent:1",
   // The last selected locale and message of the most recent catalogs (catalog-selection.ts `catalogSelectionStateKey`).
-  "runic-translations:catalog-selection:1",
-  "runic.sidebar.languages",
-  "runic.sidebar.messages",
-  "runic.sidebar.languages-share",
+  "rax-translations:catalog-selection:1",
+  "rax.sidebar.languages",
+  "rax.sidebar.messages",
+  "rax.sidebar.languages-share",
   // Collapsed message groups of the most recent catalogs (message-virtualization.ts `messageTreeStateKey`).
-  "runic-translations:message-tree:1",
+  "rax-translations:message-tree:1",
 ]);
 // Keys earlier versions stored and this one no longer reads: the colour palette (removed by D074). The native store
 // drops them when it loads; a projection never takes them over, so the next write leaves them out.
-const retiredKeys = new Set(["runic-translations.theme-palette"]);
+const retiredKeys = new Set(["rax-translations.theme-palette"]);
 // Recovery copies of unsaved work, per workspace and catalog: document drafts and review changes.
-const draftPrefixes = ["runic-translations:drafts:1:", "runic-translations:review-drafts:1:"];
+const draftPrefixes = ["rax-translations:drafts:1:", "rax-translations:review-drafts:1:"];
 const isDraftKey = (key: string): boolean => draftPrefixes.some((prefix) => key.startsWith(prefix));
 const values = new Map<string, string>();
 const pendingKeys = new Set<string>();
@@ -126,7 +126,7 @@ export function inspectLocalEditorState(): LocalStateSummary {
   let draftEntries = 0;
   for (const [key, value] of values) {
     bytes += byteLength(key) + byteLength(value);
-    if (key === "runic-translations:recent:1") recentProjectEntries++;
+    if (key === "rax-translations:recent:1") recentProjectEntries++;
     else if (isDraftKey(key)) draftEntries++;
     else preferenceEntries++;
   }

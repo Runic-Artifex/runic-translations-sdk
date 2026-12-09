@@ -10,7 +10,7 @@ const { applyDensity, densities, densityKey, messageRowHeight, readAppearance } 
 const { scrollTopForRow, virtualMessageWindow } = await import("../src/lib/message-virtualization.ts");
 
 // Storage: one key, comfortable by default, unknown values fall back.
-assert.equal(densityKey, "runic-translations.density");
+assert.equal(densityKey, "rax-translations.density");
 assert.deepEqual([...densities], ["comfortable", "compact"]);
 const stored = new Map();
 const read = (key) => stored.get(key) ?? null;
@@ -23,11 +23,11 @@ assert.equal(readAppearance(read).density, "comfortable");
 // The key is editor-owned on both sides of the native record, which stays within its 64 entries.
 const localState = await readFile(new URL("../src/lib/local-state.ts", import.meta.url), "utf8");
 const nativeStore = await readFile(new URL("../../EditorLocalStateStore.cs", import.meta.url), "utf8");
-assert.match(localState, /"runic-translations\.density",/, "The frontend does not own the density key.");
-assert.match(nativeStore, /"runic-translations\.density",/, "The native store's allow-list does not accept the density key.");
+assert.match(localState, /"rax-translations\.density",/, "The frontend does not own the density key.");
+assert.match(nativeStore, /"rax-translations\.density",/, "The native store's allow-list does not accept the density key.");
 const exactKeys = /ExactKeys = new\(StringComparer\.Ordinal\)\s*\{([\s\S]*?)\};/.exec(nativeStore)[1];
 assert.doesNotMatch(exactKeys, /theme-palette/, "The native store no longer accepts a palette.");
-assert.match(nativeStore, /RetiredKeys = new\(StringComparer\.Ordinal\)\s*\{\s*"runic-translations\.theme-palette",/,
+assert.match(nativeStore, /RetiredKeys = new\(StringComparer\.Ordinal\)\s*\{\s*"rax-translations\.theme-palette",/,
   "A palette stored by an earlier version must be dropped on load, not quarantine the whole record.");
 assert.match(nativeStore, /if \(RetiredKeys\.Contains\(stateKey\)\) continue;/);
 
@@ -67,15 +67,15 @@ assert.match(footer, /ui\.text\("ui_settings_density"\)/);
 assert.match(footer, /<DropdownMenu\.RadioGroup value=\{density\} onValueChange=\{\(value\) => ondensitychange\(value as Density\)\}/);
 assert.match(footer, /<DropdownMenu\.RadioItem value="comfortable">/);
 assert.match(footer, /<DropdownMenu\.RadioItem value="compact">/);
-assert.doesNotMatch(footer, /palette|runic_gold|color_theme/i, "The settings menu still offers a palette.");
+assert.doesNotMatch(footer, /palette|rax_gold|color_theme/i, "The settings menu still offers a palette.");
 assert.match(sidebar, /ondensitychange=\{\(density\) => preferences\.changeDensity\(density\)\}/);
 for (const locale of ["en", "de"]) {
-  const resource = await readFile(new URL(`../../EditorResources/${locale}.rmf2`, import.meta.url), "utf8");
+  const resource = await readFile(new URL(`../../EditorResources/${locale}.ramf2`, import.meta.url), "utf8");
   for (const key of ["density", "comfortable", "compact"]) {
-    assert.match(resource, new RegExp(`\\n    ${key} = \\S`), `${locale}.rmf2 lacks ui.settings.${key}.`);
+    assert.match(resource, new RegExp(`\\n    ${key} = \\S`), `${locale}.ramf2 lacks ui.settings.${key}.`);
   }
-  for (const key of ["color_theme", "runic_gold", "moss", "fjord", "ember"]) {
-    assert.doesNotMatch(resource, new RegExp(`\\n    ${key} = `), `${locale}.rmf2 still has the palette string ${key}.`);
+  for (const key of ["color_theme", "rax_gold", "moss", "fjord", "ember"]) {
+    assert.doesNotMatch(resource, new RegExp(`\\n    ${key} = `), `${locale}.ramf2 still has the palette string ${key}.`);
   }
 }
 

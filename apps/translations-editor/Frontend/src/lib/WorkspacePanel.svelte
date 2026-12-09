@@ -20,7 +20,7 @@
     malformedDocuments: EditorDocument[];
     reviewError?: string;
     onrepair: (document: EditorDocument) => void;
-    /** The open project's runic.json; the workspace's other projects and the open project's library catalogs are listed (T5d). */
+    /** The open project's rax.json; the workspace's other projects and the open project's library catalogs are listed (T5d). */
     currentManifest?: string;
     catalogs?: EditorCatalogSummary[];
     libraries?: EditorLibrarySummary[];
@@ -28,7 +28,7 @@
     onopenlibrary?: (catalog: string) => void;
   } = $props();
 
-  // By runic.json, not catalog ID: a second project with the open project's catalog ID (a sample, a test copy) is listed too.
+  // By rax.json, not catalog ID: a second project with the open project's catalog ID (a sample, a test copy) is listed too.
   const others = $derived(catalogs.filter((catalog) => catalog.manifestPaths[0] !== currentManifest));
 
   const ui = getUiText();

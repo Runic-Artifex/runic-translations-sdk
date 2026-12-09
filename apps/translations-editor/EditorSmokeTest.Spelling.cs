@@ -1,6 +1,6 @@
 using Runic.Spelling;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal static partial class EditorSmokeTest
 {

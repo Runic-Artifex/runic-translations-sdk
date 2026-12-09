@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../eng/build/translations.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.Tool</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.Tool</RootNamespace>
+    <PackageId>RunicArtifex.Translations.Tool</PackageId>
+    <Description>Deterministic validation and generation tool for Runic Translations.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>rax-translations</ToolCommandName>
+    <RaxTranslationsShippingProject>true</RaxTranslationsShippingProject>
+    <!-- JSON help links name the release tag; see eng/build/release-links.targets. -->
+    <RaxGenerateReleaseLinks>true</RaxGenerateReleaseLinks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyDocumentationFilesFromPackages>true</CopyDocumentationFilesFromPackages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RunicArtifex.Translations.Build.Tests" />
+    <Compile Include="../../eng/translations/Ramf2Preview.cs" Link="Shared/Ramf2Preview.cs" />
+    <Compile Include="../../eng/translations/TranslationManifestReader.cs" Link="Shared/TranslationManifestReader.cs" />
+    <ProjectReference Include="../../packages/dotnet/RunicArtifex.Translations/RunicArtifex.Translations.csproj" />
+    <PackageReference Include="RunicArtifex.CommandLine" />
+    <ProjectReference Include="..\..\packages\dotnet\RunicArtifex.Translations.Authoring\RunicArtifex.Translations.Authoring.csproj" />
+    <ProjectReference Include="..\RunicArtifex.Translations.Compiler\RunicArtifex.Translations.Compiler.csproj" />
+    <ProjectReference Include="..\..\packages\dotnet\RunicArtifex.Translations.Tooling\RunicArtifex.Translations.Tooling.csproj" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\locale-artifact-v5.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.locale-artifact-v5.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\external-pack-v5.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.external-pack-v5.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\asset-manifest-v1.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.asset-manifest-v1.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\web-module-manifest-v3.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.web-module-manifest-v3.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\message-ast-v5.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.message-ast-v5.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\capabilities-v1.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.capabilities-v1.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\capabilities-v2.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.capabilities-v2.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\project-v1.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.project-v1.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\translations-tool-v1.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.translations-tool-v1.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\translations-support-v1.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.translations-support-v1.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\translations-status-v1.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.translations-status-v1.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\translations-serve-v1.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.translations-serve-v1.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\interchange-review-v2.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.interchange-review-v2.schema.json" />
+    <EmbeddedResource Include="..\..\specs\translations\schemas\review-sources-v1.schema.json" LogicalName="RunicArtifex.Translations.Tool.Schemas.review-sources-v1.schema.json" />
+    <None Update="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\specs\translations\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\specs\translations\cldr\LICENSE" Pack="true" PackagePath="licenses" />
+  </ItemGroup>
+  <Import Project="../../eng/build/translations.targets" />
+  <ItemGroup>
+    <PackageReference Include="RunicArtifex.CommandLine.Spectre" />
+  </ItemGroup>
+</Project>

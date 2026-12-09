@@ -82,16 +82,16 @@ function buildWeb() {
 }
 
 function buildManaged() {
-  run("dotnet", ["restore", "Runic.Translations.slnx"]);
-  run("dotnet", ["build", "Runic.Translations.slnx", "--configuration", configuration, "--no-restore", "-p:RunicTranslationsBuildMode=Verification", "--nologo"]);
+  run("dotnet", ["restore", "RunicArtifex.Translations.slnx"]);
+  run("dotnet", ["build", "RunicArtifex.Translations.slnx", "--configuration", configuration, "--no-restore", "-p:RaxTranslationsBuildMode=Verification", "--nologo"]);
 }
 
 // Verification builds compile the editor's smoke test (edit --smoke-test), which verifyEditorFrontend runs, with the
 // SDK's window test host. A plain build or publish of the editor leaves both out.
-const editorSmokeTestBuild = "-p:RunicEditorSmokeTest=true";
+const editorSmokeTestBuild = "-p:RaxEditorSmokeTest=true";
 
 function buildEditor() {
-  run("dotnet", ["build", workspace.editor.project, "--configuration", configuration, "-p:RunicTranslationsBuildMode=Verification", editorSmokeTestBuild, "--nologo"]);
+  run("dotnet", ["build", workspace.editor.project, "--configuration", configuration, "-p:RaxTranslationsBuildMode=Verification", editorSmokeTestBuild, "--nologo"]);
 }
 
 // Publishes the editor for one runtime (linux-x64, win-x64, osx-arm64), framework-dependent, to artifacts/editor-<rid>,
@@ -106,10 +106,10 @@ function publishEditor(rid) {
 
 function verifyEditorFrontend() {
   const editorDirectory = dirname(resolve(root, workspace.editor.project));
-  const editorAssembly = resolve(editorDirectory, "bin", configuration, "net10.0", "Runic.Translations.Editor.dll");
+  const editorAssembly = resolve(editorDirectory, "bin", configuration, "net10.0", "RunicArtifex.Translations.Editor.dll");
   assertEditorVersionText(commandOutput("dotnet", [editorAssembly, "--version"]));
   run("bun", ["run", "--bun", "verify:built"], resolve(editorDirectory, "Frontend"), {
-    RUNIC_TRANSLATIONS_MANIFEST: resolve(editorDirectory, "obj", configuration, "net10.0", "translations", "editor.esm-v5", "web-module-manifest-v3.json"),
+    RAX_TRANSLATIONS_MANIFEST: resolve(editorDirectory, "obj", configuration, "net10.0", "translations", "editor.esm-v5", "web-module-manifest-v3.json"),
   });
   run("dotnet", [editorAssembly, "--workspace", resolve(editorDirectory, "ExampleWorkspace"), "--smoke-test"]);
 }
@@ -139,22 +139,22 @@ function verifyEditorPacked(version = editorPackedVersion(workspace.version)) {
   try {
     const toolPath = resolve(root, "artifacts/editor-packed/tool");
     rmSync(toolPath, { recursive: true, force: true });
-    run("dotnet", ["tool", "install", "dotnet-runic-translations", "--version", version, "--add-source", feed, "--tool-path", toolPath]);
+    run("dotnet", ["tool", "install", "RunicArtifex.Translations.Tool", "--version", version, "--add-source", feed, "--tool-path", toolPath]);
     // Run the packaged tool through the muxer: its apphost cannot find a non-default .NET location.
-    const tool = resolve(toolPath, ".store/dotnet-runic-translations", version, "dotnet-runic-translations", version,
-      "tools/net10.0/any/dotnet-runic-translations.dll");
+    const tool = resolve(toolPath, ".store/RunicArtifex.Translations.Tool", version, "RunicArtifex.Translations.Tool", version,
+      "tools/net10.0/any/RunicArtifex.Translations.Tool.dll");
     assert.ok(existsSync(tool), `Missing installed tool ${tool}`);
-    run("dotnet", ["build", workspace.editor.project, "--configuration", configuration, "-p:RunicTranslationsBuildMode=Verification", editorSmokeTestBuild, "--nologo",
-      "-p:RunicEditorUsePackedTranslations=true", `-p:RunicEditorTranslationsPackageVersion=${version}`,
+    run("dotnet", ["build", workspace.editor.project, "--configuration", configuration, "-p:RaxTranslationsBuildMode=Verification", editorSmokeTestBuild, "--nologo",
+      "-p:RaxEditorUsePackedTranslations=true", `-p:RaxEditorTranslationsPackageVersion=${version}`,
       // A global property replaces Directory.Build.props' value, so the train feed (eng/train-feed.mjs) is named again;
       // %3B is an escaped ";", which -p would read as the start of another property.
-      `-p:RestoreAdditionalProjectSources=${[feed, activeTrainFeed()].filter(Boolean).join("%3B")}`, `-p:RunicTranslationsToolCommand=dotnet "${tool}"`]);
+      `-p:RestoreAdditionalProjectSources=${[feed, activeTrainFeed()].filter(Boolean).join("%3B")}`, `-p:RaxTranslationsToolCommand=dotnet "${tool}"`]);
     const editorDirectory = dirname(resolve(root, workspace.editor.project));
     const assets = JSON.parse(readFileSync(resolve(editorDirectory, "obj/project.assets.json"), "utf8"));
     const sourceProjects = Object.entries(assets.libraries)
-      .filter(([identity, library]) => identity.startsWith("Runic.Translations") && library.type !== "package");
+      .filter(([identity, library]) => identity.startsWith("RunicArtifex.Translations") && library.type !== "package");
     assert.deepEqual(sourceProjects.map(([identity]) => identity), [], "The packed editor must not reference Translations source projects");
-    for (const id of ["Runic.Translations", "Runic.Translations.Tooling", "Runic.Translations.Build"]) {
+    for (const id of ["RunicArtifex.Translations", "RunicArtifex.Translations.Tooling", "RunicArtifex.Translations.Build"]) {
       const identity = `${id}/${version}`;
       assert.equal(assets.libraries[identity]?.type, "package", `${identity} must be a package dependency of the editor`);
       const metadata = JSON.parse(readFileSync(resolve(cache, id.toLowerCase(), version, ".nupkg.metadata"), "utf8"));
@@ -170,32 +170,32 @@ function verifyEditorPacked(version = editorPackedVersion(workspace.version)) {
 
 function testManaged() {
   const projects = [
-    "tests/dotnet/Runic.Translations.Authoring.Tests/Runic.Translations.Authoring.Tests.csproj",
-    "tests/dotnet/Runic.Translations.Build.Tests/Runic.Translations.Build.Tests.csproj",
-    "tests/dotnet/Runic.Translations.CommandLine.Tests/Runic.Translations.CommandLine.Tests.csproj",
-    "tests/dotnet/Runic.Translations.Compiler.Tests/Runic.Translations.Compiler.Tests.csproj",
-    "tests/dotnet/Runic.Translations.Generator.Tests/Runic.Translations.Generator.Tests.csproj",
-    "tests/dotnet/Runic.Translations.Runtime.Tests/Runic.Translations.Runtime.Tests.csproj",
-    "tests/dotnet/Runic.Translations.Tooling.Tests/Runic.Translations.Tooling.Tests.csproj",
-    "tests/dotnet/Runic.Translations.Rmf2AotTests/Runic.Translations.Rmf2AotTests.csproj",
+    "tests/dotnet/RunicArtifex.Translations.Authoring.Tests/RunicArtifex.Translations.Authoring.Tests.csproj",
+    "tests/dotnet/RunicArtifex.Translations.Build.Tests/RunicArtifex.Translations.Build.Tests.csproj",
+    "tests/dotnet/RunicArtifex.Translations.CommandLine.Tests/RunicArtifex.Translations.CommandLine.Tests.csproj",
+    "tests/dotnet/RunicArtifex.Translations.Compiler.Tests/RunicArtifex.Translations.Compiler.Tests.csproj",
+    "tests/dotnet/RunicArtifex.Translations.Generator.Tests/RunicArtifex.Translations.Generator.Tests.csproj",
+    "tests/dotnet/RunicArtifex.Translations.Runtime.Tests/RunicArtifex.Translations.Runtime.Tests.csproj",
+    "tests/dotnet/RunicArtifex.Translations.Tooling.Tests/RunicArtifex.Translations.Tooling.Tests.csproj",
+    "tests/dotnet/RunicArtifex.Translations.Ramf2AotTests/RunicArtifex.Translations.Ramf2AotTests.csproj",
     // Builds against the generator output of the solution build above.
     "tests/fixtures/translations/readable-consumer/ReadableConsumer.csproj",
   ];
   for (const project of projects)
     run("dotnet", ["run", "--project", project, "--configuration", configuration,
-      ...(project.includes("Rmf2AotTests") || project.includes("readable-consumer") ? [] : ["--no-build"]),
+      ...(project.includes("Ramf2AotTests") || project.includes("readable-consumer") ? [] : ["--no-build"]),
       ...(tunitProjects.has(project) ? tunitReportArguments(project) : [])]);
 }
 
 // TUnit test applications run on Microsoft.Testing.Platform; the NativeAOT probe and the consumer fixture are plain executables.
 const tunitProjects = new Set([
-  "tests/dotnet/Runic.Translations.Authoring.Tests/Runic.Translations.Authoring.Tests.csproj",
-  "tests/dotnet/Runic.Translations.Build.Tests/Runic.Translations.Build.Tests.csproj",
-  "tests/dotnet/Runic.Translations.CommandLine.Tests/Runic.Translations.CommandLine.Tests.csproj",
-  "tests/dotnet/Runic.Translations.Compiler.Tests/Runic.Translations.Compiler.Tests.csproj",
-  "tests/dotnet/Runic.Translations.Generator.Tests/Runic.Translations.Generator.Tests.csproj",
-  "tests/dotnet/Runic.Translations.Runtime.Tests/Runic.Translations.Runtime.Tests.csproj",
-  "tests/dotnet/Runic.Translations.Tooling.Tests/Runic.Translations.Tooling.Tests.csproj",
+  "tests/dotnet/RunicArtifex.Translations.Authoring.Tests/RunicArtifex.Translations.Authoring.Tests.csproj",
+  "tests/dotnet/RunicArtifex.Translations.Build.Tests/RunicArtifex.Translations.Build.Tests.csproj",
+  "tests/dotnet/RunicArtifex.Translations.CommandLine.Tests/RunicArtifex.Translations.CommandLine.Tests.csproj",
+  "tests/dotnet/RunicArtifex.Translations.Compiler.Tests/RunicArtifex.Translations.Compiler.Tests.csproj",
+  "tests/dotnet/RunicArtifex.Translations.Generator.Tests/RunicArtifex.Translations.Generator.Tests.csproj",
+  "tests/dotnet/RunicArtifex.Translations.Runtime.Tests/RunicArtifex.Translations.Runtime.Tests.csproj",
+  "tests/dotnet/RunicArtifex.Translations.Tooling.Tests/RunicArtifex.Translations.Tooling.Tests.csproj",
 ]);
 
 // Writes a TRX report and Cobertura coverage per suite to artifacts/test-results/<suite>, which CI uploads.
@@ -213,27 +213,27 @@ function testPackagedManaged(version = workspace.version) {
   rmSync(cache, { recursive: true, force: true });
   const environment = { NUGET_PACKAGES: cache };
   const packageArguments = [`-p:TranslationsPackageVersion=${version}`, `-p:TranslationsPackageFeed=${feed}`];
-  run("dotnet", ["run", "--project", "tests/dotnet/Runic.Translations.AotTests/Runic.Translations.AotTests.csproj", "--configuration", configuration, ...packageArguments], root, environment);
-  run("dotnet", ["run", "--project", "tests/dotnet/Runic.Translations.PackageTests/Runic.Translations.PackageTests.csproj", "--configuration", configuration, ...packageArguments, "--", "--feed", feed], root, environment);
-  run("dotnet", ["run", "--project", "tests/dotnet/Runic.Translations.Build.Tests/Runic.Translations.Build.Tests.csproj", "--configuration", configuration, "--no-build", "--",
+  run("dotnet", ["run", "--project", "tests/dotnet/RunicArtifex.Translations.AotTests/RunicArtifex.Translations.AotTests.csproj", "--configuration", configuration, ...packageArguments], root, environment);
+  run("dotnet", ["run", "--project", "tests/dotnet/RunicArtifex.Translations.PackageTests/RunicArtifex.Translations.PackageTests.csproj", "--configuration", configuration, ...packageArguments, "--", "--feed", feed], root, environment);
+  run("dotnet", ["run", "--project", "tests/dotnet/RunicArtifex.Translations.Build.Tests/RunicArtifex.Translations.Build.Tests.csproj", "--configuration", configuration, "--no-build", "--",
     "--treenode-filter", "/*/*/XamlBuildTests/*", "--test-parameter", `xaml-package-feed=${feed}`, "--test-parameter", `xaml-package-version=${version}`], root, environment);
 }
 
 function testNativeAot() {
-  const output = resolve(root, "artifacts/rmf2-native-aot");
+  const output = resolve(root, "artifacts/ramf2-native-aot");
   rmSync(output, { recursive: true, force: true });
-  run("dotnet", ["publish", "tests/dotnet/Runic.Translations.Rmf2AotTests/Runic.Translations.Rmf2AotTests.csproj", "--configuration", configuration,
+  run("dotnet", ["publish", "tests/dotnet/RunicArtifex.Translations.Ramf2AotTests/RunicArtifex.Translations.Ramf2AotTests.csproj", "--configuration", configuration,
     "--runtime", "linux-x64", "--self-contained", "true", "-p:PublishAot=true", "-p:IlcTreatWarningsAsErrors=true", "--output", output]);
-  run(resolve(output, "Runic.Translations.Rmf2AotTests"), []);
+  run(resolve(output, "RunicArtifex.Translations.Ramf2AotTests"), []);
 
-  // The runtime's RMF2 v5 and typed-slot cases as a NativeAOT TUnit application (tests/fixtures/translations/rmf2-v5-runtime-aot).
-  const runtimeProbe = resolve(root, "artifacts/rmf2-v5-runtime-aot");
+  // The runtime's RAMF2 v5 and typed-slot cases as a NativeAOT TUnit application (tests/fixtures/translations/ramf2-v5-runtime-aot).
+  const runtimeProbe = resolve(root, "artifacts/ramf2-v5-runtime-aot");
   rmSync(runtimeProbe, { recursive: true, force: true });
-  run("dotnet", ["publish", "tests/fixtures/translations/rmf2-v5-runtime-aot/Probe.csproj", "--configuration", configuration,
+  run("dotnet", ["publish", "tests/fixtures/translations/ramf2-v5-runtime-aot/Probe.csproj", "--configuration", configuration,
     "--runtime", "linux-x64", "--self-contained", "true", "-p:TreatWarningsAsErrors=true", "-p:IlcTreatWarningsAsErrors=true", "--output", runtimeProbe]);
-  run(resolve(runtimeProbe, "Runic.Translations.Runtime.Tests"), ["--results-directory", resolve(runtimeProbe, "TestResults")]);
+  run(resolve(runtimeProbe, "RunicArtifex.Translations.Runtime.Tests"), ["--results-directory", resolve(runtimeProbe, "TestResults")]);
 
-  // The localized command-line example: Runic.Translations.CommandLine with no key mapping.
+  // The localized command-line example: RunicArtifex.Translations.CommandLine with no key mapping.
   const example = resolve(root, "artifacts/command-line-localized-aot");
   rmSync(example, { recursive: true, force: true });
   run("dotnet", ["publish", "examples/command-line/localized/LocalizedCli.csproj", "--configuration", configuration,
@@ -291,7 +291,7 @@ function auditDependencies() {
     try { run("bun", ["audit"], dirname(resolve(root, lockfile))); }
     catch { findings.push(`${lockfile}: bun audit reported vulnerabilities`); }
   }
-  for (const project of ["Runic.Translations.slnx", workspace.editor.project]) {
+  for (const project of ["RunicArtifex.Translations.slnx", workspace.editor.project]) {
     run("dotnet", ["restore", project]);
     const report = JSON.parse(commandOutput("dotnet", ["list", project, "package", "--vulnerable", "--include-transitive", "--format", "json"]));
     assert.deepEqual(report.problems ?? [], [], `dotnet list package reported problems for ${project}`);
@@ -336,7 +336,7 @@ function packNpm(directory, destination, version, source) {
   run("bun", ["pm", "pack", "--quiet", "--destination", destination], directory);
   // Links name the release tag of the candidate version.
   stampNpmManifest(packed, { version, gitHead: source },
-    { repository: "Runic-Artifex/runic-translations-sdk", tag: `v${version}`, directory: relative(root, directory) });
+    { repository: "Runic-Artifex/translations", tag: `v${version}`, directory: relative(root, directory) });
   if (packed !== archive) renameSync(packed, archive);
   console.log(`Packed ${archive}`);
 }
@@ -377,7 +377,7 @@ async function main() {
   switch (command) {
     case "bootstrap":
       run("bun", ["install", "--frozen-lockfile"]);
-      run("dotnet", ["restore", "Runic.Translations.slnx"]);
+      run("dotnet", ["restore", "RunicArtifex.Translations.slnx"]);
       break;
     case "build": build(); break;
     case "test": test(); break;

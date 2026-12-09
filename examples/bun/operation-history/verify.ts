@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 const example = import.meta.dir;
 const repository = resolve(example, "../../..");
 const generated = join(example, "generated");
-const scratch = mkdtempSync(join(tmpdir(), "runic-bun-history-"));
+const scratch = mkdtempSync(join(tmpdir(), "rax-bun-history-"));
 const historyFile = join(scratch, "current.log");
 const stored = join(example, "history/2026-04.log");
 const environment = { ...process.env, HISTORY_FILE: historyFile, PORT: "0" };
@@ -43,7 +43,7 @@ const german = [
 let server: ReturnType<typeof Bun.spawn> | undefined;
 try {
   rmSync(generated, { recursive: true, force: true });
-  run(["dotnet", "run", "--project", join(repository, "tools/dotnet-runic-translations"), "--configuration", "Release", "--",
+  run(["dotnet", "run", "--project", join(repository, "tools/RunicArtifex.Translations.Tool"), "--configuration", "Release", "--",
     "generate", "--project", join(example, "translations"), "--output", generated, "--emit-esm"], repository);
 
   server = Bun.spawn([process.execPath, "server.ts"], { cwd: example, env: environment, stdout: "pipe", stderr: "inherit" });

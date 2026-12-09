@@ -37,7 +37,7 @@ const paletteModule = await importTs("../src/lib/command-palette.ts", { "./short
 
 // --- Pseudo-localization comes from the SDK's generator on the preview host ---
 
-// The editor renders en-XA/ar-XB through the host (Rmf2Preview with pseudo-locales), so it shows exactly what a
+// The editor renders en-XA/ar-XB through the host (Ramf2Preview with pseudo-locales), so it shows exactly what a
 // --pseudo-locales build produces; the frontend keeps no transform of its own.
 assert.equal(simulation.pseudoLocalizeText, undefined, "The frontend must not carry its own pseudo-localization algorithm.");
 assert.equal(simulation.simulatePreviewResult, undefined, "Preview results must not be transformed in the frontend.");
@@ -50,8 +50,8 @@ assert.deepEqual(simulation.readUiSimulation(read), { pseudoLocalization: false,
 simulation.saveUiSimulation(true, "rtl", write);
 assert.deepEqual(simulation.readUiSimulation(read), { pseudoLocalization: true, direction: "rtl" },
   "Simulation settings must persist like appearance settings.");
-stored.set("runic-translations.ui-direction", "up");
-stored.set("runic-translations.pseudo-localization", "yes");
+stored.set("rax-translations.ui-direction", "up");
+stored.set("rax-translations.pseudo-localization", "yes");
 assert.deepEqual(simulation.readUiSimulation(read), { pseudoLocalization: false, direction: "ltr" },
   "Corrupt stored values must fall back to defaults.");
 assert.deepEqual(simulation.readUiSimulation(), { pseudoLocalization: false, direction: "ltr" },

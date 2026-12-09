@@ -21,10 +21,10 @@ const documentOf = (path, locale, messages) => ({
 const snapshot = {
   root: "/work",
   catalog: { id: "product", schemaVersion: 1, defaultLocale: "en", locales: [{ tag: "en" }, { tag: "de", fallback: "en" }], layers: [] },
-  catalogs: [{ id: "product", manifestPaths: ["/work/runic.json"] }],
+  catalogs: [{ id: "product", manifestPaths: ["/work/rax.json"] }],
   documents: [
-    documentOf("en.rmf2", "en", [["common_farewell", "Bye"], ["common_greeting", "Hello"], ["files_count", plural]]),
-    documentOf("de.rmf2", "de", [["common_greeting", "Hallo"], ["files_count", plural]]),
+    documentOf("en.ramf2", "en", [["common_farewell", "Bye"], ["common_greeting", "Hello"], ["files_count", plural]]),
+    documentOf("de.ramf2", "de", [["common_greeting", "Hallo"], ["files_count", plural]]),
   ],
   review: {
     path: "product.review.json",

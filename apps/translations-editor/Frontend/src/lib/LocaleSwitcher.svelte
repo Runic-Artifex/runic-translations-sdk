@@ -19,7 +19,7 @@
 		name: string;
 		fallback?: string;
 		translated: number;
-		/** Messages a fallback locale other than the base serves (runic-translations status). */
+		/** Messages a fallback locale other than the base serves (rax-translations status). */
 		fallbackCount?: number;
 		missing?: number;
 		/** Translations whose source changed since they were reviewed; absent without a review file. */
@@ -27,7 +27,7 @@
 		/** validation.translationCompleteness: how validate reports the locale's missing messages. */
 		completeness?: string;
 		total: number;
-		/** Coverage: translated plus fallback, as a percentage, as runic-translations status reports it. */
+		/** Coverage: translated plus fallback, as a percentage, as rax-translations status reports it. */
 		percent: number;
 		isSource: boolean;
 	}
@@ -62,7 +62,7 @@
 		selectedLocale: string;
 		onselect: (locale: string) => void;
 		onmanage: () => void;
-		/** runic.json pseudoLocales: generated from the base locale, previewed but never edited. */
+		/** rax.json pseudoLocales: generated from the base locale, previewed but never edited. */
 		pseudoLocales?: string[];
 		/** The pseudo-locale the preview currently shows, if any. */
 		activePseudoLocale?: string;
@@ -82,14 +82,14 @@
 
 	onMount(() => {
 		const refresh = (): void => {
-			open = getLocalEditorState("runic.sidebar.languages") !== "closed";
+			open = getLocalEditorState("rax.sidebar.languages") !== "closed";
 		};
 		refresh();
 		return subscribeLocalEditorState(refresh);
 	});
 
 	function persistOpen(value: boolean): void {
-		setLocalEditorState("runic.sidebar.languages", value ? "open" : "closed");
+		setLocalEditorState("rax.sidebar.languages", value ? "open" : "closed");
 	}
 
 	function selectLocale(locale: string): void {

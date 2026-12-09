@@ -1,7 +1,7 @@
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The editor's workspace: one opened folder and its selected catalog. A coordinator that owns the workspace gate and
@@ -51,7 +51,7 @@ internal sealed class EditorWorkspace : IDisposable
     public string Root => _files.Root;
     public string? CatalogId => _reader.CatalogId;
 
-    /// <summary>The absolute path of the selected project's runic.json, or null when the workspace has none selected.</summary>
+    /// <summary>The absolute path of the selected project's rax.json, or null when the workspace has none selected.</summary>
     internal string? ProjectConfigPath => _files.FindMf2ProjectConfig();
 
     public Task<EditorExternalChanges> CheckExternalChangesAsync(CancellationToken cancellationToken = default) =>
@@ -76,7 +76,7 @@ internal sealed class EditorWorkspace : IDisposable
         DocumentEditService.ApplyMessageDraftOperation(key, locale, text, expectedRevision, operation);
 
     public Task<EditorDocumentDraft> ApplyDiagnosticFixAsync(string relativePath, string content,
-        Rmf2DiagnosticQuickFix fix, CancellationToken cancellationToken = default) =>
+        Ramf2DiagnosticQuickFix fix, CancellationToken cancellationToken = default) =>
         _edits.ApplyDiagnosticFixAsync(relativePath, content, fix, cancellationToken);
 
     public Task<ValidationResult> ValidateAsync(
@@ -171,7 +171,7 @@ internal sealed class EditorWorkspace : IDisposable
     internal static string SourceRootOutsideWorkspace(string root) => WorkspaceFiles.SourceRootOutsideWorkspace(root);
     internal static string SourceRootMissing(string root) => WorkspaceFiles.SourceRootMissing(root);
 
-    internal TranslationWorkspaceTransactionPlan? PlanRmf2Mutation(EditorMutationRequest request) => _mutations.PlanRmf2Mutation(request);
+    internal TranslationWorkspaceTransactionPlan? PlanRamf2Mutation(EditorMutationRequest request) => _mutations.PlanRamf2Mutation(request);
 
     /// <inheritdoc cref="MutationPlanner.PreviewCatalogImportAsync"/>
     internal Task<(EditorCatalogImportPlan Plan, TranslationWorkspaceTransactionPlan? Transaction)> PreviewCatalogImportAsync(

@@ -1,0 +1,13 @@
+#nullable enable
+Microsoft.Extensions.DependencyInjection.RaxCommandLineTranslationsServiceCollectionExtensions
+RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver
+RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.Resolve(string! key, System.Globalization.CultureInfo! culture, System.Collections.Generic.IReadOnlyList<string!>! arguments) -> string?
+RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.TranslationCommandTextResolver() -> void
+RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.TranslationCommandTextResolver(RunicArtifex.Translations.ITranslationContext! context, string? applicationCatalogId) -> void
+RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.TranslationCommandTextResolver(RunicArtifex.Translations.ITranslationManager! manager) -> void
+RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.TranslationCommandTextResolver(RunicArtifex.Translations.ITranslationSnapshot! snapshot) -> void
+RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.TranslationCommandTextResolver(RunicArtifex.Translations.TranslationContextBuilder! catalogs, string? applicationCatalogId) -> void
+const RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.CatalogId = "rax-command-line" -> string!
+static Microsoft.Extensions.DependencyInjection.RaxCommandLineTranslationsServiceCollectionExtensions.AddRaxCommandLineTranslations(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string? applicationCatalogId = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.CatalogRegistration.get -> RunicArtifex.Translations.TranslationCatalogRegistration!
+static RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.GetMessageName(string! key) -> string!

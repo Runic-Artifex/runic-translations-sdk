@@ -1,6 +1,6 @@
 /**
- * The `runic.json` project schema version this editor's compiler writes and reads (`schemaVersion`; the compiler
- * reports any other value as RTR0003). Project schema 1 is the only version so far.
+ * The `rax.json` project schema version this editor's compiler writes and reads (`schemaVersion`; the compiler
+ * reports any other value as RAXTR0003). Project schema 1 is the only version so far.
  */
 export const currentProjectSchemaVersion = 1;
 

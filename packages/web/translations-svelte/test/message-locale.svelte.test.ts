@@ -7,10 +7,10 @@ import MessageLocaleFixture from "./MessageLocaleFixture.svelte";
 import SharedLocaleFixture from "./SharedLocaleFixture.svelte";
 import { configureLocaleResolver, getLocale, library, texts } from "./message-runtime.js";
 
-// The development text-change channel, as @runic-artifex/vite-plugin-runic-translations writes it after an edited
+// The development text-change channel, as @runic-artifex/vite-plugin-rax-translations writes it after an edited
 // message's table was swapped in.
 function textChannel(): { version: number; revision: number; listeners: Set<() => void> } {
-  return (globalThis as Record<symbol, ReturnType<typeof textChannel>>)[Symbol.for("runic.translations.text")]!;
+  return (globalThis as Record<symbol, ReturnType<typeof textChannel>>)[Symbol.for("rax.translations.text")]!;
 }
 function textChanged(): void {
   const channel = textChannel();
@@ -86,7 +86,7 @@ describe("useMessageLocale", () => {
   });
 
   test("with the locale alone, sets the shared locale channel that every catalog reads", async () => {
-    const channel = () => (globalThis as Record<symbol, { version: number; resolver: unknown } | undefined>)[Symbol.for("runic.translations.locale")];
+    const channel = () => (globalThis as Record<symbol, { version: number; resolver: unknown } | undefined>)[Symbol.for("rax.translations.locale")];
     const state = $state({ locale: "de" });
     const component = mount(SharedLocaleFixture, { target: document.body, props: { state } });
     flushSync();
@@ -109,7 +109,7 @@ describe("useMessageLocale", () => {
   });
 
   test("removes shared resolvers by identity, in any order", async () => {
-    const channel = () => (globalThis as Record<symbol, { resolver: unknown; resolvers: unknown[] } | undefined>)[Symbol.for("runic.translations.locale")];
+    const channel = () => (globalThis as Record<symbol, { resolver: unknown; resolvers: unknown[] } | undefined>)[Symbol.for("rax.translations.locale")];
     // A layout swapped with an outro transition: the new one mounts before the old one is destroyed.
     const first = mount(SharedLocaleFixture, { target: document.body, props: { state: { locale: "de" } } });
     const second = mount(SharedLocaleFixture, { target: document.body, props: { state: { locale: "en-GB" } } });
@@ -203,7 +203,7 @@ describe("useMessageLocale", () => {
   });
 
   test("replaces a channel value that is not an object", async () => {
-    const key = Symbol.for("runic.translations.locale");
+    const key = Symbol.for("rax.translations.locale");
     const host = globalThis as Record<symbol, unknown>;
     const saved = host[key];
     host[key] = 42;

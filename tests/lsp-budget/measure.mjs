@@ -18,11 +18,11 @@ import { featureName, featureSource, writeCatalog } from "./fixture.mjs";
 
 const root = resolve(fileURLToPath(import.meta.url), "../../..");
 const budgetsFile = resolve(root, "tests/lsp-budget/budgets.json");
-const toolProject = resolve(root, "tools/dotnet-runic-translations/dotnet-runic-translations.csproj");
-// RUNIC_LSP_BUDGET_TOOL measures another build of the tool (a copy of its bin directory), for before/after comparisons.
-const tool = process.env.RUNIC_LSP_BUDGET_TOOL ?? resolve(root, "tools/dotnet-runic-translations/bin/Release/net10.0/dotnet-runic-translations.dll");
-// RUNIC_LSP_BUDGET_OUTPUT puts the catalog and results elsewhere, for a run beside another one.
-const output = process.env.RUNIC_LSP_BUDGET_OUTPUT ?? resolve(root, "artifacts/lsp-budget");
+const toolProject = resolve(root, "tools/RunicArtifex.Translations.Tool/RunicArtifex.Translations.Tool.csproj");
+// RAX_LSP_BUDGET_TOOL measures another build of the tool (a copy of its bin directory), for before/after comparisons.
+const tool = process.env.RAX_LSP_BUDGET_TOOL ?? resolve(root, "tools/RunicArtifex.Translations.Tool/bin/Release/net10.0/RunicArtifex.Translations.Tool.dll");
+// RAX_LSP_BUDGET_OUTPUT puts the catalog and results elsewhere, for a run beside another one.
+const output = process.env.RAX_LSP_BUDGET_OUTPUT ?? resolve(root, "artifacts/lsp-budget");
 const timeoutMs = 300_000;
 
 // A stdio LSP connection to one server process.
@@ -122,7 +122,7 @@ async function sample(directory, catalog, repeats) {
       capabilities: { general: { positionEncodings: ["utf-16"] }, textDocument: { rename: { prepareSupport: true } },
         workspace: { workspaceEdit: { documentChanges: true } } } });
     connection.notify("initialized", {});
-    const uri = pathToFileURL(resolve(directory, featureName(0), "en.rmf2")).href;
+    const uri = pathToFileURL(resolve(directory, featureName(0), "en.ramf2")).href;
     const text = featureSource("en", catalog.messagesPerFeature);
     const publication = expectEmpty => connection.next(message => message.method === "textDocument/publishDiagnostics" &&
       message.params.uri === uri && (message.params.diagnostics.length === 0) === expectEmpty, `diagnostics of ${uri}`);
@@ -131,7 +131,7 @@ async function sample(directory, catalog, repeats) {
     // Open: the whole catalog is validated with the open buffer before the first publication for it.
     let start = process.hrtime.bigint();
     const opened = publication(true);
-    connection.notify("textDocument/didOpen", { textDocument: { uri, languageId: "rmf2", version: 1, text } });
+    connection.notify("textDocument/didOpen", { textDocument: { uri, languageId: "ramf2", version: 1, text } });
     await opened;
     result.openMs = elapsed(start);
     Object.assign(result, connection.memory());
@@ -275,7 +275,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   for (const name of Object.keys(metrics)) if (!budgets.cases[name]) throw new Error(`${name} has no entry in budgets.json.`);
   assert.equal(process.platform, "linux", "The language server budgets measure memory through /proc: run them on Linux.");
 
-  if (!process.env.RUNIC_LSP_BUDGET_TOOL) {
+  if (!process.env.RAX_LSP_BUDGET_TOOL) {
     const build = spawnSync("dotnet", ["build", toolProject, "-c", "Release", "--nologo", "-v:q"], { cwd: root, stdio: "inherit" });
     if (build.status !== 0) throw new Error("Building the tool failed.");
   }

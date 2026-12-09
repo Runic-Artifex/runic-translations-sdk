@@ -10,7 +10,7 @@
   },
   "implementations": {
     "dotnet": {
-      "name": "Runic.Translations (.NET)",
+      "name": "RunicArtifex.Translations (.NET)",
       "status": "stable",
       "dateTimeSource": "platform globalization: .NET's ICU on Linux and macOS, ICU or NLS on Windows; time zones from TimeZoneInfo",
       "conformance": "conformance/status/dotnet-translations.json"

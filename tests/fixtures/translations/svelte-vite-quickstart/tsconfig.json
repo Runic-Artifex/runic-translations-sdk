@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": ["src/**/*.ts", "src/**/*.svelte", ".runic/translations/virtual.d.ts"]
+  "include": ["src/**/*.ts", "src/**/*.svelte", ".rax/translations/virtual.d.ts"]
 }

@@ -1,4 +1,4 @@
-// Document routes after a workspace command. Since Runic SDK 0.11 (read-your-writes, runic-sdk #585) a command's reply
+// Document routes after a workspace command. Since Runic SDK 0.11 (read-your-writes, rax-sdk #585) a command's reply
 // reaches the page after the state frames it produced on every View, so the bridge maps a result's documents onto the
 // root snapshot's references at once instead of waiting for a later root frame.
 import assert from "node:assert/strict";
@@ -121,7 +121,7 @@ assert.equal((await promptly(editor.openDocument("en.json"), "openDocument after
 // Message identity (issue #225, P9): an entry and a per-message diagnostic carry the logical path besides the canonical key.
 const { mockExecute } = await import("../src/lib/mock-bridge.ts");
 const loadedSnapshot = await mockExecute("LoadWorkspace", {}) as WorkspaceSnapshot;
-const stale = loadedSnapshot.diagnostics.find(diagnostic => diagnostic.id === "RTR0090");
+const stale = loadedSnapshot.diagnostics.find(diagnostic => diagnostic.id === "RAXTR0090");
 assert.deepEqual(stale?.messagePath, ["common_save"], "A per-message diagnostic must carry its message path.");
 // The recorded base text of a stale review state (issue #225, P20): by key, then by the entry's source fingerprint.
 const staleEntry = loadedSnapshot.review?.entries.find(item => item.stale === true);

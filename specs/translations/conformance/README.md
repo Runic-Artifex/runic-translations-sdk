@@ -15,14 +15,14 @@ driver commits:
 
 | Set | Cases | Kind | What the driver checks |
 | --- | ---: | --- | --- |
-| `rmf2-list-conformance`, `rmf2-grouping-conformance`, `rmf2-date-percent-conformance`, `rmf2-bidi-conformance`, `rmf2-currency-unit-conformance` | 4,410 | `format` | the case's message, read from the committed artifact of its compiled group, formats as `expected` in the requested locale. The date and percent corpus's space and apostrophe tolerance applies; its `alternates` do not (below) |
-| `rmf2-format-data-invalid`, `rmf2-v1.packs`, `rmf2-document-v1.packs` | 127 | `pack` | the [pack recipe](../corpus/README.md#pack-recipes), applied by the driver to the `packBase` artifact, is rejected with the case's reason (`RTR0023/malformed` for the format-data cases), or loads (`validPacks`) |
+| `ramf2-list-conformance`, `ramf2-grouping-conformance`, `ramf2-date-percent-conformance`, `ramf2-bidi-conformance`, `ramf2-currency-unit-conformance` | 4,410 | `format` | the case's message, read from the committed artifact of its compiled group, formats as `expected` in the requested locale. The date and percent corpus's space and apostrophe tolerance applies; its `alternates` do not (below) |
+| `ramf2-format-data-invalid`, `ramf2-v1.packs`, `ramf2-document-v1.packs` | 127 | `pack` | the [pack recipe](../corpus/README.md#pack-recipes), applied by the driver to the `packBase` artifact, is rejected with the case's reason (`RAXTR0023/malformed` for the format-data cases), or loads (`validPacks`) |
 | `transport-v2` | 53 | `reference` | the wire text resolves against the reader catalog's artifact of the case's locale with the expected outcome, text and diagnostics |
 | `transport-v2.rejected` | 29 | `reference-rejected` | the wire text is rejected; an implementation that names a reason must name the case's |
 | `transport-v2.written` | 13 | `reference-written` | the reference written from the case's description is byte for byte `expected`; the two version 1 cases require the capability `transport-v1-writer` |
 | `locale-negotiation` | 25 | `negotiate` | every preference list of the group negotiates the expected locale among the group's locales |
 
-The relative-time, plural, `rmf2-v1` execution and document-rendering cases, and the compiler-side corpora
+The relative-time, plural, `ramf2-v1` execution and document-rendering cases, and the compiler-side corpora
 (`semantic-v5`, `v5-project`, `xliff-v3`, `migration`), are not in the case list yet.
 
 ## Status files

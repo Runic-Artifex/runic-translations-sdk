@@ -18,31 +18,31 @@ const ordinaryMerge = ['README.md', 'packages/web/translations-svelte/src/transl
 
 test('platform-neutral changes skip both platforms', () => {
   for (const paths of [
-    ['README.md', 'docs/guides/translations/diagnostics.md', 'packages/dotnet/Runic.Translations/Formatting/README.md',
-      'apps/translations-editor/docs/architecture.md', 'packages/dotnet/Runic.Translations.Authoring/PublicAPI.Unshipped.txt'],
+    ['README.md', 'docs/guides/translations/diagnostics.md', 'packages/dotnet/RunicArtifex.Translations/Formatting/README.md',
+      'apps/translations-editor/docs/architecture.md', 'packages/dotnet/RunicArtifex.Translations.Authoring/PublicAPI.Unshipped.txt'],
     ['packages/web/translations-svelte/src/translations/direction.ts', 'bun.lock', '.github/workflows/publish-preview.yml',
       'eng/release/ci-artifact.mjs', '.github/workflows/dependency-audit.yml'],
-    ['apps/translations-editor/Frontend/src/lib/coverage-format.ts', 'apps/translations-editor/tests/HostedBrowserE2E/run-hosted-rmf2-ui.mjs',
+    ['apps/translations-editor/Frontend/src/lib/coverage-format.ts', 'apps/translations-editor/tests/HostedBrowserE2E/run-hosted-ramf2-ui.mjs',
       'apps/translations-editor/Workspace/WorkspaceLoader.cs', 'apps/translations-editor/EditorViewModel.cs'],
     // Formatting logic without platform data, the compiler, the corpora, the conformance driver, CI scripts of Linux jobs.
-    ['packages/dotnet/Runic.Translations/Formatting/PluralOperands.cs', 'packages/dotnet/Runic.Translations/Formatting/Rmf2MarkupContract.cs',
-      'packages/dotnet/Runic.Translations/Formatting/TextMessageSelector.cs', 'tools/Runic.Translations.Compiler/Generation/Rmf2EsmOutputRendererV5.cs',
-      'specs/translations/corpus/rmf2-markup-contract-v3.json', 'specs/translations/corpus/compiled/x.json', 'eng/conformance/core/driver.ts',
+    ['packages/dotnet/RunicArtifex.Translations/Formatting/PluralOperands.cs', 'packages/dotnet/RunicArtifex.Translations/Formatting/Ramf2MarkupContract.cs',
+      'packages/dotnet/RunicArtifex.Translations/Formatting/TextMessageSelector.cs', 'tools/RunicArtifex.Translations.Compiler/Generation/Ramf2EsmOutputRendererV5.cs',
+      'specs/translations/corpus/ramf2-markup-contract-v3.json', 'specs/translations/corpus/compiled/x.json', 'eng/conformance/core/driver.ts',
       'eng/ci/apt-install.sh', 'eng/ci/platform-changes.sh', 'eng/ci/macos-paths.txt'],
     // Lock files follow Directory.Packages.props; a test project's own lock file alone changes no platform behaviour.
-    ['tests/dotnet/Runic.Translations.Compiler.Tests/packages.lock.json'],
+    ['tests/dotnet/RunicArtifex.Translations.Compiler.Tests/packages.lock.json'],
     [],
   ]) assert.equal(decide(paths), NONE, paths.join(', '));
 });
 
 test('platform globalization, the native host, CI wiring and toolchain pins run both platforms', () => {
   for (const path of [
-    'packages/dotnet/Runic.Translations/Formatting/Rmf2NumberFormats.cs',
-    'packages/dotnet/Runic.Translations/Formatting/DefaultTextValueFormatter.cs',
-    'packages/dotnet/Runic.Translations/Formatting/GeneratedLocaleData.bin',
-    'tools/Runic.Translations.Compiler/Generation/Rmf2EsmRuntimeV5.js',
+    'packages/dotnet/RunicArtifex.Translations/Formatting/Ramf2NumberFormats.cs',
+    'packages/dotnet/RunicArtifex.Translations/Formatting/DefaultTextValueFormatter.cs',
+    'packages/dotnet/RunicArtifex.Translations/Formatting/GeneratedLocaleData.bin',
+    'tools/RunicArtifex.Translations.Compiler/Generation/Ramf2EsmRuntimeV5.js',
     'specs/translations/corpus/localized-format-divergences.json',
-    'tests/dotnet/Runic.Translations.Runtime.Tests/LocalizedFormattingTests.cs',
+    'tests/dotnet/RunicArtifex.Translations.Runtime.Tests/LocalizedFormattingTests.cs',
     'apps/translations-editor/EditorWindow.cs',
     '.github/workflows/ci.yml',
     '.github/actions/train-feed/action.yml',
@@ -56,13 +56,13 @@ test('platform globalization, the native host, CI wiring and toolchain pins run 
 
 test('Windows path rules and line endings run only the Windows jobs', () => {
   for (const path of [
-    'tools/Runic.Translations.Compiler/PathContainment.cs',
-    'packages/dotnet/Runic.Translations.Authoring/Rmf2Workspace.cs',
-    'tests/dotnet/Runic.Translations.Authoring.Tests/PathContainmentTests.cs',
+    'tools/RunicArtifex.Translations.Compiler/PathContainment.cs',
+    'packages/dotnet/RunicArtifex.Translations.Authoring/Ramf2Workspace.cs',
+    'tests/dotnet/RunicArtifex.Translations.Authoring.Tests/PathContainmentTests.cs',
     '.gitattributes',
   ]) assert.equal(decide(['README.md', path]), WINDOWS, path);
-  assert.equal(decide(['packages/dotnet/Runic.Translations.Authoring/README.md']), NONE);
-  assert.equal(decide(['tests/dotnet/Runic.Translations.Authoring.Tests/WorkspaceMutationTests.cs']), NONE);
+  assert.equal(decide(['packages/dotnet/RunicArtifex.Translations.Authoring/README.md']), NONE);
+  assert.equal(decide(['tests/dotnet/RunicArtifex.Translations.Authoring.Tests/WorkspaceMutationTests.cs']), NONE);
 });
 
 test('every path entry of both lists names a tracked file', () => {
@@ -87,10 +87,10 @@ test('a pull request decides by the platform lists alone, also without --event',
 test('an ordinary merge to main skips both platforms; one that changes a platform path runs that platform', () => {
   assert.equal(decide(ordinaryMerge, 'push'), NONE);
   assert.equal(decide([], 'push'), NONE);
-  assert.equal(decide([...ordinaryMerge, 'packages/dotnet/Runic.Translations/Formatting/Rmf2LocalizedFormats.cs'], 'push'), BOTH);
-  assert.equal(decide([...ordinaryMerge, 'packages/dotnet/Runic.Translations.Authoring/Rmf2Workspace.cs'], 'push'), WINDOWS);
-  const output = run([...ordinaryMerge, 'tools/Runic.Translations.Compiler/PathContainment.cs'], 'push');
-  assert.ok(output.includes('Windows path: tools/Runic.Translations.Compiler/PathContainment.cs'));
+  assert.equal(decide([...ordinaryMerge, 'packages/dotnet/RunicArtifex.Translations/Formatting/Ramf2LocalizedFormats.cs'], 'push'), BOTH);
+  assert.equal(decide([...ordinaryMerge, 'packages/dotnet/RunicArtifex.Translations.Authoring/Ramf2Workspace.cs'], 'push'), WINDOWS);
+  const output = run([...ordinaryMerge, 'tools/RunicArtifex.Translations.Compiler/PathContainment.cs'], 'push');
+  assert.ok(output.includes('Windows path: tools/RunicArtifex.Translations.Compiler/PathContainment.cs'));
   assert.ok(!output.some(line => line.startsWith('macOS path:')));
 });
 

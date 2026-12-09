@@ -1,3 +1,0 @@
-#nullable enable
-Runic.Translations.CommandLine.TranslationCommandTextResolver.ReportCultureMismatch.get -> bool
-Runic.Translations.CommandLine.TranslationCommandTextResolver.ReportCultureMismatch.init -> void

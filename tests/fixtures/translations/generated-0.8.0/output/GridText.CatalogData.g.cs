@@ -7,66 +7,66 @@ namespace Acme.Grid.Translations;
 internal static class GridTextCatalogData
 {
     internal const int GeneratedRuntimeAbiVersion = 1;
-    internal const int RequiredRmf2RuntimeAbiVersion = 3;
+    internal const int RequiredRamf2RuntimeAbiVersion = 3;
 
-    internal static global::Runic.Translations.CompiledTranslationCatalog CreateDefinition()
+    internal static global::RunicArtifex.Translations.CompiledTranslationCatalog CreateDefinition()
     {
-        return new global::Runic.Translations.CompiledTranslationCatalog(
+        return new global::RunicArtifex.Translations.CompiledTranslationCatalog(
             "acme-grid",
             "en",
             CreateDefinitions(),
-            new global::Runic.Translations.CompiledTranslationLocale[]
+            new global::RunicArtifex.Translations.CompiledTranslationLocale[]
             {
-                global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale("de", "en", static () => global::Runic.Translations.Generated.GeneratedCatalogSupport.ReadValues(Locale0Data)),
-                global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale("en", null, static () => global::Runic.Translations.Generated.GeneratedCatalogSupport.ReadValues(Locale1Data)),
+                global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale("de", "en", static () => global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadValues(Locale0Data)),
+                global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale("en", null, static () => global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadValues(Locale1Data)),
             },
-            global::Runic.Translations.UnsupportedLocalePolicy.ParentsThenDefault,
-            global::Runic.Translations.MissingTranslationPolicy.Throw);
+            global::RunicArtifex.Translations.UnsupportedLocalePolicy.ParentsThenDefault,
+            global::RunicArtifex.Translations.MissingTranslationPolicy.Throw);
     }
 
-    private static global::Runic.Translations.CompiledTranslationDefinition[] CreateDefinitions()
+    private static global::RunicArtifex.Translations.CompiledTranslationDefinition[] CreateDefinitions()
     {
-        var definitions = new global::Runic.Translations.CompiledTranslationDefinition[6];
+        var definitions = new global::RunicArtifex.Translations.CompiledTranslationDefinition[6];
         Definitions0(definitions);
         return definitions;
     }
 
-    private static void Definitions0(global::Runic.Translations.CompiledTranslationDefinition[] definitions)
+    private static void Definitions0(global::RunicArtifex.Translations.CompiledTranslationDefinition[] definitions)
     {
-        definitions[0] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_empty",
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        definitions[0] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_empty",
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             }, isCanonical: true);
-        definitions[1] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_hint",
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        definitions[1] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_hint",
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             }, isCanonical: true);
-        definitions[2] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_new",
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        definitions[2] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_new",
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             }, isCanonical: true);
-        definitions[3] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_rows",
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        definitions[3] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_rows",
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("count", global::Runic.Translations.TextArgumentType.Int),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("count", global::RunicArtifex.Translations.TextArgumentType.Int),
             }, isCanonical: true);
-        definitions[4] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_total",
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        definitions[4] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_total",
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("amount", global::Runic.Translations.TextArgumentType.Number),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("amount", global::RunicArtifex.Translations.TextArgumentType.Number),
             }, isCanonical: true);
-        definitions[5] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_updated",
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        definitions[5] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDefinition("grid_updated",
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("when", global::Runic.Translations.TextArgumentType.Date),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("when", global::RunicArtifex.Translations.TextArgumentType.Date),
             }, isCanonical: true);
     }
 
-    private static global::System.ReadOnlySpan<byte> Locale0Data => "[[0,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Keine Zeilen\"}]}]}}],[1,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Drücken Sie \"},{\"kind\":\"markup\",\"name\":\"runic:strong\",\"markupKind\":\"open\",\"options\":[],\"annotations\":[]},{\"kind\":\"text\",\"value\":\"Eingabe\"},{\"kind\":\"markup\",\"name\":\"runic:strong\",\"markupKind\":\"close\",\"options\":[],\"annotations\":[]},{\"kind\":\"text\",\"value\":\" zum Bearbeiten\"}]}]}}],[3,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[{\"name\":\"count\",\"type\":\"int64\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"count\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"function\":\"integer\",\"options\":[],\"annotations\":[]}}],\"selectors\":[{\"value\":{\"kind\":\"input\",\"value\":\"count\"},\"type\":\"int64\",\"function\":\"plural\"}],\"variants\":[{\"keys\":[{\"kind\":\"literal\",\"value\":\"one\"}],\"nodes\":[{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"options\":[],\"annotations\":[]}},{\"kind\":\"text\",\"value\":\" Zeile\"}]},{\"keys\":[{\"kind\":\"wildcard\"}],\"nodes\":[{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"options\":[],\"annotations\":[]}},{\"kind\":\"text\",\"value\":\" Zeilen\"}]}]}}],[4,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[{\"name\":\"amount\",\"type\":\"decimal\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"amount\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"amount\"},\"valueType\":\"decimal\",\"function\":\"number\",\"options\":[],\"annotations\":[]}}],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Summe \"},{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"amount\"},\"valueType\":\"decimal\",\"options\":[],\"annotations\":[]}}]}]}}],[5,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[{\"name\":\"when\",\"type\":\"date\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"when\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"when\"},\"valueType\":\"date\",\"function\":\"date\",\"options\":[{\"name\":\"style\",\"value\":{\"kind\":\"string-literal\",\"value\":\"long\"}}],\"annotations\":[]}}],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Aktualisiert am \"},{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"when\"},\"valueType\":\"date\",\"options\":[],\"annotations\":[]}}]}]}}]]"u8;
+    private static global::System.ReadOnlySpan<byte> Locale0Data => "[[0,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Keine Zeilen\"}]}]}}],[1,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Drücken Sie \"},{\"kind\":\"markup\",\"name\":\"rax:strong\",\"markupKind\":\"open\",\"options\":[],\"annotations\":[]},{\"kind\":\"text\",\"value\":\"Eingabe\"},{\"kind\":\"markup\",\"name\":\"rax:strong\",\"markupKind\":\"close\",\"options\":[],\"annotations\":[]},{\"kind\":\"text\",\"value\":\" zum Bearbeiten\"}]}]}}],[3,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[{\"name\":\"count\",\"type\":\"int64\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"count\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"function\":\"integer\",\"options\":[],\"annotations\":[]}}],\"selectors\":[{\"value\":{\"kind\":\"input\",\"value\":\"count\"},\"type\":\"int64\",\"function\":\"plural\"}],\"variants\":[{\"keys\":[{\"kind\":\"literal\",\"value\":\"one\"}],\"nodes\":[{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"options\":[],\"annotations\":[]}},{\"kind\":\"text\",\"value\":\" Zeile\"}]},{\"keys\":[{\"kind\":\"wildcard\"}],\"nodes\":[{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"options\":[],\"annotations\":[]}},{\"kind\":\"text\",\"value\":\" Zeilen\"}]}]}}],[4,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[{\"name\":\"amount\",\"type\":\"decimal\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"amount\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"amount\"},\"valueType\":\"decimal\",\"function\":\"number\",\"options\":[],\"annotations\":[]}}],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Summe \"},{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"amount\"},\"valueType\":\"decimal\",\"options\":[],\"annotations\":[]}}]}]}}],[5,{\"contentLocale\":\"de\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[{\"name\":\"when\",\"type\":\"date\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"when\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"when\"},\"valueType\":\"date\",\"function\":\"date\",\"options\":[{\"name\":\"style\",\"value\":{\"kind\":\"string-literal\",\"value\":\"long\"}}],\"annotations\":[]}}],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Aktualisiert am \"},{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"when\"},\"valueType\":\"date\",\"options\":[],\"annotations\":[]}}]}]}}]]"u8;
 
-    private static global::System.ReadOnlySpan<byte> Locale1Data => "[[0,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"No rows\"}]}]}}],[1,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Press \"},{\"kind\":\"markup\",\"name\":\"runic:strong\",\"markupKind\":\"open\",\"options\":[],\"annotations\":[]},{\"kind\":\"text\",\"value\":\"Enter\"},{\"kind\":\"markup\",\"name\":\"runic:strong\",\"markupKind\":\"close\",\"options\":[],\"annotations\":[]},{\"kind\":\"text\",\"value\":\" to edit\"}]}]}}],[2,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"New column\"}]}]}}],[3,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[{\"name\":\"count\",\"type\":\"int64\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"count\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"function\":\"integer\",\"options\":[],\"annotations\":[]}}],\"selectors\":[{\"value\":{\"kind\":\"input\",\"value\":\"count\"},\"type\":\"int64\",\"function\":\"plural\"}],\"variants\":[{\"keys\":[{\"kind\":\"literal\",\"value\":\"one\"}],\"nodes\":[{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"options\":[],\"annotations\":[]}},{\"kind\":\"text\",\"value\":\" row\"}]},{\"keys\":[{\"kind\":\"wildcard\"}],\"nodes\":[{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"options\":[],\"annotations\":[]}},{\"kind\":\"text\",\"value\":\" rows\"}]}]}}],[4,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[{\"name\":\"amount\",\"type\":\"decimal\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"amount\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"amount\"},\"valueType\":\"decimal\",\"function\":\"number\",\"options\":[],\"annotations\":[]}}],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Total \"},{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"amount\"},\"valueType\":\"decimal\",\"options\":[],\"annotations\":[]}}]}]}}],[5,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"rmf2-execution-v2\",\"inputs\":[{\"name\":\"when\",\"type\":\"date\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"when\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"when\"},\"valueType\":\"date\",\"function\":\"date\",\"options\":[{\"name\":\"style\",\"value\":{\"kind\":\"string-literal\",\"value\":\"long\"}}],\"annotations\":[]}}],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Updated \"},{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"when\"},\"valueType\":\"date\",\"options\":[],\"annotations\":[]}}]}]}}]]"u8;
+    private static global::System.ReadOnlySpan<byte> Locale1Data => "[[0,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"No rows\"}]}]}}],[1,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Press \"},{\"kind\":\"markup\",\"name\":\"rax:strong\",\"markupKind\":\"open\",\"options\":[],\"annotations\":[]},{\"kind\":\"text\",\"value\":\"Enter\"},{\"kind\":\"markup\",\"name\":\"rax:strong\",\"markupKind\":\"close\",\"options\":[],\"annotations\":[]},{\"kind\":\"text\",\"value\":\" to edit\"}]}]}}],[2,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[],\"declarations\":[],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"New column\"}]}]}}],[3,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[{\"name\":\"count\",\"type\":\"int64\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"count\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"function\":\"integer\",\"options\":[],\"annotations\":[]}}],\"selectors\":[{\"value\":{\"kind\":\"input\",\"value\":\"count\"},\"type\":\"int64\",\"function\":\"plural\"}],\"variants\":[{\"keys\":[{\"kind\":\"literal\",\"value\":\"one\"}],\"nodes\":[{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"options\":[],\"annotations\":[]}},{\"kind\":\"text\",\"value\":\" row\"}]},{\"keys\":[{\"kind\":\"wildcard\"}],\"nodes\":[{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"count\"},\"valueType\":\"int64\",\"options\":[],\"annotations\":[]}},{\"kind\":\"text\",\"value\":\" rows\"}]}]}}],[4,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[{\"name\":\"amount\",\"type\":\"decimal\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"amount\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"amount\"},\"valueType\":\"decimal\",\"function\":\"number\",\"options\":[],\"annotations\":[]}}],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Total \"},{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"amount\"},\"valueType\":\"decimal\",\"options\":[],\"annotations\":[]}}]}]}}],[5,{\"contentLocale\":\"en\",\"ast\":{\"astVersion\":5,\"profile\":\"ramf2-execution-v2\",\"inputs\":[{\"name\":\"when\",\"type\":\"date\"}],\"declarations\":[{\"kind\":\"input\",\"name\":\"when\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"when\"},\"valueType\":\"date\",\"function\":\"date\",\"options\":[{\"name\":\"style\",\"value\":{\"kind\":\"string-literal\",\"value\":\"long\"}}],\"annotations\":[]}}],\"selectors\":[],\"variants\":[{\"keys\":[],\"nodes\":[{\"kind\":\"text\",\"value\":\"Updated \"},{\"kind\":\"expression\",\"expression\":{\"operand\":{\"kind\":\"input\",\"value\":\"when\"},\"valueType\":\"date\",\"options\":[],\"annotations\":[]}}]}]}}]]"u8;
 
-    internal static global::Runic.Translations.TranslationPackContract CreateExternalPackContract(string locale)
+    internal static global::RunicArtifex.Translations.TranslationPackContract CreateExternalPackContract(string locale)
     {
         if (locale is null) throw new global::System.ArgumentNullException(nameof(locale));
         if (global::System.String.Equals(locale, "de", global::System.StringComparison.Ordinal))
@@ -76,93 +76,93 @@ internal static class GridTextCatalogData
         throw new global::System.ArgumentException("The locale is not declared by this generated catalog.", nameof(locale));
     }
 
-    private static global::Runic.Translations.TranslationPackContract CreateExternalPackContract0()
+    private static global::RunicArtifex.Translations.TranslationPackContract CreateExternalPackContract0()
     {
-        var messages = new global::Runic.Translations.TranslationPackMessageContract[6];
+        var messages = new global::RunicArtifex.Translations.TranslationPackMessageContract[6];
         ExternalPackContract0Messages0(messages);
-        return global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackContract(
-            "acme-grid", "de", "sha256:b13609af16968e64e81c13992cc10fb8f47dc5bcdf6d5f150956c1545e50ea47", messages, "{\"version\":2,\"contracts\":{\"runic:strong\":{\"kind\":\"paired\",\"placement\":\"inline\",\"children\":\"inline\",\"interactive\":false,\"plainText\":\"children\",\"options\":{}}},\"messages\":{\"grid_empty\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_hint\":{\"slots\":{},\"structured\":true,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_new\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"en\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_rows\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_total\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_updated\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]}}}");
+        return global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract(
+            "acme-grid", "de", "sha256:b13609af16968e64e81c13992cc10fb8f47dc5bcdf6d5f150956c1545e50ea47", messages, "{\"version\":2,\"contracts\":{\"rax:strong\":{\"kind\":\"paired\",\"placement\":\"inline\",\"children\":\"inline\",\"interactive\":false,\"plainText\":\"children\",\"options\":{}}},\"messages\":{\"grid_empty\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_hint\":{\"slots\":{},\"structured\":true,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_new\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"en\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_rows\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_total\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_updated\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]}}}");
     }
 
-    private static void ExternalPackContract0Messages0(global::Runic.Translations.TranslationPackMessageContract[] messages)
+    private static void ExternalPackContract0Messages0(global::RunicArtifex.Translations.TranslationPackMessageContract[] messages)
     {
-        messages[0] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 0, "grid_empty"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[0] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 0, "grid_empty"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             });
-        messages[1] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 1, "grid_hint"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[1] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 1, "grid_hint"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             });
-        messages[2] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 2, "grid_new"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[2] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 2, "grid_new"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             });
-        messages[3] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 3, "grid_rows"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[3] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 3, "grid_rows"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("count", global::Runic.Translations.TextArgumentType.Int),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("count", global::RunicArtifex.Translations.TextArgumentType.Int),
             });
-        messages[4] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 4, "grid_total"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[4] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 4, "grid_total"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("amount", global::Runic.Translations.TextArgumentType.Number),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("amount", global::RunicArtifex.Translations.TextArgumentType.Number),
             });
-        messages[5] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 5, "grid_updated"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[5] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 5, "grid_updated"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("when", global::Runic.Translations.TextArgumentType.Date),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("when", global::RunicArtifex.Translations.TextArgumentType.Date),
             });
     }
 
-    private static global::Runic.Translations.TranslationPackContract CreateExternalPackContract1()
+    private static global::RunicArtifex.Translations.TranslationPackContract CreateExternalPackContract1()
     {
-        var messages = new global::Runic.Translations.TranslationPackMessageContract[6];
+        var messages = new global::RunicArtifex.Translations.TranslationPackMessageContract[6];
         ExternalPackContract1Messages0(messages);
-        return global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackContract(
-            "acme-grid", "en", "sha256:b13609af16968e64e81c13992cc10fb8f47dc5bcdf6d5f150956c1545e50ea47", messages, "{\"version\":2,\"contracts\":{\"runic:strong\":{\"kind\":\"paired\",\"placement\":\"inline\",\"children\":\"inline\",\"interactive\":false,\"plainText\":\"children\",\"options\":{}}},\"messages\":{\"grid_empty\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_hint\":{\"slots\":{},\"structured\":true,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_new\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"en\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_rows\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_total\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_updated\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]}}}");
+        return global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract(
+            "acme-grid", "en", "sha256:b13609af16968e64e81c13992cc10fb8f47dc5bcdf6d5f150956c1545e50ea47", messages, "{\"version\":2,\"contracts\":{\"rax:strong\":{\"kind\":\"paired\",\"placement\":\"inline\",\"children\":\"inline\",\"interactive\":false,\"plainText\":\"children\",\"options\":{}}},\"messages\":{\"grid_empty\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_hint\":{\"slots\":{},\"structured\":true,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_new\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"en\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_rows\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_total\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_updated\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]}}}");
     }
 
-    private static void ExternalPackContract1Messages0(global::Runic.Translations.TranslationPackMessageContract[] messages)
+    private static void ExternalPackContract1Messages0(global::RunicArtifex.Translations.TranslationPackMessageContract[] messages)
     {
-        messages[0] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 0, "grid_empty"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[0] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 0, "grid_empty"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             });
-        messages[1] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 1, "grid_hint"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[1] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 1, "grid_hint"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             });
-        messages[2] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 2, "grid_new"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[2] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 2, "grid_new"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
             });
-        messages[3] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 3, "grid_rows"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[3] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 3, "grid_rows"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("count", global::Runic.Translations.TextArgumentType.Int),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("count", global::RunicArtifex.Translations.TextArgumentType.Int),
             });
-        messages[4] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 4, "grid_total"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[4] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 4, "grid_total"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("amount", global::Runic.Translations.TextArgumentType.Number),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("amount", global::RunicArtifex.Translations.TextArgumentType.Number),
             });
-        messages[5] = global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
-            new global::Runic.Translations.TranslationKey("acme-grid", 5, "grid_updated"),
-            new global::Runic.Translations.Generated.CompiledRmf2Input[]
+        messages[5] = global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(
+            new global::RunicArtifex.Translations.TranslationKey("acme-grid", 5, "grid_updated"),
+            new global::RunicArtifex.Translations.Generated.CompiledRamf2Input[]
             {
-                new global::Runic.Translations.Generated.CompiledRmf2Input("when", global::Runic.Translations.TextArgumentType.Date),
+                new global::RunicArtifex.Translations.Generated.CompiledRamf2Input("when", global::RunicArtifex.Translations.TextArgumentType.Date),
             });
     }
 

@@ -47,7 +47,7 @@ belong to the snapshot. The manifest `missingKey` policy applies only after
 supported fallback is exhausted.
 
 Patterns use message grammar and normalized AST version 5 under
-`rmf2-execution-v2`. Formatting validates the complete caller
+`ramf2-execution-v2`. Formatting validates the complete caller
 argument set before producing text:
 
 - names compare ordinally;

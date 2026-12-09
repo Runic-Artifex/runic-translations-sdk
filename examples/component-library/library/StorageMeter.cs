@@ -1,4 +1,4 @@
-using Runic.Translations;
+using RunicArtifex.Translations;
 
 namespace Acme.Widgets;
 

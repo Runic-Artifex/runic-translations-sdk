@@ -10,8 +10,8 @@ Use that version for the template, runtime, build package, and compiler tool.
 Start in an empty application directory:
 
 ```sh
-dotnet new install Runic.Translations.Templates@<VERSION>
-dotnet new runic-translations-project --name Example.Translations \
+dotnet new install RunicArtifex.Translations.Templates@<VERSION>
+dotnet new rax-translations-project --name Example.Translations \
   --catalog app --default-locale en --class-name AppText
 cd Example.Translations
 dotnet tool restore
@@ -19,11 +19,11 @@ dotnet build
 cd ..
 ```
 
-The template writes `translations/runic.json`, `translations/en.rmf2`, package
+The template writes `translations/rax.json`, `translations/en.ramf2`, package
 references, and a project-local `.config/dotnet-tools.json`. Its initial resource
 is:
 
-```rmf2
+```ramf2
 application {
   title = AppText
 }
@@ -31,12 +31,12 @@ application {
 
 The build generates `AppText` and `AppTextCatalog` in `Example.Translations`,
 the namespace that follows `--name` unless you pass `--namespace`. Add
-`--locales de,fr` to declare more locales, then add a `translations/<locale>.rmf2`
+`--locales de,fr` to declare more locales, then add a `translations/<locale>.ramf2`
 file for each. For a web front end that consumes this project's output, pass
 `--emit-esm` to also emit the ESM package at
 `obj/Debug/net10.0/translations/app.esm-v5/web-module-manifest-v3.json`.
 C# belongs to the bundled source generator and is not a file to copy into the
-application. See [build integration](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/packages/dotnet/Runic.Translations.Build/README.md)
+application. See [build integration](https://github.com/Runic-Artifex/translations/blob/main/packages/dotnet/RunicArtifex.Translations.Build/README.md)
 for output selection and nondefault source layouts.
 
 ## 2. Print the first message
@@ -50,7 +50,7 @@ Replace `Example.App/Program.cs` with:
 
 ```csharp
 using Example.Translations;
-using Runic.Translations;
+using RunicArtifex.Translations;
 
 ITranslationManager manager = await AppTextCatalog.CreateManagerAsync();
 var text = new AppText(manager);
@@ -87,7 +87,7 @@ method with one parameter per input otherwise.
   `text.Messages.profile_badge(r_757365722d6e616d65: "ada")`. A key that is
   reserved by the readable-name policy (for example `ToString`, which C# does
   not reserve) stays encoded-only and reports
-  [`RTR0069`](diagnostics.md#rtr0069).
+  [`RAXTR0069`](diagnostics.md#raxtr0069).
 - **Rich content.** A message with markup returns
   `LocalizedTextContent<AppTextSlots.key>`. Bind its link, action and icon
   slots with named arguments, because slots of the same kind share a type:
@@ -96,17 +96,17 @@ method with one parameter per input otherwise.
   BoundLocalizedTextContent help = text.Messages.checkout_help.Bind(new(
       guide: new InlineLinkBinding(guideUri),
       retry: new InlineActionBinding(Retry)));
-  var renderer = new Rmf2InlineRenderer(AppTextCatalog.Rmf2MarkupContract);
-  string plain = renderer.ToPlainText(help, new Rmf2PlainTextOptions { AllowActionLabels = true });
+  var renderer = new Ramf2InlineRenderer(AppTextCatalog.Ramf2MarkupContract);
+  string plain = renderer.ToPlainText(help, new Ramf2PlainTextOptions { AllowActionLabels = true });
   ```
 
   A wrong binding kind, a missing or misspelled slot, or another message's
   slots are compile errors at the `Bind` argument. The
-  [consumer example](https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/tests/fixtures/translations/readable-consumer)
+  [consumer example](https://github.com/Runic-Artifex/translations/tree/main/tests/fixtures/translations/readable-consumer)
   shows link, action, icon and conditional slots.
   A structured message without functional slots is bound with `Bind(new())`.
 
-Change the title in `en.rmf2`, rebuild, and the same
+Change the title in `en.ramf2`, rebuild, and the same
 typed property prints the new text. Your application's reference to its own
 translations library is an ordinary project reference; all Runic dependencies
 come from packages.
@@ -114,7 +114,7 @@ come from packages.
 ### Edit text while the app runs
 
 Under `dotnet watch` (or a debugger with Hot Reload), saving a text-only edit of
-a `.rmf2` or `.mf2` file updates the running application without a restart:
+a `.ramf2` or `.mf2` file updates the running application without a restart:
 
 ```sh
 dotnet watch --project Example.App/Example.App.csproj
@@ -138,8 +138,8 @@ renderer you link yourself follows it when you link the generated property
 through a function:
 
 ```csharp
-// Follows Hot Reload; Link(AppTextCatalog.Rmf2MarkupContract) keeps the startup contract.
-Rmf2MarkupContract contract = Rmf2MarkupContract.Link(() => AppTextCatalog.Rmf2MarkupContract);
+// Follows Hot Reload; Link(AppTextCatalog.Ramf2MarkupContract) keeps the startup contract.
+Ramf2MarkupContract contract = Ramf2MarkupContract.Link(() => AppTextCatalog.Ramf2MarkupContract);
 ```
 
 A text-only edit changes a message's text, its translations or its variants, but
@@ -152,8 +152,8 @@ Startup code that cannot await, such as a WPF application that opens its window
 with `StartupUri`, can call `AppTextCatalog.CreateManager()` instead: the embedded
 catalog is ready without I/O. A WPF application can keep this layout. Its XAML
 is checked against the referenced `Example.Translations` catalog when it sets
-`RunicTranslationsXamlCatalog` (see the
-[Runic.Translations.Wpf README](../../../packages/dotnet/Runic.Translations.Wpf/README.md#build-time-checks)).
+`RaxTranslationsXamlCatalog` (see the
+[RunicArtifex.Translations.Wpf README](../../../packages/dotnet/RunicArtifex.Translations.Wpf/README.md#build-time-checks)).
 
 ## 3. Restore and build in CI
 
@@ -177,19 +177,19 @@ Install the same template package, then run the item template from that
 project's directory:
 
 ```sh
-dotnet new runic-translations --output . --catalog app \
+dotnet new rax-translations --output . --catalog app \
   --default-locale en --namespace Example.App --class-name AppText
-dotnet add package Runic.Translations --version <VERSION>
-dotnet add package Runic.Translations.Build --version <VERSION>
+dotnet add package RunicArtifex.Translations --version <VERSION>
+dotnet add package RunicArtifex.Translations.Build --version <VERSION>
 dotnet build
 ```
 
 The item template creates authoring files. The build package discovers the
 conventional `translations/` directory and generates C# without a tool manifest.
 If you also enable JSON or ESM output, install the matching project-local
-`dotnet-runic-translations` tool and restore it before building. See the
-[template guide](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/tools/Runic.Translations.Templates/README.md)
-for template parameters, or the [RMF2 guide](rmf2.md) for additional locales and
+`RunicArtifex.Translations.Tool` tool and restore it before building. See the
+[template guide](https://github.com/Runic-Artifex/translations/blob/main/tools/RunicArtifex.Translations.Templates/README.md)
+for template parameters, or the [RAMF2 guide](ramf2.md) for additional locales and
 message syntax.
 
 ## Troubleshooting
@@ -199,7 +199,7 @@ message syntax.
   on .NET 10: `dotnet build` with the .NET 10 SDK, or an IDE whose language
   server runs on .NET 10. MSBuild or an IDE on .NET Framework or an older .NET
   cannot load it. See the
-  [generator README](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/packages/dotnet/Runic.Translations.Generator/README.md).
-- **The build reports an `RTR` diagnostic.** The message names the problem,
+  [generator README](https://github.com/Runic-Artifex/translations/blob/main/packages/dotnet/RunicArtifex.Translations.Generator/README.md).
+- **The build reports an `RAXTR` diagnostic.** The message names the problem,
   and the diagnostic links to its entry in [Diagnostics](diagnostics.md) for
   the release you use.

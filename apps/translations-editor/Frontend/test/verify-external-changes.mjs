@@ -17,7 +17,7 @@ const snapshotOf = (...documents) => ({
   success: true,
 });
 const change = (path, content) => ({ path, exists: true, content, revision: `disk-${path}` });
-const defaultSnapshot = () => snapshotOf(documentOf("en.rmf2", "greeting = Hi\n"), documentOf("de.rmf2", "greeting = Hallo\n"));
+const defaultSnapshot = () => snapshotOf(documentOf("en.ramf2", "greeting = Hi\n"), documentOf("de.ramf2", "greeting = Hallo\n"));
 
 // Every collaborator records its calls in `log`; `state` records what the controller set on the workspace.
 function createHarness(options = {}) {
@@ -69,16 +69,16 @@ function createHarness(options = {}) {
 // check() merges the paths sorted without duplicates, and a changed file's entry replaces the old one.
 {
   const replies = [
-    { paths: ["b.rmf2", "a.rmf2"], changes: [change("b.rmf2", "B1"), change("a.rmf2", "A1")] },
-    { paths: ["a.rmf2", "c.rmf2"], changes: [change("a.rmf2", "A2"), change("c.rmf2", "C1")] },
+    { paths: ["b.ramf2", "a.ramf2"], changes: [change("b.ramf2", "B1"), change("a.ramf2", "A1")] },
+    { paths: ["a.ramf2", "c.ramf2"], changes: [change("a.ramf2", "A2"), change("c.ramf2", "C1")] },
   ];
   let next = 0;
   const h = createHarness({ check: async () => replies[next++] });
   await h.controller.check();
   await h.controller.check();
-  assert.deepEqual(h.controller.paths, ["a.rmf2", "b.rmf2", "c.rmf2"]);
+  assert.deepEqual(h.controller.paths, ["a.ramf2", "b.ramf2", "c.ramf2"]);
   assert.deepEqual(h.controller.changes.map((entry) => [entry.path, entry.content]),
-    [["a.rmf2", "A2"], ["b.rmf2", "B1"], ["c.rmf2", "C1"]]);
+    [["a.ramf2", "A2"], ["b.ramf2", "B1"], ["c.ramf2", "C1"]]);
 }
 
 // check() applies the review snapshot the host sends, even when no file changed.
@@ -108,7 +108,7 @@ function createHarness(options = {}) {
 
 // clear() forgets the changes.
 {
-  const h = createHarness({ check: async () => ({ paths: ["a.rmf2"], changes: [change("a.rmf2", "A")] }) });
+  const h = createHarness({ check: async () => ({ paths: ["a.ramf2"], changes: [change("a.ramf2", "A")] }) });
   await h.controller.check();
   h.controller.clear();
   assert.deepEqual(h.controller.paths, []);
@@ -125,27 +125,27 @@ function createHarness(options = {}) {
 // compare() takes the first change and starts the merge from the draft when there is one.
 {
   const h = createHarness({
-    drafts: { "de.rmf2": "greeting = Entwurf\n" },
-    check: async () => ({ paths: ["a.rmf2", "de.rmf2"], changes: [change("a.rmf2", "A"), change("de.rmf2", "Disk\n")] }),
+    drafts: { "de.ramf2": "greeting = Entwurf\n" },
+    check: async () => ({ paths: ["a.ramf2", "de.ramf2"], changes: [change("a.ramf2", "A"), change("de.ramf2", "Disk\n")] }),
   });
   await h.controller.check();
   h.controller.compare();
-  assert.equal(h.controller.compared.path, "a.rmf2");
+  assert.equal(h.controller.compared.path, "a.ramf2");
 }
 {
   const h = createHarness({
-    drafts: { "de.rmf2": "greeting = Entwurf\n" },
-    check: async () => ({ paths: ["de.rmf2"], changes: [change("de.rmf2", "Disk\n")] }),
+    drafts: { "de.ramf2": "greeting = Entwurf\n" },
+    check: async () => ({ paths: ["de.ramf2"], changes: [change("de.ramf2", "Disk\n")] }),
   });
   await h.controller.check();
   h.controller.compare();
-  assert.deepEqual(h.controller.compared, change("de.rmf2", "Disk\n"));
+  assert.deepEqual(h.controller.compared, change("de.ramf2", "Disk\n"));
   assert.equal(h.controller.merged, "greeting = Entwurf\n", "The draft is the starting point of the merge.");
 }
 
 // compare() without a draft starts from the loaded document text.
 {
-  const h = createHarness({ check: async () => ({ paths: ["de.rmf2"], changes: [change("de.rmf2", "Disk\n")] }) });
+  const h = createHarness({ check: async () => ({ paths: ["de.ramf2"], changes: [change("de.ramf2", "Disk\n")] }) });
   await h.controller.check();
   h.controller.compare();
   assert.equal(h.controller.merged, "greeting = Hallo\n");
@@ -154,8 +154,8 @@ function createHarness(options = {}) {
 // compare() with neither a draft nor a loaded document starts from the disk content, else from empty text.
 {
   const h = createHarness({
-    snapshot: snapshotOf(documentOf("en.rmf2", "greeting = Hi\n")),
-    check: async () => ({ paths: ["de.rmf2"], changes: [change("de.rmf2", "Disk\n")] }),
+    snapshot: snapshotOf(documentOf("en.ramf2", "greeting = Hi\n")),
+    check: async () => ({ paths: ["de.ramf2"], changes: [change("de.ramf2", "Disk\n")] }),
   });
   await h.controller.check();
   h.controller.compare();
@@ -163,8 +163,8 @@ function createHarness(options = {}) {
 }
 {
   const h = createHarness({
-    snapshot: snapshotOf(documentOf("en.rmf2", "greeting = Hi\n")),
-    check: async () => ({ paths: ["de.rmf2"], changes: [{ path: "de.rmf2", exists: false }] }),
+    snapshot: snapshotOf(documentOf("en.ramf2", "greeting = Hi\n")),
+    check: async () => ({ paths: ["de.ramf2"], changes: [{ path: "de.ramf2", exists: false }] }),
   });
   await h.controller.check();
   h.controller.compare();
@@ -181,7 +181,7 @@ function createHarness(options = {}) {
 
 // applyMerge() during history playback does nothing.
 {
-  const h = createHarness({ historyBusy: true, check: async () => ({ paths: ["de.rmf2"], changes: [change("de.rmf2", "Disk\n")] }) });
+  const h = createHarness({ historyBusy: true, check: async () => ({ paths: ["de.ramf2"], changes: [change("de.ramf2", "Disk\n")] }) });
   await h.controller.check();
   h.controller.compare();
   h.log.length = 0;
@@ -192,7 +192,7 @@ function createHarness(options = {}) {
 
 // applyMerge() stops when the user declines to discard the other unsaved work.
 {
-  const h = createHarness({ confirm: false, check: async () => ({ paths: ["de.rmf2"], changes: [change("de.rmf2", "Disk\n")] }) });
+  const h = createHarness({ confirm: false, check: async () => ({ paths: ["de.ramf2"], changes: [change("de.ramf2", "Disk\n")] }) });
   await h.controller.check();
   h.controller.compare();
   h.log.length = 0;
@@ -200,15 +200,15 @@ function createHarness(options = {}) {
   assert.deepEqual(h.log, ["confirm ui_confirm_external_merge"]);
   assert.deepEqual(h.state.loading, []);
   assert.deepEqual(h.state.installed, []);
-  assert.deepEqual(h.controller.compared, change("de.rmf2", "Disk\n"), "A declined merge keeps the comparison open.");
+  assert.deepEqual(h.controller.compared, change("de.ramf2", "Disk\n"), "A declined merge keeps the comparison open.");
 }
 
 // applyMerge(): reloads the workspace, keeps the merged text beside the drafts of files that still exist, and resets.
 {
-  const next = snapshotOf(documentOf("en.rmf2", "greeting = Hi\n"), documentOf("de.rmf2", "greeting = Hallo\n"));
+  const next = snapshotOf(documentOf("en.ramf2", "greeting = Hi\n"), documentOf("de.ramf2", "greeting = Hallo\n"));
   const h = createHarness({
-    drafts: { "en.rmf2": "greeting = Hello\n", "gone.rmf2": "old\n" },
-    check: async () => ({ paths: ["de.rmf2"], changes: [change("de.rmf2", "greeting = Disk\n")] }),
+    drafts: { "en.ramf2": "greeting = Hello\n", "gone.ramf2": "old\n" },
+    check: async () => ({ paths: ["de.ramf2"], changes: [change("de.ramf2", "greeting = Disk\n")] }),
     load: async () => next,
   });
   await h.controller.check();
@@ -222,7 +222,7 @@ function createHarness(options = {}) {
   assert.deepEqual(h.state.loading, [true, false]);
   assert.equal(h.state.installed.length, 1);
   assert.equal(h.state.installed[0], next);
-  assert.deepEqual(h.drafts.drafts, { "en.rmf2": "greeting = Hello\n", "de.rmf2": "greeting = Merged\n" });
+  assert.deepEqual(h.drafts.drafts, { "en.ramf2": "greeting = Hello\n", "de.ramf2": "greeting = Merged\n" });
   assert.equal(h.feedback.clientError, undefined);
   assert.deepEqual(h.controller.paths, []);
   assert.deepEqual(h.controller.changes, []);
@@ -232,17 +232,17 @@ function createHarness(options = {}) {
 
 // applyMerge(): when the compared file is gone from the reloaded workspace, its merged text is lost and reported.
 {
-  const next = snapshotOf(documentOf("en.rmf2", "greeting = Hi\n"));
+  const next = snapshotOf(documentOf("en.ramf2", "greeting = Hi\n"));
   const h = createHarness({
-    check: async () => ({ paths: ["de.rmf2"], changes: [change("de.rmf2", "Disk\n")] }),
+    check: async () => ({ paths: ["de.ramf2"], changes: [change("de.ramf2", "Disk\n")] }),
     load: async () => next,
   });
   await h.controller.check();
   h.controller.compare();
   await h.controller.applyMerge();
   assert.equal(h.feedback.clientError.code, "ui_feedback_deleted_merge");
-  assert.deepEqual(h.feedback.clientError.args, [{ name: "path", value: "de.rmf2" }]);
-  assert.equal(h.drafts.drafts["de.rmf2"], undefined);
+  assert.deepEqual(h.feedback.clientError.args, [{ name: "path", value: "de.ramf2" }]);
+  assert.equal(h.drafts.drafts["de.ramf2"], undefined);
   assert.deepEqual(h.log.filter((entry) => entry === "persist"), ["persist"]);
   assert.equal(h.controller.compared, undefined);
   assert.equal(h.state.configured, 1);
@@ -251,7 +251,7 @@ function createHarness(options = {}) {
 // applyMerge(): a failed reload reports the error, keeps the comparison, and clears the loading flag.
 {
   const h = createHarness({
-    check: async () => ({ paths: ["de.rmf2"], changes: [change("de.rmf2", "Disk\n")] }),
+    check: async () => ({ paths: ["de.ramf2"], changes: [change("de.ramf2", "Disk\n")] }),
     load: async () => { throw new Error("gone"); },
   });
   await h.controller.check();
@@ -263,7 +263,7 @@ function createHarness(options = {}) {
   assert.deepEqual(h.state.loading, [true, false]);
   assert.equal(h.log.includes("replace"), false);
   assert.equal(h.log.includes("configure"), false);
-  assert.deepEqual(h.controller.compared, change("de.rmf2", "Disk\n"));
+  assert.deepEqual(h.controller.compared, change("de.ramf2", "Disk\n"));
 }
 
 console.log("PASS: external changes are polled, merged and compared, and a merge reloads the workspace");

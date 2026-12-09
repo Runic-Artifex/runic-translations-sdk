@@ -19,33 +19,33 @@ const transpiled = ts.transpileModule(source, {
 });
 const model = await import(`data:text/javascript;base64,${Buffer.from(transpiled.outputText).toString("base64")}`);
 
-// "Missing" and "stale" are the SDK's diagnostics now (RTR0010, RTR0090), attached to rows by key and locale.
+// "Missing" and "stale" are the SDK's diagnostics now (RAXTR0010, RAXTR0090), attached to rows by key and locale.
 const fixture = [
   row("Action.Save", "Save", " Save "),
   row("Action.Cancel", "Cancel", "Cancel"),
   row("Action.Missing", "Missing", undefined),
 ];
 const diagnostics = [
-  diagnostic("RTR0090", "Action.Save", "de"),
-  diagnostic("RTR0010", "Action.Missing", "de"),
-  diagnostic("RTR0095", "Action.Save", "fr"),
-  diagnostic("RTR0062", undefined, undefined),
+  diagnostic("RAXTR0090", "Action.Save", "de"),
+  diagnostic("RAXTR0010", "Action.Missing", "de"),
+  diagnostic("RAXTR0095", "Action.Save", "fr"),
+  diagnostic("RAXTR0062", undefined, undefined),
 ];
 const terms = [{ source: "Save", preferred: "Speichern", locale: "de" }];
 const issues = model.qualityIssues(fixture, "en", "de", diagnostics, terms);
 const found = issues.map((issue) => `${issue.key}:${issue.code ?? issue.kind}`).join("|");
-assert(found === "Action.Cancel:identical|Action.Missing:RTR0010|Action.Save:RTR0090|Action.Save:terminology|Action.Save:whitespace",
+assert(found === "Action.Cancel:identical|Action.Missing:RAXTR0010|Action.Save:RAXTR0090|Action.Save:terminology|Action.Save:whitespace",
   "Quality findings were incomplete, kept editor-only missing/stale checks, or were non-deterministically ordered: " + found);
-assert(issues.find((issue) => issue.code === "RTR0090")?.diagnostic === diagnostics[0], "A diagnostic issue does not carry its diagnostic for quick fixes.");
-assert(model.rowDiagnostics(diagnostics, "Action.Save", "fr").map((item) => item.id).join() === "RTR0095", "Row diagnostics ignored the locale.");
+assert(issues.find((issue) => issue.code === "RAXTR0090")?.diagnostic === diagnostics[0], "A diagnostic issue does not carry its diagnostic for quick fixes.");
+assert(model.rowDiagnostics(diagnostics, "Action.Save", "fr").map((item) => item.id).join() === "RAXTR0095", "Row diagnostics ignored the locale.");
 assert(model.isStale({ key: "Action.Save", locale: "de", state: "approved", samples: {}, stale: true }) &&
   !model.isStale({ key: "Action.Save", locale: "de", state: "approved", sourceFingerprint: "sha256:old", samples: {} }),
   "Staleness is not the backend's SDK flag.");
 const reviewed = model.reviewMap([{ key: "Action.Save", locale: "de", state: "approved", samples: {}, stale: false }]);
-assert(model.withCurrentReview(diagnostics, reviewed).every((item) => item.id !== "RTR0090"),
-  "An RTR0090 warning stayed after the stale state was set again.");
+assert(model.withCurrentReview(diagnostics, reviewed).every((item) => item.id !== "RAXTR0090"),
+  "An RAXTR0090 warning stayed after the stale state was set again.");
 assert(model.withCurrentReview(diagnostics, model.reviewMap([{ key: "Action.Save", locale: "de", state: "approved", samples: {}, stale: true }])).length === diagnostics.length,
-  "An RTR0090 warning was dropped for a still stale state.");
+  "An RAXTR0090 warning was dropped for a still stale state.");
 // A row with only a note has no recorded state; the translation's presence decides it.
 assert(model.effectiveReviewState({ key: "k", locale: "de", state: "draft", samples: {}, implicit: true }, true) === "translated" &&
   model.effectiveReviewState({ key: "k", locale: "de", state: "approved", samples: {} }, false) === "approved",
@@ -74,7 +74,7 @@ assert(model.effectiveReviewState({ key: "k", locale: "de", state: "draft", samp
 assert(model.qualityReportCsv(issues).startsWith('"key","locale","kind","message"\n'),
   "The quality report is not a deterministic quoted CSV document.");
 
-// Compiler projections paired with real direct MF2 and RMF2 message bodies.
+// Compiler projections paired with real direct MF2 and RAMF2 message bodies.
 // Literal text retains quoted whitespace, and excludes storage/declarations.
 const semanticFixture = [
   semanticRow("Direct.Storage", "Hello\n", "Hallo\n", ["Hello"], ["Hallo"]),
@@ -144,7 +144,7 @@ globalThis.gc();
 const heapBefore = process.memoryUsage().heapUsed;
 const scaleRows = Array.from({ length: 50_000 }, (_, index) =>
   row(`Group.Message${String(index).padStart(5, "0")}`, `Source message ${index}`, `Zieltext ${index}`));
-const scaleDiagnostics = scaleRows.map((item, index) => diagnostic("RTR0090", item.key, `x-${String(index % 100).padStart(3, "0")}`));
+const scaleDiagnostics = scaleRows.map((item, index) => diagnostic("RAXTR0090", item.key, `x-${String(index % 100).padStart(3, "0")}`));
 const started = performance.now();
 const scaleIssues = model.qualityIssues(scaleRows, "en", "de", scaleDiagnostics, []);
 const matches = scaleRows.filter((item) => item.key.includes("Message499"));
@@ -162,7 +162,7 @@ console.log(`PASS: review quality is deterministic; 50,000 messages across 100 r
 console.log(`OBSERVATION: this machine completed the fixed quality/search work in ${elapsed.toFixed(0)} ms; timing is not a product limit.`);
 
 function diagnostic(id, key, locale) {
-  return { id, severity: "warning", message: id, path: "de.rmf2", line: 1, column: 1, endLine: 1, endColumn: 1, key, locale };
+  return { id, severity: "warning", message: id, path: "de.ramf2", line: 1, column: 1, endLine: 1, endColumn: 1, key, locale };
 }
 
 function row(key, source, target) {

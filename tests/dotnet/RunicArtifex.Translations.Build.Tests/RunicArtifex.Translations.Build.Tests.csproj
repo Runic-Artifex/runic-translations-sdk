@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/translations.props" />
+  <PropertyGroup>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.Build.Tests</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.Build.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <RestoreLockedMode Condition="'$(CI)' == 'true' and '$(RaxCommandLinePackageFeed)' == ''">true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="JsonSchema.Net" PrivateAssets="all" />
+    <PackageReference Include="NuGet.Versioning" PrivateAssets="all" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Translations/RunicArtifex.Translations.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Translations.Build/RunicArtifex.Translations.Build.csproj"
+                      ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\..\tools\RunicArtifex.Translations.Tool\RunicArtifex.Translations.Tool.csproj" />
+    <Compile Include="../Shared/PackedLibraryFixture.cs" Link="Shared/PackedLibraryFixture.cs" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/translations.targets" />
+</Project>

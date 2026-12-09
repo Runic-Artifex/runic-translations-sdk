@@ -1,4 +1,4 @@
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The one lock of an <see cref="EditorWorkspace"/> and its disposed state. Every workspace service takes this same gate

@@ -21,17 +21,17 @@ const trainFeed = trainFeedNugetConfig();
 export function verifySharedCatalogFrontend({ directory, npmArchives, nugetConfig, version, environment }) {
   const frontend = join(directory, "shared-catalog-frontend");
   cpSync(resolve(root, "examples/shared-catalog/Frontend"), frontend, {
-    recursive: true, filter: source => !["node_modules", "dist", ".runic", ".config"].includes(basename(source)),
+    recursive: true, filter: source => !["node_modules", "dist", ".rax", ".config"].includes(basename(source)),
   });
   const manifest = JSON.parse(readFileSync(join(frontend, "package.json"), "utf8"));
-  const plugin = "@runic-artifex/vite-plugin-runic-translations";
+  const plugin = "@runic-artifex/vite-plugin-rax-translations";
   assert.ok(plugin in manifest.devDependencies, `the shared-catalog page lists ${plugin}`);
   manifest.devDependencies[plugin] = `file:${npmArchives.find(([name]) => name === plugin)[1]}`;
   writeFileSync(join(frontend, "package.json"), JSON.stringify(manifest, null, 2));
   installLocked(frontend, "examples/shared-catalog/Frontend", [plugin]);
   run("dotnet", ["new", "tool-manifest", "--output", ".config"], frontend, environment);
-  run("dotnet", ["tool", "install", "dotnet-runic-translations", "--version", version, "--configfile", nugetConfig], frontend, environment);
-  run("dotnet", ["tool", "run", "runic-translations", "--", "validate", "--project", "translations"], frontend, environment);
+  run("dotnet", ["tool", "install", "RunicArtifex.Translations.Tool", "--version", version, "--configfile", nugetConfig], frontend, environment);
+  run("dotnet", ["tool", "run", "rax-translations", "--", "validate", "--project", "translations"], frontend, environment);
   run("bun", ["run", "build"], frontend, environment);
   assert.ok(existsSync(join(frontend, "dist", "index.html")), "the page's index.html");
   const bundle = readdirSync(join(frontend, "dist", "assets")).filter(name => name.endsWith(".js"))
@@ -42,19 +42,19 @@ export function verifySharedCatalogFrontend({ directory, npmArchives, nugetConfi
 }
 
 // Builds examples/component-library (see its README) from the packed candidates: the library as a NuGet package
-// (packed catalog) and an npm package (exports["./runic-translations"]), the .NET console application with build-time
+// (packed catalog) and an npm package (exports["./rax-translations"]), the .NET console application with build-time
 // overrides, and the SvelteKit application with Vite dependencies: "auto", served by adapter-node. Both applications
-// share one translations/ directory, whose runic.json overrides the library through its NuGet and its npm package.
+// share one translations/ directory, whose rax.json overrides the library through its NuGet and its npm package.
 export async function verifyComponentLibraryExample({ directory, nuget, npmArchives, version, environment }) {
   const example = join(directory, "component-library");
   cpSync(resolve(root, "examples/component-library"), example, {
     recursive: true,
-    filter: source => !["bin", "obj", "node_modules", "dist", ".runic", ".svelte-kit", "build", "packages"].includes(basename(source)),
+    filter: source => !["bin", "obj", "node_modules", "dist", ".rax", ".svelte-kit", "build", "packages"].includes(basename(source)),
   });
   const feed = join(example, "packages");
   writeFileSync(join(example, "NuGet.config"), `<?xml version="1.0" encoding="utf-8"?>
-<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/><add key="library" value="${quoted(feed)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="Runic.Translations*"/><package pattern="dotnet-runic-translations"/></packageSource><packageSource key="library"><package pattern="Acme.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
-  const msbuild = [`-p:RunicTranslationsVersion=${version}`];
+<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/><add key="library" value="${quoted(feed)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="RunicArtifex.Translations*"/><package pattern="RunicArtifex.Translations.Tool"/></packageSource><packageSource key="library"><package pattern="Acme.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
+  const msbuild = [`-p:RaxTranslationsVersion=${version}`];
 
   // The library's NuGet package: the packed catalog, no dependency on the development-only Build package, and the
   // runtime range of release N.
@@ -62,24 +62,24 @@ export async function verifyComponentLibraryExample({ directory, nuget, npmArchi
   run("dotnet", ["pack", "Acme.Widgets.csproj", "--configuration", "Release", "--output", feed, ...msbuild], library, environment);
   const nupkg = join(feed, "Acme.Widgets.1.0.0.nupkg");
   const entries = packageEntries(nupkg);
-  for (const entry of ["lib/net10.0/Acme.Widgets.dll", "buildTransitive/Acme.Widgets.props", "runic/acme.widgets/runic.json",
-    "runic/acme.widgets/en.rmf2", "runic/acme.widgets/de.rmf2", "runic/acme.widgets/contract.json"])
+  for (const entry of ["lib/net10.0/Acme.Widgets.dll", "buildTransitive/Acme.Widgets.props", "runic/acme.widgets/rax.json",
+    "runic/acme.widgets/en.ramf2", "runic/acme.widgets/de.ramf2", "runic/acme.widgets/contract.json"])
     assert.ok(entries.includes(entry), `Acme.Widgets packs ${entry}: ${entries.join(", ")}`);
   const nuspec = packageNuspec(nupkg);
-  assert.ok(!nuspec.includes("Runic.Translations.Build"), "the library must not depend on Runic.Translations.Build");
+  assert.ok(!nuspec.includes("RunicArtifex.Translations.Build"), "the library must not depend on RunicArtifex.Translations.Build");
   const [major, minor] = version.split(/[.+-]/).map(Number);
   const range = `[${version}, ${major === 0 ? `0.${minor + 1}.0-0.0` : `${major + 1}.0.0-0.0`})`;
-  assert.ok(nuspec.includes(`id="Runic.Translations" version="${range}"`),
-    `the library's Runic.Translations dependency has the release range ${range}:\n${nuspec}`);
+  assert.ok(nuspec.includes(`id="RunicArtifex.Translations" version="${range}"`),
+    `the library's RunicArtifex.Translations dependency has the release range ${range}:\n${nuspec}`);
   // nuget.org must accept the library packed with the candidate Build package (0.9.0's -0 bound was rejected).
   checkNugetManifests(nupkg);
 
   // The local compiler for the library's prebuilt ESM catalog and the web application's Vite builds.
   run("dotnet", ["new", "tool-manifest", "--output", ".config"], example, environment);
-  run("dotnet", ["tool", "install", "dotnet-runic-translations", "--version", version, "--configfile", join(example, "NuGet.config")], example, environment);
+  run("dotnet", ["tool", "install", "RunicArtifex.Translations.Tool", "--version", version, "--configfile", join(example, "NuGet.config")], example, environment);
 
   // The .NET application: overrides one library key, adds French, switches every catalog at once.
-  run("dotnet", ["tool", "run", "runic-translations", "--", "validate", "--project", "translations"], example, environment);
+  run("dotnet", ["tool", "run", "rax-translations", "--", "validate", "--project", "translations"], example, environment);
   const app = join(example, "app");
   run("dotnet", ["build", "Shop.csproj", "--configuration", "Release", ...msbuild], app, environment);
   const output = runOutput("dotnet", ["run", "--project", "Shop.csproj", "--configuration", "Release", "--no-build"], app, environment);
@@ -101,7 +101,7 @@ export async function verifyComponentLibraryExample({ directory, nuget, npmArchi
   installLocked(web, "examples/component-library/web", ["@acme/widgets", ...npmArchives.map(([name]) => name)]);
   run("bun", ["run", "build"], web, environment);
   run("bun", ["run", "check"], web, environment);
-  assert.ok(existsSync(join(web, ".runic", "translations", "dependencies", "acme.widgets.d.ts")), "declarations of the regenerated library catalog");
+  assert.ok(existsSync(join(web, ".rax", "translations", "dependencies", "acme.widgets.d.ts")), "declarations of the regenerated library catalog");
   const client = readdirSync(join(web, "build", "client", "_app", "immutable"), { recursive: true })
     .filter(name => name.endsWith(".js")).map(name => readFileSync(join(web, "build", "client", "_app", "immutable", name), "utf8")).join("\n");
   assert.ok(client.includes("Your drive is empty"), "the client bundle has the application's override of the library");
@@ -119,16 +119,16 @@ export async function verifyComponentLibraryExample({ directory, nuget, npmArchi
     results.forEach((result, index) => assertPage(result.body, expectedPages[paths[index]], `concurrent ${paths[index]} #${index}`));
     await verifyHydration(origin);
   });
-  console.log("Component library example passed: NuGet and npm library, one runic.json for .NET and Vite overrides and French, SvelteKit SSR in three locales.");
+  console.log("Component library example passed: NuGet and npm library, one rax.json for .NET and Vite overrides and French, SvelteKit SSR in three locales.");
 }
 
 // The examples' bun.lock pins every third-party package, transitive ones included; D038's release-age rule applies when
 // it is updated. The first-party packages (this commit's candidate archives and the example's own library) change with
 // every build, integrity included, so the lockfile leaves them out: bun resolves only those, and the install fails when
-// any other entry would change. With RUNIC_UPDATE_EXAMPLE_LOCKS=1, the resolved lockfile is written back instead.
+// any other entry would change. With RAX_UPDATE_EXAMPLE_LOCKS=1, the resolved lockfile is written back instead.
 function installLocked(directory, source, firstParty) {
-  const committed = resolve(root, source, "bun.lock"), update = process.env.RUNIC_UPDATE_EXAMPLE_LOCKS === "1";
-  assert.ok(update || existsSync(committed), `${source}/bun.lock is missing; run with RUNIC_UPDATE_EXAMPLE_LOCKS=1 to create it`);
+  const committed = resolve(root, source, "bun.lock"), update = process.env.RAX_UPDATE_EXAMPLE_LOCKS === "1";
+  assert.ok(update || existsSync(committed), `${source}/bun.lock is missing; run with RAX_UPDATE_EXAMPLE_LOCKS=1 to create it`);
   run("bun", ["install", "--ignore-scripts"], directory);
   const installed = withoutFirstParty(readFileSync(join(directory, "bun.lock"), "utf8"), firstParty);
   if (update) {
@@ -137,7 +137,7 @@ function installLocked(directory, source, firstParty) {
     return;
   }
   assert.equal(installed, readFileSync(committed, "utf8").replaceAll("\r\n", "\n"),
-    `${source}/bun.lock does not lock this install; update it with RUNIC_UPDATE_EXAMPLE_LOCKS=1 (no third-party version published the same day, D038)`);
+    `${source}/bun.lock does not lock this install; update it with RAX_UPDATE_EXAMPLE_LOCKS=1 (no third-party version published the same day, D038)`);
 }
 
 // bun.lock has one line per workspace dependency and per package, each starting with the quoted package name.
@@ -278,12 +278,12 @@ if (import.meta.main) {
     assert.ok(existsSync(archive), `Pack ${entry.name} ${version} first: bun eng/run.mjs pack`);
     return [entry.name, archive];
   });
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-examples-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-examples-"));
   mkdirSync(join(directory, "nuget-cache"));
   const environment = { NUGET_PACKAGES: join(directory, "nuget-cache"), DOTNET_CLI_HOME: join(directory, "dotnet-home") };
   const nugetConfig = join(directory, "NuGet.config");
   writeFileSync(nugetConfig, `<?xml version="1.0" encoding="utf-8"?>
-<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="Runic.Translations*"/><package pattern="dotnet-runic-translations"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
+<configuration><packageSources><clear/><add key="candidate" value="${quoted(nuget)}"/>${trainFeed.source}<add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/>${trainFeed.mapping}<packageSource key="candidate"><package pattern="RunicArtifex.Translations*"/><package pattern="RunicArtifex.Translations.Tool"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>`);
   Promise.resolve()
     .then(() => verifySharedCatalogFrontend({ directory, npmArchives, nugetConfig, version, environment }))
     .then(() => verifyComponentLibraryExample({ directory, nuget, npmArchives, version, environment }))

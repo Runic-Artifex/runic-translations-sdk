@@ -9,7 +9,7 @@ export default async function twoLogicalKeys(context) {
   await select("common_cancel");
   await page.evaluate(() => {
     // Records again from here, so the checks below see only the queued edits and their save.
-    window.__runicEditorDocumentCalls = [];
+    window.__raxEditorDocumentCalls = [];
   });
   await editor().fill("Queued cancel from the real editor");
   await select("common_save");
@@ -18,12 +18,12 @@ export default async function twoLogicalKeys(context) {
   await waitFor(async () => (await readFile(diskPath, "utf8")).includes("Queued save from the real editor"), "save of both logical keys");
   const savedBytes = await readFile(diskPath, "utf8");
   assert.ok(savedBytes.includes("Queued cancel from the real editor"));
-  assert.ok(savedBytes.startsWith(preservedComment), "Unchanged RMF2 comments must survive authoring.");
+  assert.ok(savedBytes.startsWith(preservedComment), "Unchanged RAMF2 comments must survive authoring.");
   // The document's operations run on its own routed View, not on the root View that opened it.
   const documentOperation = member => call => call.kind === "start" && call.member === member && typeof call.route === "string" && call.route.length > 0;
-  await waitFor(async () => (await page.evaluate(() => window.__runicEditorDocumentCalls))
+  await waitFor(async () => (await page.evaluate(() => window.__raxEditorDocumentCalls))
     .some(documentOperation("save")), "routed document save completion");
-  const routedCalls = await page.evaluate(() => window.__runicEditorDocumentCalls);
+  const routedCalls = await page.evaluate(() => window.__raxEditorDocumentCalls);
   const saveRoute = routedCalls.find(documentOperation("save")).route;
   // `open` presents the routed View and replies with its state; `snapshot` reads it again.
   assert.ok(routedCalls.some(call => (call.kind === "open" || call.kind === "snapshot") && call.route === saveRoute), "Opening a document must read its routed ViewModel.");

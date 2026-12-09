@@ -6,19 +6,19 @@ import "./svelte-modules.mjs";
 const { DiagnosticsStore } = await import("../src/lib/state/diagnostics-store.svelte.ts");
 
 const diagnostic = (id, severity, extra = {}) => ({
-  id, severity, message: id, path: "de.rmf2", line: 1, column: 1, endLine: 1, endColumn: 2, ...extra,
+  id, severity, message: id, path: "de.ramf2", line: 1, column: 1, endLine: 1, endColumn: 2, ...extra,
 });
 let snapshot = {
   diagnostics: [
-    diagnostic("RTR0090", "warning", { key: "common_save", locale: "de" }),
-    diagnostic("RTR0010", "error", { key: "common_cancel", locale: "fr" }),
+    diagnostic("RAXTR0090", "warning", { key: "common_save", locale: "de" }),
+    diagnostic("RAXTR0010", "error", { key: "common_cancel", locale: "fr" }),
   ],
 };
 const store = new DiagnosticsStore(() => snapshot);
 
 // Before any request the workspace's diagnostics are shown.
 assert.equal(store.latest, undefined);
-assert.deepEqual(store.displayed.map((item) => item.id), ["RTR0090", "RTR0010"]);
+assert.deepEqual(store.displayed.map((item) => item.id), ["RAXTR0090", "RAXTR0010"]);
 assert.deepEqual([store.errorCount, store.warningCount], [1, 1]);
 
 // The result that finished last is shown, whichever request produced it.
@@ -32,17 +32,17 @@ const validation = {
     diagnostic("E2", "error"),
   ],
 };
-store.record("transform", "de.rmf2", transform);
+store.record("transform", "de.ramf2", transform);
 assert.equal(store.latest, transform);
-store.record("validation", "fr.rmf2", validation);
+store.record("validation", "fr.ramf2", validation);
 assert.equal(store.latest, validation, "The panel shows the latest result, as the single slot did.");
 assert.deepEqual(store.displayed.map((item) => item.id), ["W2", "E1", "W3", "E2"], "The displayed list keeps the reported order.");
 assert.deepEqual([store.errorCount, store.warningCount], [2, 2]);
-assert.equal(store.result("transform", "de.rmf2"), transform, "Earlier results stay addressable by request and document.");
-assert.equal(store.result("transform", "fr.rmf2"), undefined);
-store.record("transform", "de.rmf2", { success: true, diagnostics: [] });
+assert.equal(store.result("transform", "de.ramf2"), transform, "Earlier results stay addressable by request and document.");
+assert.equal(store.result("transform", "fr.ramf2"), undefined);
+store.record("transform", "de.ramf2", { success: true, diagnostics: [] });
 assert.deepEqual(store.displayed, [], "A newer result of the same request replaces the shown one.");
-store.record("validation", "fr.rmf2", validation);
+store.record("validation", "fr.ramf2", validation);
 
 // Selectors for later scoping: one message's diagnostics, and errors first.
 assert.deepEqual(store.forMessage("common_save", "de").map((item) => item.id), ["W2", "E1"]);
@@ -54,22 +54,22 @@ assert.deepEqual(store.displayed.map((item) => item.id), ["W2", "E1", "W3", "E2"
 // Clearing (a new selection or snapshot) returns to the workspace's diagnostics, which follow the snapshot.
 store.clear();
 assert.equal(store.latest, undefined);
-assert.equal(store.result("validation", "fr.rmf2"), undefined);
-assert.deepEqual(store.displayed.map((item) => item.id), ["RTR0090", "RTR0010"]);
-assert.deepEqual(store.forMessage("common_cancel", "fr").map((item) => item.id), ["RTR0010"]);
-assert.deepEqual(store.sortedErrorsFirst().map((item) => item.id), ["RTR0010", "RTR0090"]);
+assert.equal(store.result("validation", "fr.ramf2"), undefined);
+assert.deepEqual(store.displayed.map((item) => item.id), ["RAXTR0090", "RAXTR0010"]);
+assert.deepEqual(store.forMessage("common_cancel", "fr").map((item) => item.id), ["RAXTR0010"]);
+assert.deepEqual(store.sortedErrorsFirst().map((item) => item.id), ["RAXTR0010", "RAXTR0090"]);
 snapshot = undefined;
 const empty = new DiagnosticsStore(() => snapshot);
 assert.deepEqual(empty.displayed, [], "Without a workspace nothing is listed.");
 
 // A save of review data requests the saved workspace's diagnostics again (real-window check R5): they replace the
-// snapshot's and the results of earlier requests, which still reported RTR0090, until the next snapshot.
+// snapshot's and the results of earlier requests, which still reported RAXTR0090, until the next snapshot.
 {
   const { RuneValue } = await import("./rune-value.svelte.ts");
-  const first = { diagnostics: [diagnostic("RTR0090", "warning", { key: "common_save", locale: "de" }), diagnostic("W9", "warning")] };
+  const first = { diagnostics: [diagnostic("RAXTR0090", "warning", { key: "common_save", locale: "de" }), diagnostic("W9", "warning")] };
   const open = new RuneValue(first);
   const refreshing = new DiagnosticsStore(() => open.value);
-  refreshing.record("transform", "de.rmf2", { success: true, diagnostics: [diagnostic("RTR0090", "warning", { key: "common_save", locale: "de" })] });
+  refreshing.record("transform", "de.ramf2", { success: true, diagnostics: [diagnostic("RAXTR0090", "warning", { key: "common_save", locale: "de" })] });
   refreshing.refreshWorkspace(first, [diagnostic("W9", "warning")]);
   assert.equal(refreshing.latest, undefined, "The results of earlier requests still show.");
   assert.deepEqual(refreshing.displayed.map((item) => item.id), ["W9"], "The stale-review warning stays after the review save.");

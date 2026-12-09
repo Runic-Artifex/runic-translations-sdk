@@ -23,10 +23,10 @@ try {
   const { errors, waitForResult } = watchPage(page);
   await page.route("**/inline-hydration", route => route.fulfill({ contentType: "text/html", body: `<!doctype html><html><body><div id="fixture">${body}</div><script type="module" src="/test/inline-hydration-client.ts"></script></body></html>` }));
   await page.goto(`${vite.resolvedUrls.local[0]}inline-hydration`);
-  await waitForResult(() => window.runicInlineResult !== undefined, "the inline hydration result");
+  await waitForResult(() => window.raxInlineResult !== undefined, "the inline hydration result");
   assert.deepEqual(errors, []);
-  assert.deepEqual(await page.evaluate(() => window.runicInlineResult), { sameButton: true, sameLink: true, escaped: true, accessibleName: "Star", accessibleNameCalls: 1, badge: "Available", initialCalls: 0, activatedCalls: 1, disposedCalls: 1, linkRetired: true, empty: true, blankRejected: true });
-  console.log("RMF2 Svelte SSR identity, escaping, accessibility, custom markup and action and link teardown passed.");
+  assert.deepEqual(await page.evaluate(() => window.raxInlineResult), { sameButton: true, sameLink: true, escaped: true, accessibleName: "Star", accessibleNameCalls: 1, badge: "Available", initialCalls: 0, activatedCalls: 1, disposedCalls: 1, linkRetired: true, empty: true, blankRejected: true });
+  console.log("RAMF2 Svelte SSR identity, escaping, accessibility, custom markup and action and link teardown passed.");
 } finally {
   await browser?.close();
   await vite.close();

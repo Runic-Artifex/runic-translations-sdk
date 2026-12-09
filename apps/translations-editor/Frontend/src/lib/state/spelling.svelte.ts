@@ -3,9 +3,9 @@ import type { EditorMisspelling, EditorSpellingLanguage } from "../contracts";
 import type { EditorBridge } from "../editor-bridge";
 
 /** Whether the editor checks spelling: `on` (the default) or `off`. */
-export const spellingEnabledKey = "runic-translations.spelling";
+export const spellingEnabledKey = "rax-translations.spelling";
 /** Whether the system language's missing dictionary downloads without asking (D086.2): `on` (the default) or `off`. */
-export const spellingDownloadKey = "runic-translations.spelling-download";
+export const spellingDownloadKey = "rax-translations.spelling-download";
 
 export type SpellingBridge = Pick<EditorBridge, "spellingStatus" | "checkSpelling" | "suggestSpelling" | "downloadSpellingDictionary" | "addSpellingWord">;
 export type SpellingTextKind = "pattern" | "message";

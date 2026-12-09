@@ -1,5 +1,5 @@
 // The large catalog of the language server budgets (tests/lsp-budget/README.md): `features` feature folders, each a
-// group with one <locale>.rmf2 per locale of `messagesPerFeature` messages, so `features × messagesPerFeature` messages
+// group with one <locale>.ramf2 per locale of `messagesPerFeature` messages, so `features × messagesPerFeature` messages
 // in every locale. The messages follow the NativeAOT probe's pattern of 20 (tests/aot-size/fixture.mjs): 14 plain
 // texts, 3 with a string input, 2 plurals with the locale's integer categories and 1 number, in sections of 50.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -44,24 +44,24 @@ export function featureSource(locale, messages) {
 
 export const featureName = index => `feature${String(index).padStart(2, "0")}`;
 
-// Writes runic.json and the features to `directory`, replacing what is there, and returns the file count. With `review`,
-// also a review file with stale German entries (RTR0090), so every validation compiles for review.
+// Writes rax.json and the features to `directory`, replacing what is there, and returns the file count. With `review`,
+// also a review file with stale German entries (RAXTR0090), so every validation compiles for review.
 export function writeCatalog(directory, { features, messagesPerFeature, locales }, { review = false } = {}) {
   const localeList = allLocales.slice(0, locales);
   rmSync(directory, { recursive: true, force: true });
   mkdirSync(directory, { recursive: true });
-  writeFileSync(resolve(directory, "runic.json"), `${JSON.stringify({
+  writeFileSync(resolve(directory, "rax.json"), `${JSON.stringify({
     schemaVersion: 1, catalog: "budget", code: { namespace: "Budget.Translations", className: "AppText" },
     baseLocale: localeList[0], locales: localeList,
   }, null, 2)}\n`);
   if (review && localeList.includes("de"))
-    writeFileSync(resolve(directory, "budget.review.json"), `${JSON.stringify({ $schema: "runic.translations.interchange-review/2", catalog: "budget",
+    writeFileSync(resolve(directory, "budget.review.json"), `${JSON.stringify({ $schema: "rax.translations.interchange-review/2", catalog: "budget",
       entries: Array.from({ length: 10 }, (_, index) => ({ key: `feature01_s0_m${index}`, locale: "de", state: "approved",
         sourceFingerprint: "sha256:" + "0".repeat(64) })) }, null, 2)}\n`);
   for (let feature = 0; feature < features; feature++) {
     const folder = resolve(directory, featureName(feature));
     mkdirSync(folder);
-    for (const locale of localeList) writeFileSync(resolve(folder, `${locale}.rmf2`), featureSource(locale, messagesPerFeature));
+    for (const locale of localeList) writeFileSync(resolve(folder, `${locale}.ramf2`), featureSource(locale, messagesPerFeature));
   }
   return features * localeList.length;
 }

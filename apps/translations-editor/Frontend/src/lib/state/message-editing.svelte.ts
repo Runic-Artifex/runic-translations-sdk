@@ -226,7 +226,7 @@ export class MessageEditingController {
     const liveContent = repair.document?.path === document.path ? repair.text : drafts.content(document.path, document.content);
     if (liveContent !== content) return;
     if (document.locale !== undefined) selection.selectedLocale = document.locale;
-    // A diagnostic located in another locale's file (RTR0090 points at the base text) still selects its message there.
+    // A diagnostic located in another locale's file (RAXTR0090 points at the base text) still selects its message there.
     if (about?.key !== undefined && selection.rows.some((row) => row.key === about.key)) selection.selectedKey = about.key;
     selection.selectedDocumentPath = document.path;
     selection.selectedDocumentViewState = undefined;

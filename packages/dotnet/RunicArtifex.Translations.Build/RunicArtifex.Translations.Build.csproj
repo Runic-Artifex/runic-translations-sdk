@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/translations.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxTranslationsGeneratorTargetFramework)</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.Build</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.Build</RootNamespace>
+    <PackageId>RunicArtifex.Translations.Build</PackageId>
+    <Description>Deterministic MSBuild integration for RunicArtifex.Translations translation artifacts.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <IsPackable>true</IsPackable>
+    <!-- A build-time package: a library that references it keeps it out of its own package's dependencies. -->
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);BundleTranslationAnalyzers</TargetsForTfmSpecificContentInPackage>
+    <!-- Compiles the linked PathContainment into this namespace: source discovery must not load the compiler. -->
+    <DefineConstants>$(DefineConstants);RAX_TRANSLATIONS_BUILD</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Build.Framework" PrivateAssets="all" ExcludeAssets="runtime" />
+    <Compile Include="../../../tools/RunicArtifex.Translations.Compiler/PathContainment.cs" Link="Shared/PathContainment.cs" />
+    <!-- The catalog formats a package may ship (runic/, rax/), read by source discovery without loading the compiler. -->
+    <Compile Include="../../../tools/RunicArtifex.Translations.Compiler/TranslationCatalogFormats.cs" Link="Shared/TranslationCatalogFormats.cs" />
+    <!-- The CLDR subset task (CldrLocaleSubset) resolves locales as the runtime does, without loading the compiler. -->
+    <Compile Include="../RunicArtifex.Translations/Formatting/CldrLocales.cs" Link="Cldr/CldrLocales.cs" />
+    <Compile Include="../RunicArtifex.Translations/Formatting/GeneratedLocaleTables.cs" Link="Cldr/GeneratedLocaleTables.cs" />
+    <ProjectReference Include="..\..\..\tools\RunicArtifex.Translations.Compiler\RunicArtifex.Translations.Compiler.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\RunicArtifex.Translations.Generator\RunicArtifex.Translations.Generator.csproj" PrivateAssets="all" />
+    <None Include="../../../specs/translations/THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+    <None Update="README.md" Pack="true" PackagePath="\" />
+    <None Update="build\RunicArtifex.Translations.Build.props"
+          Pack="true"
+          PackagePath="build\RunicArtifex.Translations.Build.props" />
+    <None Update="build\RunicArtifex.Translations.Build.targets"
+          Pack="true"
+          PackagePath="build\RunicArtifex.Translations.Build.targets" />
+    <None Update="build\RunicArtifex.Translations.Build.Pack.targets"
+          Pack="true"
+          PackagePath="build\RunicArtifex.Translations.Build.Pack.targets" />
+    <None Update="build\RunicArtifex.Translations.Build.Locales.targets"
+          Pack="true"
+          PackagePath="build\RunicArtifex.Translations.Build.Locales.targets" />
+    <!-- The old-name guards (D079.11), generated from eng/rename/old-names.json. -->
+    <None Update="build\RunicArtifex.Translations.RenamedNames.targets"
+          Pack="true"
+          PackagePath="build\RunicArtifex.Translations.RenamedNames.targets" />
+    <None Update="buildMultiTargeting\RunicArtifex.Translations.Build.targets"
+          Pack="true"
+          PackagePath="buildMultiTargeting\RunicArtifex.Translations.Build.targets" />
+  </ItemGroup>
+
+  <Target Name="BuildTranslationAnalyzers" BeforeTargets="BundleTranslationAnalyzers" DependsOnTargets="ResolveProjectReferences" Condition="'$(NoBuild)' != 'true'" />
+  <Target Name="BundleTranslationAnalyzers">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(OutputPath)RunicArtifex.Translations.Build.dll" PackagePath="tools/net10.0" />
+      <TfmSpecificPackageFile Include="$(OutputPath)RunicArtifex.Translations.Generator.dll"
+                              PackagePath="analyzers/dotnet/cs" />
+      <!-- Shipped once: the packing task (RaxTranslationsPackCatalog) in tools/net10.0 loads it from here. -->
+      <TfmSpecificPackageFile Include="$(OutputPath)RunicArtifex.Translations.Compiler.dll"
+                              PackagePath="analyzers/dotnet/cs" />
+    </ItemGroup>
+  </Target>
+  <Import Project="../../../eng/build/translations.targets" />
+</Project>

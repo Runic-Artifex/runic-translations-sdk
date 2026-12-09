@@ -6,7 +6,7 @@
 //   release-check <version>                        tag and any release must be absent or at this commit (read-only)
 //   release <version> <packages> <sbom>            create the release (githubPrerelease), or finish one that exists for this commit
 //
-// The editor extensions release from Runic-Artifex/runic-editors; a Translations release carries no VSIX files.
+// The editor extensions release from Runic-Artifex/editors; a Translations release carries no VSIX files.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -21,10 +21,10 @@ import { assertNpmSource } from "./npm-inputs.mjs";
 export const REPOSITORY = "Runic-Artifex/translations";
 // The packages' repository URLs (Directory.Build.props, package.json) keep the name from before the repository rename
 // until the rename commits (rename plan §6.5, R1); a package may name either.
-export const PACKAGE_REPOSITORIES = [REPOSITORY, "Runic-Artifex/runic-translations-sdk"];
+export const PACKAGE_REPOSITORIES = [REPOSITORY, "Runic-Artifex/translations"];
 export const CI_WORKFLOW = ".github/workflows/ci.yml";
-export const ARTIFACT = "runic-translations-packages";
-const SCHEMA = "runic.translations.preview/1";
+export const ARTIFACT = "rax-translations-packages";
+const SCHEMA = "rax.translations.preview/1";
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const npmArchiveName = (name, version) => `${name.replace("@", "").replace("/", "-")}-${version}.tgz`;
 

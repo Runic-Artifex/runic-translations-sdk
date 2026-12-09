@@ -19,8 +19,8 @@ const defaultMessages = { en: [["farewell", "Bye"], ["greeting", "Hello"]], de: 
 const workspaceOf = (root = "/work", messages = defaultMessages) => ({
   root,
   catalog: { id: "product", schemaVersion: 1, defaultLocale: "en", locales: Object.keys(messages).map((tag) => ({ tag })), layers: [] },
-  catalogs: [{ id: "product", manifestPaths: [`${root}/runic.json`] }],
-  documents: Object.entries(messages).map(([locale, list]) => documentOf(`${locale}.rmf2`, locale, list)),
+  catalogs: [{ id: "product", manifestPaths: [`${root}/rax.json`] }],
+  documents: Object.entries(messages).map(([locale, list]) => documentOf(`${locale}.ramf2`, locale, list)),
   diagnostics: [],
   success: true,
 });
@@ -83,15 +83,15 @@ function createSelection(options = {}) {
   install(workspaceOf());
   assert.equal(selection.selectedKey, "farewell");
   assert.equal(selection.selectedLocale, "en");
-  assert.equal(selection.selectedDocumentPath, "en.rmf2");
+  assert.equal(selection.selectedDocumentPath, "en.ramf2");
   assert.equal(selection.mode, "translation");
   assert.equal(selection.editorText, "Bye");
   assert.equal(selection.selectedRow?.key, "farewell");
   assert.deepEqual(selection.rows.map((row) => row.key), ["farewell", "greeting"]);
-  assert.deepEqual(opened.map((request) => request.path), ["en.rmf2"], "The selected message's document is opened.");
+  assert.deepEqual(opened.map((request) => request.path), ["en.ramf2"], "The selected message's document is opened.");
   assert.equal(preview.busy, true, "The selected message is previewed.");
-  assert.equal(currentManifest(workspaceOf()), "/work/runic.json");
-  assert.equal(catalogViewKey(workspaceOf()), "/work\n/work/runic.json");
+  assert.equal(currentManifest(workspaceOf()), "/work/rax.json");
+  assert.equal(catalogViewKey(workspaceOf()), "/work\n/work/rax.json");
 }
 
 // A missing translation starts empty, its starter is opened, and a failed starter is reported for that selection.
@@ -104,8 +104,8 @@ const storage = memoryStorage();
   assert.equal(diagnostics.cleared, 1, "Selecting a locale clears the diagnostics of the previous selection.");
   assert.equal(feedback.operationMessage, undefined, "Selecting a locale clears the previous operation's notice.");
   assert.equal(selection.editorText, "", "A missing translation starts empty, never with the source text.");
-  assert.deepEqual(selection.currentStarterTarget, { path: "de.rmf2", saved: "greeting = Hallo\n", key: "farewell", locale: "de" });
-  assert.deepEqual(starters, [{ path: "de.rmf2", key: "farewell", locale: "de" }]);
+  assert.deepEqual(selection.currentStarterTarget, { path: "de.ramf2", saved: "greeting = Hallo\n", key: "farewell", locale: "de" });
+  assert.deepEqual(starters, [{ path: "de.ramf2", key: "farewell", locale: "de" }]);
   await settle();
   assert.equal(feedback.clientError?.code, "ui_backend_external_error");
   assert.equal(feedback.clientError?.detail, "no host");
@@ -161,17 +161,17 @@ const storage = memoryStorage();
   selection.chooseMode("raw");
   assert.equal(selection.mode, "raw");
   assert.equal(selection.editorText, "farewell = Bye\ngreeting = Hello\n");
-  opened.at(-1).reply.resolve({ path: "en.rmf2", content: "farewell = Bye!\ngreeting = Hello\n", fileRevision: "rev-1" });
+  opened.at(-1).reply.resolve({ path: "en.ramf2", content: "farewell = Bye!\ngreeting = Hello\n", fileRevision: "rev-1" });
   await settle();
   assert.equal(selection.editorText, "farewell = Bye!\ngreeting = Hello\n");
   assert.equal(selection.currentDocument?.content, "farewell = Bye!\ngreeting = Hello\n");
 
   selection.chooseMode("raw");
   selection.selectLocale("de");
-  opened.at(-2).reply.resolve({ path: "en.rmf2", content: "stale", fileRevision: "rev-1" });
+  opened.at(-2).reply.resolve({ path: "en.ramf2", content: "stale", fileRevision: "rev-1" });
   await settle();
   assert.notEqual(selection.editorText, "stale", "A document opened for an earlier selection is ignored.");
-  opened.at(-1).reply.resolve({ path: "de.rmf2", content: "other revision", fileRevision: "rev-2" });
+  opened.at(-1).reply.resolve({ path: "de.ramf2", content: "other revision", fileRevision: "rev-2" });
   await settle();
   assert.equal(selection.selectedDocumentViewState, undefined, "A document opened at another revision is ignored.");
 }
@@ -180,11 +180,11 @@ const storage = memoryStorage();
 {
   const { selection, install } = createSelection();
   install(workspaceOf());
-  selection.showStep({ path: "de.rmf2", key: "greeting" });
+  selection.showStep({ path: "de.ramf2", key: "greeting" });
   assert.equal(selection.selectedLocale, "de");
   assert.equal(selection.selectedKey, "greeting");
   assert.equal(selection.mode, "translation");
-  selection.showStep({ path: "en.rmf2" });
+  selection.showStep({ path: "en.ramf2" });
   assert.equal(selection.selectedLocale, "en");
   assert.equal(selection.mode, "raw");
   assert.equal(selection.editorText, "farewell = Bye\ngreeting = Hello\n");

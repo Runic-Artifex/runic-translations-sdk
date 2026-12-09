@@ -1,6 +1,6 @@
 # Catalogs from libraries (.NET)
 
-A component library can ship its own catalog, compiled into its assembly by `Runic.Translations.Build`. An
+A component library can ship its own catalog, compiled into its assembly by `RunicArtifex.Translations.Build`. An
 application that uses the library needs three things from it:
 
 - one locale for its own catalog and every library catalog, switched once;
@@ -13,7 +13,7 @@ with the [component-library example](../../../examples/component-library/README.
 
 ## The library
 
-Give the catalog `"visibility": "public"` in `runic.json`, so its generated `XCatalog.Registration` and text class are
+Give the catalog `"visibility": "public"` in `rax.json`, so its generated `XCatalog.Registration` and text class are
 public. Library code takes an `ITranslationContext` instead of creating a manager:
 
 ```csharp
@@ -34,12 +34,12 @@ public sealed class GridHeader(ITranslationContext translations)
 `ITranslationManager` and an `ITranslationContext`, Microsoft.Extensions.DependencyInjection cannot choose between them
 for a type registration such as `services.AddSingleton<GridText>()` and throws "ambiguous constructors". Register text
 classes with a factory instead, for example `AddCatalog<GridText>(..., context => new GridText(context))` from
-`Runic.Translations.Hosting`, or `services.AddSingleton(sp => new GridText(sp.GetRequiredService<ITranslationContext>()))`.
+`RunicArtifex.Translations.Hosting`, or `services.AddSingleton(sp => new GridText(sp.GetRequiredService<ITranslationContext>()))`.
 
-**Pack the catalog for application tooling.** Set `<RunicTranslationsPackCatalog>true</RunicTranslationsPackCatalog>` in
-the library project, and name the catalog after the package in lower case (`acme.grid` for `Acme.Grid`; `RTR0105`
-warns otherwise, and `runic-` IDs are reserved for the Runic packages, `RTR0106`). `dotnet pack` then adds
-`runic/acme.grid/` with the catalog's `runic.json`, its sources and `contract.json` (the base locale's locale artifact
+**Pack the catalog for application tooling.** Set `<RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog>` in
+the library project, and name the catalog after the package in lower case (`acme.grid` for `Acme.Grid`; `RAXTR0105`
+warns otherwise, and `runic-` IDs are reserved for the Runic packages, `RAXTR0106`). `dotnet pack` then adds
+`runic/acme.grid/` with the catalog's `rax.json`, its sources and `contract.json` (the base locale's locale artifact
 v5, which describes every key's inputs and markup), and `buildTransitive/Acme.Grid.props`, which declares the packed
 catalog to a project that references the package. An application then overrides the library's text at build time
 ([below](#build-time-overrides)). A multi-targeted library packs its catalog once.
@@ -47,10 +47,10 @@ catalog to a project that references the package. An application then overrides 
 NuGet imports `buildTransitive/<PackageId>.props` instead of `build/<PackageId>.props`, so when the library packs its
 own `build/<PackageId>.props`, the generated file imports it; its settings then also reach projects that reference the
 library transitively. A library that packs its own `buildTransitive/<PackageId>.props` sets
-`RunicTranslationsPackCatalogProps` to `false` and imports `../runic/<catalog>/catalog.props` from its file; without
-the property, packing fails with `RTR0104` rather than packing two files at one path.
+`RaxTranslationsPackCatalogProps` to `false` and imports `../rax/<catalog>/catalog.props` from its file; without
+the property, packing fails with `RAXTR0104` rather than packing two files at one path.
 
-The library's package does not depend on `Runic.Translations.Build`: it is a development dependency, and packing
+The library's package does not depend on `RunicArtifex.Translations.Build`: it is a development dependency, and packing
 removes it from the package's dependencies even when the reference has no `PrivateAssets="all"`.
 
 ## The application
@@ -97,19 +97,19 @@ recomposes only its catalog. Managers raise `LocaleChanged` and `SnapshotPublish
 raises its own `LocaleChanged` once. Events are raised in publication order; when switches overlap, only the latest
 state is raised, starting from what each subscriber last saw, so no subscriber ends on a superseded locale.
 
-With dependency injection, `Runic.Translations.Hosting` registers the shared context, and the application and each
+With dependency injection, `RunicArtifex.Translations.Hosting` registers the shared context, and the application and each
 library add their catalogs in their own registration methods:
 
 ```csharp
-services.AddRunicTranslations(options => options.InitialLocale = settings.Language)
+services.AddRaxTranslations(options => options.InitialLocale = settings.Language)
     .AddCatalog(AppTextCatalog.Registration, context => new AppText(context));
-services.AddRunicTranslations().AddCatalog(GridTextCatalog.Registration, context => new GridText(context));   // in the library
+services.AddRaxTranslations().AddCatalog(GridTextCatalog.Registration, context => new GridText(context));   // in the library
 ```
 
-Only the application passes options; libraries call `AddRunicTranslations()` without them. The context is a singleton by
+Only the application passes options; libraries call `AddRaxTranslations()` without them. The context is a singleton by
 default, for desktop applications; a web application sets `options.Lifetime = ServiceLifetime.Scoped` so that each
-request switches its own context. With overlays, call `await services.InitializeRunicTranslationsAsync()` once after
-building the service provider. See the [Hosting README](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/packages/dotnet/Runic.Translations.Hosting/README.md).
+request switches its own context. With overlays, call `await services.InitializeRaxTranslationsAsync()` once after
+building the service provider. See the [Hosting README](https://github.com/Runic-Artifex/translations/blob/main/packages/dotnet/RunicArtifex.Translations.Hosting/README.md).
 
 `translations.Resolve(reference)` resolves a stored `TranslationReference` of any registered catalog, so validation
 text from a library ViewModel is translated like the application's own.
@@ -119,7 +119,7 @@ text from a library ViewModel is translated like the application's own.
 A control library's `Generic.xaml` names its catalog, and the application shares its context with XAML once at startup:
 
 ```csharp
-TranslationSource.UseContext(translations, registration => new WpfInlineRenderer(registration.Rmf2MarkupContract, Navigate));
+TranslationSource.UseContext(translations, registration => new WpfInlineRenderer(registration.Ramf2MarkupContract, Navigate));
 TranslationSource.Default = TranslationSource.ForCatalog(AppTextCatalog.CatalogId);
 ```
 
@@ -133,13 +133,13 @@ TranslationSource.Default = TranslationSource.ForCatalog(AppTextCatalog.CatalogI
 readable surface (`XCatalog.Registration` creates it), so library text follows the application's locale switches. Set
 `rt:TranslationProperties.Source="{rt:CatalogSource acme.grid}"` on a template root to use the catalog for every message
 and rich message below it. The library's build checks the keys against its own catalog. See the
-[WPF README](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/packages/dotnet/Runic.Translations.Wpf/README.md#control-libraries).
+[WPF README](https://github.com/Runic-Artifex/translations/blob/main/packages/dotnet/RunicArtifex.Translations.Wpf/README.md#control-libraries).
 
-### Runic.CommandLine apps
+### RunicArtifex.CommandLine apps
 
-`TranslationCommandTextResolver` takes framework text from the `runic-command-line` catalog and the application's own
+`TranslationCommandTextResolver` takes framework text from the `rax-command-line` catalog and the application's own
 keys from the application's catalog, and takes a context or a `TranslationContextBuilder` to apply overlays of the
-framework text, such as the application's overrides or French packs. See [Translate a Runic.CommandLine app](command-line.md).
+framework text, such as the application's overrides or French packs. See [Translate a RunicArtifex.CommandLine app](command-line.md).
 
 ## Requested and resolved locales
 
@@ -164,7 +164,7 @@ differently (`he` for `iw`). `Default` means it falls back to its default locale
 implements; the interface's defaults report its locale as `Exact`.
 
 The requested locale is also the one numbers, percentages, dates and times format in when it shares the message's
-language (see [localized formatting](../../../specs/translations/rmf2-execution-v2.md#localized-formatting)): a `de-CH` request shows the `de` text with Swiss separators. A switch from
+language (see [localized formatting](../../../specs/translations/ramf2-execution-v2.md#localized-formatting)): a `de-CH` request shows the `de` text with Swiss separators. A switch from
 `de` to `de-CH` therefore publishes new snapshots and raises `LocaleChanged` on every manager and on the context,
 although each catalog stays on `de`. Managers raise `LocaleChanged` whenever the resolved locale or the requested tag
 changes.
@@ -180,7 +180,7 @@ debugger.
 ## Build-time overrides
 
 An application overrides a packed library catalog (see [The library](#the-library)) without packs: it lists the catalog
-in its own `runic.json` and writes the overrides beside its sources.
+in its own `rax.json` and writes the overrides beside its sources.
 
 ```json
 {
@@ -191,23 +191,23 @@ in its own `runic.json` and writes the overrides beside its sources.
 
 ```text
 translations/
-  runic.json
-  en.rmf2                      the application's own catalog
-  overrides/acme.grid/en.rmf2  empty = Nothing to show
-  overrides/acme.grid/fr.rmf2  French, a locale the library lacks
+  rax.json
+  en.ramf2                      the application's own catalog
+  overrides/acme.grid/en.ramf2  empty = Nothing to show
+  overrides/acme.grid/fr.ramf2  French, a locale the library lacks
 ```
 
 Override files use the library's full logical keys, as its catalog shows them. `from` names the package that packs the
 catalog: its NuGet package ID, its npm package name, or an array of both for a library shipped both ways
-(`"from": ["Acme.Grid", "@acme/grid"]`), so one `runic.json` serves a .NET and a Vite build. Each build matches the
+(`"from": ["Acme.Grid", "@acme/grid"]`), so one `rax.json` serves a .NET and a Vite build. Each build matches the
 packages of its own kind; NuGet IDs never contain `@` or `/`. The build validates every override message against that packed catalog, as a
-translation of the library's base locale: a key the library does not have is `RTR0103` (with a suggestion for a typo),
-changed inputs are `RTR0016`/`RTR0065`, markup in a plain-text message `RTR0103`, and the quality checks
-`RTR0094`–`RTR0098` apply. A catalog that none of the packages in `from` packs for this build is `RTR0104`. Files under
+translation of the library's base locale: a key the library does not have is `RAXTR0103` (with a suggestion for a typo),
+changed inputs are `RAXTR0016`/`RAXTR0065`, markup in a plain-text message `RAXTR0103`, and the quality checks
+`RAXTR0094`–`RAXTR0098` apply. A catalog that none of the packages in `from` packs for this build is `RAXTR0104`. Files under
 `translations/overrides/` are never part of the application's own catalog.
 
 - **Library updates.** The build validates against the library release it compiles with, so a release that removes an
-  overridden key fails the application's build (`RTR0103`) until you delete that override. Only the run-time checks
+  overridden key fails the application's build (`RAXTR0103`) until you delete that override. Only the run-time checks
   skip such a key and report it (see below).
 - **Added locales.** A locale the overrides add (`fr`, `de-CH`) falls back to its nearest CLDR parent among the
   library's locales and the added ones (`de-CH` to an added `de`, `zh-TW` to `zh-Hant`, never `sr-Latn-RS` to a
@@ -215,19 +215,19 @@ changed inputs are `RTR0016`/`RTR0065`, markup in a plain-text message `RTR0103`
   build validates each added locale against that chain, and the generated overlay names the fallback, so the .NET runtime
   and the web (Vite `dependencies: "auto"`) follow the same chain.
 - **Packages only.** A library that the application references with `ProjectReference`, for example in the same
-  solution, cannot be overridden yet (`RTR0104`): reference its package.
-- **Built-in catalogs.** `Runic.Translations.CommandLine` packs `runic-command-line`, so
-  `"overrides": [{ "catalog": "runic-command-line", "from": "Runic.Translations.CommandLine" }]` replaces its built-in
+  solution, cannot be overridden yet (`RAXTR0104`): reference its package.
+- **Built-in catalogs.** `RunicArtifex.Translations.CommandLine` packs `rax-command-line`, so
+  `"overrides": [{ "catalog": "rax-command-line", "from": "RunicArtifex.Translations.CommandLine" }]` replaces its built-in
   help and error text.
 
-**Tooling.** `runic-translations overrides add <catalog> --locale <tag> --key <key>` scaffolds an override seeded with
+**Tooling.** `rax-translations overrides add <catalog> --locale <tag> --key <key>` scaffolds an override seeded with
 the library's text and its base text as comments, and `overrides list` shows the library's locales, the ones the
-application adds and its overrides (see [the tool's README](../../../tools/dotnet-runic-translations/README.md#override-library-catalogs)).
+application adds and its overrides (see [the tool's README](../../../tools/RunicArtifex.Translations.Tool/README.md#override-library-catalogs)).
 The language server treats override sources as overlays on the installed library: it reports the build's diagnostics
 while you type, completes the library's keys and inputs, shows the library's base text on hover and opens the library's
 source from **Go to Definition**; the VS Code command **Override Library Message…** wraps `overrides add`. All of them
 find the library in the restore output or `node_modules`, so restore first. When a library update changes the base
-text of a message you override, or the library's text in the overridden locale, they report it (`RTR0090`), and so
+text of a message you override, or the library's text in the overridden locale, they report it (`RAXTR0090`), and so
 do `validate` and `status`.
 
 **Seeding.** A new override starts from the text the locale shows now: the library's own text in that locale, or for a
@@ -238,11 +238,11 @@ seeded from the old German, even when the override is still identical to it. Com
 keep it or revert it to the library.
 
 **Discovery limits.** Tooling reads the restore output `obj/project.assets.json` (or `artifacts/obj/<project>/` with
-`UseArtifactsOutput`) of the project that holds `runic.json`: a custom `BaseIntermediateOutputPath`,
+`UseArtifactsOutput`) of the project that holds `rax.json`: a custom `BaseIntermediateOutputPath`,
 `MSBuildProjectExtensionsPath` or `ArtifactsPath` is not searched, and a package whose build assets the restore
 excludes (`ExcludeAssets` or `PrivateAssets` with `build`) is left out, as the build leaves it out. From `node_modules` it
-reports what the Vite plugin rejects as warnings: an invalid or reserved (`runic-*`, `RTR0106`) catalog ID, a missing
-`exports["./runic-translations"]`, two versions or two packages of one catalog, and Yarn Plug'n'Play, which installs no
+reports what the Vite plugin rejects as warnings: an invalid or reserved (`runic-*`, `RAXTR0106`) catalog ID, a missing
+`exports["./rax-translations"]`, two versions or two packages of one catalog, and Yarn Plug'n'Play, which installs no
 `node_modules`.
 
 The overrides compile into the application's assembly as `AppTextCatalog.Overlays`, one compiled overlay per library
@@ -257,23 +257,23 @@ TranslationContext translations = TranslationContext.CreateBuilder()
 ```
 
 A compiled overlay (`TranslationOverlay.IsCompiled`) loads without I/O, so `Build` composes synchronously and
-`Runic.Translations.Hosting` needs no `InitializeRunicTranslationsAsync` for it (`AddOverlays(ShopTextCatalog.Overlays)`).
+`RunicArtifex.Translations.Hosting` needs no `InitializeRaxTranslationsAsync` for it (`AddOverlays(ShopTextCatalog.Overlays)`).
 It follows every rule of the next section: it is checked key by key again at run time, so a library assembly other than
 the one the build compiled against skips a message whose key it no longer has instead of failing, and it resolves
 locale-first.
 
 On the web, the same `overrides` and `translations/overrides/` apply to npm library catalogs through the Vite plugin's
 `dependencies: "auto"`, which regenerates each library catalog with them, filtered to the application's locales. A
-`runic.json` that a .NET and a Vite build share lists both of a library's packages in `from`. The rules match the .NET
-build: an override of a catalog that no dependency named in `from` ships is `RTR0104`, added locales fall back by the same
+`rax.json` that a .NET and a Vite build share lists both of a library's packages in `from`. The rules match the .NET
+build: an override of a catalog that no dependency named in `from` ships is `RAXTR0104`, added locales fall back by the same
 chain, and libraries are discovered transitively through the libraries that ship catalogs (see
-[the plugin's README](https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/packages/web/vite-plugin-runic-translations#library-catalogs-from-dependencies)).
+[the plugin's README](https://github.com/Runic-Artifex/translations/tree/main/packages/web/vite-plugin-rax-translations#library-catalogs-from-dependencies)).
 
 ## Overriding library text
 
 An overlay holds the application's messages for a library catalog. Besides the compiled overlays of
 [build-time overrides](#build-time-overrides), it comes from locale artifacts v5, the
-`acme.grid.<locale>.locale-v5.json` files that `runic-translations generate` writes for a project with the library's
+`acme.grid.<locale>.locale-v5.json` files that `rax-translations generate` writes for a project with the library's
 catalog ID, for example downloaded ones:
 
 ```csharp
@@ -334,17 +334,17 @@ registration with another contract fingerprint.
 ## Versions
 
 Code generated by release N runs on runtime N or later within the same minor before 1.0, and within the same major from
-1.0. A library packed with `Runic.Translations.Build` N therefore depends on `Runic.Translations` `[N, next minor-0.0)`
+1.0. A library packed with `RunicArtifex.Translations.Build` N therefore depends on `RunicArtifex.Translations` `[N, next minor-0.0)`
 before 1.0, for example `[0.9.1, 0.10.0-0.0)`, and `[N, next major-0.0)` from 1.0, for example `[1.2.0, 2.0.0-0.0)`.
 An application may use a later runtime within that range than the library was built with. The `-0.0` upper bound sorts
 below every prerelease of the next breaking release that nuget.org accepts, so its previews are outside the range as
 well; an application on a runtime outside the range gets NuGet warning NU1608 at restore. Pack libraries with 0.9.1 or
-later: `Runic.Translations.Build` 0.9.0 wrote a `-0` bound, which nuget.org rejects when the library is pushed. Multi-targeted libraries and symbol packages
+later: `RunicArtifex.Translations.Build` 0.9.0 wrote a `-0` bound, which nuget.org rejects when the library is pushed. Multi-targeted libraries and symbol packages
 (`.snupkg`) get the same range.
 
 A catalog generated before 0.9 has no `Registration`. Create one from its generated members:
 
 ```csharp
 var grid = new TranslationCatalogRegistration(GridTextCatalog.CatalogId, GridTextCatalog.DefaultLocale,
-    GridTextCatalog.ContractFingerprint, GridTextCatalog.Rmf2MarkupContract, GridTextCatalog.CreateProvider);
+    GridTextCatalog.ContractFingerprint, GridTextCatalog.Ramf2MarkupContract, GridTextCatalog.CreateProvider);
 ```

@@ -3,7 +3,7 @@
  * holds the most recent catalogs (the native store keeps at most 64 entries), as the message tree does for its
  * expansion state.
  */
-export const catalogSelectionStateKey = "runic-translations:catalog-selection:1";
+export const catalogSelectionStateKey = "rax-translations:catalog-selection:1";
 export const catalogSelectionLimits = { catalogs: 16, valueLength: 1_024 } as const;
 
 export interface CatalogSelection {

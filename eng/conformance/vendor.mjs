@@ -1,14 +1,14 @@
 #!/usr/bin/env bun
-// The vendored conformance driver core (eng/conformance/README.md, "The vendored core"). runic-sdk owns
-// eng/conformance/core; this repository keeps an unchanged copy at a pinned runic-sdk commit, stamped in
-// core.vendor.json with each file's SHA-256 (R7 G11, T1-15). The same script is in runic-cli-sdk and
-// runic-translations-sdk.
+// The vendored conformance driver core (eng/conformance/README.md, "The vendored core"). rax-sdk owns
+// eng/conformance/core; this repository keeps an unchanged copy at a pinned rax-sdk commit, stamped in
+// core.vendor.json with each file's SHA-256 (R7 G11, T1-15). The same script is in rax-cli-sdk and
+// rax-translations-sdk.
 //
 //   bun eng/conformance/vendor.mjs check              offline: the copy matches the stamp
-//   bun eng/conformance/vendor.mjs upstream [<ref>]   the stamp and copy match runic-sdk at the pin (or at <ref>)
-//   bun eng/conformance/vendor.mjs update <ref>       vendor the core again from runic-sdk at <ref> (a commit, a branch)
+//   bun eng/conformance/vendor.mjs upstream [<ref>]   the stamp and copy match rax-sdk at the pin (or at <ref>)
+//   bun eng/conformance/vendor.mjs update <ref>       vendor the core again from rax-sdk at <ref> (a commit, a branch)
 //
-// upstream and update fetch runic-sdk over the network, or read a local clone with --sdk <dir>. Node runs it too.
+// upstream and update fetch rax-sdk over the network, or read a local clone with --sdk <dir>. Node runs it too.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -35,7 +35,7 @@ function listFiles(dir, base = dir) {
 }
 
 const readStamp = (dir) => JSON.parse(readFileSync(join(dir, "core.vendor.json"), "utf8"));
-const update = (dir) => `update it from upstream instead: bun ${relative(process.cwd(), join(dir, "vendor.mjs")) || "eng/conformance/vendor.mjs"} update <runic-sdk commit> (eng/conformance/README.md)`;
+const update = (dir) => `update it from upstream instead: bun ${relative(process.cwd(), join(dir, "vendor.mjs")) || "eng/conformance/vendor.mjs"} update <rax-sdk commit> (eng/conformance/README.md)`;
 
 // Offline: every file of core/ has the stamp's hash, and the stamp lists every file. Returns the problems.
 export function check(dir = here) {
@@ -47,16 +47,16 @@ export function check(dir = here) {
   const files = listFiles(core);
   for (const file of files) {
     const expected = stamp.files?.[file];
-    if (!expected) problems.push(`core/${file} is not in core.vendor.json: the core is runic-sdk's, so add files there`);
-    else if (fileHash(readFileSync(join(core, file))) !== expected) problems.push(`core/${file} differs from runic-sdk ${stamp.commit.slice(0, 12)}: the vendored core is not edited here`);
+    if (!expected) problems.push(`core/${file} is not in core.vendor.json: the core is rax-sdk's, so add files there`);
+    else if (fileHash(readFileSync(join(core, file))) !== expected) problems.push(`core/${file} differs from rax-sdk ${stamp.commit.slice(0, 12)}: the vendored core is not edited here`);
   }
   for (const file of Object.keys(stamp.files ?? {})) if (!files.includes(file)) problems.push(`core/${file} is missing`);
   return problems;
 }
 
-// runic-sdk's core at a ref: { commit, files: { name: Buffer } }. `sdk` is a local clone that has the commit;
+// rax-sdk's core at a ref: { commit, files: { name: Buffer } }. `sdk` is a local clone that has the commit;
 // without it, a shallow blobless fetch of SOURCE into a temporary repository.
-export function fetchUpstream(ref, { sdk, source = process.env.RUNIC_SDK_URL ?? SOURCE } = {}) {
+export function fetchUpstream(ref, { sdk, source = process.env.RAX_SDK_URL ?? SOURCE } = {}) {
   const git = (repo, args, options = {}) => execFileSync("git", ["-C", repo, ...args], { stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26, ...options });
   let repo = sdk && resolve(sdk);
   let temporary;
@@ -77,7 +77,7 @@ export function fetchUpstream(ref, { sdk, source = process.env.RUNIC_SDK_URL ?? 
       commit = git(repo, ["rev-parse", "FETCH_HEAD^{commit}"]).toString().trim();
     }
     const names = git(repo, ["ls-tree", "-r", "--name-only", commit, "--", `${UPSTREAM_PATH}/`]).toString().split("\n").filter(Boolean);
-    if (!names.length) throw new Error(`runic-sdk ${commit} has no ${UPSTREAM_PATH}`);
+    if (!names.length) throw new Error(`rax-sdk ${commit} has no ${UPSTREAM_PATH}`);
     const files = {};
     for (const name of names) files[name.slice(UPSTREAM_PATH.length + 1)] = git(repo, ["cat-file", "blob", `${commit}:${name}`]);
     return { commit, files };
@@ -86,7 +86,7 @@ export function fetchUpstream(ref, { sdk, source = process.env.RUNIC_SDK_URL ?? 
   }
 }
 
-// The copy and its stamp against runic-sdk at `ref` (default: the pinned commit). Returns the problems.
+// The copy and its stamp against rax-sdk at `ref` (default: the pinned commit). Returns the problems.
 export function compareUpstream(dir = here, ref, options) {
   const stamp = readStamp(dir);
   const upstream = fetchUpstream(ref ?? stamp.commit, options);
@@ -95,13 +95,13 @@ export function compareUpstream(dir = here, ref, options) {
   const names = new Set([...Object.keys(upstream.files), ...Object.keys(stamp.files ?? {})]);
   for (const name of [...names].sort()) {
     const theirs = upstream.files[name] && fileHash(upstream.files[name]);
-    if (!theirs) problems.push(`core/${name}: not in runic-sdk ${upstream.commit.slice(0, 12)}`);
-    else if (stamp.files?.[name] !== theirs) problems.push(`core/${name}: the stamp differs from runic-sdk ${upstream.commit.slice(0, 12)}`);
+    if (!theirs) problems.push(`core/${name}: not in rax-sdk ${upstream.commit.slice(0, 12)}`);
+    else if (stamp.files?.[name] !== theirs) problems.push(`core/${name}: the stamp differs from rax-sdk ${upstream.commit.slice(0, 12)}`);
   }
   return [...problems, ...check(dir)];
 }
 
-// Replaces core/ with runic-sdk's at `ref` and writes the stamp.
+// Replaces core/ with rax-sdk's at `ref` and writes the stamp.
 export function vendor(dir = here, ref, options) {
   const upstream = fetchUpstream(ref, options);
   const core = join(dir, "core");
@@ -132,17 +132,17 @@ function main(args) {
   };
   switch (command) {
     case "check":
-      return report(check(dir), `eng/conformance/core matches core.vendor.json (runic-sdk ${readStamp(dir).commit.slice(0, 12)})`);
+      return report(check(dir), `eng/conformance/core matches core.vendor.json (rax-sdk ${readStamp(dir).commit.slice(0, 12)})`);
     case "upstream":
-      return report(compareUpstream(dir, ref, { sdk }), `eng/conformance/core matches runic-sdk ${ref ?? readStamp(dir).commit}`);
+      return report(compareUpstream(dir, ref, { sdk }), `eng/conformance/core matches rax-sdk ${ref ?? readStamp(dir).commit}`);
     case "update": {
       if (!ref) break;
       const commit = vendor(dir, ref, { sdk });
-      console.log(`vendored ${UPSTREAM_PATH} from runic-sdk ${commit}; review the diff, then run the conformance tests`);
+      console.log(`vendored ${UPSTREAM_PATH} from rax-sdk ${commit}; review the diff, then run the conformance tests`);
       return 0;
     }
   }
-  console.log("usage: bun eng/conformance/vendor.mjs check | upstream [<ref>] | update <ref>   [--sdk <runic-sdk clone>] [--dir <eng/conformance>]");
+  console.log("usage: bun eng/conformance/vendor.mjs check | upstream [<ref>] | update <ref>   [--sdk <rax-sdk clone>] [--dir <eng/conformance>]");
   return 2;
 }
 

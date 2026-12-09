@@ -16,7 +16,7 @@ const members: BridgeMemberDecoders<EditorProjectState> = {
   isCreateProjectExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isOpenWorkspaceExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "Runic.Translations.Editor.EditorProjectViewModel:90836D7FEA90D8E5CA29D45E9E39A3C22DDA974573D5A523511301D7AA8B97E7";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorProjectViewModel:90836D7FEA90D8E5CA29D45E9E39A3C22DDA974573D5A523511301D7AA8B97E7";
 const previewProjectOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const createProjectOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const openWorkspaceOperation: BridgeOperationCodec<void> = { decode: value => undefined };

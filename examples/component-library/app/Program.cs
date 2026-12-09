@@ -1,5 +1,5 @@
 using Acme.Widgets;
-using Runic.Translations;
+using RunicArtifex.Translations;
 using Shop;
 
 // One context for the application's catalog and the library's. ShopTextCatalog.Overlays holds the overrides of

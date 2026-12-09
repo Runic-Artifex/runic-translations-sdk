@@ -235,8 +235,8 @@ export function revealGroups(state: MessageTreeExpansion, ids: readonly string[]
   return { collapsed: without(state.collapsed), transient: without(state.transient) };
 }
 
-/** The local-state record of collapsed groups (`runic-translations:message-tree:1`), for the most recent catalogs. */
-export const messageTreeStateKey = "runic-translations:message-tree:1";
+/** The local-state record of collapsed groups (`rax-translations:message-tree:1`), for the most recent catalogs. */
+export const messageTreeStateKey = "rax-translations:message-tree:1";
 export const messageTreeStateLimits = { catalogs: 8, collapsedGroups: 2_000 } as const;
 
 interface StoredTreeState {

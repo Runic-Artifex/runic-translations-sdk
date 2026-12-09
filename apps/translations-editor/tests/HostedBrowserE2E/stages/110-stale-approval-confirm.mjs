@@ -18,14 +18,14 @@ export default async function staleApprovalConfirm(context) {
   await reloadFiles();
   await page.getByRole("button", { name: /^en / }).first().click();
   await select("common_cancel");
-  assert.equal(await page.title(), "runic-hosted-e2e – Runic Translations Editor", "The window title names the catalog.");
+  assert.equal(await page.title(), "rax-hosted-e2e – Runic Translations Editor", "The window title names the catalog.");
   const staleNotice = page.getByTestId("workflow-stale");
   await staleNotice.getByText("The source text changed after this message was marked “Approved”.", { exact: false }).waitFor();
   assert.equal(await staleNotice.getByRole("button", { name: "Mark needs review", exact: true }).count(), 1);
   await staleNotice.getByRole("button", { name: "Confirm translation", exact: true }).click();
   await staleNotice.waitFor({ state: "detached" });
   await waitFor(async () => await saveState() === "Unsaved changes: review status", "the confirmation is an unsaved review change");
-  assert.equal(await page.title(), "• runic-hosted-e2e – Runic Translations Editor", "The window title marks unsaved work.");
+  assert.equal(await page.title(), "• rax-hosted-e2e – Runic Translations Editor", "The window title marks unsaved work.");
   await select("files_selected");
   await page.getByTestId("workflow-stale").waitFor();
   await page.getByRole("button", { name: /^Workflow/ }).first().click();
@@ -42,5 +42,5 @@ export default async function staleApprovalConfirm(context) {
     });
   }, "both stale approvals recorded again for the current source");
   await waitFor(async () => await saveState() === "Saved", "nothing unsaved after saving the confirmations");
-  assert.equal(await page.title(), "runic-hosted-e2e – Runic Translations Editor");
+  assert.equal(await page.title(), "rax-hosted-e2e – Runic Translations Editor");
 }

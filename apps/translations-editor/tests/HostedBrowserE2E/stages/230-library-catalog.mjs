@@ -5,12 +5,12 @@ import { join } from "node:path";
 // The interface language switch sets the window's locale through the ViewModel, the page follows it, and the
 // choice survives a reload from the native editor state.
 // Library catalogs (T5d): the library's text is layer 0, read-only; an override (layer 1) is written to
-// overrides/<catalog>/<locale>.rmf2 seeded with the library text, edited, reverted to the library, and a locale the
+// overrides/<catalog>/<locale>.ramf2 seeded with the library text, edited, reverted to the library, and a locale the
 // library lacks is added with its one fallback hop.
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function libraryCatalog(context) {
   const { page, workspace, reportDirectory, waitFor, pageErrors } = context;
-  const overridePath = join(workspace, "overrides", "acme.table", "de.rmf2");
+  const overridePath = join(workspace, "overrides", "acme.table", "de.ramf2");
   await page.locator('[data-testid="workspace-catalogs"] [data-library="acme.table"]').waitFor();
   await page.getByRole("button", { name: /^Libraries/ }).click();
   const libraryDialog = page.getByTestId("library-dialog");

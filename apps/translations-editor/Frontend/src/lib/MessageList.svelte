@@ -159,7 +159,7 @@
 
   onMount(() => {
     const refresh = (): void => {
-      open = getLocalEditorState("runic.sidebar.messages") !== "closed";
+      open = getLocalEditorState("rax.sidebar.messages") !== "closed";
       // The native record loads after the first render; take its collapsed groups once it arrives.
       const stored = readCollapsedGroups(getLocalEditorState(messageTreeStateKey), catalogKey);
       if (!sameSet(stored, expansion.collapsed)) expansion = { ...expansion, collapsed: stored };
@@ -226,7 +226,7 @@
   }
 
   function persistOpen(value: boolean): void {
-    setLocalEditorState("runic.sidebar.messages", value ? "open" : "closed");
+    setLocalEditorState("rax.sidebar.messages", value ? "open" : "closed");
   }
 
   function selectMessage(key: string): void {

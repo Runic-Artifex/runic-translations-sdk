@@ -31,25 +31,25 @@ test("the editor's --version gives its version, channel, commit and runtime", ()
 
 test("package-manifest.json lists every file, and verification finds changed, missing and extra files", () => scratch(directory => {
   mkdirSync(join(directory, "www"));
-  writeFileSync(join(directory, "Runic.Translations.Editor"), "binary");
+  writeFileSync(join(directory, "RunicArtifex.Translations.Editor"), "binary");
   writeFileSync(join(directory, "www", "index.html"), "<!doctype html>");
   const manifest = createManifest(directory, { version: "0.1.0", channel: "preview", runtimeIdentifier: "linux-x64", commit, tree: commit });
   expect(manifest.schema).toBe(MANIFEST_SCHEMA);
-  expect(manifest.files.map(file => file.path)).toEqual(["Runic.Translations.Editor", "www/index.html"]);
-  expect(manifest.files[0]).toEqual({ path: "Runic.Translations.Editor", size: 6, sha256: "9a3a45d01531a20e89ac6ae10b0b0beb0492acd7216a368aa062d1a5fecaf9cd" });
+  expect(manifest.files.map(file => file.path)).toEqual(["RunicArtifex.Translations.Editor", "www/index.html"]);
+  expect(manifest.files[0]).toEqual({ path: "RunicArtifex.Translations.Editor", size: 6, sha256: "9a3a45d01531a20e89ac6ae10b0b0beb0492acd7216a368aa062d1a5fecaf9cd" });
   writeFileSync(join(directory, MANIFEST), JSON.stringify(manifest));
   expect(manifestProblems(directory)).toEqual([]);
   writeFileSync(join(directory, "www", "index.html"), "changed");
   writeFileSync(join(directory, "extra.txt"), "");
-  rmSync(join(directory, "Runic.Translations.Editor"));
+  rmSync(join(directory, "RunicArtifex.Translations.Editor"));
   expect(manifestProblems(directory).sort()).toEqual([
-    "Runic.Translations.Editor is missing.", `extra.txt is not in ${MANIFEST}.`, `www/index.html differs from ${MANIFEST}.`]);
+    "RunicArtifex.Translations.Editor is missing.", `extra.txt is not in ${MANIFEST}.`, `www/index.html differs from ${MANIFEST}.`]);
 }));
 
 test("a checksum file holds the digest and the file name, as sha256sum writes it", () => scratch(directory => {
-  const file = join(directory, "runic-translations-editor-0.1.0-win-x64.zip");
+  const file = join(directory, "rax-translations-editor-0.1.0-win-x64.zip");
   writeFileSync(file, "binary");
-  expect(checksumLine(file)).toBe("9a3a45d01531a20e89ac6ae10b0b0beb0492acd7216a368aa062d1a5fecaf9cd  runic-translations-editor-0.1.0-win-x64.zip\n");
+  expect(checksumLine(file)).toBe("9a3a45d01531a20e89ac6ae10b0b0beb0492acd7216a368aa062d1a5fecaf9cd  rax-translations-editor-0.1.0-win-x64.zip\n");
 }));
 
 test("a release takes only assembled notes; a dry run previews the fragments", () => {

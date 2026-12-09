@@ -1,4 +1,4 @@
-import { m } from 'virtual:runic-translations/app';
+import { m } from 'virtual:rax-translations/app';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

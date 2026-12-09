@@ -84,7 +84,7 @@ interface DraftJob {
 }
 
 const validationIdentity = "\u0000validation";
-const storageKey = (value: WorkspaceSnapshot): string => `runic-translations:drafts:1:${value.root}\n${value.catalog?.id ?? ""}`;
+const storageKey = (value: WorkspaceSnapshot): string => `rax-translations:drafts:1:${value.root}\n${value.catalog?.id ?? ""}`;
 
 /**
  * The unsaved text of each document and the one pipeline that changes it. Composer edits, authoring operations,

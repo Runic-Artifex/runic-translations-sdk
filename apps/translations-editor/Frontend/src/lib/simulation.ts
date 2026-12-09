@@ -25,7 +25,7 @@ export type SimulationPreviewResult =
   | { kind: "document"; blocks: SimulationPreviewBlock[] };
 
 /**
- * The SDK's development pseudo-locales (runic.json `pseudoLocales`). The preview host generates them from the base
+ * The SDK's development pseudo-locales (rax.json `pseudoLocales`). The preview host generates them from the base
  * locale with the same code as a `--pseudo-locales` build: `en-XA` accents and lengthens, `ar-XB` mirrors right to left.
  */
 export const pseudoLocales = ["en-XA", "ar-XB"] as const;
@@ -36,8 +36,8 @@ export function isPseudoLocale(value: string | null | undefined): value is Pseud
   return pseudoLocales.some((locale) => locale === value);
 }
 
-const pseudoLocalizationKey = "runic-translations.pseudo-localization";
-const uiDirectionKey = "runic-translations.ui-direction";
+const pseudoLocalizationKey = "rax-translations.pseudo-localization";
+const uiDirectionKey = "rax-translations.ui-direction";
 
 export function readUiSimulation(read: (key: string) => string | null = () => null): { pseudoLocalization: boolean; direction: UiDirection } {
   const storedPseudo = read(pseudoLocalizationKey);

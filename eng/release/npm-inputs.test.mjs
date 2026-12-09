@@ -13,13 +13,13 @@ const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
 // A repository with a shared build input and two packages: kit depends on svelte.
 function repository(callback) {
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-npm-inputs-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-npm-inputs-"));
   const git = (...args) => execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false", ...args],
     { cwd: directory, encoding: "utf8" }).trim();
   const write = (path, text) => { mkdirSync(dirname(join(directory, path)), { recursive: true }); writeFileSync(join(directory, path), text); };
   const commit = (path, text) => { write(path, text); git("add", "--", path); git("commit", "-q", "-m", `change ${path}`); return git("rev-parse", "HEAD"); };
   const manifest = (name, dependencies = {}) => `${JSON.stringify({ name, version: "1.0.0",
-    repository: "https://github.com/Runic-Artifex/runic-translations-sdk", files: ["dist"], devDependencies: dependencies }, null, 2)}\n`;
+    repository: "https://github.com/Runic-Artifex/translations", files: ["dist"], devDependencies: dependencies }, null, 2)}\n`;
   const local = { npm: [{ name: "@runic-artifex/kit", path: "packages/web/kit" }, { name: "@runic-artifex/svelte", path: "packages/web/svelte" }] };
   try {
     git("init", "-q", "-b", "main");

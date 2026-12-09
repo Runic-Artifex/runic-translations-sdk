@@ -15,7 +15,7 @@ import {
 } from "./semantic-review";
 
 // Editor-only checks (identical, whitespace, terminology, bidi) beside the SDK's diagnostics for the row
-// ("diagnostic": the compiler's RTR0010 and RTR0094–RTR0098, and RTR0090 for a stale review state).
+// ("diagnostic": the compiler's RAXTR0010 and RAXTR0094–RAXTR0098, and RAXTR0090 for a stale review state).
 export interface QualityIssue {
   kind: "identical" | "whitespace" | "terminology" | "bidi" | "diagnostic";
   key: string;
@@ -128,15 +128,15 @@ export function rebaseReview(
   return { entries, terminology, baseEntries, baseTerminology: terminologyBase, conflicts };
 }
 
-// "Stale" is the SDK's definition, computed by the backend from the review file's per-unit fingerprint (RTR0090).
+// "Stale" is the SDK's definition, computed by the backend from the review file's per-unit fingerprint (RAXTR0090).
 export function isStale(entry: EditorReviewEntry | undefined): boolean {
   return entry?.stale === true;
 }
 
-// RTR0090 follows the workflow being edited: once a stale state is set again (or the entry removed), its warning goes,
+// RAXTR0090 follows the workflow being edited: once a stale state is set again (or the entry removed), its warning goes,
 // before the review file is saved and the catalog reloaded.
 export function withCurrentReview(diagnostics: readonly EditorDiagnostic[], reviews: Map<string, EditorReviewEntry>): EditorDiagnostic[] {
-  return diagnostics.filter((diagnostic) => diagnostic.id !== "RTR0090" || diagnostic.key === undefined || diagnostic.locale === undefined ||
+  return diagnostics.filter((diagnostic) => diagnostic.id !== "RAXTR0090" || diagnostic.key === undefined || diagnostic.locale === undefined ||
     isStale(reviews.get(reviewIdentity(diagnostic.key, diagnostic.locale))));
 }
 
@@ -148,13 +148,13 @@ export function rowDiagnostics(diagnostics: readonly EditorDiagnostic[], key: st
 /** The editor's hint for a stale review state: confirm it or mark it for review in the workflow panel. */
 export const staleReviewHint: UiNotice = { code: "ui_quality_stale", args: [] };
 
-/** Whether `diagnostic` is RTR0090 about a message's review state in a locale. */
+/** Whether `diagnostic` is RAXTR0090 about a message's review state in a locale. */
 export function staleReviewDiagnostic(diagnostic: Pick<EditorDiagnostic, "id" | "key" | "locale">): boolean {
-  return diagnostic.id === "RTR0090" && diagnostic.key !== undefined && diagnostic.locale !== undefined;
+  return diagnostic.id === "RAXTR0090" && diagnostic.key !== undefined && diagnostic.locale !== undefined;
 }
 
 /**
- * The text the editor shows for a diagnostic. A stale review state's diagnostic (RTR0090) tells the command-line user
+ * The text the editor shows for a diagnostic. A stale review state's diagnostic (RAXTR0090) tells the command-line user
  * to run `review mark`; the editor shows its own hint instead, everywhere it lists the diagnostic (the workflow's
  * quality checks, the diagnostics in the rail, the repair dialog), and keeps the diagnostic unchanged (#225 P20).
  */

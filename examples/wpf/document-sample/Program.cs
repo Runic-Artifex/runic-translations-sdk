@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using Runic.Translations;
-using Runic.Translations.Wpf;
-using Runic.Translations.Wpf.Tests;
+using RunicArtifex.Translations;
+using RunicArtifex.Translations.Wpf;
+using RunicArtifex.Translations.Wpf.Tests;
 
 /// <summary>
 /// The interactive Windows sample: renders the #15 example in a FlowDocumentScrollViewer.
@@ -51,7 +51,7 @@ internal static class Program
         DockPanel.SetDock(buttons, Dock.Top); DockPanel.SetDock(status, Dock.Bottom);
         root.Children.Add(buttons); root.Children.Add(status); root.Children.Add(viewer);
         Render();
-        var window = new Window { Title = "Runic RMF2 document sample", Width = 640, Height = 420, Content = root };
+        var window = new Window { Title = "Runic RAMF2 document sample", Width = 640, Height = 420, Content = root };
         return new Application().Run(window);
     }
 }

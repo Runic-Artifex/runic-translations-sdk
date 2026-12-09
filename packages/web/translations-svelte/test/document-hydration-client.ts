@@ -5,17 +5,17 @@ import { documentProps } from "./document-props.svelte.js";
 
 declare global {
   interface Window {
-    runicDocumentCalls: number;
-    runicDocumentResult?: Readonly<{ hydrated: number; mismatches: string[]; initialCalls: number }>;
-    runicDocument?: Readonly<{ replace(id: string): void; clear(): void; unmount(): void }>;
+    raxDocumentCalls: number;
+    raxDocumentResult?: Readonly<{ hydrated: number; mismatches: string[]; initialCalls: number }>;
+    raxDocument?: Readonly<{ replace(id: string): void; clear(): void; unmount(): void }>;
   }
 }
-window.runicDocumentCalls = 0;
+window.raxDocumentCalls = 0;
 const mismatches: string[] = [];
 const mounted = executions.map((execution, index) => {
   const target = document.querySelector<HTMLElement>(`#fixture-${index}`)!;
   const elements = [...target.querySelectorAll("*")];
-  const props = documentProps(corpusNodes(execution.id, () => window.runicDocumentCalls++));
+  const props = documentProps(corpusNodes(execution.id, () => window.raxDocumentCalls++));
   const component = hydrate(Fixture, { target, props, recover: false });
   flushSync();
   const after = [...target.querySelectorAll("*")];
@@ -25,9 +25,9 @@ const mounted = executions.map((execution, index) => {
   return { component, props };
 });
 const example = mounted[executions.findIndex(execution => execution.id === "backup-en")]!;
-window.runicDocument = Object.freeze({
-  replace(id: string) { example.props.nodes = corpusNodes(id, () => window.runicDocumentCalls++); flushSync(); },
+window.raxDocument = Object.freeze({
+  replace(id: string) { example.props.nodes = corpusNodes(id, () => window.raxDocumentCalls++); flushSync(); },
   clear() { example.props.nodes = []; flushSync(); },
   unmount() { for (const { component } of mounted) unmount(component); },
 });
-window.runicDocumentResult = { hydrated: mounted.length, mismatches, initialCalls: window.runicDocumentCalls };
+window.raxDocumentResult = { hydrated: mounted.length, mismatches, initialCalls: window.raxDocumentCalls };

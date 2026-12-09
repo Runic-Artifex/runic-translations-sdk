@@ -1,6 +1,6 @@
 import { inlineFactory, type InlineNode } from "../inline/types.js";
 
-/** A block of an RMF2 document message: `runic:p`, `runic:h`, `runic:ul`, `runic:ol` or `runic:li`. */
+/** A block of an RAMF2 document message: `rax:p`, `rax:h`, `rax:ul`, `rax:ol` or `rax:li`. */
 export interface DocumentBlock {
   readonly kind: "block";
   readonly name: string;

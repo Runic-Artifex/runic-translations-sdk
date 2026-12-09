@@ -16,13 +16,13 @@ catalog class:
 4. `{ClassName}.Registration.g.cs`
 5. `{ClassName}.Readable.g.cs`: the readable facade `{ClassName}Messages` and
    the typed slot types `{ClassName}Slots.<key>` (readable C# name policy 1 in
-   [rmf2-project-v5.md](../rmf2-project-v5.md)). The source generator emits it
+   [ramf2-project-v5.md](../ramf2-project-v5.md)). The source generator emits it
    only when the referenced runtime declares
-   `TranslationsCompatibility.TypedSlotBindingsVersion` and reports `RTR0068`
+   `TranslationsCompatibility.TypedSlotBindingsVersion` and reports `RAXTR0068`
    otherwise; `--emit-csharp` cannot inspect references and always writes it.
 
 Generated C# uses the v5 caller and markup contracts, generated-name mapping 1,
-and requires RMF2 runtime ABI 3. Hint names and generated members compare
+and requires RAMF2 runtime ABI 3. Hint names and generated members compare
 ordinally. Source-generator output enters the current compilation; the Build
 package does not copy those files into its generated-asset directory.
 
@@ -34,12 +34,12 @@ The JSON output group contains:
 
 The ESM output group is rooted at `{catalog}.esm-v5/`. It contains the runtime,
 transport, dynamic-pack, server, message modules, their declaration files, and
-`web-module-manifest-v3.json`. The manifest declares ESM ABI 4, RMF2 runtime ABI
-2, grammar 5, `rmf2-execution-v2`, generated-name mapping 1, caller fingerprint,
+`web-module-manifest-v3.json`. The manifest declares ESM ABI 4, RAMF2 runtime ABI
+2, grammar 5, `ramf2-execution-v2`, generated-name mapping 1, caller fingerprint,
 source hash, exact entrypoints, and every owned asset.
 
 Standalone TypeScript, template-manifest, and C++ output groups are not part of
-the current contract. Their retired switches fail with `RTR0065`; a host must not
+the current contract. Their retired switches fail with `RAXTR0065`; a host must not
 substitute old output bytes or infer a legacy renderer.
 
 Paths never come from translated message content. The configured output root and
@@ -51,7 +51,7 @@ Locale artifact v5 uses this root property order:
 
 1. `artifactVersion` (`5`)
 2. `messageGrammarVersion` (`5`)
-3. `profile` (`rmf2-execution-v2`)
+3. `profile` (`ramf2-execution-v2`)
 4. `catalog`
 5. `locale`
 6. `contractFingerprint`
@@ -85,4 +85,4 @@ documentation. Generated-name mapping 1 encodes NFC UTF-8 names injectively for
 C# and JavaScript rather than relying on language-keyword exceptions.
 
 Generated code embeds its literal ABI requirements. An unsafe mismatch is
-`RTR0024`; it is never guessed, downgraded, or silently adapted.
+`RAXTR0024`; it is never guessed, downgraded, or silently adapted.

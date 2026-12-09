@@ -4,5 +4,5 @@
 		"strict": true,
 		"types": ["$app/types", "node"]
 	},
-	"include": ["src", "vite.config.ts", ".runic/translations/virtual.d.ts"]
+	"include": ["src", "vite.config.ts", ".rax/translations/virtual.d.ts"]
 }

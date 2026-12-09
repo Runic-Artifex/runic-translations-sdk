@@ -14,13 +14,13 @@ bun tests/lsp-budget/measure.mjs --no-review      # without the measurement with
 The measurement reads memory through `/proc`, so it runs on Linux. With warm packages it takes a few minutes on four
 processors.
 
-- **The catalog** (`fixture.mjs`): `features` feature folders, each a group with one `<locale>.rmf2` per locale of
+- **The catalog** (`fixture.mjs`): `features` feature folders, each a group with one `<locale>.ramf2` per locale of
   `messagesPerFeature` messages, in the first `locales` of en, de, fr, pl, ar, ja, ru, es, it and pt. The messages follow
   the NativeAOT size probe's pattern of 20 (`tests/aot-size/fixture.mjs`): 14 plain texts, 3 with a string input, 2 plurals
   with the locale's integer categories and 1 number. `budgets.json` sets 20 × 1,000 × 10: 20,000 messages in 10 locales,
   200 files. The `review` budgets measure the same catalog with a review file of stale German entries, which makes every
   validation compile for review as well.
-- **The client** (`measure.mjs`): a minimal stdio LSP client that opens `feature00/en.rmf2` and measures, per sample:
+- **The client** (`measure.mjs`): a minimal stdio LSP client that opens `feature00/en.ramf2` and measures, per sample:
 
 | Budget | Measures |
 | --- | --- |

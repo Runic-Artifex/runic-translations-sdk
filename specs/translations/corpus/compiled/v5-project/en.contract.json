@@ -45,5 +45,5 @@
       ]
     }
   ],
-  "markupContract": {"version":2,"contracts":{"runic:link":{"kind":"paired","placement":"inline","children":"inline","interactive":true,"plainText":"children","options":{}}},"messages":{"account_bill":{"slots":{"invoice":{"kind":"runic:link","min":1,"max":1}},"structured":true,"contentLocales":{"de":"de","en":"en"},"content":"inline","skeletons":[]},"account_total":{"slots":{},"structured":false,"contentLocales":{"de":"de","en":"en"},"content":"inline","skeletons":[]}}}
+  "markupContract": {"version":2,"contracts":{"rax:link":{"kind":"paired","placement":"inline","children":"inline","interactive":true,"plainText":"children","options":{}}},"messages":{"account_bill":{"slots":{"invoice":{"kind":"rax:link","min":1,"max":1}},"structured":true,"contentLocales":{"de":"de","en":"en"},"content":"inline","skeletons":[]},"account_total":{"slots":{},"structured":false,"contentLocales":{"de":"de","en":"en"},"content":"inline","skeletons":[]}}}
 }

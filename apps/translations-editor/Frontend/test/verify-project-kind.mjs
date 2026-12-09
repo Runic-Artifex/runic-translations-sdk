@@ -97,8 +97,8 @@ const reviewData = {
 const germanOnly = {
   root: "/work",
   catalog: catalogOf("de", ["de"], ["en-XA"]),
-  catalogs: [{ id: "app", manifestPaths: ["/work/runic.json"] }],
-  documents: [documentOf("de.rmf2", "de", entries)],
+  catalogs: [{ id: "app", manifestPaths: ["/work/rax.json"] }],
+  documents: [documentOf("de.ramf2", "de", entries)],
   review: reviewData,
   diagnostics: [],
   success: true,
@@ -206,7 +206,7 @@ assert.equal(editorShortcut(key({ ctrlKey: true, key: "s" }), false, false, { pl
 const translated = {
   ...germanOnly,
   catalog: catalogOf("de", ["de", "en"], ["en-XA"]),
-  documents: [...germanOnly.documents, documentOf("en.rmf2", "en", entries.slice(0, 1).map(([k, segments]) => [k, segments, "Settings"]))],
+  documents: [...germanOnly.documents, documentOf("en.ramf2", "en", entries.slice(0, 1).map(([k, segments]) => [k, segments, "Settings"]))],
 };
 workspace.value = translated;
 selection.install(translated, false);

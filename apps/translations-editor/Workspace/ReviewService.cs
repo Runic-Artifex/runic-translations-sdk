@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text;
-using Runic.Translations.Tooling;
-using Runic.Translations.Compiler;
-using static Runic.Translations.Editor.WorkspaceFiles;
-using static Runic.Translations.Editor.WorkspaceStateReader;
+using RunicArtifex.Translations.Tooling;
+using RunicArtifex.Translations.Compiler;
+using static RunicArtifex.Translations.Editor.WorkspaceFiles;
+using static RunicArtifex.Translations.Editor.WorkspaceStateReader;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The open catalog's review file: saving and deleting review data, the revision the frontend has (for the
@@ -86,7 +86,7 @@ internal sealed class ReviewService
     internal EditorReviewStore ReviewStore(string catalogId) =>
         new(_root, _files.FindMf2ProjectConfig() ?? throw new EditorUserException(EditorNotice.Create("ui_backend_project_required")), catalogId);
 
-    // The review data when another writer (runic-translations review mark or xliff import, the language server's
+    // The review data when another writer (rax-translations review mark or xliff import, the language server's
     // "Mark reviewed") changed the review file since the frontend received it; null when unchanged. Read without
     // moving the external-change baseline, so source changes are still reported on their own.
     internal async Task<EditorReviewSnapshot?> ExternalReviewAsync(CancellationToken cancellationToken)
@@ -112,21 +112,21 @@ internal sealed class ReviewService
         return snapshot;
     }
 
-    // The base-locale value of every key as the editor's frontend fingerprinted it before 0.9: an .rmf2 entry's
+    // The base-locale value of every key as the editor's frontend fingerprinted it before 0.9: an .ramf2 entry's
     // message, a direct .mf2 file's content. Used only to move version 1 editor approvals (EditorReviewStore).
 
-    internal static Dictionary<string, string> BaseValues(WorkspaceState state, Rmf2ProjectCompilation reviewCompilation)
+    internal static Dictionary<string, string> BaseValues(WorkspaceState state, Ramf2ProjectCompilation reviewCompilation)
     {
         var values = new Dictionary<string, string>(StringComparer.Ordinal);
         if (reviewCompilation.Project is not { } project) return values;
         var files = state.Files.Where(static file => file.Kind == DocumentKind.Resource).ToDictionary(static file => file.Path, StringComparer.Ordinal);
-        var nodes = new Dictionary<string, IReadOnlyList<Rmf2ResourceNode>>(StringComparer.Ordinal);
-        foreach (Rmf2TranslationV5 resource in project.Locales.Single(locale => locale.Tag == project.DefaultLocale).DirectResources)
+        var nodes = new Dictionary<string, IReadOnlyList<Ramf2ResourceNode>>(StringComparer.Ordinal);
+        foreach (Ramf2TranslationV5 resource in project.Locales.Single(locale => locale.Tag == project.DefaultLocale).DirectResources)
         {
             if (!files.TryGetValue(resource.SourceLocation.Path, out WorkspaceFile? file)) continue;
             if (file.Path.EndsWith(".mf2", StringComparison.OrdinalIgnoreCase)) { values[resource.Key] = file.Content; continue; }
-            if (!nodes.TryGetValue(file.Path, out IReadOnlyList<Rmf2ResourceNode>? parsed))
-                nodes[file.Path] = parsed = Rmf2ResourceReader.Read(Source(file.Path, file.Content)).Nodes;
+            if (!nodes.TryGetValue(file.Path, out IReadOnlyList<Ramf2ResourceNode>? parsed))
+                nodes[file.Path] = parsed = Ramf2ResourceReader.Read(Source(file.Path, file.Content)).Nodes;
             if (parsed.FirstOrDefault(node => !node.IsGroup && node.NameLocation.StartByte == resource.SourceLocation.StartByte) is { Message: { } message })
                 values[resource.Key] = message;
         }
@@ -174,14 +174,14 @@ internal sealed class ReviewService
     /// After a locale's addition: its starter messages, copies of another locale's text, are recorded as <c>draft</c> in
     /// the review file (XLIFF's <c>initial</c>), so status and the language list count them as missing, not as 100 %
     /// translated, until they are translated: saving an edited one records it <c>translated</c>, as
-    /// <c>runic-translations review mark</c> does. An existing entry of the locale's messages (left by an earlier
+    /// <c>rax-translations review mark</c> does. An existing entry of the locale's messages (left by an earlier
     /// removal) is replaced.
     /// </summary>
     internal void RecordStarterDrafts(string locale, IReadOnlyCollection<string> createdFiles)
     {
         if (_files.FindMf2ProjectConfig() is not { } config) return;
         WorkspaceState state = _reader.ReadStateAsync(null, null, CancellationToken.None, resetBaseline: false).GetAwaiter().GetResult();
-        Rmf2ProjectCompilation review = ReviewCompilation(state);
+        Ramf2ProjectCompilation review = ReviewCompilation(state);
         if (_reader.CatalogId is null || review.Project is not { } project ||
             project.Locales.FirstOrDefault(item => string.Equals(item.Tag, locale, StringComparison.OrdinalIgnoreCase)) is not { } added || added.Tag == project.DefaultLocale) return;
         // Only the messages of the files the addition created: a file that was already there is the locale's own text.
@@ -208,7 +208,7 @@ internal sealed class ReviewService
         if (drafts.Count == 0) return null;
         // The sources on disk, before this save.
         WorkspaceState before = _reader.ReadStateAsync(null, null, CancellationToken.None, resetBaseline: false).GetAwaiter().GetResult();
-        Rmf2ProjectCompilation compiled = ReviewCompilation(before);
+        Ramf2ProjectCompilation compiled = ReviewCompilation(before);
         if (compiled.Project?.Locales.FirstOrDefault(item => item.Tag == locale) is not { } previous) return null;
         var texts = previous.DirectResources.Where(resource => drafts.Contains(resource.Key) && resource.SourceLocation.Path == path)
             .ToDictionary(static resource => resource.Key, static resource => Encoding.UTF8.GetString(resource.Message.Syntax.Source.GetUtf8Bytes()), StringComparer.Ordinal);
@@ -219,7 +219,7 @@ internal sealed class ReviewService
     internal void PromoteEditedDrafts(WorkspaceState saved, string locale, Dictionary<string, string> before)
     {
         if (_reader.CatalogId is null || _files.FindMf2ProjectConfig() is not { } config) return;
-        Rmf2ProjectCompilation review = ReviewCompilation(saved);
+        Ramf2ProjectCompilation review = ReviewCompilation(saved);
         if (review.Project?.Locales.FirstOrDefault(item => item.Tag == locale) is not { } current) return;
         string[] edited = current.DirectResources.Where(resource => before.TryGetValue(resource.Key, out string? text) &&
             !string.Equals(text, Encoding.UTF8.GetString(resource.Message.Syntax.Source.GetUtf8Bytes()), StringComparison.Ordinal)).Select(static resource => resource.Key).ToArray();
@@ -234,7 +234,7 @@ internal sealed class ReviewService
         }, TranslationReviewFile.SourcesOf(TranslationReviewFile.CurrentSources(review), edited));
     }
 
-    /// <summary>After a locale's removal: its entries leave the review file, as runic-translations locale remove drops them.</summary>
+    /// <summary>After a locale's removal: its entries leave the review file, as rax-translations locale remove drops them.</summary>
     internal void CompleteLocaleRemoval(string locale)
     {
         if (_reader.CatalogId is null || _files.FindMf2ProjectConfig() is not { } config) return;

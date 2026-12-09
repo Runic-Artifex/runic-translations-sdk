@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Runic.Translations.Authoring;
+using RunicArtifex.Translations.Authoring;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal sealed partial class EditorSession : IDisposable
 {
@@ -114,7 +114,7 @@ internal sealed partial class EditorSession : IDisposable
                 // translates (0 %), not 100 %. The language is added whether or not this succeeds.
                 string[] created = plan.Edits.Where(static edit => edit.Kind == TranslationWorkspaceEditKind.Create).Select(static edit => edit.RelativePath.Replace('\\', '/')).ToArray();
                 try { _workspace.RecordStarterDrafts(added.Trim(), created); }
-                catch (Exception exception) when (exception is Runic.Translations.Tooling.TranslationInterchangeException or IOException or UnauthorizedAccessException or EditorUserException)
+                catch (Exception exception) when (exception is RunicArtifex.Translations.Tooling.TranslationInterchangeException or IOException or UnauthorizedAccessException or EditorUserException)
                 {
                     warning = EditorNotice.Create("ui_backend_locale_drafts_not_recorded", ("locale", added.Trim()), ("path", _workspace.ReviewDisplayPath() ?? "review.json")) with { Detail = exception.Message };
                 }
@@ -125,7 +125,7 @@ internal sealed partial class EditorSession : IDisposable
                 // failure is a warning on the successful result: left behind, the entries would apply to the rows of
                 // the same locale added again later.
                 try { _workspace.CompleteLocaleRemoval(removed.Trim()); }
-                catch (Exception exception) when (exception is Runic.Translations.Tooling.TranslationInterchangeException or IOException or UnauthorizedAccessException)
+                catch (Exception exception) when (exception is RunicArtifex.Translations.Tooling.TranslationInterchangeException or IOException or UnauthorizedAccessException)
                 {
                     warning = EditorNotice.Create("ui_backend_locale_review_not_updated", ("locale", removed.Trim()), ("path", _workspace.ReviewDisplayPath() ?? "review.json")) with { Detail = exception.Message };
                 }
@@ -201,7 +201,7 @@ internal sealed partial class EditorSession : IDisposable
         WithWorkspaceAsync((_, _) => Task.FromResult(EditorWorkspace.ApplyMessageDraftOperation(key, locale, text, expectedRevision, operation)), cancellationToken);
 
     public Task<EditorDocumentDraft> ApplyDiagnosticFixAsync(string relativePath, string content,
-        Runic.Translations.Compiler.Rmf2DiagnosticQuickFix fix, CancellationToken cancellationToken = default) =>
+        RunicArtifex.Translations.Compiler.Ramf2DiagnosticQuickFix fix, CancellationToken cancellationToken = default) =>
         WithWorkspaceAsync((workspace, token) => workspace.ApplyDiagnosticFixAsync(relativePath, content, fix, token), cancellationToken);
 
     public Task<EditorDocumentDraft> TransformDocumentAsync(string relativePath, string content,
@@ -658,8 +658,8 @@ internal sealed partial class EditorSession : IDisposable
     {
         string catalogId = workspace.CatalogId
             ?? throw new EditorUserException(EditorNotice.Create("ui_backend_select_catalog_mutation"));
-        var rmf2 = workspace.PlanRmf2Mutation(request);
-        if (rmf2 is not null) return rmf2;
+        var ramf2 = workspace.PlanRamf2Mutation(request);
+        if (ramf2 is not null) return ramf2;
         return request.Kind switch
         {
             "add-locale" => TranslationWorkspaceMutation.AddLocale(new TranslationAddLocaleRequest(

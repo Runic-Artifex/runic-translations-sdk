@@ -18,7 +18,7 @@ test("selects the newest successful full run of ci.yml on main for the exact com
   for (const event of ["schedule", "workflow_dispatch"])
     expect(selectCiRun([run(1), run(4, { event })], { repository: REPOSITORY, sha, full: all([4]) }).id).toBe(4);
   for (const other of [{ head_sha: "b".repeat(40) }, { event: "pull_request" }, { head_branch: "feature" },
-    { path: ".github/workflows/publish-preview.yml" }, { head_repository: { full_name: "fork/runic-translations-sdk" } }])
+    { path: ".github/workflows/publish-preview.yml" }, { head_repository: { full_name: "fork/translations" } }])
     expect(() => selectCiRun([run(9, other)], { repository: REPOSITORY, sha, full: all([9]) })).toThrow(`No ${CI_WORKFLOW} run on main`);
 });
 
@@ -73,13 +73,13 @@ test("queries GitHub for the main runs of the commit and takes the full one", as
 });
 
 test("packages must be exactly the release set at the version, packed from the commit", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-ci-artifact-"));
-  const inventory = { nuget: [{ name: "Runic.Translations" }], npm: [{ name: "@runic-artifex/translations-svelte" }] };
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-ci-artifact-"));
+  const inventory = { nuget: [{ name: "RunicArtifex.Translations" }], npm: [{ name: "@runic-artifex/translations-svelte" }] };
   const version = "1.2.3-preview.1";
   const script = `import io,json,sys,tarfile,zipfile
 d,v,s,r,nuget_version,npm_head=sys.argv[1:]
-with zipfile.ZipFile(d+'/nuget/Runic.Translations.'+v+'.nupkg','w') as z:
- z.writestr('Runic.Translations.nuspec','<package><metadata><id>Runic.Translations</id><version>'+nuget_version+'</version><repository type="git" url="https://github.com/'+r+'" commit="'+s+'" /></metadata></package>')
+with zipfile.ZipFile(d+'/nuget/RunicArtifex.Translations.'+v+'.nupkg','w') as z:
+ z.writestr('RunicArtifex.Translations.nuspec','<package><metadata><id>RunicArtifex.Translations</id><version>'+nuget_version+'</version><repository type="git" url="https://github.com/'+r+'" commit="'+s+'" /></metadata></package>')
 b=json.dumps(dict(name='@runic-artifex/translations-svelte',version=v,gitHead=npm_head,repository=dict(type='git',url='git+https://github.com/'+r+'.git'))).encode()
 with tarfile.open(d+'/npm/runic-artifex-translations-svelte-'+v+'.tgz','w:gz') as t:
  i=tarfile.TarInfo('package/package.json');i.size=len(b);t.addfile(i,io.BytesIO(b))
@@ -89,7 +89,7 @@ with tarfile.open(d+'/npm/runic-artifex-translations-svelte-'+v+'.tgz','w:gz') a
     mkdirSync(join(directory, "nuget")); mkdirSync(join(directory, "npm"));
     pack();
     const manifest = prepare(directory, version, sha, "42", inventory);
-    expect(manifest.packages.map(p => p.name)).toEqual(["Runic.Translations", "@runic-artifex/translations-svelte"]);
+    expect(manifest.packages.map(p => p.name)).toEqual(["RunicArtifex.Translations", "@runic-artifex/translations-svelte"]);
     expect(Object.keys(manifest)).toEqual(["schema", "repository", "version", "source", "ciRunId", "packages"]);
     verify(directory, manifest, sha, version, "42", inventory);
     expect(() => verify(directory, manifest, "b".repeat(40), version, "42", inventory)).toThrow("Inventory is for");
@@ -248,8 +248,8 @@ test("GitHub marks 0.y.z and prereleases as prereleases and a stable version fro
 
 test("from 1.0 the package validation baseline is a stable release, never a prerelease", () => {
   const props = readFileSync(new URL("../Versions.props", import.meta.url), "utf8");
-  const version = /<RunicTranslationsVersion>([^<]+)</.exec(props)[1];
-  const baseline = /<RunicTranslationsPackageValidationBaselineVersion>([^<]+)</.exec(props)[1];
+  const version = /<RaxTranslationsVersion>([^<]+)</.exec(props)[1];
+  const baseline = /<RaxTranslationsPackageValidationBaselineVersion>([^<]+)</.exec(props)[1];
   // Through 1.0.0-rc.N the baseline stays at the last 0.y.z release; after 1.0.0 it is 1.0.0 (eng/release/README.md).
   if (!version.startsWith("0.")) expect(baseline).not.toContain("-");
 });
@@ -257,7 +257,7 @@ test("from 1.0 the package validation baseline is a stable release, never a prer
 test("publication reuses the CI artifacts and never reruns tests or packing", () => {
   const ci = workflow("ci.yml"), release = workflow("publish-preview.yml");
   expect(ci.jobs["build-and-test"].steps.find(s => s.uses?.startsWith("actions/upload-artifact@")).with.name).toBe(ARTIFACT);
-  // The editor extensions release from runic-editors: neither workflow builds or downloads a VSIX.
+  // The editor extensions release from rax-editors: neither workflow builds or downloads a VSIX.
   expect(JSON.stringify([ci, release])).not.toMatch(/vsix/i);
   expect(release.jobs.candidate.steps.find(s => s.id === "ci").run).toBe("bun eng/release/ci-artifact.mjs find-ci");
   expect(release.jobs.candidate.if).toContain("github.ref == 'refs/heads/main'");
@@ -358,7 +358,7 @@ test("Publish preview rejects an unsupported version before looking for CI artif
 });
 
 test("hand-written release notes are used only when the version has a notes file", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-notes-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-notes-"));
   try {
     writeFileSync(join(directory, "1.2.3.md"), "# Notes\n");
     expect(releaseNotes("1.2.3", directory)).toBe(join(directory, "1.2.3.md"));
@@ -379,7 +379,7 @@ test("publishing needs the train gate (row P-tr), and every managed CI job can b
   expect(sha).toMatch(/^[0-9a-f]{40}$/);
   expect(train.with).toEqual({ row: "P-tr", cli: "published:${{ needs.candidate.outputs.command-line-version }}",
     translations: "run:${{ needs.candidate.outputs.ci-run-id }}", sdk: train.with.sdk, "gate-ref": sha });
-  // runic-sdk's run is selected by commit, never "the newest" (runic-sdk eng/train/README.md, "Run selection by commit").
+  // rax-sdk's run is selected by commit, never "the newest" (rax-sdk eng/train/README.md, "Run selection by commit").
   expect(train.with.sdk).toMatch(/^run@[0-9a-f]{40}$/);
   expect(train.permissions).toEqual({ contents: "read", actions: "read" });
   expect(candidate.outputs["command-line-version"]).toBe("${{ steps.command-line.outputs.version }}");

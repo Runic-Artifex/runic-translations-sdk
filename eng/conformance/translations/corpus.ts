@@ -13,14 +13,14 @@ const read = (root: string, file: string) => JSON.parse(readFileSync(join(root, 
 
 // The message corpora, each formatted through the committed artifact of its case's group.
 const messageCorpora = [
-  "rmf2-list-conformance.json",
-  "rmf2-grouping-conformance.json",
-  "rmf2-date-percent-conformance.json",
-  "rmf2-bidi-conformance.json",
-  "rmf2-currency-unit-conformance.json",
+  "ramf2-list-conformance.json",
+  "ramf2-grouping-conformance.json",
+  "ramf2-date-percent-conformance.json",
+  "ramf2-bidi-conformance.json",
+  "ramf2-currency-unit-conformance.json",
 ];
 
-// The group of compiled/index.json a pack recipe's packBase names ("../compiled/rmf2-v1/de.json" → "rmf2-v1/de").
+// The group of compiled/index.json a pack recipe's packBase names ("../compiled/ramf2-v1/de.json" → "ramf2-v1/de").
 const groupOf = (packBase: string) => packBase.replace(/^(\.\.\/)?compiled\//, "").replace(/\.json$/, "");
 
 export function loadTranslationsCorpus(root: string): Case[] {
@@ -46,7 +46,7 @@ export function loadTranslationsCorpus(root: string): Case[] {
         alternates: c.alternates ?? [],
         note: c.note,
         // The date and percent corpus's one tolerance: platform ICU versions write some spaces and apostrophes differently.
-        tolerant: file === "rmf2-date-percent-conformance.json",
+        tolerant: file === "ramf2-date-percent-conformance.json",
       });
     }
   }
@@ -58,9 +58,9 @@ export function loadTranslationsCorpus(root: string): Case[] {
     for (const c of data.invalidPacks ?? data.cases) add(file, c.id, set, "pack", c, { group, recipe: c, rejection: c.rejection ?? defaultRejection });
     for (const c of data.validPacks ?? []) add(file, c.id, set, "pack", c, { group, recipe: c, rejection: null });
   };
-  recipes("rmf2-format-data-invalid.json", "rmf2-format-data-invalid", "RTR0023/malformed");
-  recipes("rmf2-v1/index.json", "rmf2-v1.packs", null);
-  recipes("rmf2-document-v1/index.json", "rmf2-document-v1.packs", null);
+  recipes("ramf2-format-data-invalid.json", "ramf2-format-data-invalid", "RAXTR0023/malformed");
+  recipes("ramf2-v1/index.json", "ramf2-v1.packs", null);
+  recipes("ramf2-document-v1/index.json", "ramf2-document-v1.packs", null);
 
   // Persisted text references against the reader catalog's artifacts: resolutions, rejected wire texts and written texts.
   const transport = "transport-v2-persisted-references.json";

@@ -66,10 +66,10 @@ jobs:
             exit 1
           fi
           test "$version" = "$(jq -r .version eng/workspace.json)"
-          test "$version" = "$(sed -n 's:.*<RunicTranslationsVersion>\(.*\)</RunicTranslationsVersion>.*:\1:p' eng/Versions.props)"
+          test "$version" = "$(sed -n 's:.*<RaxTranslationsVersion>\(.*\)</RaxTranslationsVersion>.*:\1:p' eng/Versions.props)"
       - name: Read the Runic Command Line release of this train
         id: command-line
-        run: echo "version=$(sed -n 's:.*<RunicCommandLineVersion>\(.*\)</RunicCommandLineVersion>.*:\1:p' eng/Versions.props)" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(sed -n 's:.*<RaxCommandLineVersion>\(.*\)</RaxCommandLineVersion>.*:\1:p' eng/Versions.props)" >> "$GITHUB_OUTPUT"
       - name: Find the successful CI run for this commit
         id: ci
         env:
@@ -118,19 +118,19 @@ jobs:
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: bun eng/release/publish.mjs tag-latest "$VERSION" --dry-run
 
-  # The train compatibility gate (runic-sdk eng/train/README.md, "Publish workflows", row P-tr): restores, builds and
+  # The train compatibility gate (rax-sdk eng/train/README.md, "Publish workflows", row P-tr): restores, builds and
   # runs consumers of the published Command Line release of this train, exactly these Translations candidates (this CI
-  # run's artifact) and runic-sdk's newest green main run at or after the pinned commit (`run@`, never "the newest";
+  # run's artifact) and rax-sdk's newest green main run at or after the pinned commit (`run@`, never "the newest";
   # H2), with warnings as errors. Before building, the gate refuses to publish if Translations main moved since the
-  # commit runic-sdk's train feed served (H5; runic-sdk eng/train/README.md, "Choreography"). Publishing needs it; a
+  # commit rax-sdk's train feed served (H5; rax-sdk eng/train/README.md, "Choreography"). Publishing needs it; a
   # dry run runs it too. A release pull request moves the pin itself (step 2 of the choreography): the uses SHA,
-  # gate-ref and sdk's run@ name one runic-sdk main commit.
+  # gate-ref and sdk's run@ name one rax-sdk main commit.
   train:
     needs: candidate
     permissions:
       contents: read
       actions: read
-    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@643a3b0cc4874694b8c02ed6adec5d4a073c8a2a # runic-sdk main with the 0.24 train candidate (sdk#1437); run@ takes its green run after step 6
+    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@643a3b0cc4874694b8c02ed6adec5d4a073c8a2a # rax-sdk main with the 0.24 train candidate (sdk#1437); run@ takes its green run after step 6
     with:
       row: P-tr
       cli: published:${{ needs.candidate.outputs.command-line-version }}
@@ -225,4 +225,4 @@ jobs:
       - name: Move npm latest to this release
         run: bun eng/release/publish.mjs tag-latest "$VERSION"
       - name: Note the documentation catalog step
-        run: echo "Published $VERSION. Update the docs catalog in runic-site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Published $VERSION. Update the docs catalog in rax-site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"

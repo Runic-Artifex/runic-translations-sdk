@@ -1,14 +1,14 @@
 # Localized command-line app
 
-A Runic.CommandLine app translated with Runic Translations and
-`Runic.Translations.CommandLine`, without a key mapping. The catalog in
+A RunicArtifex.CommandLine app translated with Runic Translations and
+`RunicArtifex.Translations.CommandLine`, without a key mapping. The catalog in
 `translations/` holds only the app's own text: the `DescriptionKey` values and
 the greeting. Help labels, errors and faults come from the adapter's built-in
 English and German catalogs.
 
 The project builds against this repository's sources. An app uses the
-`Runic.CommandLine`, `Runic.Translations`, `Runic.Translations.Build` and
-`Runic.Translations.CommandLine` packages instead.
+`RunicArtifex.CommandLine`, `RunicArtifex.Translations`, `RunicArtifex.Translations.Build` and
+`RunicArtifex.Translations.CommandLine` packages instead.
 
 From the repository's development shell:
 
@@ -30,7 +30,7 @@ Weitere Informationen erhalten Sie mit "localized greet --help".
 ```
 
 Without the name, also with exit code 2, the error names the argument by its
-placeholder, as the usage line does (Runic.CommandLine 0.13 and later):
+placeholder, as the usage line does (RunicArtifex.CommandLine 0.13 and later):
 
 ```text
 Das Argument <name> fehlt.
@@ -38,7 +38,7 @@ Aufruf: localized greet <name> [Optionen]
 Weitere Informationen erhalten Sie mit "localized greet --help".
 ```
 
-Since Runic.CommandLine 0.10 a usage error has no `RCLI` code prefix in human
+Since RunicArtifex.CommandLine 0.10 a usage error has no `RAXCLI` code prefix in human
 output (`--format json` carries the code) and ends with the usage line and a
 help hint. With `RCLI_EXAMPLE_CULTURE=en` the same commands print the
 framework's English text.

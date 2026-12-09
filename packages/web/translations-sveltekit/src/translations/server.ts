@@ -31,9 +31,9 @@ export interface LocaleHandleOptions<Locale extends string> {
    * share one request storage, so one function sets the request's locale for the application's and its libraries' catalogs.
    */
   readonly runWithLocale?: <Result>(locale: Locale, operation: () => Result, options?: RequestLocaleOptions) => Result;
-  /** Token placed in app.html, for example `<html lang="%runic.locale%">`. */
+  /** Token placed in app.html, for example `<html lang="%rax.locale%">`. */
   readonly htmlLanguageToken?: string | false;
-  /** Token placed in app.html for the locale's writing direction, `ltr` or `rtl`: `<html lang="%runic.locale%" dir="%runic.dir%">`. */
+  /** Token placed in app.html for the locale's writing direction, `ltr` or `rtl`: `<html lang="%rax.locale%" dir="%rax.dir%">`. */
   readonly htmlDirectionToken?: string | false;
   /** The writing direction of a locale for `htmlDirectionToken`; CLDR's script direction by default (`rtl` for `ar`, `he`, `fa`). */
   readonly direction?: (locale: Locale) => "ltr" | "rtl";
@@ -60,15 +60,15 @@ export function createLocaleHandle<Locale extends string>(
   const configuredCookie = options.cookie === false ? undefined : options.cookie ?? {};
   const cookie = configuredCookie && {
     ...configuredCookie,
-    name: configuredCookie.name ?? "runic_locale",
+    name: configuredCookie.name ?? "rax_locale",
     path: configuredCookie.path ?? "/",
     httpOnly: configuredCookie.httpOnly ?? true,
     sameSite: configuredCookie.sameSite ?? "lax",
   } satisfies LocaleCookieOptions;
   const localsKey = options.localsKey ?? "locale";
   const requestedLocaleKey = options.requestedLocaleKey ?? "requestedLocale";
-  const htmlLanguageToken = options.htmlLanguageToken ?? "%runic.locale%";
-  const htmlDirectionToken = options.htmlDirectionToken ?? "%runic.dir%";
+  const htmlLanguageToken = options.htmlLanguageToken ?? "%rax.locale%";
+  const htmlDirectionToken = options.htmlDirectionToken ?? "%rax.dir%";
 
   return async ({ event, resolve }) => {
     const applicationLocale = await options.applicationLocale?.(event);

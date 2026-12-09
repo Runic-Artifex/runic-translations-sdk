@@ -1,6 +1,6 @@
-using Runic.Translations.Compiler;
+using RunicArtifex.Translations.Compiler;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The locales the add-language picker offers and what a typed tag means, from the SDK's pinned CLDR tables: the same

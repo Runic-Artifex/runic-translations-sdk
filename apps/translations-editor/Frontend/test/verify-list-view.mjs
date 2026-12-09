@@ -130,7 +130,7 @@ assert.deepEqual(marked.filter((item) => item.unsaved).map((item) => item.key), 
 }
 
 // The view is a preference: the workbench by default, the list once chosen, stored in the native editor state.
-assert.equal(workspaceLayoutKey, "runic-translations.workspace-layout");
+assert.equal(workspaceLayoutKey, "rax-translations.workspace-layout");
 assert.equal(readWorkspaceLayout(null), "workbench");
 assert.equal(readWorkspaceLayout("list"), "list");
 assert.equal(readWorkspaceLayout("table"), "workbench");
@@ -150,8 +150,8 @@ preferences.restore();
 assert.equal(preferences.layout, "list", "The chosen view is restored.");
 const localState = await readFile(new URL("../src/lib/local-state.ts", import.meta.url), "utf8");
 const nativeStore = await readFile(new URL("../../EditorLocalStateStore.cs", import.meta.url), "utf8");
-assert.match(localState, /"runic-translations\.workspace-layout",/, "The frontend does not own the view key.");
-assert.match(nativeStore, /"runic-translations\.workspace-layout",/, "The native store's allow-list does not accept the view key.");
+assert.match(localState, /"rax-translations\.workspace-layout",/, "The frontend does not own the view key.");
+assert.match(nativeStore, /"rax-translations\.workspace-layout",/, "The native store's allow-list does not accept the view key.");
 
 // The list's grid: named, described, one tab stop, Up/Down/Home/End/Enter on cells, Escape and Tab in the editor,
 // and edits through the one edit model (the selection's starter or message, the composer's set-pattern operation).

@@ -4,7 +4,7 @@
 
 Translate and review the same MessageFormat 2 project that application builds consume. Browse locale coverage, search messages, edit patterns and variables, preview changes, manage review state, and resolve compiler feedback in one place while keeping ordinary `.mf2` files readable in Git and any text editor.
 
-Runic Translations Editor is a companion to [Runic Translations](../../packages/dotnet/Runic.Translations/README.md). The editor manages workspaces; the compiler, schema, runtime, CLI, and language integrations are published by the SDK.
+Runic Translations Editor is a companion to [Runic Translations](../../packages/dotnet/RunicArtifex.Translations/README.md). The editor manages workspaces; the compiler, schema, runtime, CLI, and language integrations are published by the SDK.
 
 See the [editor architecture](docs/architecture.md), [downloads, packages and
 releases](docs/editor-distribution.md), and [usability-study protocol](docs/translator-usability-test.md).
@@ -13,17 +13,17 @@ releases](docs/editor-distribution.md), and [usability-study protocol](docs/tran
 
 The editor has releases of its own, with its own version (0.1.0 is the first), tagged
 `editor-v<version>` on this repository's
-[releases page](https://github.com/Runic-Artifex/runic-translations-sdk/releases). Each
+[releases page](https://github.com/Runic-Artifex/translations/releases). Each
 release has, with a sibling `.sha256` file for every download:
 
 | System | Download | Install |
 | --- | --- | --- |
-| Debian, Ubuntu (x64) | `runic-translations-editor_<version>_amd64.deb` | `sudo apt install ./runic-translations-editor_<version>_amd64.deb` |
-| Fedora (x64) | `runic-translations-editor-<version>-1.x86_64.rpm` | `sudo dnf install ./runic-translations-editor-<version>-1.x86_64.rpm` |
-| Other Linux (x64) | `runic-translations-editor-<version>-x86_64.AppImage` | `chmod +x` it and run it |
-| Linux (x64), unpacked | `runic-translations-editor-<version>-linux-x64.tar.gz` | Extract it and run `runic-translations-editor` |
-| macOS (Apple silicon) | `runic-translations-editor-<version>-osx-arm64.dmg` | Drag the application to Applications |
-| Windows (x64) | `runic-translations-editor-<version>-win-x64.zip` | Extract it and run `runic-translations-editor.cmd` |
+| Debian, Ubuntu (x64) | `rax-translations-editor_<version>_amd64.deb` | `sudo apt install ./rax-translations-editor_<version>_amd64.deb` |
+| Fedora (x64) | `rax-translations-editor-<version>-1.x86_64.rpm` | `sudo dnf install ./rax-translations-editor-<version>-1.x86_64.rpm` |
+| Other Linux (x64) | `rax-translations-editor-<version>-x86_64.AppImage` | `chmod +x` it and run it |
+| Linux (x64), unpacked | `rax-translations-editor-<version>-linux-x64.tar.gz` | Extract it and run `rax-translations-editor` |
+| macOS (Apple silicon) | `rax-translations-editor-<version>-osx-arm64.dmg` | Drag the application to Applications |
+| Windows (x64) | `rax-translations-editor-<version>-win-x64.zip` | Extract it and run `rax-translations-editor.cmd` |
 
 The packages are unsigned: macOS and Windows warn before the first start. The
 [distribution guide](docs/editor-distribution.md#download-and-install) has the
@@ -31,15 +31,15 @@ checksum, Gatekeeper and SmartScreen steps. On Linux the editor uses the system'
 and WebKitGTK 6, which the deb and rpm install with it. The deb, rpm and AppImage
 install their own desktop entry and icon; [`desktop-entry install`](#build-from-source)
 is for a source build and the `.tar.gz` archive. The deb and rpm put the command
-`Runic.Translations.Editor` on the `PATH`.
+`RunicArtifex.Translations.Editor` on the `PATH`.
 
 ## Availability and local commands
 
 You can also build the editor from source with the commands below. The examples here
-use the executable produced by that build, or the `runic-translations-editor`
+use the executable produced by that build, or the `rax-translations-editor`
 launcher of an archive; the SDK's packages do not include the editor.
 
-Open the directory containing `translations/runic.json`, or the translations
+Open the directory containing `translations/rax.json`, or the translations
 directory itself. The editor uses the same compiler path as MSBuild and Vite.
 After building from source, use the launch command below with
 `validate /path/to/workspace` for compiler-backed
@@ -50,26 +50,26 @@ or when validation cannot start, and `3` for an internal failure.
 
 Use `export` to write XLIFF or portable review JSON. Use `report` to inspect an import's reviewable diff and refusals without changing the workspace. An XLIFF import updates only the target project's declared translation resources. An import is applied only when `--apply` is explicit; it previews and consumes the confirmation within one process, so no confirmation token is persisted or reusable.
 
-These commands are thin wrappers over the same Tooling code as `runic-translations xliff export`, `xliff import` and `review mark` (the `dotnet-runic-translations` tool): the same XLIFF profile, the same per-unit import rules and the same review file. Use either; the editor's commands add the preview/confirm step.
+These commands are thin wrappers over the same Tooling code as `rax-translations xliff export`, `xliff import` and `review mark` (the `RunicArtifex.Translations.Tool` tool): the same XLIFF profile, the same per-unit import rules and the same review file. Use either; the editor's commands add the preview/confirm step.
 
 ```bash
-./runic-translations-editor export /path/to/workspace --interchange xliff --output .runic-translations/export
-./runic-translations-editor report /path/to/workspace --interchange xliff --source .runic-translations/export/catalog.en.xliff
-./runic-translations-editor import /path/to/workspace --interchange xliff --source .runic-translations/export/catalog.en.xliff --apply
+./rax-translations-editor export /path/to/workspace --interchange xliff --output .rax-translations/export
+./rax-translations-editor report /path/to/workspace --interchange xliff --source .rax-translations/export/catalog.en.xliff
+./rax-translations-editor import /path/to/workspace --interchange xliff --source .rax-translations/export/catalog.en.xliff --apply
 
-./runic-translations-editor export /path/to/workspace --interchange review --output .runic-translations/export/catalog.review.json
-./runic-translations-editor report /path/to/workspace --interchange review --source .runic-translations/export/catalog.review.json
+./rax-translations-editor export /path/to/workspace --interchange review --output .rax-translations/export/catalog.review.json
+./rax-translations-editor report /path/to/workspace --interchange review --source .rax-translations/export/catalog.review.json
 ```
 
-`--output` belongs to `export`. A relative `--output` is resolved under the workspace; an absolute path is used as given. Select the command response envelope with `--format json` (or `RUNIC_COMMANDLINE_OUTPUT=json`). `--runic-output`, the spelling before 0.8, is still accepted but not listed in help. `--interchange` was `--format` before 0.8. An XLIFF import updates only the selected project's declared `.mf2` or `.rmf2` translation resources. A report or import that is refused returns exit code `2` and lists its refusal codes in both human output and the JSON fault details.
+`--output` belongs to `export`. A relative `--output` is resolved under the workspace; an absolute path is used as given. Select the command response envelope with `--format json` (or `RAX_COMMANDLINE_OUTPUT=json`). `--rax-output`, the spelling before 0.8, is still accepted but not listed in help. `--interchange` was `--format` before 0.8. An XLIFF import updates only the selected project's declared `.mf2` or `.ramf2` translation resources. A report or import that is refused returns exit code `2` and lists its refusal codes in both human output and the JSON fault details.
 
 ## Local support diagnostics
 
-Run `diagnostics <workspace>` to create the existing privacy-bounded diagnostic ZIP for an explicit local support collection. The command never uploads it. Use `runic-translations support preview|collect|remove --editor-diagnostics <zip> --destination <path>` (the `dotnet-runic-translations` tool) to inspect, collect, or remove a local unsigned support envelope. The interface language starts from the operating system's preferred languages, matched against the editor's own languages (English and German), and the choice is kept; it is also the window's language, so native surfaces follow it. The editor stores preferences, recents, and the recovery copies of unsaved work (text drafts and review changes) in one native per-user record, not a browser profile; it is atomically replaced and an unreadable record is quarantined on next launch. In the editor’s **About & diagnostics** panel, **Local editor state** reports only entry counts and bytes; use **Clear local state** to remove those records without changing workspace files or current in-memory work.
+Run `diagnostics <workspace>` to create the existing privacy-bounded diagnostic ZIP for an explicit local support collection. The command never uploads it. Use `rax-translations support preview|collect|remove --editor-diagnostics <zip> --destination <path>` (the `RunicArtifex.Translations.Tool` tool) to inspect, collect, or remove a local unsigned support envelope. The interface language starts from the operating system's preferred languages, matched against the editor's own languages (English and German), and the choice is kept; it is also the window's language, so native surfaces follow it. The editor stores preferences, recents, and the recovery copies of unsaved work (text drafts and review changes) in one native per-user record, not a browser profile; it is atomically replaced and an unreadable record is quarantined on next launch. In the editor’s **About & diagnostics** panel, **Local editor state** reports only entry counts and bytes; use **Clear local state** to remove those records without changing workspace files or current in-memory work.
 
 ## What it supports
 
-The editor opens conventional `runic.json` projects, validates and saves their
+The editor opens conventional `rax.json` projects, validates and saves their
 MF2 messages, watches external changes, and previews through the canonical
 compiler model. Diagnostics remain privacy-bounded and writes use revision
 checks plus atomic replacement.
@@ -115,7 +115,7 @@ there they work outside text fields only. AltGr is never one of them.
 ### Spell checking
 
 The editor checks spelling itself, in the language of the text being edited (D074.10): each language has its own
-Hunspell checker from runic-sdk's `Runic.Spelling` (a preview package). The webview's spell checker is off, since it
+Hunspell checker from rax-sdk's `Runic.Spelling` (a preview package). The webview's spell checker is off, since it
 checks every field in the same languages. Misspelled words get a wavy underline in the pattern box, in a variant's
 message source and in the composer's message source. Placeholders, markup, escapes and a message's MF2 syntax are
 skipped. Put the caret in a marked word to see corrections, or add the word to your own word list. All Runic
@@ -127,7 +127,7 @@ Where the dictionaries come from:
 - The system's Hunspell dictionaries are used when the system has them.
 - Other languages are downloaded from the pinned catalog of `Runic.Spelling`. The catalog names each file by a fixed
   commit on GitHub and checks its size and SHA-256 before it installs the file. Downloads go to the dictionary folder
-  that all Runic applications share (`~/.local/share/runic/dictionaries` on Linux).
+  that all Runic applications share (`~/.local/share/rax/dictionaries` on Linux).
 
 The dictionary of your system language downloads on its own when a project has that language and none is installed
 (D086.2). The composer says so while the download runs. Other languages are offered in the composer first, with their
@@ -154,7 +154,7 @@ screen readers still hear the position of each row in the whole list.
 
 ### One-language projects
 
-A project whose `runic.json` declares one language, its base locale, is a
+A project whose `rax.json` declares one language, its base locale, is a
 content-editing project: people edit the application's text in that language,
 for example the copy of a German-only app, and nothing is translated. Configured
 `pseudoLocales` don't count as languages; they stay in the language list for the
@@ -175,7 +175,7 @@ place of **Manage languages** in the language list, adds a second language as
 before; the editor then switches to translation mode without a restart, and the
 review file applies again.
 
-The editor uses the RMF2 v5 compiler/runtime pipeline without fabricating a
+The editor uses the RAMF2 v5 compiler/runtime pipeline without fabricating a
 retired catalog carrier. Previews are formatted by the verified .NET artifact/pack
 path; the browser receives validated inert semantic runs and never approximates
 AST 5 in JavaScript. Editor refactors and XLIFF imports are resource-only: they
@@ -185,10 +185,10 @@ The preview formats as the runtime does: with the catalog's bidi isolation, for 
 **regional locale** a user requests (`de-CH` for `de` text gets Swiss numbers and
 dates) and in a chosen **time zone** for `timeZone=local`; it names the formatting
 locale beside the text. The pseudo-localization simulation and the `pseudoLocales`
-that `runic.json` configures (`en-XA`, `ar-XB`, listed as generated, read-only
+that `rax.json` configures (`en-XA`, `ar-XB`, listed as generated, read-only
 languages) are rendered by the SDK's pseudo-locale generator, exactly as a
 `--pseudo-locales` build produces them. The language list shows the coverage of
-`runic-translations status` (translated, from a fallback locale, missing, stale, and
+`rax-translations status` (translated, from a fallback locale, missing, stale, and
 whether missing translations are errors). Adding a language suggests the SDK's CLDR
 locales, names the CLDR data a tag formats with (`zh-TW` uses `zh-Hant-TW`) and the
 plural and ordinal categories it needs, and gives copied starter messages those
@@ -200,16 +200,16 @@ catalog's `runtime.unsupportedLocale`: under `exact` a locale serves only its ow
 tag, so an app whose platforms send `zh-TW` declares `zh-TW`. The starter copies
 of a new language are recorded as `draft` in the review file, so its coverage
 starts at what it really translates, not 100 %; saving an edited starter message
-records it `translated` (as `runic-translations review mark --state translated`
+records it `translated` (as `rax-translations review mark --state translated`
 does), and `status` counts a `draft` translation as missing. Adding and removing
-languages runs the same code as `runic-translations locale add|remove` and keeps
-`runic.json`'s formatting; a review file that cannot be read or updated is named in
+languages runs the same code as `rax-translations locale add|remove` and keeps
+`rax.json`'s formatting; a review file that cannot be read or updated is named in
 a notice. **Import from .resx or i18next** (in **Interchange**, and as a step of the
-new-project wizard) runs `runic-translations import`'s importer: a dry run lists
+new-project wizard) runs `rax-translations import`'s importer: a dry run lists
 each message's outcome before a one-use confirmation writes it. Changing the format,
 the source or **Overwrite** discards the dry run, so the import applies only a plan
 made for the inputs shown; errors the catalog already had are listed as such. The
-editor and the language server read `runic.json` as the compiler does: a UTF-8 BOM
+editor and the language server read `rax.json` as the compiler does: a UTF-8 BOM
 is skipped and a duplicate member is the compiler's diagnostic.
 
 In the **Translation** view every locale except the base locale shows the base
@@ -225,33 +225,33 @@ for recovery; cleared back to empty before saving, the document is back at its
 saved text. **Copy source** fills each variant with the base variant that has the
 same keys, else with the base's `*` variant, keeping placeholders, as one edit.
 For a message with `@maxLength` the counter shows its text against the limit
-(`16 / 24`), counted as `RTR0098` counts it (the literal text of the longest
+(`16 / 24`), counted as `RAXTR0098` counts it (the literal text of the longest
 variant; placeholder values are not counted), and each variant shows its own
 length; text over the limit is marked, and the reason is shown next to the field.
 
-The closed XLIFF 2.1 profile (version 3, shared with `runic-translations xliff`)
-deterministically round-trips plain RMF2 messages, with placeholders as `<ph>`,
+The closed XLIFF 2.1 profile (version 3, shared with `rax-translations xliff`)
+deterministically round-trips plain RAMF2 messages, with placeholders as `<ph>`,
 reports structured messages as semantic loss and skips them on import instead of
-flattening them. Imports are judged per unit, as `runic-translations xliff import`
+flattening them. Imports are judged per unit, as `rax-translations xliff import`
 judges them: untranslated units are skipped, an invalid unit is refused and listed
 while the other units are imported, and a unit whose source changed since export
 is imported as needs-review. Only document-level problems (another catalog, an
 undeclared or the base locale, an unreadable file) refuse the whole import.
 
 Review states live in the SDK review file `<catalog>.review.json` beside
-`runic.json`, the file `runic-translations review mark`, `xliff import`,
+`rax.json`, the file `rax-translations review mark`, `xliff import`,
 `validate` and the language server use. Each state records the per-unit
 fingerprint of the base text the editor loaded when you set it; when that source
 changes, the row is marked **Source changed** and its quality checks show
-`RTR0090`. If the base text changed on disk after the editor loaded it, saving
+`RAXTR0090`. If the base text changed on disk after the editor loaded it, saving
 records your state for the text you saw, so it shows as stale instead of
 approving text nobody reviewed. Review data works while the catalog has errors
-elsewhere, such as a locale that misses keys: only errors in `runic.json` or the
+elsewhere, such as a locale that misses keys: only errors in `rax.json` or the
 base locale stop review states from being recorded. A row's note is stored on its
 review entry, so an edited or cleared note (also one from XLIFF) is what export
 writes; a note or preview samples alone create no review entry. Preview samples,
 terminology and the notes of rows without a review entry stay in the editor's own
-`.runic-translations/<catalog>.editor-state.json` (`runic.translations.editor-state/2`).
+`.rax-translations/<catalog>.editor-state.json` (`rax.translations.editor-state/2`).
 
 The editor checks the review file for changes by other writers while it is open:
 without unsaved review changes it reloads the review data; with them, your
@@ -306,57 +306,57 @@ When the editor opens a project with a version 1 editor state, it moves the
 review states into the review file once: an approval whose base text is
 unchanged stays approved, every other recorded state whose base text changed
 becomes needs-review, and states of removed or renamed messages are dropped. The
-version 1 file is kept as `.runic-translations/<catalog>.editor-state.v1.json`,
+version 1 file is kept as `.rax-translations/<catalog>.editor-state.v1.json`,
 and a notice counts the states that moved, need review, were dropped or were
-already in the review file. Until `runic.json` and the base locale have no
+already in the review file. Until `rax.json` and the base locale have no
 errors, the version 1 states are shown read-only.
 
 The quality filter and each row's quality checks show the compiler's
-per-message diagnostics (`RTR0010` untranslated, `RTR0094`–`RTR0098`, and
-`RTR0090` stale review state) beside the editor's own checks (identical to the
-source, boundary whitespace, terminology, bidirectional text). `RTR0095` offers
+per-message diagnostics (`RAXTR0010` untranslated, `RAXTR0094`–`RAXTR0098`, and
+`RAXTR0090` stale review state) beside the editor's own checks (identical to the
+source, boundary whitespace, terminology, bidirectional text). `RAXTR0095` offers
 a quick fix that adds the missing plural or ordinal variants as copies of the
 `*` variant.
 
 ## Catalogs and library catalogs
 
-The editor finds every `runic.json` below the workspace directory, by the same
+The editor finds every `rax.json` below the workspace directory, by the same
 rules as the language server (build output, `node_modules`, VCS and tool
-directories are skipped). It opens `runic.json` or `translations/runic.json` at
+directories are skipped). It opens `rax.json` or `translations/rax.json` at
 the top, or the only project; with several and none at the top, the welcome
 screen lists them. The **Catalogs** section of the sidebar switches between
 them; each catalog keeps its own selected message, locale, filter and search.
 
 The same section lists the open project's **library catalogs**: catalogs that an
 installed package packs (a restored NuGet package's `runic/<catalog>/`, or an npm
-dependency's `runicTranslations`), found through the restore output and
+dependency's `raxTranslations`), found through the restore output and
 `node_modules` as the build and the Vite plugin find them; restore the project
 first. **Libraries…** shows a library catalog in two layers: the library's text
 (layer 0) is read-only, and your overrides (layer 1) are the
-`translations/overrides/<catalog>/<locale>.rmf2` files the build compiles into
+`translations/overrides/<catalog>/<locale>.ramf2` files the build compiles into
 the application. **Override** opens the message's text, pre-filled with the text
 the locale shows now; **Save** writes it to that file with the library's base
 text as comments, so a click alone does not pin the library's current text. The
-first override of a catalog adds it to runic.json `"overrides"` in the same
+first override of a catalog adds it to rax.json `"overrides"` in the same
 write, which the editor does not report as an external change; with unsaved work
 the page asks you to reload once it is saved. An override shows an
 **Overridden** badge, can be edited and saved, and **Revert to library** removes
 it. Each override records the library text it was written for, its base text and
 the locale's text (`translations/overrides/<catalog>/<catalog>.review.json`);
 after a library update that changes either, the override is marked **Library
-text changed since override** (`RTR0090`) until you **Keep override**. Save,
+text changed since override** (`RAXTR0090`) until you **Keep override**. Save,
 Override, Revert and Keep send the revision of the file they were shown from: if
 it changed on disk meanwhile (an edit in VS Code, the command line), nothing is
 written, your typed text stays, and **Reload library** shows the current state.
-A text that is not valid RMF2 is refused and stays in place with the error.
-Catalogs and drafts are kept per `runic.json`. **Add locale** adds a locale
+A text that is not valid RAMF2 is refused and stays in place with the error.
+Catalogs and drafts are kept per `rax.json`. **Add locale** adds a locale
 the library lacks (the tag is canonicalized, `fr-ca` becomes `fr-CA`, and
 selected); it falls back by the rule of the compiler and both runtimes
 (its nearest CLDR parent among the library's and your locales, then the library
 locale CLDR likely subtags match, then the base locale) and is built once it has
 its first override. Each locale shows how many of the library's messages it shows
 in its own text. The build's diagnostics of your overrides (unknown keys
-`RTR0103`, changed inputs) are listed below.
+`RAXTR0103`, changed inputs) are listed below.
 
 Machine-translation providers and signed stable distribution are not available yet.
 
@@ -370,7 +370,7 @@ then use `direnv exec .` as shown:
 direnv allow
 direnv exec . bun run bootstrap
 direnv exec . bun run build
-nix develop .#editor -c dotnet run --project apps/translations-editor/Runic.Translations.Editor.csproj \
+nix develop .#editor -c dotnet run --project apps/translations-editor/RunicArtifex.Translations.Editor.csproj \
   --configuration Release --no-build -- edit /path/to/workspace
 ```
 
@@ -403,7 +403,7 @@ Wayland desktop GTK 4 neither reports nor sets a window's position, so the
 editor opens at its size and maximized state wherever the compositor places it.
 A stored placement the editor cannot read, for example one an older or newer
 version wrote, is ignored, and the window opens at 1440×900. `serve` opens no window: it prints
-`RUNIC_APPLICATION_URL=<url>`, the window's capability URL, which admits one
+`RAX_APPLICATION_URL=<url>`, the window's capability URL, which admits one
 browser (open the full URL; the server's root does not carry its token), and
 serves until a line is read from standard input or the process gets Ctrl+C or
 SIGTERM. The end of standard input does not stop it.
@@ -434,7 +434,7 @@ source build or the `.tar.gz` archive, until one is installed the window shows a
 generic icon. Install it for your user with
 
 ```sh
-runic-translations-editor desktop-entry install
+rax-translations-editor desktop-entry install
 ```
 
 It writes `$XDG_DATA_HOME/applications/eu.runicartifex.TranslationsEditor.desktop`
@@ -444,14 +444,14 @@ installed it, by its full path, so run the command again after moving the editor
 from the menu it opens the packaged example, and a folder dropped on the launcher
 opens as the workspace. `StartupWMClass` and the icon name are the app ID, so X11
 desktops match the window too. Install replaces only an entry the editor wrote, and
-`runic-translations-editor desktop-entry uninstall` removes exactly those files; an
+`rax-translations-editor desktop-entry uninstall` removes exactly those files; an
 entry of that name from a package is left alone. No other command, and no launch,
 writes into your home directory. Desktops pick the entry up at once or after a new
 login (KDE Plasma: `kbuildsycoca6`). On macOS the editor sets the Dock icon from its
 packaged icon when the window opens. On Windows the window and the executable show
 the default icon for now.
 
-Until 0.1.0 the application ID was `eu.runic-artifex.TranslationsEditor`; runic-sdk's
+Until 0.1.0 the application ID was `eu.runic-artifex.TranslationsEditor`; rax-sdk's
 packages take only letters and digits in each part of the ID. If you installed the
 desktop entry from such a build, remove it with that build's
 `desktop-entry uninstall`, or delete
@@ -460,13 +460,13 @@ desktop entry from such a build, remove it with that build's
 
 `edit --native-shell-canary` opens the native window without a browser fallback,
 closes it as soon as its page has connected, and prints one JSON line
-(`runic.translations.editor-native-shell/4`, `"host":"desktop"`,
+(`rax.translations.editor-native-shell/4`, `"host":"desktop"`,
 `"presentation":"Embedded"`); it exits 1 when the embedded window cannot open. On a
 machine without a desktop session, run it under Xvfb:
 
 ```sh
 nix develop .#editor -c env GDK_BACKEND=x11 xvfb-run -a \
-  dotnet apps/translations-editor/bin/Release/net10.0/Runic.Translations.Editor.dll edit --native-shell-canary
+  dotnet apps/translations-editor/bin/Release/net10.0/RunicArtifex.Translations.Editor.dll edit --native-shell-canary
 ```
 
 CI runs the canary on all three platforms: under Xvfb on Linux, and on Windows (WebView2)
@@ -493,7 +493,7 @@ To publish the editor, name the target runtime; a publish for another operating
 system works from any build machine, for example from Linux:
 
 ```sh
-direnv exec . dotnet publish apps/translations-editor/Runic.Translations.Editor.csproj \
+direnv exec . dotnet publish apps/translations-editor/RunicArtifex.Translations.Editor.csproj \
   --configuration Release --runtime win-x64 --self-contained false --output artifacts/editor-win-x64
 ```
 
@@ -507,12 +507,12 @@ Only a Linux publish references `Runic.Desktop.Gtk4` and its GirCore bindings.
 The editor smoke test (`edit --smoke-test`) drives the editor's window through the
 Runic SDK's window test host, `Runic.Application.Testing`. Only verification builds
 compile them: `bun run build` and `bun run verify-editor-packed` pass
-`-p:RunicEditorSmokeTest=true`, and a plain build or publish leaves both out, so
-there `--smoke-test` fails with `REDIT0001`. To run it by hand:
+`-p:RaxEditorSmokeTest=true`, and a plain build or publish leaves both out, so
+there `--smoke-test` fails with `RAXEDIT0001`. To run it by hand:
 
 ```sh
-direnv exec . dotnet run --project apps/translations-editor/Runic.Translations.Editor.csproj \
-  --configuration Release -p:RunicEditorSmokeTest=true -- --smoke-test
+direnv exec . dotnet run --project apps/translations-editor/RunicArtifex.Translations.Editor.csproj \
+  --configuration Release -p:RaxEditorSmokeTest=true -- --smoke-test
 ```
 
 Translations dependencies resolve from source in this repository. Runic Command
@@ -534,7 +534,7 @@ For frontend-only development, build once to generate the localized ESM module,
 then run this from the SDK root:
 
 ```sh
-RUNIC_TRANSLATIONS_MANIFEST="$PWD/apps/translations-editor/obj/Release/net10.0/translations/editor.esm-v5/web-module-manifest-v3.json" \
+RAX_TRANSLATIONS_MANIFEST="$PWD/apps/translations-editor/obj/Release/net10.0/translations/editor.esm-v5/web-module-manifest-v3.json" \
   direnv exec . bun run --cwd apps/translations-editor/Frontend dev:mock
 ```
 
@@ -542,6 +542,6 @@ Mock mode keeps writes in memory.
 
 ## Support and license
 
-Report reproducible editor problems through [GitHub Issues](https://github.com/Runic-Artifex/runic-translations-sdk/issues). Please include your platform, source revision and `--version` output, and safe-to-share validation output; do not include translation text or workspace paths in public reports.
+Report reproducible editor problems through [GitHub Issues](https://github.com/Runic-Artifex/translations/issues). Please include your platform, source revision and `--version` output, and safe-to-share validation output; do not include translation text or workspace paths in public reports.
 
 Runic Translations Editor is released under the [MIT License](../../LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for bundled dependency notices.

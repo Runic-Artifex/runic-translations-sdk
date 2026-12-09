@@ -19,7 +19,7 @@
 /examples/component-library/NuGet.config
 /examples/component-library/packages/
 /examples/component-library/library/*.tgz
-/examples/component-library/web/.runic/
+/examples/component-library/web/.rax/
 /examples/component-library/web/build/
 /examples/shared-catalog/Frontend/.config/
-/examples/shared-catalog/Frontend/.runic/
+/examples/shared-catalog/Frontend/.rax/

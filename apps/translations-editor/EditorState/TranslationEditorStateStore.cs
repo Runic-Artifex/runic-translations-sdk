@@ -8,15 +8,15 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal static partial class TranslationEditorStateStore
 {
     // Version 2 holds what only the editor knows: notes, preview samples and terminology. Review states and source
     // fingerprints live in the SDK review file (<catalog>.review.json, through Tooling); a version 1 file still carries
     // them, and the editor moves them into the review file once (EditorReviewStore).
-    public const string Schema = "runic.translations.editor-state/2";
-    public const string SchemaV1 = "runic.translations.editor-state/1";
+    public const string Schema = "rax.translations.editor-state/2";
+    public const string SchemaV1 = "rax.translations.editor-state/1";
     public const int MaximumBytes = 8 * 1024 * 1024;
     public const int MaximumEntries = 50_000;
     public const int MaximumTerms = 2_000;
@@ -162,7 +162,7 @@ internal static partial class TranslationEditorStateStore
 
     /// <summary>
     /// Copies the editor-state file, which still has <paramref name="expectedRevision"/>, to
-    /// <c>.runic-translations/&lt;catalog&gt;.editor-state.v1.json</c> before the move to version 2 rewrites it, so an older
+    /// <c>.rax-translations/&lt;catalog&gt;.editor-state.v1.json</c> before the move to version 2 rewrites it, so an older
     /// editor build can still read it and nothing the move dropped is lost. An existing backup is kept: it is the original
     /// version 1 file of a move that did not finish. Returns the backup's workspace-relative path.
     /// </summary>
@@ -268,7 +268,7 @@ internal static partial class TranslationEditorStateStore
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(catalogId);
         if (!CatalogId().IsMatch(catalogId)) throw new TranslationEditorStateException("The editor-state catalog ID is invalid.");
-        return $".runic-translations/{catalogId}.editor-state.json";
+        return $".rax-translations/{catalogId}.editor-state.json";
     }
 
     private static string Resolve(string root, string relativePath, bool forWrite)

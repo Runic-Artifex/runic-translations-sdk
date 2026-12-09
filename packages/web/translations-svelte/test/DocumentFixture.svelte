@@ -6,5 +6,5 @@
   // svelte-ignore state_referenced_locally
   if (localeSource) createLocaleContext<string>().provide(localeSource);
 </script>
-{#snippet markup(node: InlineElement)}<span data-runic-markup={node.name} data-runic-occurrence={node.occurrence}><LocalizedInline nodes={node.children} /></span>{/snippet}
+{#snippet markup(node: InlineElement)}<span data-rax-markup={node.name} data-rax-occurrence={node.occurrence}><LocalizedInline nodes={node.children} /></span>{/snippet}
 <LocalizedDocument {nodes} {headingBase} {pageDirection} custom={{ "shop:term": markup, "shop:hidden": markup }} />

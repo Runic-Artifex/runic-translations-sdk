@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.eu/schemas/translations/translations-support-v1.schema.json",
-  "title": "runic.translations.support/1",
-  "description": "The payload of runic-translations support preview|collect|remove inside the runic.commandline/1 envelope of --format json. Later releases may add properties; readers ignore properties they do not know.",
+  "title": "rax.translations.support/1",
+  "description": "The payload of rax-translations support preview|collect|remove inside the rax.commandline/1 envelope of --format json. Later releases may add properties; readers ignore properties they do not know.",
   "type": "object",
   "required": [
     "mode",

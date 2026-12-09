@@ -8,7 +8,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Carved and painted (D024, D074). The brand tokens (`--rune-*`, a copy of runic-brand's generated tokens.css) carry
+ * Carved and painted (D024, D074). The brand tokens (`--rune-*`, a copy of rax-brand's generated tokens.css) carry
  * the light and dark values; `applyAppearance` sets `data-scheme` on the root, so they follow the editor's theme rather
  * than only the system's. The semantic tokens the components use name a brand token each, so one mapping serves both
  * schemes.
@@ -194,7 +194,7 @@
 	--radius-4xl: var(--radius-control);
 }
 
-/* The brand's radii, as in runic-site: 4px for controls, 6px for panes, 10px for a window. */
+/* The brand's radii, as in rax-site: 4px for controls, 6px for panes, 10px for a window. */
 @theme static {
 	--radius-control: 4px;
 	--radius-pane: 6px;

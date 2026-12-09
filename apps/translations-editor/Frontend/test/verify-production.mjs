@@ -15,7 +15,7 @@ if (!/export interface EditorDocumentSaveRequest \{\s*readonly content: string;\
     !generatedDocument.includes(`startSave(${saveArgument}, options?: BridgeOperationStartOptions): Promise<EditorDocumentSaveOperation>`))
   throw new Error("The generated document client is missing its revision-aware save command or result operation.");
 const index = await readFile(new URL("index.html", build), "utf8");
-for (const script of ['src="webui.js"', 'src="runic-views.js"'])
+for (const script of ['src="webui.js"', 'src="rax-views.js"'])
   if (!index.includes(script)) throw new Error(`The production shell omitted ${script}.`);
 if (!index.includes("./_app/immutable/")) throw new Error("The SvelteKit client entry was not emitted.");
 // Runic Desktop serves each window below a path of its own, so the shell names nothing root-relative (vite.config.ts).
@@ -29,7 +29,7 @@ const bundled = (await Promise.all(scripts.map((file) => readFile(file, "utf8"))
 for (const text of ["Translations", "Übersetzungen", "LoadWorkspace", "SaveReview", "RecoverTransaction", "Undo", "Redo", "About", "CreateDiagnosticBundle", "Translate the message", "Edit the text", "Text bearbeiten", "Save and next text", "Note from the developers", "Create new variable", "Message source", "Show source", "Quelltext anzeigen", "Preview", "Editor settings", "Density", "Compact", "Comfortable", "Anzeigedichte", "Resize Languages and Messages", "Quality report", "About & diagnostics", "Terminology", "Older file format (v", "Saved the earlier draft; your newer edit is still open.", "Recovery completed; reload required", "Discard unsaved document drafts, repair text, and workflow/terminology changes", "Local editor state", "Clear local state", "confirmClose", "Save your changes before closing?", "Änderungen vor dem Schließen speichern?", "Discard and close"]) {
   if (!bundled.includes(text)) throw new Error(`The production client omitted '${text}'.`);
 }
-if (bundled.includes("node:fs") || bundled.includes("Runic.Translations.Compiler.dll")) {
+if (bundled.includes("node:fs") || bundled.includes("RunicArtifex.Translations.Compiler.dll")) {
   throw new Error("Server/compiler implementation details leaked into the browser bundle.");
 }
 

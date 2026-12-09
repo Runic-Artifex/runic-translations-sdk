@@ -1,5 +1,5 @@
 {
-  "$comment": "Overlay precedence shared by .NET (Runic.Translations.Generator.Tests CompositionTests, TranslationContext.AddOverlay) and the web (Runic.Translations.Compiler.Tests Rmf2EsmOverlayTests, dynamic.js installOverlay). Each overlay is a relaxed-completeness project of the catalog's ID; packs lists the locale artifacts it supplies (all by default). On the web each pack is one install, in overlay order, with the fallback its addedLocales entry names.",
+  "$comment": "Overlay precedence shared by .NET (RunicArtifex.Translations.Generator.Tests CompositionTests, TranslationContext.AddOverlay) and the web (RunicArtifex.Translations.Compiler.Tests Ramf2EsmOverlayTests, dynamic.js installOverlay). Each overlay is a relaxed-completeness project of the catalog's ID; packs lists the locale artifacts it supplies (all by default). On the web each pack is one install, in overlay order, with the fallback its addedLocales entry names.",
   "catalog": {
     "id": "acme-table",
     "baseLocale": "en",

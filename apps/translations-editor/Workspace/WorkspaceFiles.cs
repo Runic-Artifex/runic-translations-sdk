@@ -1,14 +1,14 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Runic.Translations.Tooling;
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
+using RunicArtifex.Translations.Tooling;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
-/// The workspace's files and paths: the root and its containment and link checks, the selected project's runic.json and
+/// The workspace's files and paths: the root and its containment and link checks, the selected project's rax.json and
 /// the projects below the root, source enumeration, and the byte, revision and path helpers every service shares.
 /// </summary>
 internal sealed class WorkspaceFiles
@@ -20,8 +20,8 @@ internal sealed class WorkspaceFiles
     }
 
     private readonly string _root;
-    // The catalog the workspace was opened for (L5-4): a catalog ID or the runic.json path relative to the root, or null for
-    // the conventional project (root/runic.json, root/translations/runic.json) or the workspace's only project.
+    // The catalog the workspace was opened for (L5-4): a catalog ID or the rax.json path relative to the root, or null for
+    // the conventional project (root/rax.json, root/translations/rax.json) or the workspace's only project.
     private readonly string? _requestedCatalog;
     private string? _selectedConfig;
 
@@ -119,7 +119,7 @@ internal sealed class WorkspaceFiles
 
     internal static TranslationSource Source(string path, string content) => new(path, StrictUtf8.GetBytes(content));
 
-    // runic.json as the compiler reads it: a leading UTF-8 BOM is not part of the JSON.
+    // rax.json as the compiler reads it: a leading UTF-8 BOM is not part of the JSON.
     internal static string WithoutBom(string content) => content.StartsWith('\uFEFF') ? content[1..] : content;
 
     internal static string Revision(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
@@ -129,15 +129,15 @@ internal sealed class WorkspaceFiles
         if (_selectedConfig is not null && File.Exists(_selectedConfig)) return _selectedConfig;
         if (_requestedCatalog is null)
         {
-            string direct = Path.Combine(_root, "runic.json");
+            string direct = Path.Combine(_root, "rax.json");
             if (File.Exists(direct)) return direct;
-            string conventional = Path.Combine(_root, "translations", "runic.json");
+            string conventional = Path.Combine(_root, "translations", "rax.json");
             if (File.Exists(conventional)) return conventional;
             // A workspace with exactly one project elsewhere opens it; with several, the user chooses.
             IReadOnlyList<string> projects = DiscoverProjects();
             return projects.Count == 1 ? _selectedConfig = projects[0] : null;
         }
-        // The requested catalog by its runic.json path, then by its catalog ID (the first in path order).
+        // The requested catalog by its rax.json path, then by its catalog ID (the first in path order).
         foreach (string project in DiscoverProjects())
         {
             string relative = NormalizeRelativePath(Path.GetRelativePath(_root, project));
@@ -154,8 +154,8 @@ internal sealed class WorkspaceFiles
         return null;
     }
 
-    // Every runic.json below the root, by the language server's project-index rules (Tooling). The walk is reused until a
-    // full load or a watcher event on a runic.json, so several projects with none chosen do not re-walk the tree per call.
+    // Every rax.json below the root, by the language server's project-index rules (Tooling). The walk is reused until a
+    // full load or a watcher event on a rax.json, so several projects with none chosen do not re-walk the tree per call.
     internal IReadOnlyList<string> DiscoverProjects()
     {
         if (Volatile.Read(ref _discoveredProjects) is { } cached) return cached;
@@ -170,7 +170,7 @@ internal sealed class WorkspaceFiles
 
     internal static bool IsSourcePath(string path) =>
         path.EndsWith(".mf2", StringComparison.OrdinalIgnoreCase) ||
-        path.EndsWith(".rmf2", StringComparison.OrdinalIgnoreCase);
+        path.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase);
 
     // Source roots the Editor can enumerate. A root outside the opened
     // workspace folder cannot be edited or watched here, and a missing root is
@@ -205,7 +205,7 @@ internal sealed class WorkspaceFiles
                 throw new EditorUserException(EditorNotice.Create("ui_backend_path_link"));
             if ((attributes & FileAttributes.Directory) != 0)
             {
-                if (Path.GetFileName(path) == ".runic-translations") continue;
+                if (Path.GetFileName(path) == ".rax-translations") continue;
                 foreach (string child in EnumerateSourceFiles(path, extension)) yield return child;
             }
             else if (string.Equals(Path.GetExtension(path), extension, StringComparison.OrdinalIgnoreCase)) yield return path;
@@ -268,7 +268,7 @@ internal sealed class WorkspaceFiles
         return File.ReadAllBytes(path);
     }
 
-    internal static string? SourceLocale(string path) => path.EndsWith(".rmf2", StringComparison.OrdinalIgnoreCase)
+    internal static string? SourceLocale(string path) => path.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase)
         ? Path.GetFileNameWithoutExtension(path)
         : path.Contains('/', StringComparison.Ordinal) ? path[..path.IndexOf('/')] : null;
 
@@ -286,10 +286,10 @@ internal sealed class WorkspaceFiles
         return Path.GetFullPath(path).StartsWith(boundary, StringComparison.Ordinal);
     }
 
-    internal Rmf2Workspace Rmf2Catalog()
+    internal Ramf2Workspace Ramf2Catalog()
     {
         string config = FindMf2ProjectConfig() ?? throw new TranslationAuthoringException("No project configuration found.");
-        return new Rmf2Workspace(_root, new TranslationSource(config, File.ReadAllBytes(config)), []);
+        return new Ramf2Workspace(_root, new TranslationSource(config, File.ReadAllBytes(config)), []);
     }
 
     internal static EditorOperationResult Failure(string kind, EditorNotice message) => new(false, kind, message, null, null);

@@ -1,12 +1,12 @@
 using System.Text;
 using System.Text.Json;
-using Runic.Translations.Tooling;
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
-using static Runic.Translations.Editor.WorkspaceFiles;
-using static Runic.Translations.Editor.WorkspaceStateReader;
+using RunicArtifex.Translations.Tooling;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
+using static RunicArtifex.Translations.Editor.WorkspaceFiles;
+using static RunicArtifex.Translations.Editor.WorkspaceStateReader;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The workspace snapshot the frontend receives: the catalog, documents with their entries, diagnostics, review data,
@@ -85,17 +85,17 @@ internal sealed class WorkspaceLoader
             : state.Files.Find(file => file.Kind == DocumentKind.Manifest && string.Equals(file.CatalogId, _reader.CatalogId, StringComparison.Ordinal));
         if (manifest is not null)
             catalog = ReadCatalog(manifest.Content);
-        if (catalog is not null && state.Compilation.Project is { } rmf2)
+        if (catalog is not null && state.Compilation.Project is { } ramf2)
         {
             catalog = catalog with
             {
-                DefaultLocale = rmf2.DefaultLocale,
-                Locales = rmf2.Locales.Select(static locale => new EditorLocale(locale.Tag, locale.FallbackTag)).ToArray(),
+                DefaultLocale = ramf2.DefaultLocale,
+                Locales = ramf2.Locales.Select(static locale => new EditorLocale(locale.Tag, locale.FallbackTag)).ToArray(),
             };
         }
 
         var documents = new List<EditorDocument>(state.Files.Count);
-        IReadOnlyDictionary<string, Rmf2TranslationV5> baseResources = BaseResources(state);
+        IReadOnlyDictionary<string, Ramf2TranslationV5> baseResources = BaseResources(state);
         foreach (WorkspaceFile file in state.Files)
         {
             bool malformed = file.Kind == DocumentKind.Resource && state.Compilation.Diagnostics.Any(diagnostic =>
@@ -115,7 +115,7 @@ internal sealed class WorkspaceLoader
         if (_reader.CatalogId is not null)
         {
             EditorReviewStore store = _review.ReviewStore(_reader.CatalogId);
-            Rmf2ProjectCompilation reviewCompilation = ReviewCompilation(state);
+            Ramf2ProjectCompilation reviewCompilation = ReviewCompilation(state);
             try { review = _review.KnownReview(store.Load(reviewCompilation, ReviewService.BaseValues(state, reviewCompilation))); }
             catch (Exception exception) when (exception is TranslationEditorStateException or TranslationInterchangeException or IOException or UnauthorizedAccessException)
             {
@@ -125,13 +125,13 @@ internal sealed class WorkspaceLoader
         return new WorkspaceSnapshot(_root, catalog, state.Catalogs, documents, _diagnostics.Diagnostics(state), state.Compilation.Success, null, review, null, Status(state)) { Libraries = Libraries() };
     }
 
-    // The status report of runic-translations status, from the same compilation (relaxed while translations are
+    // The status report of rax-translations status, from the same compilation (relaxed while translations are
     // incomplete) and review file. The editor has no --min-coverage thresholds.
     private TranslationsStatusProject? Status(WorkspaceState state)
     {
         WorkspaceFile? manifest = state.Files.Find(static file => file.Kind == DocumentKind.Manifest);
         if (manifest is null || _reader.CatalogId is null) return null;
-        Rmf2ProjectCompilation? counted = TranslationStatus.ForStatus(state.Compilation, Source(manifest.Path, manifest.Content),
+        Ramf2ProjectCompilation? counted = TranslationStatus.ForStatus(state.Compilation, Source(manifest.Path, manifest.Content),
             state.Files.Where(static file => file.Kind == DocumentKind.Resource).Select(static file => Source(file.Path, file.Content)).ToArray());
         if (counted is null) return null;
         string reviewPath = TranslationReviewFile.PathFor(_files.ContainedPath(manifest.Path), _reader.CatalogId);
@@ -170,7 +170,7 @@ internal sealed class WorkspaceLoader
             }
             if (locales.Count == 0 && defaultLocale.Length != 0) locales.Add(new EditorLocale(defaultLocale, null));
             string[] pseudoLocales = root.TryGetProperty("pseudoLocales", out JsonElement pseudo) && pseudo.ValueKind == JsonValueKind.Array
-                ? Rmf2PseudoLocalesV5.Supported.Where(tag => pseudo.EnumerateArray().Any(item => item.ValueKind == JsonValueKind.String &&
+                ? Ramf2PseudoLocalesV5.Supported.Where(tag => pseudo.EnumerateArray().Any(item => item.ValueKind == JsonValueKind.String &&
                     string.Equals(item.GetString(), tag, StringComparison.OrdinalIgnoreCase))).ToArray()
                 : [];
             return new EditorCatalog(id, schemaVersion, defaultLocale, locales, [new EditorLayer("base", 0)], pseudoLocales.Length == 0 ? null : pseudoLocales);
@@ -183,7 +183,7 @@ internal sealed class WorkspaceLoader
         }
     }
 
-    // The dependency resolution of the selected project, reused while runic.json and the restore and install inputs
+    // The dependency resolution of the selected project, reused while rax.json and the restore and install inputs
     // (project.assets.json, node_modules state; their size and time) are unchanged, so a full load does not parse a large
     // project.assets.json again.
     private TranslationDependencyResolution ResolveDependencies(string config)
@@ -209,7 +209,7 @@ internal sealed class WorkspaceLoader
     }
 
     // The library catalogs the selected project can override (T5d): installed packages that pack a catalog, and the
-    // catalogs its runic.json "overrides" lists, resolved through Tooling as the build resolves them.
+    // catalogs its rax.json "overrides" lists, resolved through Tooling as the build resolves them.
     private List<EditorLibrarySummary> Libraries()
     {
         if (_files.FindMf2ProjectConfig() is not { } config) return new List<EditorLibrarySummary>();
@@ -222,7 +222,7 @@ internal sealed class WorkspaceLoader
                 TranslationOverrideTarget? listed = resolution.Override(id);
                 TranslationDependencyCatalog? dependency = listed?.Dependency ?? resolution.Catalogs.FirstOrDefault(item => item.Catalog == id);
                 int overrides = listed is null || !Directory.Exists(listed.Directory) ? 0
-                    : Directory.EnumerateFiles(listed.Directory, "*.rmf2", SearchOption.AllDirectories).Count();
+                    : Directory.EnumerateFiles(listed.Directory, "*.ramf2", SearchOption.AllDirectories).Count();
                 result.Add(new EditorLibrarySummary(id, dependency?.Package, dependency?.Version,
                     dependency is null ? null : dependency.Origin == TranslationDependencyOrigin.NuGet ? "nuget" : "npm",
                     listed is { Listed: true }, listed?.Problem, overrides));

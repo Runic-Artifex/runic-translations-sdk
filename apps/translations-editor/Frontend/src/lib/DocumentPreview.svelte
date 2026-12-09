@@ -15,18 +15,18 @@
 
 {#snippet renderBlocks(children: SimulationPreviewBlock[])}
   {#each children as block (block.occurrence)}
-    {#if block.name === "runic:p"}
-      <p class="paragraph" data-runic-occurrence={block.occurrence}><InlinePreview nodes={block.nodes} /></p>
-    {:else if block.name === "runic:h"}
-      <div class="heading level-{level(block)}" role="heading" aria-level={level(block)} data-runic-occurrence={block.occurrence}><InlinePreview nodes={block.nodes} /></div>
-    {:else if block.name === "runic:ul"}
-      <ul data-runic-occurrence={block.occurrence}>{@render renderBlocks(block.blocks)}</ul>
-    {:else if block.name === "runic:ol"}
-      <ol start={Number(block.options.start ?? "1")} type={listTypes[block.options.marker ?? "decimal"] ?? "1"} data-runic-occurrence={block.occurrence}>{@render renderBlocks(block.blocks)}</ol>
-    {:else if block.name === "runic:li"}
-      <li data-runic-occurrence={block.occurrence}><InlinePreview nodes={block.nodes} /></li>
+    {#if block.name === "rax:p"}
+      <p class="paragraph" data-rax-occurrence={block.occurrence}><InlinePreview nodes={block.nodes} /></p>
+    {:else if block.name === "rax:h"}
+      <div class="heading level-{level(block)}" role="heading" aria-level={level(block)} data-rax-occurrence={block.occurrence}><InlinePreview nodes={block.nodes} /></div>
+    {:else if block.name === "rax:ul"}
+      <ul data-rax-occurrence={block.occurrence}>{@render renderBlocks(block.blocks)}</ul>
+    {:else if block.name === "rax:ol"}
+      <ol start={Number(block.options.start ?? "1")} type={listTypes[block.options.marker ?? "decimal"] ?? "1"} data-rax-occurrence={block.occurrence}>{@render renderBlocks(block.blocks)}</ol>
+    {:else if block.name === "rax:li"}
+      <li data-rax-occurrence={block.occurrence}><InlinePreview nodes={block.nodes} /></li>
     {:else}
-      <div class="custom-block" data-markup={block.name} data-runic-occurrence={block.occurrence}>
+      <div class="custom-block" data-markup={block.name} data-rax-occurrence={block.occurrence}>
         <small>{block.name}</small>
         {#if block.blocks.length > 0}{@render renderBlocks(block.blocks)}{:else}<InlinePreview nodes={block.nodes} />{/if}
       </div>

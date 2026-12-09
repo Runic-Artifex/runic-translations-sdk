@@ -17,7 +17,7 @@ Version 2 has the members of version 1, except that `implementations` replaces `
 | Member | Content |
 | --- | --- |
 | `capabilityMatrixVersion` | `2` |
-| `releaseTarget` | the release the matrix describes (`RunicTranslationsVersion`) |
+| `releaseTarget` | the release the matrix describes (`RaxTranslationsVersion`) |
 | `cldr` | the pinned CLDR release: `version`, `jsonTag`, `source` archive, its `sha512` and `license` |
 | `implementations` | the implementations by key, each with `name`, `status`, `dateTimeSource`, and optionally `conformance` and `formatterProfile` (below) |
 | `equivalence` | what `exact` and `semantic` mean |

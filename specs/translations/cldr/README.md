@@ -1,11 +1,11 @@
 # Pinned CLDR subset
 
-`runic-subset-48.2.json` is the normalized, reviewable source derived from
+`rax-subset-48.2.json` is the normalized, reviewable source derived from
 Unicode CLDR 48.2 (`cldr-json` tag `48.2.0`). The source archive URL and
 SHA-512 digest are recorded in the file, with the npm `dist.integrity` of the
 five `cldr-json` packages the pin is extracted from: `cldr-core`,
 `cldr-misc-full`, `cldr-dates-full`, `cldr-numbers-full` and `cldr-units-full`,
-all version `48.2.0`. `runic-formats-48.2.json`, extracted in the same run, holds
+all version `48.2.0`. `rax-formats-48.2.json`, extracted in the same run, holds
 the currency, unit and compact-notation data (see below).
 
 It covers every CLDR locale (`availableLocales.full`) and keeps:
@@ -46,7 +46,7 @@ It covers every CLDR locale (`availableLocales.full`) and keeps:
   `relative-type` texts from -2 to 2. Each value is stored only where it differs
   from the value the locale's parent chain gives.
 
-`runic-formats-48.2.json` holds the data of `:currency`, `:unit` and compact
+`rax-formats-48.2.json` holds the data of `:currency`, `:unit` and compact
 notation. Unlike the subset, no runtime ships it: the compiler embeds the
 entries a catalog uses (D055.4), and `eng/generate-cldr.mjs` compresses it with Brotli into the
 compiler's `GeneratedFormatData.bin`. It keeps:

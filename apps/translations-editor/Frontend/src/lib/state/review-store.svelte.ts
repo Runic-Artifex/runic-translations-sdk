@@ -40,7 +40,7 @@ export interface ReviewStoreOptions {
   storage?: DraftStorage;
 }
 
-const storageKey = (value: WorkspaceSnapshot): string => `runic-translations:review-drafts:1:${value.root}\n${value.catalog?.id ?? ""}`;
+const storageKey = (value: WorkspaceSnapshot): string => `rax-translations:review-drafts:1:${value.root}\n${value.catalog?.id ?? ""}`;
 
 // A rebase keeps the user's entries, which are state proxies: `structuredClone` cannot copy those, a snapshot can.
 function cloneReviewEntries(entries: readonly EditorReviewEntry[]): EditorReviewEntry[] {
@@ -151,7 +151,7 @@ export class ReviewStore {
     storage.set(storageKey(snapshot), JSON.stringify({ version: 1, ...$state.snapshot(this.changes) }));
   }
 
-  // Another writer (runic-translations review mark or xliff import, the language server) changed the review file.
+  // Another writer (rax-translations review mark or xliff import, the language server) changed the review file.
   // Without unsaved review edits the new data is installed; with them, the edits are kept on top of it. The editor
   // keeps the fingerprints of the base text it shows: those change only when the catalog is reloaded.
   applyExternal(incoming: EditorReviewSnapshot): void {

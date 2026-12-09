@@ -1,7 +1,7 @@
 using Runic.Platform;
 using Runic.Spelling;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>What <see cref="EditorSpelling"/> reads: the dictionaries, the user's languages and word list, and how a
 /// dictionary is downloaded. The defaults are the editor's; the smoke test replaces them.</summary>

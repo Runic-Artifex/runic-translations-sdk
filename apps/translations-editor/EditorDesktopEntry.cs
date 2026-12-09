@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Text;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The Linux desktop entry and icon of the editor for the current user, which <c>desktop-entry install</c> writes and
@@ -19,7 +19,7 @@ namespace Runic.Translations.Editor;
 /// </remarks>
 internal sealed class EditorDesktopEntry
 {
-    internal const string MarkerKey = "X-Runic-Translations-Editor-Installed";
+    internal const string MarkerKey = "X-Rax-Translations-Editor-Installed";
 
     private readonly string _applicationId;
     private readonly string _dataHome;
@@ -167,13 +167,13 @@ internal sealed class EditorDesktopEntry
             .Replace("\t", "\\t", StringComparison.Ordinal).Replace("\r", "\\r", StringComparison.Ordinal);
 
     /// <summary>The command that starts this editor: its native launcher next to the assembly, else the running
-    /// process with the assembly (<c>dotnet Runic.Translations.Editor.dll</c>).</summary>
+    /// process with the assembly (<c>dotnet RunicArtifex.Translations.Editor.dll</c>).</summary>
     internal static IReadOnlyList<string> CurrentCommand()
     {
-        string apphost = Path.Combine(AppContext.BaseDirectory, "Runic.Translations.Editor");
+        string apphost = Path.Combine(AppContext.BaseDirectory, "RunicArtifex.Translations.Editor");
         if (File.Exists(apphost)) return [apphost];
         // AppContext.BaseDirectory rather than Assembly.Location, which is empty in a NativeAOT executable.
-        string assembly = Path.Combine(AppContext.BaseDirectory, "Runic.Translations.Editor.dll");
+        string assembly = Path.Combine(AppContext.BaseDirectory, "RunicArtifex.Translations.Editor.dll");
         if (!File.Exists(assembly)) assembly = string.Empty;
         string process = Environment.ProcessPath ?? throw new EditorDesktopEntryException("The editor's executable is unknown.");
         return string.IsNullOrEmpty(assembly) || Path.GetFileNameWithoutExtension(process) != "dotnet" ? [process] : [process, assembly];

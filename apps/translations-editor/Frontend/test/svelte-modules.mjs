@@ -9,7 +9,7 @@ import ts from "typescript";
 plugin({
   name: "svelte-rune-modules",
   setup(build) {
-    build.module("virtual:runic-translations/editor", () => ({ exports: { m: {} }, loader: "object" }));
+    build.module("virtual:rax-translations/editor", () => ({ exports: { m: {} }, loader: "object" }));
     build.onLoad({ filter: /\.svelte\.ts$/ }, async ({ path }) => {
       const source = await readFile(path, "utf8");
       const javascript = ts.transpileModule(source, {

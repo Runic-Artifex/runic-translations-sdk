@@ -40,7 +40,7 @@ export type EditorInterchangeCommandName = "previewCatalogImport" | "applyCatalo
 export interface EditorInterchangeClient extends ViewClient<EditorInterchangeState> {
   /** Type-only: the client's commands, `EditorInterchangeCommandName`, which `injectCommands` and `useCommands` offer. */
   readonly [viewCommands]?: EditorInterchangeCommandName;
-  /** The dry run of importing a .resx or i18next catalog (runic-translations import). */
+  /** The dry run of importing a .resx or i18next catalog (rax-translations import). */
   previewCatalogImport(input: string): Promise<EditorInterchangeState>;
   canPreviewCatalogImport(input: string): Promise<boolean>;
   /** Applies the previewed catalog import once, by its confirmation token. */

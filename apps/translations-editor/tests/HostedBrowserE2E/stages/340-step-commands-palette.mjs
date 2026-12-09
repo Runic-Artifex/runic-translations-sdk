@@ -3,7 +3,7 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 // D074.1: Next missing, Previous missing and Save and next are commands of the palette, with their shortcuts, and run
-// from it. Then restores de.rmf2 and en.rmf2 as 320 and 330 found them. Leaves English, common.cancel selected.
+// from it. Then restores de.ramf2 and en.ramf2 as 320 and 330 found them. Leaves English, common.cancel selected.
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function stepCommandsPalette(context) {
   const { page, reportDirectory, pageErrors, waitFor, select, saveState, reloadFiles, messageRow, handoff } = context;

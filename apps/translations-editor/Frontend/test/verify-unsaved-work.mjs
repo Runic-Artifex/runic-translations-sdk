@@ -75,7 +75,7 @@ function createUnsaved(options = {}) {
 // Unsaved repair text makes hasUnsavedWork true, even when the document text is saved.
 {
   const { unsaved, repair } = createUnsaved();
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   assert.equal(unsaved.hasUnsavedWork, false, "A repair that is not edited is not unsaved work.");
   repair.text = "greeting = Hallo\nmore\n";
   assert.equal(unsaved.hasUnsavedWork, true);
@@ -84,14 +84,14 @@ function createUnsaved(options = {}) {
 // discard() drops document drafts, message drafts and review changes; a repair is reset only when it is unsaved.
 {
   const { unsaved, repair, log } = createUnsaved();
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   unsaved.discard();
   assert.deepEqual(log, ["drafts.discard", "messageDrafts.reset", "review.discard"]);
   assert.equal(repair.document !== undefined, true, "An unedited repair stays open.");
 }
 {
   const { unsaved, repair, log } = createUnsaved();
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   repair.text = "edited\n";
   unsaved.discard();
   assert.deepEqual(log, ["drafts.discard", "messageDrafts.reset", "review.discard"]);
@@ -121,7 +121,7 @@ function createUnsaved(options = {}) {
 // confirmDiscardNonDocumentWork(): a confirmed discard also drops an unsaved repair.
 {
   const { unsaved, repair, log } = createUnsaved();
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   repair.text = "edited\n";
   assert.equal(unsaved.confirmDiscardNonDocumentWork("ui_confirm_external_merge"), true);
   assert.deepEqual(log, ["confirm ui_confirm_external_merge", "review.discard"]);
@@ -131,9 +131,9 @@ function createUnsaved(options = {}) {
 // begin(): opens the document, validates its text and shows the validation.
 {
   const { repair } = createUnsaved();
-  const document = documentOf("de.rmf2", "greeting = Hallo\n");
+  const document = documentOf("de.ramf2", "greeting = Hallo\n");
   repair.begin(document);
-  assert.equal(repair.document.path, "de.rmf2");
+  assert.equal(repair.document.path, "de.ramf2");
   assert.equal(repair.text, "greeting = Hallo\n");
   assert.equal(repair.hasUnsaved, false);
   await settle();
@@ -153,17 +153,17 @@ function createUnsaved(options = {}) {
     historyBusy: () => false,
     confirm: (key) => { feedbackConfirm.push(key); return false; },
   });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   repair.text = "edited\n";
-  repair.begin(documentOf("fr.rmf2", "salut = Salut\n"));
+  repair.begin(documentOf("fr.ramf2", "salut = Salut\n"));
   assert.deepEqual(feedbackConfirm, ["ui_feedback_repair_open_confirm"]);
-  assert.equal(repair.document.path, "de.rmf2");
+  assert.equal(repair.document.path, "de.ramf2");
   assert.equal(repair.text, "edited\n");
 }
 
 // begin(): a validation reply for a file that was replaced in the meantime is ignored.
 {
-  const replies = { "de.rmf2": deferred(), "fr.rmf2": deferred() };
+  const replies = { "de.ramf2": deferred(), "fr.ramf2": deferred() };
   const repair = new RepairController({
     bridge: { validate: (path) => replies[path].promise, save: async () => ({ ok: true }), load: async () => snapshotOf() },
     drafts: { generation: () => 0, hasNewer: () => false, drop: () => {} },
@@ -173,12 +173,12 @@ function createUnsaved(options = {}) {
     historyBusy: () => false,
     confirm: () => true,
   });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
-  repair.begin(documentOf("fr.rmf2", "salut = Salut\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("fr.ramf2", "salut = Salut\n"));
   const frenchResult = { success: true, diagnostics: [] };
   const germanResult = { success: false, diagnostics: [{ message: "stale" }] };
-  replies["fr.rmf2"].resolve(frenchResult);
-  replies["de.rmf2"].resolve(germanResult);
+  replies["fr.ramf2"].resolve(frenchResult);
+  replies["de.ramf2"].resolve(germanResult);
   await settle();
   assert.deepEqual(repair.validation, frenchResult);
 }
@@ -186,11 +186,11 @@ function createUnsaved(options = {}) {
 // close(): an unsaved repair is confirmed first; a declined confirmation keeps it, a confirmed one closes it.
 {
   const { repair, log, state } = createUnsaved({ confirm: false });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   repair.text = "edited\n";
   log.length = 0;
   repair.close();
-  assert.equal(repair.document.path, "de.rmf2");
+  assert.equal(repair.document.path, "de.ramf2");
   assert.deepEqual(log, ["confirm ui_feedback_discard_repair"]);
   state.confirm = true;
   repair.close();
@@ -201,7 +201,7 @@ function createUnsaved(options = {}) {
 // close(): an unedited repair closes without asking.
 {
   const { repair, log } = createUnsaved();
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   log.length = 0;
   repair.close();
   assert.equal(repair.document, undefined);
@@ -224,11 +224,11 @@ function createUnsaved(options = {}) {
     historyBusy: () => false,
     confirm: () => true,
   });
-  repair.begin(documentOf("de.rmf2", "greeting = \n"));
+  repair.begin(documentOf("de.ramf2", "greeting = \n"));
   await repair.save();
   assert.equal(repair.message.code, "ui_diagnostic_bad");
   assert.deepEqual(saves, []);
-  assert.equal(repair.document.path, "de.rmf2", "The repair stays open to be fixed.");
+  assert.equal(repair.document.path, "de.ramf2", "The repair stays open to be fixed.");
   assert.equal(repair.busy, false);
 }
 
@@ -247,10 +247,10 @@ function createUnsaved(options = {}) {
     historyBusy: () => false,
     confirm: () => true,
   });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   await repair.save();
   assert.equal(repair.message.code, "ui_feedback_revision_conflict");
-  assert.equal(repair.document.path, "de.rmf2");
+  assert.equal(repair.document.path, "de.ramf2");
   assert.equal(repair.busy, false);
 }
 
@@ -258,7 +258,7 @@ function createUnsaved(options = {}) {
 {
   const log = [];
   const feedback = new EditorFeedback();
-  const next = snapshotOf(documentOf("de.rmf2", "greeting = Hallo\n", "rev-2"));
+  const next = snapshotOf(documentOf("de.ramf2", "greeting = Hallo\n", "rev-2"));
   const repair = new RepairController({
     bridge: {
       validate: async () => ({ success: true, diagnostics: [] }),
@@ -276,15 +276,15 @@ function createUnsaved(options = {}) {
     historyBusy: () => false,
     confirm: () => true,
   });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n", "rev-1"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n", "rev-1"));
   repair.text = "greeting = Hallo!\n";
   await repair.save();
   assert.deepEqual(log, [
-    "save de.rmf2 rev-1 \"greeting = Hallo!\\n\"",
+    "save de.ramf2 rev-1 \"greeting = Hallo!\\n\"",
     "load",
-    "hasNewer de.rmf2 7",
+    "hasNewer de.ramf2 7",
     "install false",
-    "drop de.rmf2",
+    "drop de.ramf2",
     "configure",
   ]);
   assert.equal(feedback.operationMessage.code, "app_saved");
@@ -300,7 +300,7 @@ function createUnsaved(options = {}) {
     bridge: {
       validate: async () => ({ success: true, diagnostics: [] }),
       save: async () => ({ ok: true }),
-      load: async () => snapshotOf(documentOf("de.rmf2", "greeting = Hallo!\n", "rev-2")),
+      load: async () => snapshotOf(documentOf("de.ramf2", "greeting = Hallo!\n", "rev-2")),
     },
     drafts: {
       generation: () => 0,
@@ -313,7 +313,7 @@ function createUnsaved(options = {}) {
     historyBusy: () => false,
     confirm: () => true,
   });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   repair.text = "greeting = Hallo!\n";
   await repair.save();
   assert.deepEqual(log, [], "A newer draft is not dropped.");
@@ -337,7 +337,7 @@ function createUnsaved(options = {}) {
     historyBusy: () => false,
     confirm: () => true,
   });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   const first = repair.save();
   await repair.save();
   assert.deepEqual(saves, ["save"]);
@@ -356,10 +356,10 @@ function createUnsaved(options = {}) {
     historyBusy: () => true,
     confirm: () => true,
   });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   await repair.save();
   assert.equal(saves, 0);
-  assert.equal(repair.document.path, "de.rmf2");
+  assert.equal(repair.document.path, "de.ramf2");
 }
 
 // save(): a thrown error is shown as an external error, and the busy flag is released.
@@ -377,7 +377,7 @@ function createUnsaved(options = {}) {
     historyBusy: () => false,
     confirm: () => true,
   });
-  repair.begin(documentOf("de.rmf2", "greeting = Hallo\n"));
+  repair.begin(documentOf("de.ramf2", "greeting = Hallo\n"));
   await repair.save();
   assert.equal(repair.message.code, "ui_backend_external_error");
   assert.equal(repair.message.detail, "disk full");

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/translations.props" />
+  <PropertyGroup>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.Authoring.Tests</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.Authoring.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <RestoreLockedMode Condition="'$(CI)' == 'true' and '$(RaxCommandLinePackageFeed)' == ''">true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <ProjectReference Include="..\..\..\packages\dotnet\RunicArtifex.Translations.Authoring\RunicArtifex.Translations.Authoring.csproj" />
+    <!-- The editor-state store belongs to the Translations Editor (an executable); its cases compile the source. -->
+    <Compile Include="..\..\..\apps\translations-editor\EditorState\*.cs" Link="EditorState\%(Filename)%(Extension)" />
+    <!-- The spell check's MF2 scanner (D074.10), which needs no editor services. -->
+    <Compile Include="..\..\..\apps\translations-editor\Spelling\EditorSpellingRanges.cs" Link="Spelling\EditorSpellingRanges.cs" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/translations.targets" />
+</Project>

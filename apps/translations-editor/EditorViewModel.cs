@@ -6,7 +6,7 @@ using Runic.Navigation;
 using Runic.Platform;
 using ReactiveUI.Primitives;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>The Window's routed editor features and stable document selection.</summary>
 public sealed class EditorViewModel : ReactiveObject, IDisposable

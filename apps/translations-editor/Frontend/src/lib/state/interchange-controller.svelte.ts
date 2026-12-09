@@ -41,7 +41,7 @@ export class InterchangeController {
   xliffPreview = $state.raw<EditorXliffImportPreview>();
   reviewExport = $state.raw<EditorReviewFileResult>();
   reviewPreview = $state.raw<EditorReviewImportPreview>();
-  // Import from .resx or i18next (runic-translations import): a dry run, then once by its confirmation token.
+  // Import from .resx or i18next (rax-translations import): a dry run, then once by its confirmation token.
   catalogImportFrom = $state<CatalogImportFormat>("resx");
   catalogImportSource = $state("");
   catalogImportOverwrite = $state(false);

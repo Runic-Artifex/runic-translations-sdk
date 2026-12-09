@@ -1,11 +1,11 @@
 using System.Security.Cryptography;
-using Runic.Translations.Tooling;
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
-using static Runic.Translations.Editor.WorkspaceFiles;
-using static Runic.Translations.Editor.WorkspaceStateReader;
+using RunicArtifex.Translations.Tooling;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
+using static RunicArtifex.Translations.Editor.WorkspaceFiles;
+using static RunicArtifex.Translations.Editor.WorkspaceStateReader;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>XLIFF and review JSON interchange: exports, and imports as a preview the session confirms and a checked commit.</summary>
 internal sealed class InterchangeService
@@ -29,7 +29,7 @@ internal sealed class InterchangeService
 
     // ---- XLIFF interchange (W03) ----
     //
-    // The editor exports and imports through the same Tooling code as `runic-translations xliff export/import`:
+    // The editor exports and imports through the same Tooling code as `rax-translations xliff export/import`:
     // TranslationInterchange (XLIFF profile v3, per-unit fingerprints), TranslationXliffImportPlan (which units are
     // added, changed, unchanged, skipped or refused), TranslationInterchangeSourceWriter (where translations go) and
     // TranslationReviewFile (the review entries after the import, in <catalog>.review.json). A unit whose source
@@ -57,7 +57,7 @@ internal sealed class InterchangeService
             TranslationInterchangeProjection catalog = TranslationInterchange.PreflightXliff21(state.Compilation);
             TranslationInterchangeReview review = _review.ReviewStore(catalog.CatalogId).ExportReview();
             TranslationXliffExportResult export = TranslationInterchange.ExportXliff21(state.Compilation, review);
-            string targetDirectory = ResolveInterchangeOutputDirectory(directory, Path.Combine(".runic-translations", "export"), allowRootedOutput);
+            string targetDirectory = ResolveInterchangeOutputDirectory(directory, Path.Combine(".rax-translations", "export"), allowRootedOutput);
             Directory.CreateDirectory(targetDirectory);
             var documents = new List<EditorInterchangeFile>(export.Documents.Count);
             foreach (TranslationXliffDocument document in export.Documents)
@@ -102,7 +102,7 @@ internal sealed class InterchangeService
             TranslationInterchangeReview review = _review.ReviewStore(catalog.CatalogId).ExportReview();
             byte[] bytes = TranslationInterchange.ExportReviewJson(review);
             string targetPath = Path.Combine(
-                ResolveInterchangeOutputDirectory(path is null ? null : Path.GetDirectoryName(path), Path.Combine(".runic-translations", "export"), allowRootedOutput),
+                ResolveInterchangeOutputDirectory(path is null ? null : Path.GetDirectoryName(path), Path.Combine(".rax-translations", "export"), allowRootedOutput),
                 path is null ? $"{catalog.CatalogId}.review.json" : Path.GetFileName(path));
             Directory.CreateDirectory(Path.GetDirectoryName(targetPath)!);
             await WriteAtomicallyAsync(targetPath, bytes, cancellationToken).ConfigureAwait(false);
@@ -175,7 +175,7 @@ internal sealed class InterchangeService
             }
 
             // The shared Tooling writer: an existing translation changes in place, a missing one is added
-            // beside its base resource (the target .rmf2 file, or the target locale's .mf2 directory).
+            // beside its base resource (the target .ramf2 file, or the target locale's .mf2 directory).
             string configPath = _files.FindMf2ProjectConfig()!;
             string manifestContent = state.Files.Single(file => file.Kind == DocumentKind.Manifest).Content;
             TranslationSource[] resources = state.Files
@@ -196,7 +196,7 @@ internal sealed class InterchangeService
                 return new PreparedInterchangeDocument(edit.Path, original?.Revision, original is null ? null : StrictUtf8.GetBytes(original.Content), edit.Bytes);
             }).ToList();
 
-            Rmf2ProjectCompilation proposed = CompileWithInterchangeDocuments(state.Files, documents, cancellationToken);
+            Ramf2ProjectCompilation proposed = CompileWithInterchangeDocuments(state.Files, documents, cancellationToken);
             if (!proposed.Success)
             {
                 string message = string.Join(" ", proposed.Diagnostics
@@ -331,7 +331,7 @@ internal sealed class InterchangeService
 
     // A review file from elsewhere (another checkout, a reviewer) merged into the project's review file: its entries
     // replace those with the same key and locale and keep their fingerprints, so an approval made for an older source
-    // shows as stale (RTR0090) instead of being refused.
+    // shows as stale (RAXTR0090) instead of being refused.
     internal async Task<(EditorReviewImportPlan Plan, PreparedInterchangeImport? Prepared)> PreviewReviewJsonImportAsync(
         string path,
         CancellationToken cancellationToken = default)
@@ -477,7 +477,7 @@ internal sealed class InterchangeService
     private static string Identity(string key, string locale) => key + "\0" + locale;
 
     // The current base text of each imported review entry whose fingerprint is the current one.
-    private static TranslationReviewSource[] ImportedSources(Rmf2ProjectCompilation compilation, TranslationInterchangeReview import)
+    private static TranslationReviewSource[] ImportedSources(Ramf2ProjectCompilation compilation, TranslationInterchangeReview import)
     {
         IReadOnlyDictionary<string, TranslationReviewSource> current = TranslationReviewFile.CurrentSources(compilation);
         return import.Entries.Where(entry => current.TryGetValue(entry.Key, out TranslationReviewSource? source) && source.Fingerprint == entry.SourceFingerprint)
@@ -524,7 +524,7 @@ internal sealed class InterchangeService
         return _files.ContainedPath(NormalizeRelativePath(directory));
     }
 
-    private static Rmf2ProjectCompilation CompileWithInterchangeDocuments(
+    private static Ramf2ProjectCompilation CompileWithInterchangeDocuments(
         IReadOnlyList<WorkspaceFile> files,
         IReadOnlyList<PreparedInterchangeDocument> documents,
         CancellationToken cancellationToken)
@@ -535,7 +535,7 @@ internal sealed class InterchangeService
             .ToDictionary(static file => file.Path, static file => file.Content, StringComparer.Ordinal);
         foreach (PreparedInterchangeDocument document in documents)
             messages[document.Path] = StrictUtf8.GetString(document.Bytes);
-        return TranslationCompiler.CompileRmf2ProjectV5(
+        return TranslationCompiler.CompileRamf2ProjectV5(
             Source(project.Path, project.Content),
             messages.OrderBy(static pair => pair.Key, StringComparer.Ordinal).Select(static pair => Source(pair.Key, pair.Value)),
             null,

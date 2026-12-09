@@ -1,7 +1,7 @@
 // Builds and runs a consumer of the packed Translations packages on one .NET SDK, by default 10.0.115: the 10.0.1xx band,
-// whose compiler is Roslyn 5.0, the oldest Runic supports (runic-sdk#1454, D088.6). The bundled source generator must load
+// whose compiler is Roslyn 5.0, the oldest Runic supports (sdk#1454, D088.6). The bundled source generator must load
 // there (no CS8032 or CS9057) and produce the typed catalog, and a compiler older than the generator's Roslyn 4.14 must
-// stop the build with RTR0112 instead of skipping it.
+// stop the build with RAXTR0112 instead of skipping it.
 //
 //   bun eng/verify-sdk-band.mjs [--sdk 10.0.115] [--dotnet <dotnet executable>] [--version <package version>]
 //
@@ -38,8 +38,8 @@ function project(version, extra = "") {
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Runic.Translations" Version="[${version}]" />
-    <PackageReference Include="Runic.Translations.Build" Version="[${version}]" PrivateAssets="all" />${extra}
+    <PackageReference Include="RunicArtifex.Translations" Version="[${version}]" />
+    <PackageReference Include="RunicArtifex.Translations.Build" Version="[${version}]" PrivateAssets="all" />${extra}
   </ItemGroup>
 </Project>
 `;
@@ -47,9 +47,9 @@ function project(version, extra = "") {
 
 export function verifySdkBand({ sdk = "10.0.115", executable = "dotnet", version = workspace.version } = {}) {
   const nuget = resolve(root, "artifacts/packages/nuget");
-  for (const id of ["Runic.Translations", "Runic.Translations.Build"])
+  for (const id of ["RunicArtifex.Translations", "RunicArtifex.Translations.Build"])
     assert.ok(existsSync(join(nuget, `${id}.${version}.nupkg`)), `Pack ${id} ${version} first (bun eng/run.mjs pack)`);
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-sdk-band-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-sdk-band-"));
   console.log(`SDK ${sdk} consumer: ${directory}`);
   const environment = {
     NUGET_PACKAGES: join(directory, "nuget-cache"),
@@ -59,16 +59,16 @@ export function verifySdkBand({ sdk = "10.0.115", executable = "dotnet", version
   };
   try {
     writeFileSync(join(directory, "NuGet.config"), `<?xml version="1.0" encoding="utf-8"?>
-<configuration><packageSources><clear/><add key="candidate" value="${nuget}"/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/><packageSource key="candidate"><package pattern="Runic.Translations*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>
+<configuration><packageSources><clear/><add key="candidate" value="${nuget}"/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources><packageSourceMapping><clear/><packageSource key="candidate"><package pattern="RunicArtifex.Translations*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping></configuration>
 `);
     writeFileSync(join(directory, "global.json"), JSON.stringify({ sdk: { version: sdk, rollForward: "disable" } }) + "\n");
     const consumer = join(directory, "consumer");
     mkdirSync(join(consumer, "translations"), { recursive: true });
     writeFileSync(join(consumer, "Consumer.csproj"), project(version));
-    writeFileSync(join(consumer, "translations", "runic.json"),
+    writeFileSync(join(consumer, "translations", "rax.json"),
       '{"schemaVersion":1,"catalog":"app","code":{"namespace":"Consumer","className":"AppText"},"baseLocale":"en","locales":["en","de"]}\n');
-    writeFileSync(join(consumer, "translations", "en.rmf2"), "greeting = Hello, {$name}!\n");
-    writeFileSync(join(consumer, "translations", "de.rmf2"), "greeting = Hallo, {$name}!\n");
+    writeFileSync(join(consumer, "translations", "en.ramf2"), "greeting = Hello, {$name}!\n");
+    writeFileSync(join(consumer, "translations", "de.ramf2"), "greeting = Hallo, {$name}!\n");
     writeFileSync(join(consumer, "Program.cs"), `using Consumer;
 foreach (string locale in new[] { "en", "de" })
     Console.WriteLine(new AppText(await AppTextCatalog.CreateManagerAsync(locale)).Messages.greeting(name: "Runic"));
@@ -91,13 +91,13 @@ foreach (string locale in new[] { "en", "de" })
     assert.equal(run.status, 0, `the consumer did not run on SDK ${sdk}`);
     assert.deepEqual(run.output.trim().split(/\r?\n/).map(line => line.trim()), ["Hello, Runic!", "Hallo, Runic!"], "typed AppText output");
 
-    // A compiler older than the generator's Roslyn 4.14 must fail with RTR0112, not skip the generator (CS9057) and leave
+    // A compiler older than the generator's Roslyn 4.14 must fail with RAXTR0112, not skip the generator (CS9057) and leave
     // AppText missing. No .NET 10 SDK has one, so report the compiler as roslyn4.12 (Visual Studio 17.12's): the guard
     // reads CompilerApiVersion, the property NuGet also selects analyzer folders by.
     const rejected = dotnet(executable, ["build", "Consumer.csproj", "--configuration", "Release", "--no-restore", "-p:CompilerApiVersion=roslyn4.12"], consumer, environment);
-    assert.notEqual(rejected.status, 0, "a roslyn4.12 compiler built without RTR0112");
-    assert.ok(rejected.output.includes("error RTR0112") && rejected.output.includes("roslyn4.12"), "a roslyn4.12 compiler did not fail with RTR0112");
-    console.log(`\nSDK ${sdk} (${compiler.output.trim()}): the consumer built and ran with typed AppText; roslyn4.12 failed with RTR0112.`);
+    assert.notEqual(rejected.status, 0, "a roslyn4.12 compiler built without RAXTR0112");
+    assert.ok(rejected.output.includes("error RAXTR0112") && rejected.output.includes("roslyn4.12"), "a roslyn4.12 compiler did not fail with RAXTR0112");
+    console.log(`\nSDK ${sdk} (${compiler.output.trim()}): the consumer built and ran with typed AppText; roslyn4.12 failed with RAXTR0112.`);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

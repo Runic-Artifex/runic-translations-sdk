@@ -1,9 +1,9 @@
 import type { Snippet } from "svelte";
 
 export type InlineBinding =
-  | Readonly<{ kind: "runic:link"; href: string }>
-  | Readonly<{ kind: "runic:action"; onActivate: () => void }>
-  | Readonly<{ kind: "runic:icon"; asset: unknown; decorative: boolean; accessibleName?: (locale: string) => string }>;
+  | Readonly<{ kind: "rax:link"; href: string }>
+  | Readonly<{ kind: "rax:action"; onActivate: () => void }>
+  | Readonly<{ kind: "rax:icon"; asset: unknown; decorative: boolean; accessibleName?: (locale: string) => string }>;
 export interface InlineElement {
   readonly name: string;
   readonly children: readonly InlineNode[];

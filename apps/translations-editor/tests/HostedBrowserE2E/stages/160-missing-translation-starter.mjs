@@ -47,7 +47,7 @@ export default async function missingTranslationStarter(context) {
   if (reportDirectory) await page.screenshot({ path: join(reportDirectory, "missing-translation-fr.png"), fullPage: true });
   // Ctrl+S writes the message into its existing group (P7).
   await page.keyboard.press("Control+s");
-  await waitFor(async () => (await readFile(frPath, "utf8")).includes("deleted ="), "saved starter in fr.rmf2");
+  await waitFor(async () => (await readFile(frPath, "utf8")).includes("deleted ="), "saved starter in fr.ramf2");
   await waitFor(async () => await saveState() === "Saved", "nothing unsaved after saving the starter");
   const frWritten = await readFile(frPath, "utf8");
   assert.equal((frWritten.match(/^files \{$/gm) ?? []).length, 1, "The new message opened a second files group.");
@@ -55,7 +55,7 @@ export default async function missingTranslationStarter(context) {
   assert.ok(filesGroup.indexOf("selected =") < filesGroup.indexOf("deleted =") && filesGroup.indexOf("deleted =") < filesGroup.lastIndexOf("\n}\n"),
     "The message is written inside its group, after its sibling.");
   for (const line of [".match $count", "one {{Un fichier supprimé}}", "many {{De nombreux fichiers}}", "* {{Des fichiers supprimés}}"])
-    assert.ok(filesGroup.includes(line), `fr.rmf2 lacks ${line}`);
-  assert.ok(frWritten.startsWith(frSaved.slice(0, frSaved.indexOf("files {\n"))), "The rest of fr.rmf2 changed.");
+    assert.ok(filesGroup.includes(line), `fr.ramf2 lacks ${line}`);
+  assert.ok(frWritten.startsWith(frSaved.slice(0, frSaved.indexOf("files {\n"))), "The rest of fr.ramf2 changed.");
   assert.notEqual((await page.getByTestId("workflow-state").textContent())?.trim(), "Not translated");
 }

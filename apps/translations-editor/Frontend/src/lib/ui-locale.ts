@@ -3,7 +3,7 @@
  * operating system's preference list as the browser engine reports it (`navigator.languages`); the user's choice is
  * then kept in the native local state and set as the window's locale, so native surfaces follow it.
  */
-export const uiLocaleStateKey = "runic-translations.ui-locale";
+export const uiLocaleStateKey = "rax-translations.ui-locale";
 
 /** Whether `value` is one of `available`, compared without regard to case; returns the catalog's spelling. */
 export function matchUiLocale(value: string | null | undefined, available: readonly string[]): string | undefined {
@@ -17,7 +17,7 @@ export function matchUiLocale(value: string | null | undefined, available: reado
  * `de-CH` → `de`) before moving on to the next one, and otherwise the catalog's base locale.
  *
  * TODO(tr-0.9 TB): replace the truncation with the runtime's CLDR `negotiateLocale` (likely subtags and parent
- * locales, runic-translations-sdk#131) once it is merged, so `zh-TW` reaches `zh-Hant` and `nb` reaches `no`.
+ * locales, translations#131) once it is merged, so `zh-TW` reaches `zh-Hant` and `nb` reaches `no`.
  */
 export function negotiateUiLocale(
   preferences: readonly string[],

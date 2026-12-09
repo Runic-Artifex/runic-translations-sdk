@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Runic.Desktop;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// Where the editor's window was and how large, so it opens there again (#225 P24). Kept in the native editor state
@@ -19,7 +19,7 @@ namespace Runic.Translations.Editor;
 internal static class EditorWindowPlacements
 {
     /// <summary>The key of the editor window's placement in the native editor state.</summary>
-    internal const string EditorWindowKey = "runic-translations:window-placement:1:editor";
+    internal const string EditorWindowKey = "rax-translations:window-placement:1:editor";
 
     private const int Version = 1;
     // Larger than any desktop, smaller than anything that overflows the platforms' window arithmetic.

@@ -62,7 +62,7 @@ export class SvelteLocale<Locale extends string = string> {
   }
 
   /**
-   * The writing direction of `locale` (`rtl` for `ar`), the same as SvelteKit's `%runic.dir%`: from the source's
+   * The writing direction of `locale` (`rtl` for `ar`), the same as SvelteKit's `%rax.dir%`: from the source's
    * `localeDirection` when it has one, else `textDirection`. `LocalizedDocument` uses it as its default `pageDirection`.
    */
   get direction(): TextDirection {

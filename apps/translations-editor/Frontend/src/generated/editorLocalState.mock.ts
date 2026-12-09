@@ -37,7 +37,7 @@ export interface EditorLocalStateMock extends MockTypedView<EditorLocalStateMock
 const spec: MockTypedViewSpec = {
   kind: "editorLocalState",
   route: "editorLocalState",
-  contract: "Runic.Translations.Editor.EditorLocalStateViewModel:2BA0D414B769D28EBF85AEFBB99DC078AF6ECF86B9F3C37F047B03E3DF89FEAE",
+  contract: "RunicArtifex.Translations.Editor.EditorLocalStateViewModel:2BA0D414B769D28EBF85AEFBB99DC078AF6ECF86B9F3C37F047B03E3DF89FEAE",
   fields: {
     loadLocalStateResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     saveLocalStateResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

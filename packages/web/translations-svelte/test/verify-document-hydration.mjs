@@ -22,9 +22,9 @@ try {
   const { errors, waitForResult } = watchPage(page);
   await page.route("**/document-hydration", route => route.fulfill({ contentType: "text/html", body: `<!doctype html><html lang="fr"><body>${body}<script type="module" src="/test/document-hydration-client.ts"></script></body></html>` }));
   await page.goto(`${vite.resolvedUrls.local[0]}document-hydration`);
-  await waitForResult(() => window.runicDocumentResult !== undefined, "the document hydration result");
+  await waitForResult(() => window.raxDocumentResult !== undefined, "the document hydration result");
   assert.deepEqual(errors, []);
-  assert.deepEqual(await page.evaluate(() => window.runicDocumentResult), { hydrated: executions.length, mismatches: [], initialCalls: 0 });
+  assert.deepEqual(await page.evaluate(() => window.raxDocumentResult), { hydrated: executions.length, mismatches: [], initialCalls: 0 });
 
   // Accessibility: semantic roles, heading levels and reading order come from native HTML.
   const example = page.locator('[data-execution="backup-en"]');
@@ -51,7 +51,7 @@ try {
   assert.match(await page.locator('[data-execution="alpha-past-z"]').ariaSnapshot(), /- list:\n  - listitem: Twenty-five\n  - listitem: Twenty-six\n  - listitem: Twenty-seven/);
   // A fallback renders the effective content locale on its top-level blocks, not the page's requested locale.
   assert.deepEqual(await page.locator('[data-execution="backup-fr-falls-back-to-de"] > *').evaluateAll(nodes => nodes.map(node => node.getAttribute("lang"))), ["de", "de", "de"]);
-  // Whitespace inside leaves is preserved by the shipped runic-leaf class rather than inline styles.
+  // Whitespace inside leaves is preserved by the shipped rax-leaf class rather than inline styles.
   assert.equal(await page.locator('[data-execution="whitespace-collapse"] p').first().evaluate(node => getComputedStyle(node).whiteSpace), "pre-wrap");
   assert.equal(await page.locator("[style]").count(), 0, "document adapters must not emit inline styles");
   // Ordered list markers come from native start and type attributes.
@@ -63,28 +63,28 @@ try {
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Check");
   await page.keyboard.press("Enter");
-  assert.equal(await page.evaluate(() => window.runicDocumentCalls), 1);
+  assert.equal(await page.evaluate(() => window.raxDocumentCalls), 1);
 
   // Callback retirement: replacing the content detaches the list, and the retained controls are inert.
   const button = await example.locator("button").elementHandle();
   const link = await example.locator("a").elementHandle();
-  await page.evaluate(() => window.runicDocument.replace("files-one-de"));
+  await page.evaluate(() => window.raxDocument.replace("files-one-de"));
   assert.equal(await example.locator("button").count(), 0);
   // Svelte delegates clicks to the mount root, so re-attach the retained button there and re-enable it.
   const reattach = node => { document.querySelector('[data-execution="backup-en"]').append(node); node.disabled = false; node.click(); node.remove(); };
   await button.evaluate(reattach);
-  assert.equal(await page.evaluate(() => window.runicDocumentCalls), 1, "a retired action remained active");
+  assert.equal(await page.evaluate(() => window.raxDocumentCalls), 1, "a retired action remained active");
   assert.deepEqual(await link.evaluate(node => [node.isConnected, node.hasAttribute("href")]), [false, false], "a detached link kept its destination");
-  await page.evaluate(() => window.runicDocument.replace("backup-en"));
+  await page.evaluate(() => window.raxDocument.replace("backup-en"));
   const replacement = await example.locator("button").elementHandle();
-  await page.evaluate(() => window.runicDocument.clear());
+  await page.evaluate(() => window.raxDocument.clear());
   await replacement.evaluate(reattach);
-  assert.equal(await page.evaluate(() => window.runicDocumentCalls), 1, "a cleared action remained active");
+  assert.equal(await page.evaluate(() => window.raxDocumentCalls), 1, "a cleared action remained active");
   assert.equal(await example.textContent(), "");
-  await page.evaluate(() => window.runicDocument.unmount());
+  await page.evaluate(() => window.raxDocument.unmount());
   assert.equal((await page.locator("section").allTextContents()).join(""), "");
   assert.deepEqual(errors, []);
-  console.log("RMF2 Svelte document SSR, hydration of every corpus execution, accessibility, keyboard access and callback retirement passed.");
+  console.log("RAMF2 Svelte document SSR, hydration of every corpus execution, accessibility, keyboard access and callback retirement passed.");
 } finally {
   await browser?.close();
   await vite.close();

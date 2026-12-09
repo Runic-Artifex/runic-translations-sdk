@@ -1,4 +1,4 @@
-using Runic.Translations;
+using RunicArtifex.Translations;
 using SharedCatalog.Translations;
 
 // A tray process stands in for any C# code outside the Views: menus, notifications and logs. It formats the
