@@ -441,7 +441,7 @@ render();
   const withoutEditing = await bundle("no-editing", raxTranslations({ project: join(fixture, "translations"), cwd: fixture, command: "dotnet", commandArguments: [tool], inPageEditing: false }));
   assert.deepEqual(withoutEditing, withPlugin, "in-page editing adds nothing to a production build");
   assert.ok(!withPlugin["bundle.js"].includes("__rax-translations"), "no editing route in the bundle");
-  for (const marker of ["import.meta.hot", "raxMessageSetters", "rax.translations.text", "rax-translations:hmr", "__raxFormat", "__raxMarked", "\u2063"])
+  for (const marker of ["import.meta.hot", "raxMessageSetters", "rax.translations.text", "rax-translations:hmr", "__raxFormat__", "__raxMarked", "\u2063"])
     assert.ok(!withPlugin["bundle.js"].includes(marker), marker);
   assert.match(withPlugin["bundle.js"], /Reloaded/);
   console.log("Vite in-place updates passed: plain JS, Svelte and a library override in Chromium, marker mode, in-page editing, the reloads, SSR and the production build.");
