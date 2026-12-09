@@ -315,25 +315,37 @@ train feed used the very Command Line CI run that was published, the refresh
 changes nothing (0.11.0). Any other change merged to `main` then gives the
 publishable run.
 
-**The gate.** Publish preview's `train` job calls rax-sdk's
+**The gate.** Publish preview's `train` job calls sdk's
 `train-compat.yml` (row **P-tr**: Command Line `published:<RaxCommandLineVersion>`,
-Translations `run:<the CI run being published>`, SDK `run@<rax-sdk commit>`:
-the newest green rax-sdk `main` run at or after that commit, never simply the
-newest), pinned to a rax-sdk commit, and `publish` needs it; a dry run runs it
+Translations `run:<the CI run being published>`, SDK `run@<sdk commit>`:
+the newest green sdk `main` run at or after that commit, never simply the
+newest), pinned to an sdk commit, and `publish` needs it; a dry run runs it
 too. Before building, the gate refuses the publish if Translations `main` moved
-since the commit rax-sdk's train feed served, unless every package is
+since the commit sdk's train feed served, unless every package is
 byte-identical. A release pull request moves the pin (the `uses` SHA, `gate-ref`
 and `sdk: run@`) itself, and during a train `main` stays frozen from the release
-pull request until the publish. See rax-sdk's `eng/train/README.md`,
-"Choreography".
+pull request until the publish. See sdk's `eng/train/README.md`,
+"Choreography". The pin is sdk 0.25.0's release commit (`v0.25.0`, 75a28687),
+the first gate that knows the RunicArtifex IDs; it passed row P-sdk in that
+release's publish run.
+
+The gate reads the other repositories' CI artifacts with the job's own token.
+Only if GitHub refuses it (D061.12) does the maintainer store a read-only token
+with `actions: read` on the three repositories as the secret `RAX_TRAIN_TOKEN`,
+the name the pinned gate declares; the `train` job already passes it on. No such
+secret is stored.
 
 The **train-gate** input (default on) runs this gate. Clear it only for the
 rename releases (0.17.0 and its patches, D079.12): they are ordinary releases
-against published packages, not a train, and the gate at the pin predates the
-RunicArtifex IDs, so it cannot take their candidates
+against published packages, not a train
 (`gh workflow run publish-preview.yml -R Runic-Artifex/translations --ref main
 -f version=<version> -f train-gate=false`). The `publish` job then runs without
-it; a gate that ran and failed, or was cancelled, still blocks it.
+it; a gate that ran and failed, or was cancelled, still blocks it. Outside a
+train, sdk `main` pins Translations' previous minor (R1, R5), and `run@`
+selects the newest green sdk `main` run at or after the pin, which already
+carries sdk's next version. The gate that 0.17.0 skipped also predated the
+RunicArtifex IDs; the gate at sdk 0.25.0 takes them (row P-tr passed against
+0.17.0's CI run, sdk run 48345337959).
 
 ## Verifying a release
 
