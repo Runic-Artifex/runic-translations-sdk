@@ -229,7 +229,7 @@ internal sealed class TranslationLibraryCatalog
         {
             cancellationToken.ThrowIfCancellationRequested();
             string file = source.Path[(source.Path.LastIndexOf('/') + 1)..];
-            if (!file.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) || !TranslationCompiler.TryCanonicalizeLocale(file[..^5], out string locale)) continue;
+            if (!file.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) || !TranslationCompiler.TryCanonicalizeLocale(file[..^6], out string locale)) continue;
             fileLocales.Add(locale);
             Ramf2ResourceDocument document = Ramf2ResourceReader.Analyze(source, null, cancellationToken);
             foreach (Ramf2ResourceNode node in document.Nodes.Where(static node => !node.IsGroup))

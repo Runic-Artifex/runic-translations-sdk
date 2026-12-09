@@ -118,7 +118,7 @@ internal sealed partial class Ramf2LanguageServer
         string path = Path.GetFullPath(LocalPath(uri));
         if (resolution.OverrideOf(path) is not { } target) return null;
         string file = Path.GetFileName(path);
-        string locale = file.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) && TranslationCompiler.TryCanonicalizeLocale(file[..^5], out string tag) ? tag : Path.GetFileNameWithoutExtension(file);
+        string locale = file.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) && TranslationCompiler.TryCanonicalizeLocale(file[..^6], out string tag) ? tag : Path.GetFileNameWithoutExtension(file);
         TranslationLibraryCatalog? catalog = null;
         if (target.Dependency is not null)
         {
