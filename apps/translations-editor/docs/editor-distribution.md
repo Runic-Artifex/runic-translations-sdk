@@ -19,7 +19,7 @@ before 1.0), the source revision and the runtime identifier:
 
 ```text
 $ rax-translations-editor --version
-Runic Artifex Translations Editor 0.1.0+<commit>
+Runic Artifex Translations Editor 0.2.0+<commit>
 Channel: preview
 Commit: <commit>
 Runtime: linux-x64
@@ -70,14 +70,14 @@ Check the download first. On Linux, `sha256sum -c <file>.sha256`; on macOS,
 `shasum -a 256 -c <file>.sha256`; in Windows PowerShell:
 
 ```powershell
-$file = 'rax-translations-editor-0.1.0-win-x64.zip'
+$file = 'rax-translations-editor-0.2.0-win-x64.zip'
 $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
 $expected = (Get-Content "$file.sha256").Split(' ')[0]
 if ($actual -ne $expected) { throw 'Checksum mismatch' }
 ```
 
-**Debian and Ubuntu:** `sudo apt install ./rax-translations-editor_0.1.0_amd64.deb`.
-**Fedora:** `sudo dnf install ./rax-translations-editor-0.1.0-1.x86_64.rpm`. Both
+**Debian and Ubuntu:** `sudo apt install ./rax-translations-editor_0.2.0_amd64.deb`.
+**Fedora:** `sudo dnf install ./rax-translations-editor-0.2.0-1.x86_64.rpm`. Both
 add the editor to the applications menu and `RunicArtifex.Translations.Editor` to the
 `PATH`; remove them with `sudo apt remove rax-translations-editor` or
 `sudo dnf remove rax-translations-editor`.
@@ -91,9 +91,9 @@ AppImageLauncher adds it to the applications menu. Without FUSE 2, run it with
 **Linux archive:**
 
 ```bash
-tar -xzf rax-translations-editor-0.1.0-linux-x64.tar.gz
-./rax-translations-editor-0.1.0-linux-x64/rax-translations-editor edit /path/to/workspace
-./rax-translations-editor-0.1.0-linux-x64/rax-translations-editor desktop-entry install
+tar -xzf rax-translations-editor-0.2.0-linux-x64.tar.gz
+./rax-translations-editor-0.2.0-linux-x64/rax-translations-editor edit /path/to/workspace
+./rax-translations-editor-0.2.0-linux-x64/rax-translations-editor desktop-entry install
 ```
 
 **macOS:** open the disk image and drag **Runic Artifex Translations Editor** to
@@ -109,8 +109,8 @@ xattr -dr com.apple.quarantine "/Applications/Runic Artifex Translations Editor.
 ```
 
 **Windows:** extract the zip (in PowerShell,
-`Expand-Archive rax-translations-editor-0.1.0-win-x64.zip -DestinationPath .`) and
-start `rax-translations-editor-0.1.0-win-x64\rax-translations-editor.cmd`. The
+`Expand-Archive rax-translations-editor-0.2.0-win-x64.zip -DestinationPath .`) and
+start `rax-translations-editor-0.2.0-win-x64\rax-translations-editor.cmd`. The
 files are not code-signed, so Microsoft Defender SmartScreen may show "Windows
 protected your PC" for a downloaded file: choose **More info**, then **Run anyway**.
 Unblocking the zip before extracting it (**Properties → Unblock**, or
@@ -133,8 +133,12 @@ applications, build the editor from source.
 The editor performs no update request and never changes itself. To update, install
 the new package over the old one, or replace an extracted archive. The deb and rpm
 are not served from a package repository, so `apt upgrade` and `dnf upgrade` do not
-update them. Preferences, recent projects and drafts stay in the per-user state
-described below.
+update them. 0.1.0's deb and rpm were named `runic-translations-editor` and install <!-- rax-rename: keep -->
+the same files, which the new packages do not yet declare that they replace
+([sdk#1506](https://github.com/Runic-Artifex/sdk/issues/1506)): remove 0.1.0 with
+`sudo apt remove runic-translations-editor` or `sudo dnf remove runic-translations-editor` <!-- rax-rename: keep -->
+before installing a later version. Preferences, recent projects and drafts stay in the
+per-user state described below.
 
 ## Releasing the editor
 
