@@ -263,7 +263,7 @@ internal sealed class BuildIntegrationTests
         }
     }
 
-    [Test, DisplayName("build overrides a library catalog packed in the rax format (rax.json, .ramf2, rax:), preferred to runic/, and in the rax format")]
+    [Test, DisplayName("build overrides a library catalog packed in the rax format, preferred to the former one, and in the former format (runic.json, .rmf2, runic:) with RAXTR0109")]  // rax-rename: keep
     public void PackedCatalogFormats()
     {
         using TemporaryDirectory temporary = new();
@@ -286,22 +286,25 @@ internal sealed class BuildIntegrationTests
             Directory.Delete(consumer.Resolve("translations", "en"), recursive: true);
             File.WriteAllText(consumer.Resolve("translations", "rax.json"), "{\"schemaVersion\":1,\"catalog\":\"minimal\",\"code\":{\"namespace\":\"Example\",\"className\":\"MinimalText\"},\"baseLocale\":\"en\",\"overrides\":[{\"catalog\":\"acme-grid\",\"from\":\"Acme.Grid\"}]}\n", new UTF8Encoding(false));
             File.WriteAllText(consumer.Resolve("translations", "en.ramf2"), "greeting = Hello\n", new UTF8Encoding(false));
-            // The project's own catalog is rax.json, so a .ramf2 file beside it is not one of its sources.
-            File.WriteAllText(consumer.Resolve("translations", "xx.ramf2"), "not { a catalog\n", new UTF8Encoding(false));
+            // The project's own catalog is rax.json, so a source in the former format beside it is not one of its sources.
+            File.WriteAllText(consumer.Resolve("translations", "xx.rmf2"), "not { a catalog\n", new UTF8Encoding(false));  // rax-rename: keep
             Directory.CreateDirectory(consumer.Resolve("translations", "overrides", "acme-grid"));
             File.WriteAllText(consumer.Resolve("translations", "overrides", "acme-grid", "en.ramf2"),
                 expected == "rax.json" ? "help = See {#rax:link}the manual{/rax:link}\n" : "title = Table\n", new UTF8Encoding(false));
 
             ProcessResult build = Build(consumer);
             Assert.Equal(0, build.ExitCode, build.Combined);
-            Assert.False(build.Combined.Contains("RAXTR0109", StringComparison.Ordinal), "Nothing is in the former format in 0.24: " + build.Combined);
+            // A package catalog read in the former format warns, once; the rax/ one, read when the package ships both, does not.
+            bool warned = build.Combined.Contains("warning RAXTR0109", StringComparison.Ordinal) &&
+                build.Combined.Contains("Package 'Acme.Grid' ships catalog 'acme-grid' in the former format", StringComparison.Ordinal);
+            Assert.Equal(expected != "rax.json", warned, build.Combined);
             ProcessResult dump = Processes.DotNet(consumer.Path, ["msbuild", "Consumer.csproj", "-t:DumpTranslationItems", "-p:Configuration=" + BuildConfiguration, "/nologo", "/v:minimal"]);
             Assert.Equal(0, dump.ExitCode, dump.Combined);
             string files = File.ReadAllText(consumer.Resolve("dump.txt"));
             Assert.Contains((expected == "rax.json" ? "rax" : "runic") + "|PackedCatalogProject", files);  // rax-rename: keep
             Assert.Contains("en|PackedCatalogSource", files);
             Assert.False(files.Contains(expected == "rax.json" ? "runic|PackedCatalogProject" : "rax|PackedCatalogProject", StringComparison.Ordinal), files);  // rax-rename: keep
-            Assert.False(files.Contains("xx|", StringComparison.Ordinal), "A .ramf2 file joined the rax.json catalog: " + files);
+            Assert.False(files.Contains("xx|", StringComparison.Ordinal), "A former-format source joined the rax.json catalog: " + files);
         }
     }
 

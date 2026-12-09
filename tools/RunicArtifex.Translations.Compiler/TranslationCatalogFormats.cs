@@ -92,6 +92,18 @@ internal static class TranslationCatalogFormats
         return name.StartsWith(prefix, StringComparison.Ordinal) ? string.Concat(Namespace(Current).AsSpan(), name.AsSpan(prefix.Length)) : name;
     }
 
+    /// <summary>
+    /// The end of an "unknown function" or "unknown markup" error for a name in the former namespace, which only a package
+    /// catalog in the former format reads (D079.28): it names the replacement. Empty for any other name.
+    /// </summary>
+    internal static string FormerNamespaceHint(string name)
+    {
+        string former = Namespace(TranslationCatalogFormat.Runic);
+        if (!name.StartsWith(former, StringComparison.Ordinal)) return string.Empty;
+        string current = string.Concat(Namespace(Current).AsSpan(), name.AsSpan(former.Length));
+        return " Its namespace is renamed (the Runic Artifex rename): write '" + current + "'; rax migrate rewrites a catalog.";
+    }
+
     /// <summary>Whether a package catalog in <paramref name="format"/> is in the former format, which warns.</summary>
     internal static bool IsFormer(TranslationCatalogFormat format, TranslationCatalogFormat current = Current) =>
         format == TranslationCatalogFormat.Runic && current != TranslationCatalogFormat.Runic;

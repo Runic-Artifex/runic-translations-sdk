@@ -6,7 +6,7 @@ namespace RunicArtifex.Translations.Tests.Shared;
 
 /// <summary>
 /// An application that overrides a packed library catalog, laid out as a restore or an npm install leaves it: the
-/// <c>acme.table</c> library of the build-time override tests (#154), packed under <c>runic/acme.table/</c> of a NuGet
+/// <c>acme.table</c> library of the build-time override tests (#154), packed under <c>rax/acme.table/</c> of a NuGet
 /// package folder (found through <c>obj/project.assets.json</c>) or of <c>node_modules/@acme/table</c>
 /// (<c>package.json#raxTranslations</c>). Shared by the Tooling, CLI and language-server tests.
 /// </summary>
@@ -63,8 +63,8 @@ internal sealed class PackedLibraryFixture : IDisposable
                     ["Acme.Table/1.0.0"] = new JsonObject
                     {
                         ["type"] = "package", ["path"] = "acme.table/1.0.0",
-                        ["files"] = new JsonArray("acme.table.1.0.0.nupkg.sha512", "buildTransitive/Acme.Table.props", "runic/acme.table/catalog.props",
-                            "runic/acme.table/contract.json", "runic/acme.table/de.ramf2", "runic/acme.table/en.ramf2", "runic/acme.table/rax.json"),
+                        ["files"] = new JsonArray("acme.table.1.0.0.nupkg.sha512", "buildTransitive/Acme.Table.props", "rax/acme.table/catalog.props",
+                            "rax/acme.table/contract.json", "rax/acme.table/de.ramf2", "rax/acme.table/en.ramf2", "rax/acme.table/rax.json"),
                     },
                     ["Unrelated/2.0.0"] = new JsonObject { ["type"] = "package", ["path"] = "unrelated/2.0.0", ["files"] = new JsonArray("lib/net10.0/Unrelated.dll") },
                 },
@@ -83,7 +83,7 @@ internal sealed class PackedLibraryFixture : IDisposable
     internal string ProjectDirectory { get; }
     internal string ProjectPath => Path.Combine(ProjectDirectory, "rax.json");
     internal string OverridesDirectory => Path.Combine(ProjectDirectory, "overrides", Catalog);
-    /// <summary>The installed library's <c>runic/acme.table/</c>.</summary>
+    /// <summary>The installed library's <c>rax/acme.table/</c>.</summary>
     internal string LibraryRoot { get; }
 
     internal string OverridePath(string locale) => Path.Combine(OverridesDirectory, locale + ".ramf2");

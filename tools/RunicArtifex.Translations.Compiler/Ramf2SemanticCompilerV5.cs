@@ -144,7 +144,7 @@ internal static class Ramf2SemanticCompilerV5
         private (Ramf2ExpressionV5 Expression, Symbol Symbol) Expression(Mf2ExpressionSyntax expression)
         {
             var function = expression.Function is string name ? Ramf2FunctionRegistryV2.Find(name) : null;
-            if (expression.Function is not null && function is null) Error("Unknown execution function ':" + expression.Function + "'.", expression.Location);
+            if (expression.Function is not null && function is null) Error("Unknown execution function ':" + expression.Function + "'." + TranslationCatalogFormats.FormerNamespaceHint(expression.Function), expression.Location);
             if (expression.Operand is null) Error("Function-only expressions are outside ramf2-execution-v2.", expression.Location);
             var operand = expression.Operand is null ? new Ramf2ValueV5("string-literal", "") : Value(expression.Operand, function?.InputType);
             var inherited = operand.Kind is "input" or "local" ? _symbols.GetValueOrDefault(operand.Value)

@@ -125,7 +125,7 @@ internal sealed class Ramf2MarkupRegistry
             {
                 tag.Ramf2 = true;
                 string canonical = Aliases.TryGetValue(tag.Name, out string? alias) ? alias : tag.Name;
-                if (!Contracts.TryGetValue(canonical, out Contract? contract)) { Error("Unknown markup '" + tag.Name + "'. Register its language-neutral contract."); continue; }
+                if (!Contracts.TryGetValue(canonical, out Contract? contract)) { Error("Unknown markup '" + tag.Name + "'. Register its language-neutral contract." + TranslationCatalogFormats.FormerNamespaceHint(tag.Name)); continue; }
                 tag.Name = canonical;
                 if (tag.Standalone != contract.Standalone) Error("Markup '" + canonical + "' requires " + (contract.Standalone ? "standalone" : "paired") + " syntax.");
                 if (contract.Interactive && interactiveParent) Error("Interactive markup cannot be nested inside another interactive element.");

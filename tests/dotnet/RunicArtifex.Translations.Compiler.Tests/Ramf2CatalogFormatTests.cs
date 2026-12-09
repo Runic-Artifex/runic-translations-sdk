@@ -6,9 +6,10 @@ using TUnit.Core;
 
 namespace RunicArtifex.Translations.Compiler.Tests;
 
-// Package catalogs in both formats (rename plan §6.4, P6): today's rax.json, *.ramf2 and rax: under runic/<catalog>/,
-// and the rename's rax.json, *.ramf2 and rax: under rax/<catalog>/. The compiler reads both; the format is still
-// rax in 0.24, so nothing warns and a project's own catalog is unchanged.
+// Package catalogs in both formats (rename plan §6.4, P6): the current rax.json, *.ramf2 and rax: under rax/<catalog>/,
+// and the former names under the former package folder, which a package packed before the Runic Artifex rename ships.
+// The compiler reads both; a package catalog in the former format warns (RAXTR0109), and a project's own catalog takes
+// only the current format.
 [Category("ramf2-semantic-v5")]
 internal sealed class Ramf2CatalogFormatTests
 {
@@ -16,7 +17,7 @@ internal sealed class Ramf2CatalogFormatTests
         { "schemaVersion": 1, "catalog": "acme-grid", "code": { "namespace": "Acme.Grid", "className": "GridText" },
           "baseLocale": "en", "locales": ["en", "de"], "sourceRoots": [{ "path": "text", "namespace": ["grid"] }] }
         """;
-    // Runic's own functions and markup in the rax: namespace; the rax spelling below differs only in it.
+    // Runic's own functions and markup in the former namespace; the rax spelling below differs only in it.
     private const string LibraryEnglish = "id = Row {$id :runic:uuid style=n}\nsorted = Sorted: {$sorted :runic:boolean}\nhelp = Read {#runic:link}the guide{/runic:link}\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{One row}}\n  * {{{$count} rows}}\n";  // rax-rename: keep
     private const string LibraryGerman = "id = Zeile {$id :runic:uuid style=n}\nsorted = Sortiert: {$sorted :runic:boolean}\nhelp = Lies {#runic:link}die Anleitung{/runic:link}\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Zeile}}\n  * {{{$count} Zeilen}}\n";  // rax-rename: keep
 
@@ -32,7 +33,7 @@ internal sealed class Ramf2CatalogFormatTests
         [new TranslationSource("packages/acme.grid/rax/acme-grid/text/de.ramf2", Encoding.UTF8.GetBytes(Rax(LibraryGerman))),
          new TranslationSource("packages/acme.grid/rax/acme-grid/text/en.ramf2", Encoding.UTF8.GetBytes(Rax(LibraryEnglish)))]);
 
-    [Test, DisplayName("a catalog in the rax format (rax.json, .ramf2, rax:) compiles as the same catalog in the rax format")]
+    [Test, DisplayName("a catalog in the former format (runic.json, .rmf2, runic:) compiles as the same catalog in the rax format")]  // rax-rename: keep
     public void BothFormatsCompileAlike()
     {
         Ramf2ProjectCompilation former = CompileFormer(), rax = CompileRax();
@@ -63,20 +64,22 @@ internal sealed class Ramf2CatalogFormatTests
         Assert.Equal(CompileFormer().Project!.CallerFingerprint, result.Project.CallerFingerprint, "the library's contract");
     }
 
-    [Test, DisplayName("rax: is read only in .ramf2 sources: in a .ramf2 source it stays an unknown name, as before")]
-    public void RaxNamespaceOnlyInRaxSources()
+    [Test, DisplayName("the former namespace is read only in former-format sources: in a .ramf2 source it is an error that names rax: (D079.28)")]
+    public void FormerNamespaceOnlyInFormerSources()
     {
         Ramf2ProjectCompilation result = TranslationCompiler.CompileRamf2ProjectV5(
             new TranslationSource("translations/rax.json", Encoding.UTF8.GetBytes(LibraryProject)),
-            [new TranslationSource("translations/text/en.ramf2", Encoding.UTF8.GetBytes("id = Row {$id :rax:uuid style=n}\n"))]);
-        Assert.True(!result.Success, "rax:uuid is not a function of a .ramf2 source");
-        Assert.True(result.Diagnostics.Any(diagnostic => diagnostic.Message.Contains("rax:uuid", StringComparison.Ordinal)), Describe(result));
+            [new TranslationSource("translations/text/en.ramf2", Encoding.UTF8.GetBytes(LibraryEnglish)),
+             new TranslationSource("translations/text/de.ramf2", Encoding.UTF8.GetBytes(LibraryGerman))]);
+        Assert.True(!result.Success, "the former namespace is not read in a .ramf2 source");
+        foreach (string replacement in new[] { "write 'rax:uuid'", "write 'rax:boolean'", "write 'rax:link'" })
+            Assert.True(result.Diagnostics.Any(diagnostic => diagnostic.Message.Contains(replacement, StringComparison.Ordinal)), replacement + ": " + Describe(result));
     }
 
-    [Test, DisplayName("the format of a name: rax.json, .ramf2 and rax: read as today's rax names; nothing warns in 0.24")]
+    [Test, DisplayName("the format of a name: rax.json, .ramf2 and rax: are current; a package catalog in the former format warns")]
     public void FormatNames()
     {
-        Assert.Equal(TranslationCatalogFormat.Runic, TranslationCatalogFormats.Current, "0.24 writes the rax format");
+        Assert.Equal(TranslationCatalogFormat.Rax, TranslationCatalogFormats.Current, "0.17 writes the rax format");
         Assert.Equal(TranslationCatalogFormat.Rax, TranslationCatalogFormats.OfProject("packages/x/rax/x/rax.json"));
         Assert.Equal(TranslationCatalogFormat.Runic, TranslationCatalogFormats.OfProject(@"C:\packages\x\runic\x\runic.json"));  // rax-rename: keep
         Assert.Equal(TranslationCatalogFormat.Rax, TranslationCatalogFormats.OfSource("text/en.RAMF2"));
@@ -85,16 +88,16 @@ internal sealed class Ramf2CatalogFormatTests
         Assert.Equal("de", TranslationCatalogFormats.ResourceStem("de.rmf2"));  // rax-rename: keep
         Assert.Equal<string?>(null, TranslationCatalogFormats.ResourceStem("de.mf2"));
         Assert.True(TranslationCatalogFormats.IsSource("x/en.ramf2", TranslationCatalogFormat.Rax) && !TranslationCatalogFormats.IsSource("x/en.ramf2", TranslationCatalogFormat.Runic),
-            "a rax catalog does not take .ramf2 sources");
+            "a former-format catalog does not take .ramf2 sources");
         Assert.Equal("rax:uuid", TranslationCatalogFormats.CanonicalName("rax:uuid", TranslationCatalogFormat.Rax));
         Assert.Equal("acme:badge", TranslationCatalogFormats.CanonicalName("acme:badge", TranslationCatalogFormat.Rax));
-        Assert.Equal("rax:uuid", TranslationCatalogFormats.CanonicalName("rax:uuid", TranslationCatalogFormat.Runic));
+        Assert.Equal("rax:uuid", TranslationCatalogFormats.CanonicalName("runic:uuid", TranslationCatalogFormat.Runic));  // rax-rename: keep
+        Assert.Equal("runic:uuid", TranslationCatalogFormats.CanonicalName("runic:uuid", TranslationCatalogFormat.Rax));  // rax-rename: keep
         Assert.Equal("rax,runic", string.Join(",", TranslationCatalogFormats.PackagePreference.Select(TranslationCatalogFormats.PackageFolder)), "the new names first");  // rax-rename: keep
 
-        // In 0.24 neither format is the former one. Once the rename makes rax current, a rax package catalog warns.
-        Assert.Equal<string?>(null, TranslationCatalogFormats.FormerFormatWarning("acme-grid", "Acme.Grid", TranslationCatalogFormat.Runic));
+        // A package catalog in the former format warns; one in the current format does not.
         Assert.Equal<string?>(null, TranslationCatalogFormats.FormerFormatWarning("acme-grid", "Acme.Grid", TranslationCatalogFormat.Rax));
-        string? after = TranslationCatalogFormats.FormerFormatWarning("acme-grid", "Acme.Grid", TranslationCatalogFormat.Runic, TranslationCatalogFormat.Rax);
+        string? after = TranslationCatalogFormats.FormerFormatWarning("acme-grid", "Acme.Grid", TranslationCatalogFormat.Runic);
         Assert.True(after is not null && after.Contains("Package 'Acme.Grid' ships catalog 'acme-grid' in the former format (runic.json, *.rmf2, runic:, runic/)", StringComparison.Ordinal) &&  // rax-rename: keep
             after.Contains("ships rax.json, *.ramf2 and rax:", StringComparison.Ordinal), after ?? "no warning");
         Assert.Equal<string?>(null, TranslationCatalogFormats.FormerFormatWarning("acme-grid", "Acme.Grid", TranslationCatalogFormat.Rax, TranslationCatalogFormat.Rax));

@@ -104,7 +104,7 @@ internal sealed class Ramf2ProjectMarkupV5
             {
                 if (node is not Ramf2MarkupV5 tag) { nodes.Add(node); continue; }
                 string name = _registry.Aliases.GetValueOrDefault(tag.Name) ?? tag.Name;
-                if (!Contracts.TryGetValue(name, out var contract)) { Error("Unknown markup '" + tag.Name + "'."); continue; }
+                if (!Contracts.TryGetValue(name, out var contract)) { Error("Unknown markup '" + tag.Name + "'." + TranslationCatalogFormats.FormerNamespaceHint(tag.Name)); continue; }
                 names.Add(name);
                 if (tag.MarkupKind == "close")
                 {
