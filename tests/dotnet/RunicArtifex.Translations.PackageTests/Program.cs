@@ -109,11 +109,11 @@ internal static class Program
             "lib/net10.0/RunicArtifex.Translations.CommandLine.xml",
             // RaxTranslationsPackCatalog: applications override rax-command-line at build time.
             "buildTransitive/RunicArtifex.Translations.CommandLine.props",
-            "runic/rax-command-line/catalog.props",
-            "runic/rax-command-line/contract.json",
-            "runic/rax-command-line/de.ramf2",
-            "runic/rax-command-line/en.ramf2",
-            "runic/rax-command-line/rax.json");
+            "rax/rax-command-line/catalog.props",
+            "rax/rax-command-line/contract.json",
+            "rax/rax-command-line/de.ramf2",
+            "rax/rax-command-line/en.ramf2",
+            "rax/rax-command-line/rax.json");
         AssertPackageShape(hosting,
             "RunicArtifex.Translations.Hosting.nuspec",
             "README.md",

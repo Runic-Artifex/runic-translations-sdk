@@ -62,8 +62,8 @@ export async function verifyComponentLibraryExample({ directory, nuget, npmArchi
   run("dotnet", ["pack", "Acme.Widgets.csproj", "--configuration", "Release", "--output", feed, ...msbuild], library, environment);
   const nupkg = join(feed, "Acme.Widgets.1.0.0.nupkg");
   const entries = packageEntries(nupkg);
-  for (const entry of ["lib/net10.0/Acme.Widgets.dll", "buildTransitive/Acme.Widgets.props", "runic/acme.widgets/rax.json",
-    "runic/acme.widgets/en.ramf2", "runic/acme.widgets/de.ramf2", "runic/acme.widgets/contract.json"])
+  for (const entry of ["lib/net10.0/Acme.Widgets.dll", "buildTransitive/Acme.Widgets.props", "rax/acme.widgets/rax.json",
+    "rax/acme.widgets/en.ramf2", "rax/acme.widgets/de.ramf2", "rax/acme.widgets/contract.json"])
     assert.ok(entries.includes(entry), `Acme.Widgets packs ${entry}: ${entries.join(", ")}`);
   const nuspec = packageNuspec(nupkg);
   assert.ok(!nuspec.includes("RunicArtifex.Translations.Build"), "the library must not depend on RunicArtifex.Translations.Build");

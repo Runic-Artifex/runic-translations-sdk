@@ -33,7 +33,7 @@ if (urlOrPrepare === "--prepare") {
   await writeFile(join(workspace, "Workspace.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />\n");
   await mkdir(join(workspace, "obj"));
   await writeFile(join(workspace, "obj", "project.assets.json"), JSON.stringify({ version: 3,
-    libraries: { "Acme.Table/1.0.0": { type: "package", path: "acme.table/1.0.0", files: ["runic/acme.table/de.ramf2", "runic/acme.table/en.ramf2", "runic/acme.table/rax.json"] } },
+    libraries: { "Acme.Table/1.0.0": { type: "package", path: "acme.table/1.0.0", files: ["rax/acme.table/de.ramf2", "rax/acme.table/en.ramf2", "rax/acme.table/rax.json"] } },
     packageFolders: { [resolve(workspace, "..", "packages") + "/"]: {} } }));
   // A plural with a length limit that only the base locale (de) has.
   const deleted = "  @maxLength 24\n  deleted =\n    .input {$count :integer}\n    .match $count\n    one {{Eine Datei gelöscht}}\n    * {{{$count} Dateien gelöscht}}\n";
