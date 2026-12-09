@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.Json;
 
@@ -38,14 +39,44 @@ internal sealed record Ramf2SemanticResultV5(Ramf2MessageV5? Message, IReadOnlyL
 internal static class Ramf2MessageJsonV5
 {
     // This is the normalized-AST boundary, not locale artifact emission.
-    internal static string Serialize(Ramf2MessageV5 message, bool indented = true)
+    internal static string Serialize(Ramf2MessageV5 message, bool indented = true) => Serialize(message, indented, Ramf2ProjectV5.Profile);
+
+    // The AST in a release's spelling: its profile, and its function, option, annotation and markup names through name
+    // (TranslationCatalogFormats.FormerName for a release from before the Runic Artifex rename).
+    internal static string Serialize(Ramf2MessageV5 message, string profile, Func<string, string> name) =>
+        Serialize(Respell(message, name), indented: true, profile);
+
+    private static Ramf2MessageV5 Respell(Ramf2MessageV5 message, Func<string, string> name)
+    {
+        Ramf2OptionV5 Option(Ramf2OptionV5 option) => option with { Name = name(option.Name) };
+        Ramf2AnnotationV5 Annotation(Ramf2AnnotationV5 annotation) => annotation with { Name = name(annotation.Name) };
+        Ramf2ExpressionV5 Expression(Ramf2ExpressionV5 expression) => expression with
+        {
+            Function = expression.Function is null ? null : name(expression.Function),
+            Options = expression.Options.Select(Option).ToArray(), Annotations = expression.Annotations.Select(Annotation).ToArray(),
+        };
+        Ramf2NodeV5 Node(Ramf2NodeV5 node) => node switch
+        {
+            Ramf2ExpressionNodeV5 expression => expression with { Expression = Expression(expression.Expression) },
+            Ramf2MarkupV5 markup => markup with { Name = name(markup.Name), Options = markup.Options.Select(Option).ToArray(), Annotations = markup.Annotations.Select(Annotation).ToArray() },
+            _ => node,
+        };
+        return message with
+        {
+            Declarations = message.Declarations.Select(declaration => declaration with { Expression = Expression(declaration.Expression) }).ToArray(),
+            Selectors = message.Selectors.Select(selector => selector with { Function = name(selector.Function) }).ToArray(),
+            Variants = message.Variants.Select(variant => variant with { Nodes = variant.Nodes.Select(Node).ToArray() }).ToArray(),
+        };
+    }
+
+    private static string Serialize(Ramf2MessageV5 message, bool indented, string profile)
     {
         using var stream = new MemoryStream();
         using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = indented }))
         {
             writer.WriteStartObject();
             writer.WriteNumber("astVersion", 5);
-            writer.WriteString("profile", "ramf2-execution-v2");
+            writer.WriteString("profile", profile);
             writer.WriteStartArray("inputs");
             foreach (var input in message.Inputs)
             { writer.WriteStartObject(); writer.WriteString("name", input.Name); writer.WriteString("type", input.Type); writer.WriteEndObject(); }

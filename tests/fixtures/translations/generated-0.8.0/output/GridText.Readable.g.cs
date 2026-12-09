@@ -13,11 +13,11 @@ public sealed partial class @GridText
 }
 
 /// <summary>Readable accessors for the acme-grid translation catalog. Each member forwards to its encoded accessor.</summary>
-public sealed class @GridTextMessages : global::RunicArtifex.Translations.IReadableMessages
+public sealed class @GridTextMessages : global::Runic.Translations.IReadableMessages
 {
     /// <summary>The readable C# name policy version of this surface.</summary>
     public const int ReadableNameVersion = 1;
-    int global::RunicArtifex.Translations.IReadableMessages.ReadableNameVersion => ReadableNameVersion;
+    int global::Runic.Translations.IReadableMessages.ReadableNameVersion => ReadableNameVersion;
     private readonly global::@Acme.@Grid.@Translations.@GridText __text;
 
     internal @GridTextMessages(global::@Acme.@Grid.@Translations.@GridText text) => this.__text = text;
@@ -26,7 +26,7 @@ public sealed class @GridTextMessages : global::RunicArtifex.Translations.IReada
     public string @grid_empty => this.__text.r_677269645f656d707479;
 
     /// <summary>Formats <c>grid_hint</c>.</summary>
-    public global::RunicArtifex.Translations.LocalizedTextContent<global::@Acme.@Grid.@Translations.@GridTextSlots.@grid_hint> @grid_hint => new(this.__text.r_677269645f68696e74);
+    public global::Runic.Translations.LocalizedTextContent<global::@Acme.@Grid.@Translations.@GridTextSlots.@grid_hint> @grid_hint => new(this.__text.r_677269645f68696e74);
 
     /// <summary>Formats <c>grid_new</c>.</summary>
     public string @grid_new => this.__text.r_677269645f6e6577;
@@ -51,10 +51,10 @@ public sealed class @GridTextMessages : global::RunicArtifex.Translations.IReada
 public static class @GridTextSlots
 {
     /// <summary>Slot bindings for <c>grid_hint</c>.</summary>
-    public sealed class @grid_hint : global::RunicArtifex.Translations.IRamf2SlotBindings<global::@Acme.@Grid.@Translations.@GridTextSlots.@grid_hint>
+    public sealed class @grid_hint : global::Runic.Translations.IRmf2SlotBindings<global::@Acme.@Grid.@Translations.@GridTextSlots.@grid_hint>
     {
-        static string global::RunicArtifex.Translations.IRamf2SlotBindings<global::@Acme.@Grid.@Translations.@GridTextSlots.@grid_hint>.MessageKey => "grid_hint";
-        void global::RunicArtifex.Translations.IRamf2SlotBindings<global::@Acme.@Grid.@Translations.@GridTextSlots.@grid_hint>.CopyTo(global::System.Collections.Generic.IDictionary<string, global::RunicArtifex.Translations.MarkupBinding> __destination)
+        static string global::Runic.Translations.IRmf2SlotBindings<global::@Acme.@Grid.@Translations.@GridTextSlots.@grid_hint>.MessageKey => "grid_hint";
+        void global::Runic.Translations.IRmf2SlotBindings<global::@Acme.@Grid.@Translations.@GridTextSlots.@grid_hint>.CopyTo(global::System.Collections.Generic.IDictionary<string, global::Runic.Translations.MarkupBinding> __destination)
         {
         }
     }

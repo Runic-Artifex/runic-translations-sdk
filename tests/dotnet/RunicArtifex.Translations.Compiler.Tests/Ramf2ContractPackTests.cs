@@ -189,12 +189,15 @@ internal sealed class Ramf2ContractPackTests
                 equal(formatDynamicMessage(decoded.value, "grid_total", { amount: "1234.5" }), "Summe 1.234,5", "number");
                 check(!Object.hasOwn(decoded.value.messages, "grid_updated"), "the medium date is left out");
 
-                // With the medium date message the 0.8.0 loader rejects the whole pack, so leaving it out keeps the others.
+                // With the medium date message the 0.8.0 loader rejects the whole pack, so leaving it out keeps the others. The
+                // message is grafted in the release's spelling (its profile), as the pack writes the others; the reason is the
+                // release's own diagnostic code, from before the Runic Artifex rename.
                 const plain = JSON.parse(new TextDecoder().decode(await read("plain.de.json")));
                 const forced = JSON.parse(new TextDecoder().decode(pack));
-                forced.messages = { ...forced.messages, grid_updated: plain.messages.grid_updated };
+                const updated = plain.messages.grid_updated;
+                forced.messages = { ...forced.messages, grid_updated: { ...updated, ast: { ...updated.ast, profile: forced.profile } } };
                 const rejected = await decodeLocalePack(new TextEncoder().encode(JSON.stringify(forced)), "de");
-                equal(rejected.ok, false, "a message with a newer option rejects the pack"); equal(rejected.reason, "RAXTR0023/argument-contract-mismatch", "reason");
+                equal(rejected.ok, false, "a message with a newer option rejects the pack"); equal(rejected.reason, "RTR0023/argument-contract-mismatch", "reason"); // rax-rename: keep
                 console.log("ok");
                 """, new UTF8Encoding(false));
             Ramf2EsmV5Tests.Run("bun", [script], directory);
@@ -258,7 +261,7 @@ internal sealed class Ramf2ContractPackTests
                 const forced = JSON.parse(new TextDecoder().decode(pack));
                 forced.formatData = JSON.parse(new TextDecoder().decode(await read("plain.de.json"))).formatData;
                 const rejected = await decodeLocalePack(new TextEncoder().encode(JSON.stringify(forced)), "de");
-                check(!rejected.ok && rejected.reason === "RAXTR0023/unknown-member", JSON.stringify(rejected));
+                check(!rejected.ok && rejected.reason === "RTR0023/unknown-member", JSON.stringify(rejected)); // the 0.8.0 release's code; rax-rename: keep
                 console.log("ok");
                 """, new UTF8Encoding(false));
             Ramf2EsmV5Tests.Run("bun", [script], directory);

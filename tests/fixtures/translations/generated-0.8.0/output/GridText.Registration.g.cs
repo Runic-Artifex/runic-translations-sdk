@@ -11,83 +11,83 @@ public static class GridTextCatalog
     public const string DefaultLocale = "en";
     public const string ContractFingerprint = "sha256:b13609af16968e64e81c13992cc10fb8f47dc5bcdf6d5f150956c1545e50ea47";
     public const string SourceHash = "sha256:81df92dcfa4088ba2bd55f32ea13a22e3814e9cf6f0f0a5b15624284b285fbad";
-    public const string Ramf2MarkupContract = "{\"version\":2,\"contracts\":{\"rax:strong\":{\"kind\":\"paired\",\"placement\":\"inline\",\"children\":\"inline\",\"interactive\":false,\"plainText\":\"children\",\"options\":{}}},\"messages\":{\"grid_empty\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_hint\":{\"slots\":{},\"structured\":true,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_new\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"en\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_rows\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_total\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_updated\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]}}}";
-    public const string Ramf2Profile = "ramf2-execution-v2";
+    public const string Rmf2MarkupContract = "{\"version\":2,\"contracts\":{\"runic:strong\":{\"kind\":\"paired\",\"placement\":\"inline\",\"children\":\"inline\",\"interactive\":false,\"plainText\":\"children\",\"options\":{}}},\"messages\":{\"grid_empty\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_hint\":{\"slots\":{},\"structured\":true,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_new\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"en\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_rows\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_total\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]},\"grid_updated\":{\"slots\":{},\"structured\":false,\"contentLocales\":{\"de\":\"de\",\"en\":\"en\"},\"content\":\"inline\",\"skeletons\":[]}}}";
+    public const string Rmf2Profile = "rmf2-execution-v2";
     public const int RuntimeAbiVersion = 1;
-    public const int Ramf2RuntimeAbiVersion = 3;
+    public const int Rmf2RuntimeAbiVersion = 3;
     public const int MessageGrammarVersion = 5;
     public const int GeneratedNameVersion = 1;
     public const int GeneratorVersion = 1;
 
-    public static global::RunicArtifex.Translations.ITranslationProvider CreateProvider(
-        global::RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null,
-        global::RunicArtifex.Translations.ITranslationSnapshotFactory? snapshotFactory = null,
-        global::RunicArtifex.Translations.TranslationOptions? options = null)
+    public static global::Runic.Translations.ITranslationProvider CreateProvider(
+        global::Runic.Translations.ITextValueFormatter? valueFormatter = null,
+        global::Runic.Translations.ITranslationSnapshotFactory? snapshotFactory = null,
+        global::Runic.Translations.TranslationOptions? options = null)
     {
-        if (global::RunicArtifex.Translations.Generated.TranslationsCompatibility.RuntimeAbiVersion != 1)
-            throw new global::System.InvalidOperationException("RAXTR0024: Generated translation code is incompatible with the referenced runtime ABI.");
-        global::RunicArtifex.Translations.Generated.TranslationsCompatibility.EnsureRamf2RuntimeAbi(3);
-        return new global::RunicArtifex.Translations.CompiledTranslationProvider(GridTextCatalogData.CreateDefinition().WithOptions(options), valueFormatter, snapshotFactory);
+        if (global::Runic.Translations.Generated.TranslationsCompatibility.RuntimeAbiVersion != 1)
+            throw new global::System.InvalidOperationException("RTR0024: Generated translation code is incompatible with the referenced runtime ABI.");
+        global::Runic.Translations.Generated.TranslationsCompatibility.EnsureRmf2RuntimeAbi(3);
+        return new global::Runic.Translations.CompiledTranslationProvider(GridTextCatalogData.CreateDefinition().WithOptions(options), valueFormatter, snapshotFactory);
     }
 
-    public static async global::System.Threading.Tasks.ValueTask<global::RunicArtifex.Translations.ITranslationManager> CreateManagerAsync(
+    public static async global::System.Threading.Tasks.ValueTask<global::Runic.Translations.ITranslationManager> CreateManagerAsync(
         string? initialLocale = null,
-        global::RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null,
-        global::RunicArtifex.Translations.ITranslationSnapshotFactory? snapshotFactory = null,
+        global::Runic.Translations.ITextValueFormatter? valueFormatter = null,
+        global::Runic.Translations.ITranslationSnapshotFactory? snapshotFactory = null,
         global::System.Threading.CancellationToken cancellationToken = default,
-        global::RunicArtifex.Translations.TranslationOptions? options = null)
+        global::Runic.Translations.TranslationOptions? options = null)
     {
-        global::RunicArtifex.Translations.ITranslationProvider provider = CreateProvider(valueFormatter, snapshotFactory, options);
-        global::RunicArtifex.Translations.ITranslationSnapshot snapshot = await provider.GetSnapshotAsync(initialLocale ?? DefaultLocale, cancellationToken).ConfigureAwait(false);
-        return new global::RunicArtifex.Translations.TranslationManager(provider, snapshot);
+        global::Runic.Translations.ITranslationProvider provider = CreateProvider(valueFormatter, snapshotFactory, options);
+        global::Runic.Translations.ITranslationSnapshot snapshot = await provider.GetSnapshotAsync(initialLocale ?? DefaultLocale, cancellationToken).ConfigureAwait(false);
+        return new global::Runic.Translations.TranslationManager(provider, snapshot);
     }
 
     /// <summary>Creates a manager for the embedded catalog without awaiting, for startup code that must set it before views load.</summary>
-    public static global::RunicArtifex.Translations.ITranslationManager CreateManager(
+    public static global::Runic.Translations.ITranslationManager CreateManager(
         string? initialLocale = null,
-        global::RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null,
-        global::RunicArtifex.Translations.TranslationOptions? options = null)
+        global::Runic.Translations.ITextValueFormatter? valueFormatter = null,
+        global::Runic.Translations.TranslationOptions? options = null)
     {
-        global::RunicArtifex.Translations.ITranslationProvider provider = CreateProvider(valueFormatter, null, options);
-        global::RunicArtifex.Translations.ITranslationSnapshot snapshot = provider.GetSnapshotAsync(initialLocale ?? DefaultLocale).AsTask().GetAwaiter().GetResult();
-        return new global::RunicArtifex.Translations.TranslationManager(provider, snapshot);
+        global::Runic.Translations.ITranslationProvider provider = CreateProvider(valueFormatter, null, options);
+        global::Runic.Translations.ITranslationSnapshot snapshot = provider.GetSnapshotAsync(initialLocale ?? DefaultLocale).AsTask().GetAwaiter().GetResult();
+        return new global::Runic.Translations.TranslationManager(provider, snapshot);
     }
 
-    public static global::RunicArtifex.Translations.TranslationPackContract CreateExternalPackContract(string locale) => GridTextCatalogData.CreateExternalPackContract(locale);
+    public static global::Runic.Translations.TranslationPackContract CreateExternalPackContract(string locale) => GridTextCatalogData.CreateExternalPackContract(locale);
 
-    public static global::RunicArtifex.Translations.ITranslationProvider CreateExternalProvider(
-        global::RunicArtifex.Translations.IExternalTranslationSource externalSource,
-        global::RunicArtifex.Translations.TranslationOptions? options = null,
-        global::RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null,
-        global::RunicArtifex.Translations.TranslationPackLimits? limits = null,
-        global::RunicArtifex.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null)
+    public static global::Runic.Translations.ITranslationProvider CreateExternalProvider(
+        global::Runic.Translations.IExternalTranslationSource externalSource,
+        global::Runic.Translations.TranslationOptions? options = null,
+        global::Runic.Translations.ITextValueFormatter? valueFormatter = null,
+        global::Runic.Translations.TranslationPackLimits? limits = null,
+        global::Runic.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null)
     {
-        global::RunicArtifex.Translations.Generated.TranslationsCompatibility.EnsureRamf2RuntimeAbi(3);
-        var factory = new global::RunicArtifex.Translations.ExternalTranslationSnapshotFactory(externalSource, CatalogId, ContractFingerprint, CreateExternalPackContract, limits, integrityVerifier);
+        global::Runic.Translations.Generated.TranslationsCompatibility.EnsureRmf2RuntimeAbi(3);
+        var factory = new global::Runic.Translations.ExternalTranslationSnapshotFactory(externalSource, CatalogId, ContractFingerprint, CreateExternalPackContract, limits, integrityVerifier);
         return CreateProvider(valueFormatter, factory, options);
     }
 
-    public static async global::System.Threading.Tasks.ValueTask<global::RunicArtifex.Translations.ITranslationManager> CreateExternalManagerAsync(
-        global::RunicArtifex.Translations.IExternalTranslationSource externalSource,
+    public static async global::System.Threading.Tasks.ValueTask<global::Runic.Translations.ITranslationManager> CreateExternalManagerAsync(
+        global::Runic.Translations.IExternalTranslationSource externalSource,
         string? initialLocale = null,
-        global::RunicArtifex.Translations.TranslationOptions? options = null,
-        global::RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null,
-        global::RunicArtifex.Translations.TranslationPackLimits? limits = null,
-        global::RunicArtifex.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null,
+        global::Runic.Translations.TranslationOptions? options = null,
+        global::Runic.Translations.ITextValueFormatter? valueFormatter = null,
+        global::Runic.Translations.TranslationPackLimits? limits = null,
+        global::Runic.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null,
         global::System.Threading.CancellationToken cancellationToken = default)
     {
-        global::RunicArtifex.Translations.ITranslationProvider provider = CreateExternalProvider(externalSource, options, valueFormatter, limits, integrityVerifier);
-        global::RunicArtifex.Translations.ITranslationSnapshot snapshot = await provider.GetSnapshotAsync(initialLocale ?? DefaultLocale, cancellationToken).ConfigureAwait(false);
-        return new global::RunicArtifex.Translations.TranslationManager(provider, snapshot);
+        global::Runic.Translations.ITranslationProvider provider = CreateExternalProvider(externalSource, options, valueFormatter, limits, integrityVerifier);
+        global::Runic.Translations.ITranslationSnapshot snapshot = await provider.GetSnapshotAsync(initialLocale ?? DefaultLocale, cancellationToken).ConfigureAwait(false);
+        return new global::Runic.Translations.TranslationManager(provider, snapshot);
     }
 
-    public static global::System.Threading.Tasks.ValueTask<global::RunicArtifex.Translations.VerifiedExternalTranslationPack?> LoadExternalPackAsync(
-        global::RunicArtifex.Translations.IExternalTranslationSource source, string locale,
-        global::RunicArtifex.Translations.TranslationPackLimits? limits = null,
-        global::RunicArtifex.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null,
+    public static global::System.Threading.Tasks.ValueTask<global::Runic.Translations.VerifiedExternalTranslationPack?> LoadExternalPackAsync(
+        global::Runic.Translations.IExternalTranslationSource source, string locale,
+        global::Runic.Translations.TranslationPackLimits? limits = null,
+        global::Runic.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null,
         global::System.Threading.CancellationToken cancellationToken = default)
     {
-        global::RunicArtifex.Translations.Generated.TranslationsCompatibility.EnsureRamf2RuntimeAbi(3);
-        return global::RunicArtifex.Translations.TranslationPackLoader.LoadAsync(source, CreateExternalPackContract(locale), limits, integrityVerifier, cancellationToken);
+        global::Runic.Translations.Generated.TranslationsCompatibility.EnsureRmf2RuntimeAbi(3);
+        return global::Runic.Translations.TranslationPackLoader.LoadAsync(source, CreateExternalPackContract(locale), limits, integrityVerifier, cancellationToken);
     }
 }

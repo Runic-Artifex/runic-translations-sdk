@@ -16,9 +16,10 @@ internal sealed class Ramf2ShippedContractV5
 {
     private Ramf2ShippedContractV5(string catalog, string fingerprint, string markupContract,
         IReadOnlyDictionary<string, IReadOnlyList<Ramf2InputV5>> inputs, JsonElement markupMessages, JsonElement markupContracts, IReadOnlySet<string> locales,
-        int featureLevel)
+        int featureLevel, string profile)
     {
         FeatureLevel = featureLevel;
+        Profile = profile;
         Catalog = catalog;
         ContractFingerprint = fingerprint;
         MarkupContract = markupContract;
@@ -40,6 +41,10 @@ internal sealed class Ramf2ShippedContractV5
     // use, at least the first v5 release. Its artifacts name no compiler version, so a release that never used a feature of a
     // later level is taken to be the earlier one; packs then leave such messages out.
     internal int FeatureLevel { get; }
+    // The execution profile the release's artifacts name; a release from before the Runic Artifex rename names the former one
+    // and spells Runic's functions and markup in the former namespace, which its loaders require of a pack.
+    internal string Profile { get; }
+    internal bool IsFormer => Profile == Ramf2ProjectV5.FormerProfile;
 
     /// <summary>Reads a locale artifact v5; throws <see cref="FormatException"/> when it is not one.</summary>
     internal static Ramf2ShippedContractV5 Parse(ReadOnlySpan<byte> json)
@@ -52,6 +57,7 @@ internal sealed class Ramf2ShippedContractV5
                 throw new FormatException("The contract is not a locale artifact v5 (<catalog>.<locale>.locale-v5.json from generate --emit-json).");
             string catalog = root.GetProperty("catalog").GetString() ?? throw new FormatException("The contract has no catalog.");
             string fingerprint = root.GetProperty("contractFingerprint").GetString() ?? throw new FormatException("The contract has no fingerprint.");
+            string profile = root.TryGetProperty("profile", out JsonElement profileValue) && profileValue.ValueKind == JsonValueKind.String ? profileValue.GetString()! : Ramf2ProjectV5.Profile;
             JsonElement markup = root.GetProperty("markupContract");
             // Version 2 (before 0.15) or 3 (D077.16); the pack carries the release's contract as it is.
             if (markup.ValueKind != JsonValueKind.Object || !markup.TryGetProperty("version", out JsonElement markupVersion) ||
@@ -75,7 +81,7 @@ internal sealed class Ramf2ShippedContractV5
                 foreach (System.Text.Json.JsonProperty message in messages.EnumerateObject())
                     if (message.Value.TryGetProperty("contentLocales", out JsonElement contentLocales))
                         foreach (System.Text.Json.JsonProperty locale in contentLocales.EnumerateObject()) locales.Add(locale.Name);
-            return new Ramf2ShippedContractV5(catalog, fingerprint, markup.GetRawText(), inputs, messages, contracts, locales, featureLevel);
+            return new Ramf2ShippedContractV5(catalog, fingerprint, markup.GetRawText(), inputs, messages, contracts, locales, featureLevel, profile);
         }
         catch (Exception exception) when (exception is JsonException or KeyNotFoundException or InvalidOperationException)
         {
@@ -107,7 +113,12 @@ internal static class Ramf2ContractPackV5
         Ramf2LocaleV5 locale = project.Locales.Single(item => item.Tag == localeTag);
         if (!shipped.Locales.Contains(localeTag)) return null;
         var contracts = project.CanonicalMessages.Concat(project.ExtraMessages).ToDictionary(item => item.Key, StringComparer.Ordinal);
-        using JsonDocument currentMarkup = JsonDocument.Parse(project.MarkupContract);
+        // A release from before the Runic Artifex rename is compared and written in its own spelling: the markup contract with
+        // its names, its profile, and the AST's functions, options and markup in the former namespace.
+        Func<string, string> spelling = shipped.IsFormer ? TranslationCatalogFormats.FormerName : static name => name;
+        using JsonDocument currentMarkup = JsonDocument.Parse(shipped.IsFormer
+            ? Ramf2ProjectMarkupV5.Export(project.MarkupContracts, project.CanonicalMessages.Concat(project.ExtraMessages).ToArray(), project.Locales, name: spelling)
+            : project.MarkupContract);
         JsonElement currentMessages = currentMarkup.RootElement.TryGetProperty("messages", out JsonElement messagesValue) ? messagesValue : default;
         JsonElement currentContracts = currentMarkup.RootElement.TryGetProperty("contracts", out JsonElement contractsValue) ? contractsValue : default;
 
@@ -117,7 +128,7 @@ internal static class Ramf2ContractPackV5
             writer.WriteStartObject();
             writer.WriteNumber("artifactVersion", Ramf2LocaleArtifactV5.ArtifactVersion);
             writer.WriteNumber("messageGrammarVersion", Ramf2ProjectV5.MessageGrammarVersion);
-            writer.WriteString("profile", Ramf2ProjectV5.Profile);
+            writer.WriteString("profile", shipped.IsFormer ? Ramf2ProjectV5.FormerProfile : Ramf2ProjectV5.Profile);
             writer.WriteString("catalog", project.Id);
             writer.WriteString("locale", locale.Tag);
             writer.WriteString("contractFingerprint", shipped.ContractFingerprint);
@@ -126,7 +137,7 @@ internal static class Ramf2ContractPackV5
             foreach (Ramf2TranslationV5 resource in locale.ResolvedResources.OrderBy(item => item.Key, StringComparer.Ordinal))
             {
                 Ramf2MessageContractV5 contract = contracts[resource.Key];
-                string? reason = Incompatibility(resource, contract, localeTag, shipped, currentMessages, currentContracts, out IReadOnlyList<Ramf2InputV5>? inputs);
+                string? reason = Incompatibility(resource, contract, localeTag, shipped, currentMessages, currentContracts, spelling, out IReadOnlyList<Ramf2InputV5>? inputs);
                 if (reason is not null) { skipped.Add(new(localeTag, resource.Key, reason)); continue; }
                 // The shipped release's input order, which its loaders compare by position.
                 using JsonDocument ast = JsonDocument.Parse(Ramf2MessageJsonV5.Serialize(resource.Message with { Inputs = inputs! }));
@@ -142,7 +153,12 @@ internal static class Ramf2ContractPackV5
                 writer.WriteStartObject(resource.Key);
                 writer.WriteString("contentLocale", resource.ContentLocale);
                 writer.WritePropertyName("ast");
-                ast.RootElement.WriteTo(writer);
+                if (shipped.IsFormer)
+                {
+                    using JsonDocument former = JsonDocument.Parse(Ramf2MessageJsonV5.Serialize(resource.Message with { Inputs = inputs! }, Ramf2ProjectV5.FormerProfile, spelling));
+                    former.RootElement.WriteTo(writer);
+                }
+                else ast.RootElement.WriteTo(writer);
                 writer.WriteEndObject();
                 kept.Add(resource);
             }
@@ -166,7 +182,7 @@ internal static class Ramf2ContractPackV5
     // the pack's locale, the same markup facts for the key (content kind, slots, skeletons) and the same definitions of the
     // markup it may use.
     private static string? Incompatibility(Ramf2TranslationV5 resource, Ramf2MessageContractV5 contract, string locale, Ramf2ShippedContractV5 shipped,
-        JsonElement currentMessages, JsonElement currentContracts, out IReadOnlyList<Ramf2InputV5>? inputs)
+        JsonElement currentMessages, JsonElement currentContracts, Func<string, string> spelling, out IReadOnlyList<Ramf2InputV5>? inputs)
     {
         inputs = null;
         if (!shipped.Inputs.TryGetValue(resource.Key, out IReadOnlyList<Ramf2InputV5>? shippedInputs)) return "unknown-key";
@@ -178,7 +194,7 @@ internal static class Ramf2ContractPackV5
         JsonElement currentMessage = currentMessages.ValueKind == JsonValueKind.Object && currentMessages.TryGetProperty(resource.Key, out JsonElement current) ? current : default;
         if (MarkupFacts(currentMessage) != MarkupFacts(shippedMessage)) return MemberText(currentMessage, "content") != MemberText(shippedMessage, "content") ? "content-kind-changed" : "incompatible-markup";
         foreach (string name in contract.MarkupNames)
-            if (MemberText(currentContracts, name) != MemberText(shipped.MarkupContracts, name)) return "incompatible-markup";
+            if (MemberText(currentContracts, spelling(name)) != MemberText(shipped.MarkupContracts, spelling(name))) return "incompatible-markup";
         inputs = shippedInputs;
         return null;
     }
