@@ -47,7 +47,6 @@ internal static class EditorServices
             .Map<EditorDocumentViewModel>(() => new EditorDocumentView());
         services.AddScoped<IRaxViewLocator>(_ => new ReactiveRaxViewLocator(locator));
         services.AddRaxWindowService();
-        // Runic SDK 0.24's name, which the editor builds on until it adopts SDK 0.25 (rename T2).
         services.AddRaxViews();
         // The window's native services, bound to its owner when it opens: the workspace folder dialog belongs to the
         // editor window (EditorWorkspacePicker).

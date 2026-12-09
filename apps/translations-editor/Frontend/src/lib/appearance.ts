@@ -21,12 +21,12 @@ export function setDesktopAppearance(value: DesktopAppearance | null): void {
 
 // One request at a time. Remount/reload obtains a fresh value; failures restore browser preferences.
 export function observeDesktopAppearance(): () => void {
-  if (!("runicDesktop" in globalThis)) return () => undefined; // Runic SDK 0.24's names until the editor adopts SDK 0.25 (rename T2); rax-rename: keep
+  if (!("raxDesktop" in globalThis)) return () => undefined;
   const stop = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   async function read(): Promise<void> {
     try {
-      const response = await fetch("/runic-desktop-appearance.json", { signal: stop.signal, cache: "no-store" }); // rax-rename: keep
+      const response = await fetch("/rax-desktop-appearance.json", { signal: stop.signal, cache: "no-store" });
       const value: unknown = response.ok ? await response.json() : null;
       if (!stop.signal.aborted) setDesktopAppearance(isDesktopAppearance(value) ? value : null);
     } catch { if (!stop.signal.aborted) setDesktopAppearance(null); }
