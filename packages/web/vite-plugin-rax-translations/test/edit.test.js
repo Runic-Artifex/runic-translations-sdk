@@ -258,30 +258,41 @@ test("the owner of a loopback client comes from /proc/net/tcp and tcp6", async (
   }
 });
 
+// The variable of 0.12 and earlier, removed in 0.13, under the name users set then (D090.1).
+const removedAllowVariable = "RUNIC_TRANSLATIONS_EDIT_ALLOW"; // rax-rename: keep
+
 test("the plugin validates the editing options and the environment variable", async () => {
   assert.throws(() => raxTranslations({ inPageEditing: "yes" }), /inPageEditing must be a boolean/);
   assert.throws(() => raxTranslations({ inPageEditing: { allow: "100.64.0.0/10" } }), /inPageEditing must be a boolean/);
   assert.throws(() => raxTranslations({ inPageEditing: { allow: ["100.64.0.0/40"] } }), /inPageEditing\.allow: '100\.64\.0\.0\/40' is not a network/);
 
   const root = await mkdtemp(join(tmpdir(), "rax-vite-edit-"));
-  const previous = process.env.RAX_TRANSLATIONS_EDIT_ALLOW;
+  const previous = process.env[removedAllowVariable];
+  const previousRenamed = process.env.RAX_TRANSLATIONS_EDIT_ALLOW;
   const previousShared = process.env.RAX_DEV_ALLOW;
   delete process.env.RAX_DEV_ALLOW;
   try {
     const { used } = await fakeServer(root, {});
-    // RAX_TRANSLATIONS_EDIT_ALLOW was removed in 0.13: the plugin ignores it, even an invalid list, and warns.
-    process.env.RAX_TRANSLATIONS_EDIT_ALLOW = "10.0.0.0/8 nope/1";
+    // The removed variable's respelled name means nothing: no warning, and it opens nothing.
+    process.env.RAX_TRANSLATIONS_EDIT_ALLOW = "10.0.0.0/8";
+    const renamed = await fakeServer(root, {});
+    renamed.plugin.configureServer(renamed.server);
+    assert.deepEqual(renamed.warnings, []);
+    assert.doesNotMatch(renamed.infos.join("\n"), /accepts requests from/);
+    delete process.env.RAX_TRANSLATIONS_EDIT_ALLOW;
+    // The variable of 0.12 and earlier was removed in 0.13: the plugin ignores it, even an invalid list, and warns.
+    process.env[removedAllowVariable] = "10.0.0.0/8 nope/1";
     const next = await fakeServer(root, {});
     next.plugin.configureServer(next.server);
     assert.equal(next.used.length, 1, "mounted under vite dev");
     assert.doesNotMatch(next.infos.join("\n"), /accepts requests from/);
-    assert.match(next.warnings.join("\n"), /RAX_TRANSLATIONS_EDIT_ALLOW is no longer read .*Set RAX_DEV_ALLOW/);
+    assert.match(next.warnings.join("\n"), new RegExp(`${removedAllowVariable} is no longer read .*Set RAX_DEV_ALLOW`));
     // RAX_DEV_ALLOW, the setting vite-plugin-rax shares, adds to the list and is validated under its own name.
     process.env.RAX_DEV_ALLOW = "100.64.0.0/10,laptop.tailnet.ts.net";
     const shared = await fakeServer(root, {});
     shared.plugin.configureServer(shared.server);
     assert.match(shared.infos.join("\n"), /accepts requests from loopback and 100\.64\.0\.0\/10, laptop\.tailnet\.ts\.net$/m);
-    delete process.env.RAX_TRANSLATIONS_EDIT_ALLOW;
+    delete process.env[removedAllowVariable];
     assert.equal(next.warnings.length, 1);
     process.env.RAX_DEV_ALLOW = "100.64.0.0/10";
     const sharedOnly = await fakeServer(root, {});
@@ -300,7 +311,8 @@ test("the plugin validates the editing options and the environment variable", as
     assert.equal(off.used.length, 0, "inPageEditing: false mounts nothing");
     assert.equal(used.length, 0);
   } finally {
-    if (previous === undefined) delete process.env.RAX_TRANSLATIONS_EDIT_ALLOW; else process.env.RAX_TRANSLATIONS_EDIT_ALLOW = previous;
+    if (previous === undefined) delete process.env[removedAllowVariable]; else process.env[removedAllowVariable] = previous;
+    if (previousRenamed === undefined) delete process.env.RAX_TRANSLATIONS_EDIT_ALLOW; else process.env.RAX_TRANSLATIONS_EDIT_ALLOW = previousRenamed;
     if (previousShared === undefined) delete process.env.RAX_DEV_ALLOW; else process.env.RAX_DEV_ALLOW = previousShared;
     await rm(root, { recursive: true, force: true });
   }

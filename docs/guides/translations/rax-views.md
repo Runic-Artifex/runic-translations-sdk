@@ -41,8 +41,8 @@ Notes/
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="RunicArtifex.Translations" Version="0.16.0" />
-  <PackageReference Include="RunicArtifex.Translations.Build" Version="0.16.0" PrivateAssets="all" />
+  <PackageReference Include="RunicArtifex.Translations" Version="0.17.0" />
+  <PackageReference Include="RunicArtifex.Translations.Build" Version="0.17.0" PrivateAssets="all" />
   <RaxTranslationProject Include="Frontend/translations/rax.json" />
 </ItemGroup>
 ```

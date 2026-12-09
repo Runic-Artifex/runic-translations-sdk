@@ -1,6 +1,6 @@
 {
   "name": "@runic-artifex/translations-svelte",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Svelte 5 localization and RAMF2 inline and document content helpers for Runic Translations",
   "homepage": "https://github.com/Runic-Artifex/translations/tree/main/packages/web/translations-svelte#readme",
   "bugs": {

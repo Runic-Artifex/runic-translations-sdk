@@ -104,10 +104,26 @@ function publishEditor(rid) {
     "--output", resolve(root, "artifacts", `editor-${rid}`), "--nologo"]);
 }
 
+// The editor's output selector --format and its former spelling from before Command Line 0.8, a hidden alias that the
+// Runic Artifex rename keeps as it was (D090.1): both select the JSON envelope, and help lists only --format.
+const editorFormerOutputSelector = "--runic-output"; // rax-rename: keep
+
+function verifyEditorOutputSelectors(editorAssembly, workspaceDirectory) {
+  for (const selector of [["--format", "json"], [editorFormerOutputSelector, "json"], [`${editorFormerOutputSelector}=json`]]) {
+    const envelope = JSON.parse(commandOutput("dotnet", [editorAssembly, "validate", workspaceDirectory, ...selector]));
+    assert.equal(envelope.protocol, "rax.commandline/1", `validate ${selector.join(" ")} wrote no command envelope.`);
+    assert.equal(envelope.success, true, `validate ${selector.join(" ")} failed: ${JSON.stringify(envelope)}`);
+  }
+  const help = commandOutput("dotnet", [editorAssembly, "help", "validate"]);
+  assert.match(help, /--format/, "The editor's help for validate does not list --format.");
+  assert.ok(!help.includes(editorFormerOutputSelector), `The editor's help lists the hidden ${editorFormerOutputSelector}.`);
+}
+
 function verifyEditorFrontend() {
   const editorDirectory = dirname(resolve(root, workspace.editor.project));
   const editorAssembly = resolve(editorDirectory, "bin", configuration, "net10.0", "RunicArtifex.Translations.Editor.dll");
   assertEditorVersionText(commandOutput("dotnet", [editorAssembly, "--version"]));
+  verifyEditorOutputSelectors(editorAssembly, resolve(editorDirectory, "ExampleWorkspace"));
   run("bun", ["run", "--bun", "verify:built"], resolve(editorDirectory, "Frontend"), {
     RAX_TRANSLATIONS_MANIFEST: resolve(editorDirectory, "obj", configuration, "net10.0", "translations", "editor.esm-v5", "web-module-manifest-v3.json"),
   });

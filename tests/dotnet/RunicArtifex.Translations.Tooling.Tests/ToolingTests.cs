@@ -55,9 +55,13 @@ internal sealed class ToolingTests
         }
         byte[] unknown = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(TranslationInterchange.ExportReviewJson(
             new TranslationInterchangeReview("app", [new TranslationInterchangeReviewEntry("hello", "de", TranslationReviewState.Draft)]))).Replace("\"draft\"", "\"final\"", StringComparison.Ordinal));
-        byte[] former = Encoding.UTF8.GetBytes("{\"$schema\":\"rax.translations.interchange-review/1\",\"catalog\":\"app\",\"entries\":[{\"key\":\"hello\",\"locale\":\"de\",\"state\":\"approved\",\"sourceFingerprint\":\"sha256:00\"}]}");
-        if (TranslationInterchange.ImportReviewJson(former).Entries.Single().State != TranslationReviewState.Approved)
-            throw new InvalidOperationException("A rax.translations.interchange-review/1 file was not read.");
+        // Version 1 as Runic Translations wrote it before the Runic Artifex rename (D096.4), and under the current prefix.
+        foreach (string formerSchema in new[] { "runic.translations.interchange-review/1", "rax.translations.interchange-review/1" })  // rax-rename: keep
+        {
+            byte[] former = Encoding.UTF8.GetBytes("{\"$schema\":\"" + formerSchema + "\",\"catalog\":\"app\",\"entries\":[{\"key\":\"hello\",\"locale\":\"de\",\"state\":\"approved\",\"sourceFingerprint\":\"sha256:00\"}]}");
+            if (TranslationInterchange.ImportReviewJson(former).Entries.Single().State != TranslationReviewState.Approved)
+                throw new InvalidOperationException("A " + formerSchema + " file was not read.");
+        }
         try { TranslationInterchange.ImportReviewJson(unknown); throw new InvalidOperationException("An unknown review state was accepted."); }
         catch (TranslationInterchangeException exception) when (exception.Code == "REVIEW-INVALID") { }
         try { _ = new TranslationInterchangeReviewEntry("hello", "de", (TranslationReviewState)42); throw new InvalidOperationException("An undefined review state was accepted."); }

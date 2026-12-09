@@ -35,15 +35,21 @@ internal static class EditorCommandModule
         "desktop-entry install", "desktop-entry uninstall"];
 
     /// <summary>
+    /// The former spelling of <c>--format</c>, from before Command Line 0.8, a hidden alias. The Runic Artifex
+    /// rename keeps it as it was: scripts written for it still work (D090.1).
+    /// </summary>
+    internal const string FormerFormatOptionName = "--runic-output";  // rax-rename: keep
+
+    /// <summary>
     /// Creates the single parser-neutral editor command catalog. <c>--format human|json</c> selects the output, as in
-    /// every Runic tool; <c>--rax-output</c>, its spelling before RunicArtifex.CommandLine 0.8, is a hidden alias. Each
+    /// every Runic tool; <see cref="FormerFormatOptionName"/>, its former spelling, is a hidden alias. Each
     /// command's human output is its result's summary or its failure, written by <see cref="PresentOutcomeAsync"/>;
     /// JSON output is the default <c>rax.commandline/1</c> envelope.
     /// </summary>
     public static CommandCatalog CreateCatalog() =>
         GeneratedCommandCatalog.Create(static builder =>
         {
-            builder.OutputSelector("--format", "--rax-output");
+            builder.OutputSelector("--format", FormerFormatOptionName);
             foreach (string command in Commands) builder.PresentOutcome<EditorCommandResult>(command, PresentOutcomeAsync);
         });
 

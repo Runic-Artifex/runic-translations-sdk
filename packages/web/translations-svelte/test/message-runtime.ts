@@ -26,3 +26,13 @@ export const library = {
   empty: () => texts[sharedLocale().startsWith("de") ? "empty.de" : "empty.en"]!,
   requested: () => sharedLocale(),
 };
+
+// A library catalog generated before the Runic Artifex rename (0.9 to 0.16): its runtime reads the shared locale channel
+// under the channel's former name (D096.8).
+function formerSharedLocale(): string {
+  const channel = (globalThis as Record<symbol, { resolver?: (() => string) | null } | undefined>)[Symbol.for("runic.translations.locale")]; // rax-rename: keep
+  return typeof channel?.resolver === "function" ? channel.resolver() : "en";
+}
+export const formerLibrary = {
+  empty: () => texts[formerSharedLocale().startsWith("de") ? "empty.de" : "empty.en"]!,
+};

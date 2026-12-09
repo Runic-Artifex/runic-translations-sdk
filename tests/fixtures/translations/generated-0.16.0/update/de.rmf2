@@ -1,0 +1,12 @@
+# The update of the German text, packed for the 0.16.0 build with generate --contract.
+table_empty = Noch keine Zeilen
+table_rows =
+  .input {$count :integer}
+  .match $count
+  one {{{$count} Zeile}}
+  * {{{$count} Zeilen}}
+table_hint = Drücke {#runic:strong}Enter{/runic:strong} zum Bearbeiten
+table_followers =
+  .input {$count :number runic:notation=compact}
+  {{{$count} Follower}}
+table_help = Lies die {#runic:link}neue Anleitung{/runic:link}.

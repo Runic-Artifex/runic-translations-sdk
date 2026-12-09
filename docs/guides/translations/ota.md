@@ -27,6 +27,13 @@ Releases built before 0.15, and code that uses the exact-pack loaders, need a
 pack built for their contract, which keeps their version 2; see [Packs for a
 shipped release](#packs-for-a-shipped-release).
 
+Packs written for a release from before the Runic Artifex rename (0.8 to 0.16)
+name the execution profile `rmf2-execution-v2` and spell Runic's markup, <!-- rax-rename: keep -->
+functions and options in the former `runic:` namespace. Through 1.0.x both <!-- rax-rename: keep -->
+loaders read them as the same format (D096.10). A catalog keeps its contract
+fingerprint across the rename, so a pack made for its 0.16 build also loads, as
+an exact pack, in its 0.17 build.
+
 A .NET application built with `RaxTranslationsCldrSubset` embeds only the
 CLDR formatting data of its catalog's languages. A pack that adds a locale of
 another language then formats its numbers, lists and relative times without

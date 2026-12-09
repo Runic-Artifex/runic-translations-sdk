@@ -380,7 +380,7 @@ or `RAXCLI1021`.
 
 Every command writes human text by default. `--format json` (or
 `RAX_COMMANDLINE_OUTPUT=json`) writes one `rax.commandline/1` envelope to
-standard output instead. `--rax-output` is the former spelling of
+standard output instead. `--runic-output` is the former spelling of <!-- rax-rename: keep -->
 `--format`; it is still accepted until 2.0 but no longer listed in help or
 completions.
 
@@ -481,7 +481,7 @@ Trust model: `serve` has the same authority as the one-shot commands run by the 
 From rax-sdk 0.24, `dotnet runic translations …` runs this tool as an extension of the Runic core tool: it passes the arguments after `translations` unchanged (a leading `--format` first) and exits with this tool's exit code, so `dotnet runic translations status` is `rax-translations status`. The core finds the tool through `RAX_TRANSLATIONS_TOOL` (a path), the nearest tool manifest (`dotnet tool run rax-translations`), `node_modules/.bin` or `PATH`, and prints the install command when it finds none. Its `doctor` checks this tool's version with `--extension-info`, which prints one JSON object on one line and exits 0:
 
 ```text
-{"name":"translations","version":"0.16.0","extensionProtocol":1,"command":"rax-translations","package":"RunicArtifex.Translations.Tool"}
+{"name":"translations","version":"0.17.0","extensionProtocol":1,"command":"rax-translations","package":"RunicArtifex.Translations.Tool"}
 ```
 
 `name` is the command under the core, `version` the release that `--version` reports, and `extensionProtocol` 1 the dispatch contract above. Readers ignore other members, which later releases may add. The 0.25 rename changes the names (`rax translations` runs `rax-translations`), not the protocol.

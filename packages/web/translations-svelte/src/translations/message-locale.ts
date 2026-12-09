@@ -18,13 +18,29 @@ interface LocaleChannel {
   resolvers: (() => string)[];
 }
 
+// Both channels are published under two names through 1.0.x (D096.8): their own and their former names, which the runtimes
+// generated before the Runic Artifex rename (0.9 to 0.16), this adapter and the Vite plugin before 0.17, and Runic SDK 0.24's
+// Views and Inspect use.
+// Both names hold the same object, so packages from both sides of the rename share it; with one object nothing is copied
+// between them, so nothing can echo. The object found under either name is kept, the current name's first.
 const localeChannelKey = Symbol.for("rax.translations.locale");
+const formerLocaleChannelKey = Symbol.for("runic.translations.locale"); // rax-rename: keep
+
+function sharedChannel<Channel extends object>(key: symbol, formerKey: symbol, create: () => Channel): Channel {
+  const host = globalThis as unknown as Record<symbol, Channel | undefined>;
+  let channel: Channel | undefined;
+  for (const name of [key, formerKey]) {
+    const value = host[name];
+    if (value !== undefined && value !== null && typeof value === "object") { channel = value; break; }
+  }
+  channel ??= create();
+  host[key] = channel;
+  host[formerKey] = channel;
+  return channel;
+}
 
 function localeChannel(): LocaleChannel {
-  const host = globalThis as unknown as Record<symbol, LocaleChannel | undefined>;
-  let channel = host[localeChannelKey];
-  if (channel === undefined || channel === null || typeof channel !== "object")
-    host[localeChannelKey] = channel = { version: 1, resolver: null, storage: null, resolvers: [] };
+  const channel = sharedChannel<LocaleChannel>(localeChannelKey, formerLocaleChannelKey, () => ({ version: 1, resolver: null, storage: null, resolvers: [] }));
   if (!Array.isArray(channel.resolvers)) channel.resolvers = typeof channel.resolver === "function" ? [channel.resolver] : [];
   return channel;
 }
@@ -39,12 +55,10 @@ interface TextChannel {
 }
 
 const textChannelKey = Symbol.for("rax.translations.text");
+const formerTextChannelKey = Symbol.for("runic.translations.text"); // rax-rename: keep
 
 function textChannel(): TextChannel {
-  const host = globalThis as unknown as Record<symbol, TextChannel | undefined>;
-  let channel = host[textChannelKey];
-  if (channel === undefined || channel === null || typeof channel !== "object")
-    host[textChannelKey] = channel = { version: 1, revision: 0, listeners: new Set() };
+  const channel = sharedChannel<TextChannel>(textChannelKey, formerTextChannelKey, () => ({ version: 1, revision: 0, listeners: new Set() }));
   if (typeof channel.revision !== "number") channel.revision = 0;
   if (!(channel.listeners instanceof Set)) channel.listeners = new Set();
   return channel;

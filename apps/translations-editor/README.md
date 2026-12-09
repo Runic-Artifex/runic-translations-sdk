@@ -61,7 +61,7 @@ These commands are thin wrappers over the same Tooling code as `rax-translations
 ./rax-translations-editor report /path/to/workspace --interchange review --source .rax-translations/export/catalog.review.json
 ```
 
-`--output` belongs to `export`. A relative `--output` is resolved under the workspace; an absolute path is used as given. Select the command response envelope with `--format json` (or `RAX_COMMANDLINE_OUTPUT=json`). `--rax-output`, the spelling before 0.8, is still accepted but not listed in help. `--interchange` was `--format` before 0.8. An XLIFF import updates only the selected project's declared `.mf2` or `.ramf2` translation resources. A report or import that is refused returns exit code `2` and lists its refusal codes in both human output and the JSON fault details.
+`--output` belongs to `export`. A relative `--output` is resolved under the workspace; an absolute path is used as given. Select the command response envelope with `--format json` (or `RAX_COMMANDLINE_OUTPUT=json`). `--runic-output`, the spelling before 0.8, is still accepted but not listed in help. `--interchange` was `--format` before 0.8. An XLIFF import updates only the selected project's declared `.mf2` or `.ramf2` translation resources. A report or import that is refused returns exit code `2` and lists its refusal codes in both human output and the JSON fault details. <!-- rax-rename: keep -->
 
 ## Local support diagnostics
 

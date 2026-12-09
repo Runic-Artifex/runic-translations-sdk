@@ -29,7 +29,7 @@ internal static class SupportCommandModule
 
     /// <summary>
     /// The tool's generated catalog (translation and support commands), with the output selector <c>--format</c>, its
-    /// former spelling <c>--rax-output</c> as a hidden alias until 2.0, response files (<c>@file</c>), the human
+    /// former spelling (<see cref="Program.FormerFormatOptionName"/>) as a hidden alias until 2.0, response files (<c>@file</c>), the human
     /// output of the translation commands' outcomes and the support commands' human output.
     /// </summary>
     internal static CommandCatalog CreateCatalog() =>

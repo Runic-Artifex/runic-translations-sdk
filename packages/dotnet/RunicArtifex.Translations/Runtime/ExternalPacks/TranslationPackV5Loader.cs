@@ -20,6 +20,8 @@ internal static class TranslationPackV5Loader
         {
             if (!WithinMaximumDepth(content.Span, limits.MaximumDepth))
                 throw Limit("The external pack exceeds the configured depth limit.");
+            // A pack of a release from before the Runic Artifex rename is read in the current spelling (D096.10).
+            content = TranslationPackFormerSpelling.ToCurrent(content, limits.MaximumDepth);
             using JsonDocument document = JsonDocument.Parse(content, new JsonDocumentOptions
             {
                 AllowTrailingCommas = false,
@@ -102,6 +104,8 @@ internal static class TranslationPackV5Loader
         {
             if (!WithinMaximumDepth(content.Span, limits.MaximumDepth))
                 throw Limit("The overlay pack exceeds the configured depth limit.");
+            // An artifact of a release from before the Runic Artifex rename is read in the current spelling (D096.10).
+            content = TranslationPackFormerSpelling.ToCurrent(content, limits.MaximumDepth);
             using JsonDocument document = JsonDocument.Parse(content, new JsonDocumentOptions
             {
                 AllowTrailingCommas = false,
