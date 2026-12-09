@@ -44,8 +44,8 @@ storage {
 **NuGet.** [`Acme.Widgets.csproj`](library/Acme.Widgets.csproj) references
 `RunicArtifex.Translations` and, as a development dependency, `RunicArtifex.Translations.Build`,
 and sets `RaxTranslationsPackCatalog`. `dotnet pack` then adds the catalog's
-sources and contract under `runic/acme.widgets/`, and the package depends on
-`RunicArtifex.Translations` `[0.16.0, 0.17.0-0.0)`. The library's code takes the
+sources and contract under `rax/acme.widgets/`, and the package depends on
+`RunicArtifex.Translations` `[0.17.0, 0.18.0-0.0)`. The library's code takes the
 application's `ITranslationContext` and creates no manager of its own:
 
 ```csharp
