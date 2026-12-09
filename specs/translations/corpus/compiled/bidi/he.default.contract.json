@@ -1,7 +1,7 @@
 {
   "catalog": "bidi",
   "locale": "he",
-  "contractFingerprint": "sha256:22fb57952e4be56078f9685f6ed5701f087fd1ac4811c239294997a5f35e3721",
+  "contractFingerprint": "sha256:3187320e7f44b29ad7235582f2b5643a746b92fc3ef205de622aa4998b0d9088",
   "bidiIsolation": "default",
   "locales": [
     {
