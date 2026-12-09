@@ -6,7 +6,7 @@
          eng/Versions.props (RaxTranslationsVersion), whose packages the editor is built from. It names the editor's
          releases (tags editor-v<version>, .github/workflows/release-editor.yml), its packages and what the version option,
          the About dialog and diagnostic bundles show. Raise it in the pull request that prepares an editor release. -->
-    <RaxTranslationsEditorVersion>0.1.0</RaxTranslationsEditorVersion>
+    <RaxTranslationsEditorVersion>0.2.0</RaxTranslationsEditorVersion>
     <Version>$(RaxTranslationsEditorVersion)</Version>
   </PropertyGroup>
 </Project>

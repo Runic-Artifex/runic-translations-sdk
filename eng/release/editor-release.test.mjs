@@ -55,13 +55,13 @@ test("a checksum file holds the digest and the file name, as sha256sum writes it
 test("a release takes only assembled notes; a dry run previews the fragments", () => {
   const version = editorVersion();
   // The repository's own notes: assembled once a release is prepared, fragments before.
-  expect(releaseNotes(version, { directory: editorNotesDirectory }).startsWith(`# Runic Translations Editor ${version}\n`)).toBe(true);
+  expect(releaseNotes(version, { directory: editorNotesDirectory }).startsWith(`# Runic Artifex Translations Editor ${version}\n`)).toBe(true);
   // Fragments only, as between releases: a dry run previews them, a release refuses them.
   scratch(directory => {
     mkdirSync(join(directory, version, "features"), { recursive: true });
-    writeFileSync(join(directory, version, "_intro.md"), `# Runic Translations Editor ${version}\n\nIntro.\n`);
+    writeFileSync(join(directory, version, "_intro.md"), `# Runic Artifex Translations Editor ${version}\n\nIntro.\n`);
     writeFileSync(join(directory, version, "features", "one.md"), "## One\n\nA feature.\n");
-    expect(releaseNotes(version, { directory }).startsWith(`# Runic Translations Editor ${version}\n`)).toBe(true);
+    expect(releaseNotes(version, { directory }).startsWith(`# Runic Artifex Translations Editor ${version}\n`)).toBe(true);
     expect(() => releaseNotes(version, { release: true, directory })).toThrow(/unassembled/);
   });
   scratch(directory => {
