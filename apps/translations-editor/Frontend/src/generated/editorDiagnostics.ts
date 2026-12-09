@@ -18,7 +18,7 @@ const members: BridgeMemberDecoders<EditorDiagnosticsState> = {
   isRevealDiagnosticBundleExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isDeleteDiagnosticBundleExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "RunicArtifex.Translations.Editor.EditorDiagnosticsViewModel:58ECC16240CA23922822EEF5EB8F183BBD04BA8C0B91A77274953945F45A1405";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorDiagnosticsViewModel:92A091DEAEA8D925A35B05E6DEC5AB96BFB96CF678E0A8087B0D89C5D71A4170";
 const aboutOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const createDiagnosticBundleOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const revealDiagnosticBundleOperation: BridgeOperationCodec<void> = { decode: value => undefined };

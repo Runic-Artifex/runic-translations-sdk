@@ -12,7 +12,7 @@ const members: BridgeMemberDecoders<EditorReviewState> = {
   saveReviewResultJson: (wire: unknown) => bridgeWire.string(wire),
   isSaveReviewExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "RunicArtifex.Translations.Editor.EditorReviewViewModel:8853F11C4A60A4A2DD5DCFACD567F6366B1C1DECBC2E844528F814726FA03BE0";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorReviewViewModel:0811DAE01127DDEA53693F3792362C36C99054B9EBDAC4D73F47A69871B9E179";
 const saveReviewOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 
 /**

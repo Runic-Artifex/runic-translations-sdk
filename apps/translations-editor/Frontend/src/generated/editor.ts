@@ -38,9 +38,9 @@ const members: BridgeMemberDecoders<EditorState> = {
   canCloseWindow: (wire: unknown) => bridgeWire.boolean(wire),
   isCloseWindowExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "RunicArtifex.Translations.Editor.EditorViewModel:E3776D3B3F08942EC858F54381FB9A41B79C580651403848202D773861C2A4B4";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorViewModel:36F036527A80AA7AE8F77C752CF95F5846F92300F12F17D8BC253F9966175B4E";
 const interactionDefinitions = defineInteractions({
-  confirmClose: { contract: "E3776D3B3F08942EC858F54381FB9A41B79C580651403848202D773861C2A4B4:interaction:ConfirmClose", decodeInput: (value: unknown) => bridgeWire.object<EditorCloseQuestion>(value, value => ({ answerWithinMilliseconds: bridgeWire.integer(value["answerWithinMilliseconds"], -2147483648, 2147483647)})), encodeOutput: (value: unknown) => (value as boolean) },
+  confirmClose: { contract: "36F036527A80AA7AE8F77C752CF95F5846F92300F12F17D8BC253F9966175B4E:interaction:ConfirmClose", decodeInput: (value: unknown) => bridgeWire.object<EditorCloseQuestion>(value, value => ({ answerWithinMilliseconds: bridgeWire.integer(value["answerWithinMilliseconds"], -2147483648, 2147483647)})), encodeOutput: (value: unknown) => (value as boolean) },
 });
 const setUiLocaleOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const closeWindowOperation: BridgeOperationCodec<boolean> = { decode: value => bridgeWire.boolean(value) };

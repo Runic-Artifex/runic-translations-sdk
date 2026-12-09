@@ -36,7 +36,7 @@ export interface EditorDocumentMock extends MockTypedView<EditorDocumentMockStat
 const spec: MockTypedViewSpec = {
   kind: "editorDocument",
   route: "editorDocument",
-  contract: "RunicArtifex.Translations.Editor.EditorDocumentViewModel:FE8403089121241C2B10CA4A55D43F4250E1B6A69E1AFC5E23D72AD5DA61A419",
+  contract: "RunicArtifex.Translations.Editor.EditorDocumentViewModel:9BFB908A5D4BCCCE70D7522C97655A7088A632806F85A541AE026D473113AE14",
   fields: {
     path: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     content: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

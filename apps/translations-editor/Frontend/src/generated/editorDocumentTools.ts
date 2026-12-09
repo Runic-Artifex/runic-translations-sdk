@@ -22,7 +22,7 @@ const members: BridgeMemberDecoders<EditorDocumentToolsState> = {
   isCreateMessageDraftExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isApplyMessageDraftOperationExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "RunicArtifex.Translations.Editor.EditorDocumentToolsViewModel:8F6186DB056B1A670FD95C74F975C33B16B7F0E89DAD1159D0691AA975D54E0C";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorDocumentToolsViewModel:CDFE0C93AF3539B3672FD637A70353CCFFA5B72FE72DF89B3578B29A5DC616B7";
 const applyAuthoringOperationOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const applyDiagnosticFixOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const transformDocumentOperation: BridgeOperationCodec<void> = { decode: value => undefined };
