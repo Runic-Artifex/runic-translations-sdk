@@ -392,7 +392,8 @@ internal static class TranslationDependencyCatalogs
                 warnings.Add($"Dependency '{name}' ({packageRoot}) declares an invalid raxTranslations catalog: '{catalog}' is not a catalog ID such as 'acme.grid'.");
                 continue;
             }
-            if (catalog.StartsWith("runic-", StringComparison.Ordinal) && !name.StartsWith("@runic-artifex/", StringComparison.Ordinal))
+            // rax-* and the former runic-* catalog IDs belong to the first-party packages, as in the Vite plugin.
+            if ((catalog.StartsWith("rax-", StringComparison.Ordinal) || catalog.StartsWith("runic-", StringComparison.Ordinal)) && !name.StartsWith("@runic-artifex/", StringComparison.Ordinal))  // rax-rename: keep
             {
                 warnings.Add($"Dependency '{name}' ({packageRoot}) declares catalog ID '{catalog}', which is reserved for the Runic packages (RAXTR0106).");
                 continue;

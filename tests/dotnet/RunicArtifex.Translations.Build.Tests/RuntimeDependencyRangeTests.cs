@@ -199,9 +199,11 @@ internal sealed class RuntimeDependencyRangeTests
 
         ProcessResult reserved = Pack("rax-grid", "Acme.Grid");
         Assert.True(reserved.ExitCode != 0 && reserved.Combined.Contains("error RAXTR0106", StringComparison.Ordinal), reserved.Combined);
-        ProcessResult firstParty = Pack("rax-grid", "Runic.Grid");
+        ProcessResult formerReserved = Pack("runic-grid", "Acme.Grid");  // rax-rename: keep
+        Assert.True(formerReserved.ExitCode != 0 && formerReserved.Combined.Contains("error RAXTR0106", StringComparison.Ordinal), "the former first-party prefix stays reserved: " + formerReserved.Combined);
+        ProcessResult firstParty = Pack("rax-grid", "RunicArtifex.Grid");
         Assert.Equal(0, firstParty.ExitCode, firstParty.Combined);
-        Assert.True(!firstParty.Combined.Contains("RAXTR0105", StringComparison.Ordinal), "first-party catalogs keep their runic- ID: " + firstParty.Combined);
+        Assert.True(!firstParty.Combined.Contains("RAXTR0105", StringComparison.Ordinal), "first-party catalogs keep their rax- ID: " + firstParty.Combined);
 
         // NuGet imports buildTransitive/<id>.props instead of build/<id>.props, so the generated props import the library's own.
         string generated = temporary.Resolve("obj", "rax-pack", "buildTransitive", "Acme.Grid.props");

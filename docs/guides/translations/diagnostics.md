@@ -736,14 +736,15 @@ to `acme.grid`.
 
 ## RAXTR0106
 
-Catalog ID is reserved. Catalog IDs that start with `runic-` belong to the
-first-party Runic packages (`Runic.*` on NuGet, `@runic-artifex/*` on npm), such
-as `rax-command-line`; packing another package's catalog with such an ID
-fails. Name the catalog after the package.
+Catalog ID is reserved. Catalog IDs that start with `rax-` belong to the
+first-party Runic Artifex packages (`RunicArtifex.*` on NuGet, `@runic-artifex/*`
+on npm), such as `rax-command-line`, and so do the IDs these packages had
+before the rename; packing another package's catalog with such an ID fails.
+Name the catalog after the package.
 
 On NuGet the check runs when the library is packed and compares the package ID
-prefix, so it relies on nuget.org reserving the `Runic.` ID prefix for the
-Runic organization. On npm the Vite plugin checks the `@runic-artifex` scope,
+prefix, so it relies on nuget.org reserving the `RunicArtifex.` ID prefix for
+the Runic Artifex organization. On npm the Vite plugin checks the `@runic-artifex` scope,
 which only its owners can publish to.
 
 ## RAXTR0107

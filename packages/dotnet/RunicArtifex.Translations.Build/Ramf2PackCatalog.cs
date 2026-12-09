@@ -20,9 +20,10 @@ namespace RunicArtifex.Translations.Build;
 /// </summary>
 /// <remarks>
 /// <para>
-/// RAXTR0105 warns when the catalog ID is not the package ID in lower case; RAXTR0106 rejects a <c>runic-</c> catalog ID outside
-/// the first-party <c>Runic.</c> packages. RAXTR0106 is a check of the author's own pack: it relies on nuget.org's reservation
-/// of the <c>Runic.</c> ID prefix, so only the Runic organization can publish a package that passes it.
+/// RAXTR0105 warns when the catalog ID is not the package ID in lower case; RAXTR0106 rejects a <c>rax-</c> catalog ID (or a
+/// former one, before the Runic Artifex rename) outside the first-party <c>RunicArtifex.</c> packages. RAXTR0106 is a check of
+/// the author's own pack: it relies on nuget.org's reservation of the <c>RunicArtifex.</c> ID prefix (D079.15), so only the
+/// Runic Artifex organization can publish a package that passes it.
 /// </para>
 /// <para>
 /// NuGet imports one props file per package and prefers <c>buildTransitive/</c> over <c>build/</c>, so the generated
@@ -101,16 +102,17 @@ public sealed class Ramf2PackCatalog : ITask
             }
 
             string catalog = linked.Id;
-            // runic-* catalog IDs belong to the first-party Runic packages (D055.3). nuget.org reserves the Runic. ID prefix for the
-            // Runic organization, so a package that passes this check is first-party; npm packages are checked by their
+            // rax-* catalog IDs belong to the first-party RunicArtifex packages (D055.3), and so do the former runic-* IDs of
+            // packages packed before the Runic Artifex rename. nuget.org reserves the RunicArtifex. ID prefix for the
+            // organization (D079.15), so a package that passes this check is first-party; npm packages are checked by their
             // @runic-artifex scope in the Vite plugin.
-            if (catalog.StartsWith("runic-", StringComparison.Ordinal) && !PackageId.StartsWith("Runic.", StringComparison.OrdinalIgnoreCase))
+            if (IsReservedCatalog(catalog) && !PackageId.StartsWith("RunicArtifex.", StringComparison.OrdinalIgnoreCase))
             {
-                Error("RAXTR0106", config, "Catalog ID '" + catalog + "' is reserved: 'runic-' catalogs belong to the Runic packages. Name the catalog after the package, such as '" +
+                Error("RAXTR0106", config, "Catalog ID '" + catalog + "' is reserved: 'rax-' catalogs belong to the Runic Artifex packages. Name the catalog after the package, such as '" +
                     PackageId.ToLowerInvariant() + "'.");
                 return false;
             }
-            if (!catalog.StartsWith("runic-", StringComparison.Ordinal) && !string.Equals(catalog, PackageId.ToLowerInvariant(), StringComparison.Ordinal))
+            if (!IsReservedCatalog(catalog) && !string.Equals(catalog, PackageId.ToLowerInvariant(), StringComparison.Ordinal))
                 BuildEngine.LogWarningEvent(new BuildWarningEventArgs("translations", "RAXTR0105", config, 0, 0, 0, 0,
                     "Catalog ID '" + catalog + "' is not the package ID '" + PackageId + "' in lower case ('" + PackageId.ToLowerInvariant() +
                     "'). Catalog IDs are global: two libraries with one ID cannot be loaded together, and an application overrides a catalog by its ID.",
@@ -202,4 +204,8 @@ public sealed class Ramf2PackCatalog : ITask
 
     private void Error(string code, string file, string message) =>
         BuildEngine.LogErrorEvent(new BuildErrorEventArgs("translations", code, file, 0, 0, 0, 0, message, code, nameof(Ramf2PackCatalog)));
+
+    // The catalog IDs of the first-party packages: rax-, and the former runic- of a package packed before the rename.
+    private static bool IsReservedCatalog(string catalog) =>
+        catalog.StartsWith("rax-", StringComparison.Ordinal) || catalog.StartsWith("runic-", StringComparison.Ordinal);  // rax-rename: keep
 }
