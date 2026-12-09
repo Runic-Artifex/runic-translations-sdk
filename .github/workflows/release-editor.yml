@@ -87,7 +87,7 @@ jobs:
           path: artifacts/editor-release/notes.md
           if-no-files-found: error
 
-  # deb, rpm and AppImage from rax-sdk's dotnet rax package, at the rax-sdk version the editor is built on
+  # deb, rpm and AppImage from sdk's rax package, at the sdk version the editor is built on
   # (RaxSdkDependencyVersion), each a NativeAOT build of the editor; and a .tar.gz of the same files for systems
   # without those formats. No Flatpak: flatpak-builder installs the GNOME runtime and SDK from Flathub on every run,
   # well over a gigabyte, and the sandbox would need its own filesystem permissions for an editor that writes

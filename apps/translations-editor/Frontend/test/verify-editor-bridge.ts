@@ -1,4 +1,4 @@
-// Document routes after a workspace command. Since Runic SDK 0.11 (read-your-writes, rax-sdk #585) a command's reply
+// Document routes after a workspace command. Since Runic SDK 0.11 (read-your-writes, sdk #585) a command's reply
 // reaches the page after the state frames it produced on every View, so the bridge maps a result's documents onto the
 // root snapshot's references at once instead of waiting for a later root frame.
 import assert from "node:assert/strict";

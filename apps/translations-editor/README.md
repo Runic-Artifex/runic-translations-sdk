@@ -115,7 +115,7 @@ there they work outside text fields only. AltGr is never one of them.
 ### Spell checking
 
 The editor checks spelling itself, in the language of the text being edited (D074.10): each language has its own
-Hunspell checker from rax-sdk's `RunicArtifex.Spelling` (a preview package). The webview's spell checker is off, since it
+Hunspell checker from sdk's `RunicArtifex.Spelling` (a preview package). The webview's spell checker is off, since it
 checks every field in the same languages. Misspelled words get a wavy underline in the pattern box, in a variant's
 message source and in the composer's message source. Placeholders, markup, escapes and a message's MF2 syntax are
 skipped. Put the caret in a marked word to see corrections, or add the word to your own word list. All Runic
@@ -451,7 +451,7 @@ login (KDE Plasma: `kbuildsycoca6`). On macOS the editor sets the Dock icon from
 packaged icon when the window opens. On Windows the window and the executable show
 the default icon for now.
 
-Until 0.1.0 the application ID was `eu.runic-artifex.TranslationsEditor`; rax-sdk's
+Until 0.1.0 the application ID was `eu.runic-artifex.TranslationsEditor`; sdk's
 packages take only letters and digits in each part of the ID. If you installed the
 desktop entry from such a build, remove it with that build's
 `desktop-entry uninstall`, or delete

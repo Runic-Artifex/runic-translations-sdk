@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The editor's AppStream metadata for dotnet rax package (deb, rpm, AppImage), from rax-sdk 0.22's template with
+<!-- The editor's AppStream metadata for dotnet rax package (deb, rpm, AppImage), from sdk 0.22's template with
      the editor's licence, description and homepage. -->
 <component type="desktop-application">
   <id>{{ApplicationId}}</id>

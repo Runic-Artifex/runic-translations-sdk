@@ -20,7 +20,7 @@
          on macOS and the package name on Windows. Program.cs reads it from the assembly. -->
     <ApplicationId>eu.runicartifex.TranslationsEditor</ApplicationId>
     <ApplicationTitle>Runic Translations Editor</ApplicationTitle>
-    <!-- The identity of the editor's packages, which rax-sdk's dotnet rax package reads (docs/packaging.md there;
+    <!-- The identity of the editor's packages, which sdk's rax package reads (docs/packaging.md there;
          .github/workflows/release-editor.yml, docs/editor-distribution.md). The Linux desktop entry and AppStream
          metadata, with the categories and licence, are the overrides in packaging/linux. #270's
          RaxTranslationsFillApplicationLocales declares the languages of EditorResources/rax.json. -->
