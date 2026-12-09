@@ -964,7 +964,7 @@ internal static partial class EditorSmokeTest
             var windowServices = new ServiceCollection();
             windowServices.AddRaxReactiveModelContext();
             windowServices.AddRaxWindowService();
-            windowServices.AddRaxViews(); // Runic SDK 0.24's name until the editor adopts SDK 0.25 (rename T2)
+            windowServices.AddRaxViews();
             await using var windowProvider = windowServices.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
             await using var windowScope = windowProvider.CreateAsyncScope();
             var windowLocale = windowScope.ServiceProvider.GetRequiredService<IRaxWindowLocale>();
