@@ -22,7 +22,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Build.Framework" PrivateAssets="all" ExcludeAssets="runtime" />
     <Compile Include="../../../tools/RunicArtifex.Translations.Compiler/PathContainment.cs" Link="Shared/PathContainment.cs" />
-    <!-- The catalog formats a package may ship (runic/, rax/), read by source discovery without loading the compiler. -->
+    <!-- The catalog formats a package may ship (`runic/`, `rax/`), read by source discovery without loading the compiler. --> <!-- rax-rename: keep -->
     <Compile Include="../../../tools/RunicArtifex.Translations.Compiler/TranslationCatalogFormats.cs" Link="Shared/TranslationCatalogFormats.cs" />
     <!-- The CLDR subset task (CldrLocaleSubset) resolves locales as the runtime does, without loading the compiler. -->
     <Compile Include="../RunicArtifex.Translations/Formatting/CldrLocales.cs" Link="Cldr/CldrLocales.cs" />

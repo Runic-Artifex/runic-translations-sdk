@@ -1,3 +1,1 @@
 #nullable enable
-RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.ReportCultureMismatch.get -> bool
-RunicArtifex.Translations.CommandLine.TranslationCommandTextResolver.ReportCultureMismatch.init -> void

@@ -241,7 +241,7 @@ keep it or revert it to the library.
 `UseArtifactsOutput`) of the project that holds `rax.json`: a custom `BaseIntermediateOutputPath`,
 `MSBuildProjectExtensionsPath` or `ArtifactsPath` is not searched, and a package whose build assets the restore
 excludes (`ExcludeAssets` or `PrivateAssets` with `build`) is left out, as the build leaves it out. From `node_modules` it
-reports what the Vite plugin rejects as warnings: an invalid or reserved (`runic-*`, `RAXTR0106`) catalog ID, a missing
+reports what the Vite plugin rejects as warnings: an invalid or reserved (`rax-*` or the former `runic-*`, `RAXTR0106`) catalog ID, a missing <!-- rax-rename: keep -->
 `exports["./rax-translations"]`, two versions or two packages of one catalog, and Yarn Plug'n'Play, which installs no
 `node_modules`.
 

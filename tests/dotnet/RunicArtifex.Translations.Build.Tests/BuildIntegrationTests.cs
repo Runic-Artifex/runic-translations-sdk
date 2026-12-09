@@ -270,7 +270,7 @@ internal sealed class BuildIntegrationTests
         string former = temporary.Resolve("packages", "acme.grid", "1.0.0", "runic", "acme-grid"), rax = temporary.Resolve("packages", "acme.grid", "1.0.0", "rax", "acme-grid");  // rax-rename: keep
         const string Library = "{\"schemaVersion\":1,\"catalog\":\"acme-grid\",\"code\":{\"namespace\":\"Acme.Grid\",\"className\":\"GridText\"},\"baseLocale\":\"en\",\"locales\":[\"en\"]}\n";
         Directory.CreateDirectory(former); Directory.CreateDirectory(rax);
-        // Only the rax spelling has help, which the application overrides: the build fails with RAXTR0103 if it reads runic/.
+        // Only the rax spelling has help, which the application overrides: the build fails with RAXTR0103 if it reads `runic/`.  // rax-rename: keep
         File.WriteAllText(Path.Combine(former, "runic.json"), Library, new UTF8Encoding(false));  // rax-rename: keep
         File.WriteAllText(Path.Combine(former, "en.rmf2"), "title = Grid\n", new UTF8Encoding(false));  // rax-rename: keep
         File.WriteAllText(Path.Combine(rax, "rax.json"), Library, new UTF8Encoding(false));

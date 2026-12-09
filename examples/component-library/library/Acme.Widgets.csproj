@@ -5,7 +5,7 @@
     <PackageId>Acme.Widgets</PackageId>
     <Version>1.0.0</Version>
     <Description>Storage widgets with English and German text.</Description>
-    <!-- Packs runic/acme.widgets/ (rax.json, sources, contract.json) and buildTransitive/Acme.Widgets.props, so an
+    <!-- Packs rax/acme.widgets/ (rax.json, sources, contract.json) and buildTransitive/Acme.Widgets.props, so an
          application can override the library's text at build time. The catalog ID is the package ID in lower case. -->
     <RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

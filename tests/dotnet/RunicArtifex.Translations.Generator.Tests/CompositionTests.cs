@@ -116,7 +116,7 @@ internal sealed class CompositionTests
             """));
 
     // rax.json "overrides" (T1d): the application's translations/overrides/acme-grid/ is validated against the catalog its
-    // package packs (runic/acme-grid/) and compiled into AppTextCatalog.Overlays, which needs no runtime packs.
+    // package packs (rax/acme-grid/) and compiled into AppTextCatalog.Overlays, which needs no runtime packs.
     private static TestInput[] OverrideInputs(string english, string french) =>
     [
         new("C:/repo/translations/rax.json", "Project", """

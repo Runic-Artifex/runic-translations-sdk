@@ -3,7 +3,7 @@
        repository, so it does not import the repository's Directory.Build.props or central package versions.
        eng/verify-examples.mjs passes the candidate's version as RaxTranslationsVersion. -->
   <PropertyGroup>
-    <RaxTranslationsVersion Condition="'$(RaxTranslationsVersion)' == ''">0.17.0</RaxTranslationsVersion>
+    <RaxTranslationsVersion Condition="'$(RaxTranslationsVersion)' == ''">0.18.0</RaxTranslationsVersion>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

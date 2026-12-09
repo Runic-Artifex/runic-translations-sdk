@@ -176,7 +176,7 @@ internal sealed class LibraryOverrideTests
                     Assert.Equal(PackedLibraryFixture.LibraryEnglish, session.Request(request, new JsonObject { ["uri"] = document })["result"]!["text"]!.GetValue<string>(), request + " " + document);
         }
 
-        // A package packed before the rename ships the former format: its source (.rmf2) is a library document too.
+        // A package packed before the rename ships the former format: its source (`.rmf2`) is a library document too.  // rax-rename: keep
         string package = Path.Combine(fixture.Root, "packages", "acme.table", "1.0.0"), former = Path.Combine(package, "runic", PackedLibraryFixture.Catalog);  // rax-rename: keep
         Directory.CreateDirectory(former);
         File.WriteAllText(Path.Combine(former, "runic.json"), PackedLibraryFixture.LibraryProject);  // rax-rename: keep
