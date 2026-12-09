@@ -7,7 +7,7 @@
     <PackageId>RunicArtifex.Translations.Tooling</PackageId>
     <!-- Packed under lib/; its public API is tracked in PublicAPI.*.txt. -->
     <RaxTrackPublicApi>true</RaxTrackPublicApi>
-    <Description>MF2 compiler, interchange, and transactional authoring facade for Runic Translations.</Description>
+    <Description>MF2 compiler, interchange, and transactional authoring facade for Runic Artifex Translations.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>true</IsPackable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

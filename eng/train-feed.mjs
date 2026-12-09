@@ -1,15 +1,15 @@
 #!/usr/bin/env bun
-// The train feed (local-planning COMPATIBILITY.md 3.4; rax-sdk eng/train/README.md): builds this repository against
-// the Runic Command Line release of its train before that release is on nuget.org.
+// The train feed (local-planning COMPATIBILITY.md 3.4; sdk eng/train/README.md): builds this repository against
+// the Command Line release of its train before that release is on nuget.org.
 //
-//   bun eng/train-feed.mjs prepare [--output <dir>] [--from <dir>] [--commit <rax-cli-sdk sha>]
+//   bun eng/train-feed.mjs prepare [--output <dir>] [--from <dir>] [--commit <command-line commit>]
 //
 // When RaxCommandLineVersion (eng/Versions.props) is on nuget.org, prepare does nothing. Otherwise it puts that
 // version's Command Line packages into <output>/nuget (default artifacts/train-feed/nuget), from the first of:
-//   --from <dir>     packages that are already packed, such as rax-cli-sdk's `eng/pack.sh <version> <dir>`;
-//   a CI artifact    the command-line-packages artifact of a successful ci.yml push run on rax-cli-sdk main that
+//   --from <dir>     packages that are already packed, such as Command Line's `eng/pack.sh <version> <dir>`;
+//   a CI artifact    the command-line-packages artifact of a successful ci.yml push run on Command Line main that
 //                    has exactly that version;
-//   the source       rax-cli-sdk at --commit, or at the newest successful ci.yml push run on main, packed with its
+//   the source       Command Line at --commit, or at the newest successful ci.yml push run on main, packed with its
 //                    own `eng/pack.sh <version>`.
 // It writes <output>/train-feed.json, which names the source and the SHA-256 of each package. Builds then use the feed
 // through RAX_TRAIN_FEED=<output>/nuget (Directory.Build.props, and trainFeedNugetConfig() for the consumers of
@@ -64,7 +64,7 @@ export function feedPackages(directory, version) {
   const files = readdirSync(directory).filter(name => name.endsWith(".nupkg")).sort();
   const expected = COMMAND_LINE_PACKAGES.map(id => `${id}.${version}.nupkg`);
   const missing = expected.filter(file => !files.includes(file));
-  if (missing.length) throw new Error(`${directory} lacks ${missing.join(", ")}; pack Runic Command Line ${version} into it first.`);
+  if (missing.length) throw new Error(`${directory} lacks ${missing.join(", ")}; pack Command Line ${version} into it first.`);
   return expected.map(file => ({ file, sha256: sha256(join(directory, file)) }));
 }
 
@@ -86,7 +86,7 @@ function github(token) {
   };
 }
 
-// Successful ci.yml push runs on rax-cli-sdk main, newest first.
+// Successful ci.yml push runs on Command Line main, newest first.
 async function greenMainRuns(api) {
   const query = new URLSearchParams({ branch: "main", event: "push", status: "success", per_page: "20" });
   const { workflow_runs: runs } = await (await api(`actions/workflows/ci.yml/runs?${query}`)).json();
@@ -117,7 +117,7 @@ async function fromCiArtifact(api, runs, version, feed, work) {
   return undefined;
 }
 
-// rax-cli-sdk at the commit, packed at this version with its own eng/pack.sh.
+// Command Line at the commit, packed at this version with its own eng/pack.sh.
 function fromSource(commit, version, feed, work) {
   const checkout = join(work, "command-line");
   const git = (...args) => execFileSync("git", args, { stdio: "inherit" });
@@ -126,7 +126,7 @@ function fromSource(commit, version, feed, work) {
   git("-C", checkout, "checkout", "--quiet", "FETCH_HEAD");
   const packed = join(work, "packed");
   const result = spawnSync("bash", [join(checkout, "eng/pack.sh"), version, packed], { cwd: checkout, stdio: "inherit" });
-  if (result.status !== 0) throw new Error(`rax-cli-sdk eng/pack.sh ${version} failed at ${commit}`);
+  if (result.status !== 0) throw new Error(`Command Line eng/pack.sh ${version} failed at ${commit}`);
   for (const id of COMMAND_LINE_PACKAGES) copyFileSync(join(packed, `${id}.${version}.nupkg`), join(feed, `${id}.${version}.nupkg`));
   return { kind: "source", repository: COMMAND_LINE_REPOSITORY, commit };
 }
@@ -196,7 +196,7 @@ export async function prepare(args) {
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
   if (command !== "prepare") {
-    console.error("Usage: bun eng/train-feed.mjs prepare [--output <dir>] [--from <dir>] [--commit <rax-cli-sdk sha>]");
+    console.error("Usage: bun eng/train-feed.mjs prepare [--output <dir>] [--from <dir>] [--commit <command-line commit>]");
     process.exit(2);
   }
   await prepare(args);

@@ -59,7 +59,7 @@ type checking.
 
 The VS Code and Visual Studio extensions, with their extension-host and native
 Visual Studio 2026 interaction tests, moved to
-[rax-editors](https://github.com/Runic-Artifex/editors) (see its
+[editors](https://github.com/Runic-Artifex/editors) (see its
 [VS Code](https://github.com/Runic-Artifex/editors/blob/main/vscode/README.md) and
 [Visual Studio](https://github.com/Runic-Artifex/editors/blob/main/visualstudio/README.md)
 READMEs); they run against `RunicArtifex.Translations.Tool` from NuGet. The Visual

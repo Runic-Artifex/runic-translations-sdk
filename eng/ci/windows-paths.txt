@@ -23,7 +23,7 @@ eng/ci/editor-native-canary.sh
 .gitattributes
 
 # Toolchain: the .NET SDK and runtime (how .NET loads the platform's ICU), the build settings, the central package
-# versions (Runic Desktop, the editor's native host, among them) and the Runic SDK release the editor builds on. Node
+# versions (Runic Artifex Desktop, the editor's native host, among them) and the SDK release the editor builds on. Node
 # and Bun are pinned in ci.yml. Lock files follow Directory.Packages.props.
 global.json
 Directory.Build.props

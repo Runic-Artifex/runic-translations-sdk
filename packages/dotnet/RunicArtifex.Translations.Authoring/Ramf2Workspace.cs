@@ -378,7 +378,7 @@ internal sealed class Ramf2Workspace
         JsonNode? node;
         try { node = JsonNode.Parse(Utf8Bom.Skip(bytes).Span); }
         catch (JsonException exception) { throw new TranslationAuthoringException("rax.json is malformed.", exception); }
-        return node as JsonObject ?? throw new TranslationAuthoringException("Runic project root must be an object.");
+        return node as JsonObject ?? throw new TranslationAuthoringException("The Translations project root must be an object.");
     }
 
     private void UpdateSlotKeys(Dictionary<string, byte[]?> changes, IReadOnlyDictionary<string, string?> keys, bool duplicate)

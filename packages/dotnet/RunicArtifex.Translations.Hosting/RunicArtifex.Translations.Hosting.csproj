@@ -8,7 +8,7 @@
     <RaxTranslationsShippingProject>true</RaxTranslationsShippingProject>
     <!-- Packed under lib/; its public API is tracked in PublicAPI.*.txt. -->
     <RaxTrackPublicApi>true</RaxTrackPublicApi>
-    <Description>Registers a shared Runic Translations context, its catalogs and overlays with Microsoft.Extensions.DependencyInjection.</Description>
+    <Description>Registers a shared Runic Artifex Translations context, its catalogs and overlays with Microsoft.Extensions.DependencyInjection.</Description>
     <PackageTags>runic-artifex;i18n;localization;dependency-injection;dotnet;nativeaot</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

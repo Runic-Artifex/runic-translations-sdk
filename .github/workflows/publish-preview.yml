@@ -45,7 +45,7 @@ jobs:
       # sha256sum lines of every candidate file; publish checks its download against them.
       release-sha256: ${{ steps.describe.outputs.sha256 }}
       sbom: ${{ steps.describe.outputs.sbom }}
-      # The Runic Command Line release this one is built and tested on, for the train gate.
+      # The Command Line release this one is built and tested on, for the train gate.
       command-line-version: ${{ steps.command-line.outputs.version }}
     env:
       # Pass the dispatch input through the environment, never into script text.
@@ -72,7 +72,7 @@ jobs:
           fi
           test "$version" = "$(jq -r .version eng/workspace.json)"
           test "$version" = "$(sed -n 's:.*<RaxTranslationsVersion>\(.*\)</RaxTranslationsVersion>.*:\1:p' eng/Versions.props)"
-      - name: Read the Runic Command Line release of this train
+      - name: Read the Command Line release of this train
         id: command-line
         run: echo "version=$(sed -n 's:.*<RaxCommandLineVersion>\(.*\)</RaxCommandLineVersion>.*:\1:p' eng/Versions.props)" >> "$GITHUB_OUTPUT"
       - name: Find the successful CI run for this commit
@@ -235,4 +235,4 @@ jobs:
       - name: Move npm latest to this release
         run: bun eng/release/publish.mjs tag-latest "$VERSION"
       - name: Note the documentation catalog step
-        run: echo "Published $VERSION. Update the docs catalog in rax-site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Published $VERSION. Update the docs catalog in site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"

@@ -1,7 +1,7 @@
 # Migrate from .resx
 
 `rax-translations import --from resx` moves the strings of a .NET resource
-file and its satellites into the `.ramf2` sources of a Runic Translations
+file and its satellites into the `.ramf2` sources of a Runic Artifex Translations
 project. Run it once to migrate, or again while both catalogs still exist: a
 second run adds the strings that are new since the last run and keeps every
 message that already exists, so edits made in the `.ramf2` sources survive.

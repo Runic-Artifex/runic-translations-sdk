@@ -12,7 +12,7 @@ namespace RunicArtifex.Translations.Wpf.Tests;
 /// <summary>
 /// Runs every case on one STA thread that runs a WPF <see cref="Dispatcher"/>, as the former [STAThread] Main did:
 /// a case starts as a dispatcher operation, and its Flush helpers push nested frames on that dispatcher. Unlike the
-/// rax-sdk executor, no WPF Application is created: the former Main had none, and the construction case checks
+/// sdk executor, no WPF Application is created: the former Main had none, and the construction case checks
 /// that a thread without a dispatcher cannot create a TranslationSource, which Application.Current would satisfy.
 /// The thread starts with the first case and its dispatcher shuts down after the last. An exception that reaches
 /// the dispatcher fails the case it happened in.

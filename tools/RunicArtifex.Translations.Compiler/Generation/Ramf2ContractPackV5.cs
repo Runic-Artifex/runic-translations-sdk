@@ -42,7 +42,7 @@ internal sealed class Ramf2ShippedContractV5
     // later level is taken to be the earlier one; packs then leave such messages out.
     internal int FeatureLevel { get; }
     // The execution profile the release's artifacts name; a release from before the Runic Artifex rename names the former one
-    // and spells Runic's functions and markup in the former namespace, which its loaders require of a pack.
+    // and spells Translations' functions and markup in the former namespace, which its loaders require of a pack.
     internal string Profile { get; }
     internal bool IsFormer => Profile == Ramf2ProjectV5.FormerProfile;
 
@@ -62,7 +62,7 @@ internal sealed class Ramf2ShippedContractV5
             // Version 2 (before 0.15) or 3 (D077.16); the pack carries the release's contract as it is.
             if (markup.ValueKind != JsonValueKind.Object || !markup.TryGetProperty("version", out JsonElement markupVersion) ||
                 markupVersion.GetInt32() is not (Ramf2ProjectV5.MarkupContractVersion or Ramf2MarkupContractV3.Version))
-                throw new FormatException("The contract was built for another Runic markup contract version.");
+                throw new FormatException("The contract was built for another Runic Artifex markup contract version.");
             var inputs = new SortedDictionary<string, IReadOnlyList<Ramf2InputV5>>(StringComparer.Ordinal);
             int featureLevel = 0;
             foreach (System.Text.Json.JsonProperty message in root.GetProperty("messages").EnumerateObject())

@@ -199,7 +199,7 @@ therefore adds their entries; it is not stale, and those lines are not
 committed. After changing a third-party version, update the lock with
 `RAX_UPDATE_EXAMPLE_LOCKS=1 bun eng/verify-examples.mjs`.
 
-There is no leg with a library built by the previous release: Runic
+There is no leg with a library built by the previous release:
 Translations 0.8 packs no catalogs and generates no `Registration`, so its
 libraries cannot be overridden. `verify-packages` checks separately that a
 library built with the previous release runs on this release's runtime.

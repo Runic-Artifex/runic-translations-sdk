@@ -399,7 +399,7 @@ internal static partial class EditorSmokeTest
         // Message is the manifest diagnostic the load must report; Mutation is
         // the reason create-key planning must give, when it gets that far.
         var cases = new (string Name, string Content, string Message, string? Mutation)[] {
-            ("array root", "[\"not\",\"an\",\"object\"]\n", "Runic project root must be an object.", null),
+            ("array root", "[\"not\",\"an\",\"object\"]\n", "The Translations project root must be an object.", null),
             ("missing path", valid.Replace("\"path\":\"../feature\",", "", StringComparison.Ordinal), "Missing required member 'path'.", noMount),
             ("whitespace path", Mount("   "), noMount, noMount),
             ("non-object mount", valid.Replace("[{\"path\":\"../feature\",\"namespace\":[\"shop\"]}]", "[42]", StringComparison.Ordinal), "Invalid source mount.", noMount),

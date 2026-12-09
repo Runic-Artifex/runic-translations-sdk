@@ -5,7 +5,7 @@ Date: 8 August 2026
 
 ## Context
 
-The feasibility generator proves that the canonical Runic message AST can emit
+The feasibility generator proves that the canonical RAMF2 message AST can emit
 typed C++20 functions without introducing a second source compiler. The C++
 standard library does not provide CLDR plural rules, relative-time formatting, or
 portable locale-sensitive number/date behavior equivalent to JavaScript `Intl`

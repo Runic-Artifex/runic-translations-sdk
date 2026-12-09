@@ -91,8 +91,8 @@ internal sealed class Ramf2AuthoringTests
         // compiler's wording instead of a raw JsonNode type error.
         var arrayProject = new Ramf2Workspace(Path.GetTempPath(), Source("rax.json", """["not","an","object"]"""),
             [Source("en.ramf2", "x = {#link ref=help}Help{/link}\n"), Source("de.ramf2", "x = {#link ref=help}Hilfe{/link}\n")]);
-        Assert.Throws<TranslationAuthoringException>(() => arrayProject.Rename(["x"], "renamed"), "Runic project root must be an object.");
-        Assert.Throws<TranslationAuthoringException>(() => arrayProject.RenameSlot("en.ramf2", "x", "help", "docs"), "Runic project root must be an object.");
+        Assert.Throws<TranslationAuthoringException>(() => arrayProject.Rename(["x"], "renamed"), "The Translations project root must be an object.");
+        Assert.Throws<TranslationAuthoringException>(() => arrayProject.RenameSlot("en.ramf2", "x", "help", "docs"), "The Translations project root must be an object.");
 
         // A mistyped markup or slots member must not fail on JsonNode indexing.
         // The edited catalog is validated and refused with the compiler's message.

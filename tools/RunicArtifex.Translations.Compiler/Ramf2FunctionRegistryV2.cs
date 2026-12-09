@@ -32,7 +32,7 @@ internal static class Ramf2FunctionRegistryV2
         Function("number", "decimal", "plural", Enum("select", "plural", false, "plural", "ordinal", "exact"), Enum("style", "decimal", true, "decimal", "percent"), Grouping(),
             new Ramf2OptionRuleV2("minimumFractionDigits", "int64", true, true, "0", Array.Empty<string>(), 0, 6),
             new Ramf2OptionRuleV2("maximumFractionDigits", "int64", true, true, "6 (decimal), 4 (percent)", Array.Empty<string>(), 0, 6),
-            // MF2 has no notation option, so Runic's are namespaced (MF2 functions: "Such options MUST use an implementation-specific namespace").
+            // MF2 has no notation option, so the ones Translations adds are namespaced (MF2 functions: "Such options MUST use an implementation-specific namespace").
             Enum(Ramf2FormatDataV1.NotationOption, "standard", true, "standard", "compact"), Enum(Ramf2FormatDataV1.CompactDisplayOption, "short", true, "short", "long")),
         // MF2 :currency and :unit: formatters only (no selection), over a number with a pinned ISO 4217 code or unit.
         Function(Ramf2FormatDataV1.CurrencyFunction, "decimal", "none",

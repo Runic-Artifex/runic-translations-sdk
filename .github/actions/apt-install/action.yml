@@ -3,7 +3,7 @@ description: >-
   Install Ubuntu packages with eng/ci/apt-install.sh, reusing the downloaded .deb archives from a cache keyed by
   Ubuntu release, architecture, package list, runner image and the resolved package versions. On main the archives
   are saved as soon as the packages are installed, so a later failure in the job does not discard a slow download;
-  other branches only restore. Ported from rax-sdk's action of the same name (#258).
+  other branches only restore. Ported from sdk's action of the same name (#258).
 inputs:
   packages:
     description: Package names, separated by spaces

@@ -4,7 +4,7 @@
 //   bun eng/conformance/cli.ts <implementation> [--only <text>] [--set <set>] [--verbose] ...
 //   bun eng/conformance/cli.ts list | cases [--write] | lint | check <implementation>
 //
-// The command is rax-sdk's driver core, vendored unchanged in core/ (core.vendor.json). This file registers this
+// The command is sdk's driver core, vendored unchanged in core/ (core.vendor.json). This file registers this
 // repository's corpus modules: the Translations module (translations/, R7 G16).
 import { resolve } from "node:path";
 import { createDriver, type CorpusModule } from "./core/index";

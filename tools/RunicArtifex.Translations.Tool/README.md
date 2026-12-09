@@ -1,6 +1,6 @@
 # RunicArtifex.Translations.Tool
 
-Create, import, validate, generate, and verify Runic Translations MF2 projects, and exchange their translations as XLIFF, from a project-local .NET tool. Use it in developer workflows and CI to catch message errors before generated C# or ESM reaches an application.
+Create, import, validate, generate, and verify Runic Artifex Translations MF2 projects, and exchange their translations as XLIFF, from a project-local .NET tool. Use it in developer workflows and CI to catch message errors before generated C# or ESM reaches an application.
 
 ## Install locally
 
@@ -228,7 +228,7 @@ dotnet tool run rax-translations -- xliff import --project translations --input 
 [Work with translators and translation tools](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/translators.md)
 walks through a translation round and the TMS settings; this section is the reference.
 
-`xliff export` writes `<catalog>.<locale>.xliff` (XLIFF 2.1, Runic profile 3) for every locale except the base
+`xliff export` writes `<catalog>.<locale>.xliff` (XLIFF 2.1, Runic Artifex profile 3) for every locale except the base
 locale, or only for the `--locale` ones (repeatable). Each message is one unit whose `id` is the message key:
 
 - Text is text, and every placeholder is a `<ph>` whose `equiv` is its exact MF2 expression, such as
@@ -280,7 +280,7 @@ notes (ignored; a dropped translator note is reported as `XLIFF21-NOTE-IGNORED`)
 | plural keys the target locale never selects or categories it lacks (`RAXTR0094`, `RAXTR0095`) | applied with the notice `XLIFF21-PLURAL-CATEGORIES`, or refused with that code when the locale's `validation.pluralCategories` is `error` |
 | a placeholder outside the message's caller contract, an unknown inline code, invalid MF2 | refused, `XLIFF21-PLACEHOLDER`, `XLIFF21-INLINE` or `XLIFF21-TARGET-INVALID` |
 | a target `<ph>` whose `equiv` changes a placeholder (another function or options, or a literal for a variable) | refused, `XLIFF21-PLACEHOLDER-CHANGED`; a target may only use the expressions of the current source and translation, compared in canonical form |
-| a target identical to the source, with no state and no Runic review note | applied as needs-review, reported as `XLIFF21-TARGET-COPIES-SOURCE` (some tools copy the source into untranslated units); with an explicit state it keeps that state |
+| a target identical to the source, with no state and no Runic Artifex review note | applied as needs-review, reported as `XLIFF21-TARGET-COPIES-SOURCE` (some tools copy the source into untranslated units); with an explicit state it keeps that state |
 | a key the catalog does not have, a duplicate unit | refused, `XLIFF21-UNKNOWN-KEY`, `XLIFF21-DUPLICATE-UNIT` |
 | its source changed since export | applied as needs-review, or refused (`XLIFF21-SOURCE-CHANGED`) with `--source-changed refuse` |
 | otherwise | applied |
@@ -362,12 +362,12 @@ rax-translations serve
 - `verify` renders in isolation and byte-compares the selected expected output, including extra-file detection.
 - `schema` copies the bundled source, artifact, manifest, normalized-AST, capability, review-file and tool payload schemas.
 - `serve` is a persistent compiler for development servers, used by `@runic-artifex/vite-plugin-rax-translations`. It keeps unchanged sources parsed and compiled between requests, so a request after an edit recompiles only the edited files. See [serve protocol](#serve-protocol).
-- `lsp` runs the RAMF2 language server over standard input/output for the VS Code and Visual Studio extensions in [rax-editors](https://github.com/Runic-Artifex/editors) and for other LSP clients; see the [language server guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/language-server.md). It is hidden from help; from 1.0 its standard LSP surface and the `experimental.rax` protocol are covered by the compatibility rules, as the guide's [Compatibility](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/language-server.md#compatibility) section describes.
+- `lsp` runs the RAMF2 language server over standard input/output for the VS Code and Visual Studio extensions in [editors](https://github.com/Runic-Artifex/editors) and for other LSP clients; see the [language server guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/language-server.md). It is hidden from help; from 1.0 its standard LSP surface and the `experimental.rax` protocol are covered by the compatibility rules, as the guide's [Compatibility](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/language-server.md#compatibility) section describes.
 
 `generate` leaves output files whose bytes are unchanged untouched, so file watchers only see artifacts that changed.
 
 Arguments can be placed in a UTF-8 response file and passed as `@arguments.rsp`;
-help lists it as `@<file>`. The tool uses Runic Command Line's response files: a
+help lists it as `@<file>`. The tool uses Runic Artifex Command Line's response files: a
 line whose first non-blank character is `#` is a comment, arguments are quoted
 as on the Windows command line, `@file` inside a response file is relative to
 that file's directory, files nest at most 16 levels deep, and `@@` stands for a
@@ -392,7 +392,7 @@ are published as `translations-tool-v1.schema.json` and
 parse; read `diagnostics`, `interchange` (for `xliff`, `import` and `review`) and the envelope's `exitCode` instead.
 Later releases may add members; readers ignore members they do not know.
 
-The exit codes are the same in every Runic tool:
+The exit codes are the same in every Runic Artifex tool:
 
 | Exit code | Meaning |
 | --- | --- |
@@ -403,6 +403,17 @@ The exit codes are the same in every Runic tool:
 | `130` | The command was cancelled, for example with Ctrl+C. |
 
 `serve` reports the same exit code in each response's `exitCode`.
+
+**Variables of former names.** From 0.18 (D079.25: for one minor), a translations
+command fails before it starts with
+[`RAXTR0111`](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/diagnostics.md#raxtr0111)
+and exit code 2 while an environment variable that 0.16 read under its former
+`RUNIC_*` name is set and its new `RAX_*` name is not, since the tool reads only <!-- rax-rename: keep -->
+the new one. The message names the new variable and `rax migrate
+--include-scripts`. `lsp` and `serve` write the error to standard error and exit
+with 2 before they start. `--help`, `--version`, `--extension-info` and `support`
+run regardless. The list is the old-name guards' (`eng/rename/old-names.json`),
+which `RunicArtifex.Translations.Build` reports too.
 
 ## Support envelope
 
@@ -478,7 +489,7 @@ Trust model: `serve` has the same authority as the one-shot commands run by the 
 
 ## Run under `dotnet runic`
 
-From rax-sdk 0.24, `dotnet runic translations …` runs this tool as an extension of the Runic core tool: it passes the arguments after `translations` unchanged (a leading `--format` first) and exits with this tool's exit code, so `dotnet runic translations status` is `rax-translations status`. The core finds the tool through `RAX_TRANSLATIONS_TOOL` (a path), the nearest tool manifest (`dotnet tool run rax-translations`), `node_modules/.bin` or `PATH`, and prints the install command when it finds none. Its `doctor` checks this tool's version with `--extension-info`, which prints one JSON object on one line and exits 0:
+From SDK 0.24, `dotnet runic translations …` runs this tool as an extension of the Runic Artifex core tool: it passes the arguments after `translations` unchanged (a leading `--format` first) and exits with this tool's exit code, so `dotnet runic translations status` is `rax-translations status`. The core finds the tool through `RAX_TRANSLATIONS_TOOL` (a path), the nearest tool manifest (`dotnet tool run rax-translations`), `node_modules/.bin` or `PATH`, and prints the install command when it finds none. Its `doctor` checks this tool's version with `--extension-info`, which prints one JSON object on one line and exits 0:
 
 ```text
 {"name":"translations","version":"0.17.0","extensionProtocol":1,"command":"rax-translations","package":"RunicArtifex.Translations.Tool"}

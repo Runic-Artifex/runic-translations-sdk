@@ -37,7 +37,7 @@ internal sealed class Ramf2RenameLspTests
     private static JsonObject RenameArgs(string uri, JsonObject position, string newName) =>
         new() { ["textDocument"] = Document(uri), ["position"] = position, ["newName"] = newName };
 
-    // The text a WorkspaceEdit gives a file (every Runic edit replaces the whole document).
+    // The text a WorkspaceEdit gives a file (every Translations edit replaces the whole document).
     private static string EditedText(JsonNode response, string uri) =>
         response["result"]!["documentChanges"]!.AsArray().Single(change => change!["textDocument"]?["uri"]?.GetValue<string>() == uri)!["edits"]![0]!["newText"]!.GetValue<string>();
 

@@ -349,7 +349,7 @@ internal sealed class TranslationLibraryCatalogTests
         Require(resolution.Catalogs.Select(static catalog => catalog.Catalog).SequenceEqual(["acme.grid", "acme.table"]), "Wrong catalogs: " + string.Join(",", resolution.Catalogs.Select(static c => c.Catalog)));
         Require(warnings.Contains("installed in two versions", StringComparison.Ordinal) && resolution.Override("acme.table")!.Problem!.Contains("two versions", StringComparison.Ordinal),
             "Two versions of a catalog are not reported: " + warnings);
-        Require(warnings.Contains("'Acme_Bad' is not a catalog ID", StringComparison.Ordinal) && warnings.Contains("reserved for the Runic packages (RAXTR0106)", StringComparison.Ordinal) &&
+        Require(warnings.Contains("'Acme_Bad' is not a catalog ID", StringComparison.Ordinal) && warnings.Contains("reserved for the Runic Artifex packages (RAXTR0106)", StringComparison.Ordinal) &&
             warnings.Contains("does not export './rax-translations'", StringComparison.Ordinal) && warnings.Contains("Dependency '@acme/missing' of '@acme/grid' is not installed", StringComparison.Ordinal),
             "Missing parity warnings:\n" + warnings);
         // Yarn Plug'n'Play: no node_modules, a .pnp.cjs.

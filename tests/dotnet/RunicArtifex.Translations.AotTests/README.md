@@ -1,4 +1,4 @@
-# Runic Translations Native-AOT consumer
+# Runic Artifex Translations Native-AOT consumer
 
 This runtime-only package consumer exercises compiled snapshots, typed formatting,
 fallback, concurrent hot swap, and verified external packs. Restore the intended

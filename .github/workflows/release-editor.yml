@@ -118,7 +118,7 @@ jobs:
         with:
           packages: rpm desktop-file-utils appstream clang zlib1g-dev libgtk-4-1 libwebkitgtk-6.0-4 xvfb dbus-x11 at-spi2-core
           install-recommends: "false"
-      # appimagetool and the type2 runtime, pinned by release and SHA-256 as in rax-sdk's packaging job, so packaging
+      # appimagetool and the type2 runtime, pinned by release and SHA-256 as in sdk's packaging job, so packaging
       # downloads nothing; both AppImages run with APPIMAGE_EXTRACT_AND_RUN, because the runner has no FUSE 2.
       - name: Download appimagetool and the AppImage runtime
         env:
@@ -171,7 +171,7 @@ jobs:
           cat ./*.sha256
       - name: Permit the WebKit sandbox on Ubuntu
         run: eng/ci/permit-webkit-sandbox.sh
-      # Each window opens as rax-sdk's GTK 4 checks open theirs: Xvfb with a D-Bus session and in-memory settings.
+      # Each window opens as sdk's GTK 4 checks open theirs: Xvfb with a D-Bus session and in-memory settings.
       # Without the session bus the WebKitGTK 6 page never connects to the editor (presentation-connection-timeout).
       - name: Install the deb and open the editor
         timeout-minutes: 5
@@ -251,7 +251,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # rax-sdk I-176: WebView2's fresh profile under TEMP waits for its cookie database on C:; RUNNER_TEMP is on D:.
+      # sdk I-176: WebView2's fresh profile under TEMP waits for its cookie database on C:; RUNNER_TEMP is on D:.
       - name: Temporary files on the runner's local disk
         shell: pwsh
         run: |

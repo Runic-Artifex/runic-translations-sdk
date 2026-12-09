@@ -1,5 +1,5 @@
 {
-  description = "Runic Translations SDK development environment";
+  description = "Runic Artifex Translations development environment";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   outputs = { self, nixpkgs }:
     let systems = [ "x86_64-linux" "aarch64-linux" ]; in {
@@ -52,7 +52,7 @@
             shellHook = ''export NUGET_PACKAGES="$PWD/.cache/nuget"'';
           };
           # Optional editor runtime from this flake's lock. Desktop D-Bus and portal services remain owned by the
-          # user session. gtk4 and webkitgtk_6_0 are what the editor's Runic Desktop host loads on Linux (rax-sdk's
+          # user session. gtk4 and webkitgtk_6_0 are what the editor's Runic Artifex Desktop host loads on Linux (sdk's
           # `desktop-gtk4` host), with glib, glib-networking, gsettings-desktop-schemas and the gst plugins.
           editorRuntime = with pkgs; [
             gtk4 webkitgtk_6_0 glib glib-networking

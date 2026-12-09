@@ -3,7 +3,7 @@
   "decision": "D079.11: build errors for old package IDs in the graph and for renamed MSBuild names and environment variables, through 1.0.x, removed in 2.0",
   "family": {
     "token": "RaxTranslations",
-    "buildName": "Runic Translations",
+    "buildName": "Runic Artifex Translations",
     "diagnostics": {
       "packages": "RAXTR0110",
       "msbuild": "RAXTR0086",
@@ -15,7 +15,12 @@
     "input": "eng/rename/old-names.json",
     "outputs": [
       "packages/dotnet/RunicArtifex.Translations.Build/build/RunicArtifex.Translations.RenamedNames.targets"
-    ]
+    ],
+    "environmentSource": {
+      "path": "tools/RunicArtifex.Translations.Tool/RenamedEnvironmentVariables.g.cs",
+      "namespace": "RunicArtifex.Translations.Tool",
+      "class": "RenamedEnvironmentVariables"
+    }
   },
   "packages": [
     {
@@ -226,5 +231,14 @@
       "kind": "property"
     }
   ],
-  "environment": []
+  "environment": [
+    {
+      "old": "RUNIC_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS",
+      "new": "RAX_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS"
+    },
+    {
+      "old": "RUNIC_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS",
+      "new": "RAX_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS"
+    }
+  ]
 }

@@ -92,7 +92,7 @@ public static class RaxTranslationsServiceProviderExtensions
     {
         ArgumentNullException.ThrowIfNull(services);
         RaxTranslationsRegistrations registrations = services.GetService<RaxTranslationsRegistrations>() ??
-            throw new InvalidOperationException("Runic Translations is not registered; call services.AddRaxTranslations() first.");
+            throw new InvalidOperationException("Runic Artifex Translations is not registered; call services.AddRaxTranslations() first.");
         await registrations.InitializeAsync(cancellationToken).ConfigureAwait(false);
         // Runs the catalog check against a context the application registered itself.
         if (registrations.Lifetime == ServiceLifetime.Singleton) _ = services.GetRequiredService<ITranslationContext>();
@@ -144,7 +144,7 @@ internal sealed class RaxTranslationsRegistrations : ITranslationContextFactory
         }
 
         static InvalidOperationException Conflict(string option, string existing, string value) => new(
-            $"Runic Translations option {option} is set to '{existing}' and '{value}' by two AddRaxTranslations calls. " +
+            $"Runic Artifex Translations option {option} is set to '{existing}' and '{value}' by two AddRaxTranslations calls. " +
             "Only the application sets options; libraries call AddRaxTranslations() without them.");
     }
 
@@ -220,7 +220,7 @@ internal sealed class RaxTranslationsRegistrations : ITranslationContextFactory
             // Compiled overlays (rax.json overrides) load without I/O and need no initialization.
             if (_overlays.Exists(static overlay => !overlay.IsCompiled) && _initialization is not { IsCompletedSuccessfully: true })
                 throw new InvalidOperationException(
-                    "Runic Translations has overlays, whose packs load asynchronously: call await services.InitializeRaxTranslationsAsync() " +
+                    "Runic Artifex Translations has overlays, whose packs load asynchronously: call await services.InitializeRaxTranslationsAsync() " +
                     "after building the service provider and before resolving ITranslationContext.");
         }
 

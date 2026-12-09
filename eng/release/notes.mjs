@@ -26,8 +26,8 @@ export const editorNotesDirectory = join(notesDirectory, 'editor');
 // example "## Upgrading from 0.19"). `match` recognizes the section when splitting.
 // Sections with a `parent` are subsections of it. `loose` lists separate entries with
 // a blank line. Every other `##` section is a feature section (features/).
-// Runic Translations lists its feature sections before Upgrading, and CI under
-// "Release engineering"; rax-sdk's copy of this file differs only there.
+// Translations lists its feature sections before Upgrading, and CI under
+// "Release engineering"; sdk's copy of this file differs only there.
 export const SECTIONS = [
   {name: 'highlights', heading: '## Highlights', match: /^Highlights$/},
   {name: 'features'},
@@ -227,7 +227,7 @@ export function assemble(directory) {
 // check
 
 // Removes fenced and indented code blocks and inline code (as
-// tests/engineering/markdown-links.test.mjs does in rax-sdk).
+// tests/engineering/markdown-links.test.mjs does in sdk).
 function prose(markdown) {
   const kept = [];
   let fence = null, blank = true, code = false, list = false;

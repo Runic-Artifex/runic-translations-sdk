@@ -199,7 +199,7 @@ internal sealed partial class ResolverTests
     public async Task ApplicationMessageForFrameworkKeyHasNoEffect()
     {
         // The test catalog names help.usage (Übersicht, Synopsis) and diagnostics.unknownOption (Keine solche Option: …),
-        // the second override path that Runic Translations 0.15 removed. The build reports such messages as RAXTR0107.
+        // the second override path that Translations 0.15 removed. The build reports such messages as RAXTR0107.
         CultureInfo german = CultureInfo.GetCultureInfo("de");
         ITranslationSnapshot snapshot = await TestTextCatalog.CreateProvider().GetSnapshotAsync("de");
         var resolver = new TranslationCommandTextResolver(snapshot);

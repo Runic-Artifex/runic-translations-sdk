@@ -15,4 +15,4 @@ use it (`slr:profiles`, `slr:sizeRestriction`).
 
 The `informativeCopiesOf3rdPartySchemas` file is the imported W3C XML schema distributed with the OASIS
 schema set. Tests validate every generated XLIFF document with this pinned core
-schema and the size restriction module; Runic data is represented with core `note` elements only.
+schema and the size restriction module; Translations data is represented with core `note` elements only.

@@ -160,7 +160,7 @@ internal static class TranslationsDiagnostics
             if (!Unknown.TryGetValue(id, out descriptor))
             {
 #pragma warning disable RS2008 // Untracked IDs are a test failure; this keeps a missing entry reportable.
-                descriptor = new DiagnosticDescriptor(id, "Runic Translations compiler diagnostic", "{0}", Category,
+                descriptor = new DiagnosticDescriptor(id, "Runic Artifex Translations compiler diagnostic", "{0}", Category,
                     DiagnosticSeverity.Error, isEnabledByDefault: true, helpLinkUri: HelpLinkBase + "diagnostics");
 #pragma warning restore RS2008
                 Unknown.Add(id, descriptor);

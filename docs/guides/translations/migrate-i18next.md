@@ -1,7 +1,7 @@
 # Migrate from i18next
 
 `rax-translations import --from i18next` moves i18next JSON resources
-(JSON v4, the format of i18next 21 and later) into the `.ramf2` sources of a Runic
+(JSON v4, the format of i18next 21 and later) into the `.ramf2` sources of a Runic Artifex
 Translations project. Run it once to migrate, or again while both catalogs still
 exist: a second run adds the keys that are new since the last run and keeps
 every message that already exists, so edits made in the `.ramf2` sources survive.

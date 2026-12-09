@@ -75,7 +75,7 @@ internal sealed partial class Ramf2LanguageServer
             if (_runningJob is { } running && PathComparer.Equals(running.Project, project)) _runningCancellation!.Cancel();
             if (_validator is null)
             {
-                _validator = new Thread(ValidateInBackground) { IsBackground = true, Name = "Runic RAMF2 validation" };
+                _validator = new Thread(ValidateInBackground) { IsBackground = true, Name = "Runic Artifex RAMF2 validation" };
                 _validator.Start();
             }
             Monitor.PulseAll(_validatorGate);

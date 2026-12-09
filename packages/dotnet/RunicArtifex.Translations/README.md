@@ -92,7 +92,7 @@ Open and closed sets: the markup bindings (`InlineLinkBinding`, `InlineActionBin
 - [Runtime and generated C# example](https://github.com/Runic-Artifex/translations/blob/main/tests/dotnet/RunicArtifex.Translations.PackageTests/Program.cs)
 - [NativeAOT example](https://github.com/Runic-Artifex/translations/tree/main/tests/dotnet/RunicArtifex.Translations.AotTests)
 - [RAMF2 project guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/ramf2.md)
-- [Translate a Runic Views app](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/rax-views.md)
+- [Translate a Runic Artifex Views app](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/rax-views.md)
 - [Ship translations in a library](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/libraries.md)
 - [Ship translation updates without a release](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/ota.md)
 - [External translation pack contract](https://github.com/Runic-Artifex/translations/blob/main/specs/translations/wave-b/external-packs.md)

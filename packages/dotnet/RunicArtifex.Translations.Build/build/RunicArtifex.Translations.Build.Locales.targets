@@ -3,7 +3,7 @@
     <_RaxTranslationsLocalesTargetsImported>true</_RaxTranslationsLocalesTargetsImported>
   </PropertyGroup>
 
-  <!-- The application's languages for Runic packaging (#264). When the project leaves RaxApplicationLocales
+  <!-- The application's languages for Runic Artifex packaging (#264). When the project leaves RaxApplicationLocales
        empty, each rax.json adds its baseLocale and then its locales (strings, or objects with a tag), without the
        pseudoLocales, as RaxApplicationLocale items in front of the project's own ones. `dotnet runic package` and the
        macOS development bundle read RaxApplicationLocales and these items; they keep each language once and take an

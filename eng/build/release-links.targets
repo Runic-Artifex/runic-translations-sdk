@@ -1,8 +1,8 @@
 <Project>
-  <!-- Keep in sync with rax-sdk eng/build/release-links.targets. -->
+  <!-- Keep in sync with sdk eng/build/release-links.targets. -->
   <!-- Links that leave a package point at the release tag, v$(PackageVersion),
        never at the main branch: the packed README, diagnostic help links and
-       experimental API links. rax-sdk keeps the same file and documents it in
+       experimental API links. sdk keeps the same file and documents it in
        its eng/build/README.md. -->
   <PropertyGroup>
     <RaxReleaseTag Condition="'$(RaxReleaseTag)' == ''">v$(PackageVersion)</RaxReleaseTag>

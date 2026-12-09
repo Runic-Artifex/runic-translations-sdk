@@ -14,7 +14,7 @@ Each publish takes well under a minute with a warm NuGet cache and needs the Nat
 - **The probe** (`Probe/AotSizeProbe.csproj`) is a console application with a generated catalog that `fixture.mjs`
   writes to `artifacts/aot-size/catalog`: `messages` messages in the first `locales` of en, de, fr, pl, ar, ja, ru, es,
   it and pt, in a pattern of 14 plain texts, 3 with a string input, 2 plurals and a number per 20 messages. Its
-  `Program.cs` registers the catalog in a translation context, as Runic applications do, and formats every message, so nothing of the catalog is trimmed.
+  `Program.cs` registers the catalog in a translation context, as Runic Artifex applications do, and formats every message, so nothing of the catalog is trimmed.
   Each message is formatted from its own non-inlined method `Calls.M<n>`, so the probe's own code does not depend on how
   much ILC inlines into one large `Main`. `measure.mjs` publishes it for linux-x64
   with an mstat file, runs it in every locale and checks that it prints every message.

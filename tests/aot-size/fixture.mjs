@@ -83,7 +83,7 @@ export function writeFixture(directory, messages, locales) {
     `    [MethodImpl(MethodImplOptions.NoInlining)] internal static void M${index}(AppText text) => ${call(index)}`);
   writeFileSync(resolve(directory, "Program.cs"), [
     "using System.Runtime.CompilerServices;", "using AotSizeProbe.Translations;", "",
-    // Registered in a translation context, as Runic applications register their catalogs (sdk#1109).
+    // Registered in a translation context, as Runic Artifex applications register their catalogs (sdk#1109).
     "var context = await RunicArtifex.Translations.TranslationContext.CreateBuilder().AddCatalog(AppTextCatalog.Registration)",
     `    .BuildAsync(Environment.GetEnvironmentVariable("PROBE_LOCALE") ?? "${locales[0]}");`,
     "var text = new AppText(context);",

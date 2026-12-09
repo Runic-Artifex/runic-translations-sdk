@@ -8,7 +8,7 @@ export type ConfigureLocaleResolver = (resolver: () => string) => () => void;
 /** What {@link useMessageLocale} follows: a getter over Svelte state, or a {@link SvelteLocale}-like object. */
 export type MessageLocaleInput = (() => string) | { readonly locale: string; readonly requestedLocale?: string };
 
-// The shared locale channel of the generated runtimes (Runic Translations 0.9 or later): every catalog on the page without
+// The shared locale channel of the generated runtimes (Translations 0.9 or later): every catalog on the page without
 // a resolver of its own reads `resolver`, the last of `resolvers` (the installed ones in installation order, each removed by
 // identity). The shape is the runtimes' protocol; members are only ever added.
 interface LocaleChannel {
@@ -19,7 +19,7 @@ interface LocaleChannel {
 }
 
 // Both channels are published under two names through 1.0.x (D096.8): their own and their former names, which the runtimes
-// generated before the Runic Artifex rename (0.9 to 0.16), this adapter and the Vite plugin before 0.17, and Runic SDK 0.24's
+// generated before the Runic Artifex rename (0.9 to 0.16), this adapter and the Vite plugin before 0.17, and SDK 0.24's
 // Views and Inspect use.
 // Both names hold the same object, so packages from both sides of the rename share it; with one object nothing is copied
 // between them, so nothing can echo. The object found under either name is kept, the current name's first.
@@ -45,7 +45,7 @@ function localeChannel(): LocaleChannel {
   return channel;
 }
 
-// The text-change channel (Runic Translations 0.12 or later): in development, the Vite plugin increments `revision` and
+// The text-change channel (Translations 0.12 or later): in development, the Vite plugin increments `revision` and
 // calls every listener once per update in which message text changed in place. The shape is a protocol between
 // packages; members are only ever added, and whoever comes first creates it.
 interface TextChannel {
@@ -87,7 +87,7 @@ const followTextChanges = createSubscriber(update => {
  * render already uses the locale, and removes it when the component is destroyed. Resolvers are kept in installation
  * order and removed by identity, so the latest one that is still mounted applies, whatever order components are
  * destroyed in. With one argument it sets the generated runtimes' shared locale channel, which every catalog generated
- * by Runic Translations 0.9 or later reads when it has no resolver of its own.
+ * by Translations 0.9 or later reads when it has no resolver of its own.
  *
  * During server rendering the one-argument form installs nothing: a shared resolver would be process-wide, so concurrent
  * requests would read each other's locale. The server's locale is the request's, from the generated `runWithLocale`

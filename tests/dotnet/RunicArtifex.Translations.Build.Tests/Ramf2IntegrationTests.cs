@@ -294,7 +294,7 @@ internal sealed class Ramf2IntegrationTests
         var mounted = Read(Project[..^1] + ",\"sourceRoots\":[{\"path\":\"../feature\",\"namespace\":[]}]}");
         Assert.Equal(Path.GetFullPath("../feature", directory), mounted.SourceRoots.Single());
         foreach ((string json, string error) in new[] {
-            ("""["not","an","object"]""", "Runic project root must be an object."),
+            ("""["not","an","object"]""", "The Translations project root must be an object."),
             (Project[..^1] + ",\"sourceRoots\":{\"path\":\"../feature\"}}", "sourceRoots must be an array."),
             (Project[..^1] + ",\"sourceRoots\":[{\"namespace\":[]}]}", "Each source root must declare a non-empty path."),
             (Project[..^1] + ",\"sourceRoots\":[\"../feature\"]}", "Each source root must declare a non-empty path."),
@@ -342,7 +342,7 @@ internal sealed class Ramf2IntegrationTests
         ProcessResult result = TestFixture.RunTool(temporary, "validate", "--project", "translations");
         Assert.Equal(2, result.ExitCode, result.Combined);
         Assert.Contains("RAXTR0019", result.Combined);
-        Assert.Contains("Runic project root must be an object.", result.Combined);
+        Assert.Contains("The Translations project root must be an object.", result.Combined);
     }
     [Test, DisplayName("RAMF2 CLI emits and verifies the cohesive contract")]
     public void ActivatedV5Cli()

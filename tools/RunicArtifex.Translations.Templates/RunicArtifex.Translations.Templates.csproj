@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <PackageId>RunicArtifex.Translations.Templates</PackageId>
-    <Description>.NET project and item templates for Runic Translations.</Description>
+    <Description>.NET project and item templates for Runic Artifex Translations.</Description>
     <PackageType>Template</PackageType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeContentInPack>true</IncludeContentInPack>

@@ -96,7 +96,7 @@ internal static class Ramf2CldrFormats
     // The message's currency, unit and compact data: its own (an artifact's formatData), else the catalog's, which a pack
     // or overlay without any borrows when it is bound to the catalog.
     private static Ramf2FormatData Data(Ramf2FormatData? data) =>
-        data is { HasFormatters: true } ? data : throw new TranslationFormatException("The message has no embedded CLDR currency, unit or compact data; build it with the Runic compiler.");
+        data is { HasFormatters: true } ? data : throw new TranslationFormatException("The message has no embedded CLDR currency, unit or compact data; build it with the Runic Artifex Translations compiler.");
 
     /// <summary>
     /// <c>:currency</c>: the amount rounded to <paramref name="fractionDigits"/> (the currency's CLDR digits by default), in

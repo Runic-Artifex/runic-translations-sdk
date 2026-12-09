@@ -33,7 +33,7 @@ internal sealed partial class Ramf2LanguageServer
     private bool _shutdown;
     private bool _configurationSync;
     private bool _codeDescriptionSupport;
-    // The Runic protocol revision every session speaks (experimental.rax.protocol). Revision 1, the behaviour of
+    // The Runic Artifex protocol revision every session speaks (experimental.rax.protocol). Revision 1, the behaviour of
     // Translations 0.13 for a client without initializationOptions.runicProtocol, was removed in 0.15 after its
     // one-minor transition (D069.3, D070.1, #263). runicProtocol is no longer read: any value, or none, gets revision 2.
     internal const int LatestProtocol = 2;
@@ -750,7 +750,7 @@ internal sealed partial class Ramf2LanguageServer
             string sourcePath = LocalPath(uri); var workspace = ReadWorkspace(sourcePath, uri);
             var completions = entry is { IsGroup: false } ? workspace.Complete(sourcePath, entry.Key, MessageOffset(entry, atByte)) : workspace.LanguageService.Complete(null, 0);
             var items = completions.ToDictionary(item => item.Label, item => item.Detail, StringComparer.Ordinal);
-            foreach (string label in labels) items.TryAdd(label, "Runic semantic translation contract");
+            foreach (string label in labels) items.TryAdd(label, "Runic Artifex semantic translation contract");
             return new JsonArray(items.OrderBy(item => item.Key, StringComparer.Ordinal).Select(item => (JsonNode)new JsonObject { ["label"] = item.Key, ["detail"] = item.Value, ["kind"] = 14 }).ToArray());
         }
         return null;
@@ -778,7 +778,7 @@ internal sealed partial class Ramf2LanguageServer
             ["completionProvider"] = new JsonObject { ["triggerCharacters"] = new JsonArray("$", ":", "#", "/", "=") },
             ["experimental"] = new JsonObject { [_formerClient ? FormerNamespace : CurrentNamespace] = RaxCapability() },
         },
-        ["serverInfo"] = new JsonObject { ["name"] = "Runic RAMF2", ["version"] = Program.Version },
+        ["serverInfo"] = new JsonObject { ["name"] = "Runic Artifex RAMF2", ["version"] = Program.Version },
     };
 
     // The owning catalog and the file's locale, for a client's status display. A file that no
@@ -869,7 +869,7 @@ internal sealed partial class Ramf2LanguageServer
         }
         return false;
     }
-    private const string MixedWorkspaceRefusal = "Rename refused: this workspace contains application or legacy sources whose references Runic cannot safely rewrite. Use the native language refactor, or explicitly choose Rename Resource in Resource Sources and update call sites separately.";
+    private const string MixedWorkspaceRefusal = "Rename refused: this workspace contains application or legacy sources whose references Runic Artifex Translations cannot safely rewrite. Use the native language refactor, or explicitly choose Rename Resource in Resource Sources and update call sites separately.";
     private static bool IsWithin(string root, string path) => PathContainment.IsWithin(root, path);
     // TranslationSource uses portable separators, including on Windows. Buffer overlays
     // must use the same key as disk sources or the workspace receives duplicates.
@@ -1316,7 +1316,7 @@ internal sealed partial class Ramf2LanguageServer
         bool configuration = Path.GetFileName(LocalPath(uri)) == "rax.json";
         string extension = Path.GetExtension(LocalPath(uri));
         if (!configuration && !extension.Equals(".ramf2", StringComparison.OrdinalIgnoreCase) && !extension.Equals(".mf2", StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("The Runic language server supports .mf2, .ramf2, and rax.json synchronization; use the native service for application sources.");
+            throw new ArgumentException("The Runic Artifex Translations language server supports .mf2, .ramf2, and rax.json synchronization; use the native service for application sources.");
         string path = LocalPath(uri);
         bool direct = extension.Equals(".mf2", StringComparison.OrdinalIgnoreCase);
         // Parsed when a request or a publication first needs it: a burst of keystrokes parses the document once (#271).

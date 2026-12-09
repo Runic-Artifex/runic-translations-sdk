@@ -1,6 +1,6 @@
-# Releasing Runic Translations SDK
+# Releasing Runic Artifex Translations
 
-Runic Translations releases eight NuGet packages together: `RunicArtifex.Translations`,
+Translations releases eight NuGet packages together: `RunicArtifex.Translations`,
 `RunicArtifex.Translations.Build`, `RunicArtifex.Translations.CommandLine`, `RunicArtifex.Translations.Hosting`, `RunicArtifex.Translations.Tooling`,
 `RunicArtifex.Translations.Wpf`, `RunicArtifex.Translations.Templates`, and
 `RunicArtifex.Translations.Tool`. It also releases the Vite, Svelte, and SvelteKit
@@ -39,7 +39,7 @@ One directory per section, one file per entry:
 | `ci/` | `## Release engineering`, a list. |
 | `known-issues/` | `## Known issues`, a list. |
 
-This is rax-sdk's layout, except that Translations lists its feature sections
+This is sdk's layout, except that Translations lists its feature sections
 before Upgrading and calls the CI section Release engineering, as its notes did
 before.
 
@@ -278,12 +278,12 @@ floor. A `-0.0` bound in a `PackageReference` would be NU5104 at pack time ("a
 stable release of a package should not have a prerelease dependency"), an error
 in Verification builds (`CI=true`); after the `.nuspec` is generated NuGet no
 longer checks it, and nuget.org accepts the bound (0.9.1 shipped
-`[0.9.1, 0.10.0-0.0)` this way). rax-sdk's train gate (`eng/train/checks.mjs`,
+`[0.9.1, 0.10.0-0.0)` this way). sdk's train gate (`eng/train/checks.mjs`,
 `lintRanges`) expects the same form.
 
 ## Release trains
 
-Runic Command Line, Runic Translations and Runic SDK release as one train, in
+Runic Artifex Command Line, Translations and Runic Artifex SDK release as one train, in
 that order (D060). `RunicArtifex.Translations.CommandLine` supports exactly one Command
 Line minor, so a Translations release that moves `RaxCommandLineVersion`
 follows a Command Line release.
@@ -291,8 +291,8 @@ follows a Command Line release.
 **Before Command Line is published (the train feed).** While the version in
 `RaxCommandLineVersion` is not on nuget.org, the CI job **Train feed** runs
 [`eng/train-feed.mjs`](../train-feed.mjs) `prepare`: it takes the Command Line
-packages of that version from a successful rax-cli-sdk `main` CI run, or packs
-rax-cli-sdk at its newest successful `main` commit with its own `eng/pack.sh`,
+packages of that version from a successful Command Line `main` CI run, or packs
+Command Line at its newest successful `main` commit with its own `eng/pack.sh`,
 and uploads them as the `train-feed` artifact. Every managed job then restores
 through it (`RAX_TRAIN_FEED`, read by `Directory.Build.props` and by the
 consumer `NuGet.config` files of the verify scripts), unlocked and against a lock
@@ -301,7 +301,7 @@ file in `obj/`, because those bytes are not the package nuget.org will publish
 run with a `train-feed` artifact.** Locally:
 
 ```sh
-# in rax-cli-sdk: eng/pack.sh 0.12.0 /tmp/cli-feed
+# in command-line: eng/pack.sh 0.12.0 /tmp/cli-feed
 direnv exec . bun eng/train-feed.mjs prepare --from /tmp/cli-feed
 RAX_TRAIN_FEED=$PWD/artifacts/train-feed/nuget direnv exec . bun run test
 ```
@@ -352,7 +352,7 @@ RunicArtifex IDs; the gate at sdk 0.25.0 takes them (row P-tr passed against
 Every package and the SBOM of a release have a signed build-provenance
 attestation from `publish-preview.yml` on `main`; the packages also have an SBOM
 attestation. Releases up to 0.11 also attached and attested the two `.vsix` files;
-the extensions now release from rax-editors. Verify with the GitHub CLI (`gh auth login` first):
+the extensions now release from editors. Verify with the GitHub CLI (`gh auth login` first):
 
 ```sh
 version=0.8.0
@@ -402,7 +402,7 @@ inputs**, not the commit the build ran on (D069.2). Bun packs with fixed mtimes,
 modes and entry order, and the stamped archive is re-gzipped with a zero mtime and
 no host operating system in its header, so the bytes depend only on those inputs and
 the stamped version. A commit outside them (a workflow, a .NET project, the editor,
-a document) leaves every npm archive and its integrity unchanged, so rax-sdk's
+a document) leaves every npm archive and its integrity unchanged, so sdk's
 template locks and train candidates stay valid while `main` moves.
 
 `eng/release/npm-inputs.mjs` defines the inputs of each package: its directory, the
@@ -433,7 +433,7 @@ through its package page or the documentation portal. Nothing else in a README
 changes; `eng/release/readme-pack.test.mjs` packs READMEs and compares them with
 their source, so shell line continuations survive on Linux.
 `eng/build/release-links.targets` does this for NuGet packages and
-`eng/release/readme-links.mjs` for npm packages; rax-sdk keeps the same files.
+`eng/release/readme-links.mjs` for npm packages; sdk keeps the same files.
 The C# generator's diagnostic help links also name the tag
 (`RaxDiagnosticsCatalog` in `Directory.Build.props`).
 
@@ -453,7 +453,7 @@ and install lines; pull requests add their notes beside it as fragments (see
 ### Release candidates and 1.0.0
 
 Translations goes through `1.0.0-rc.N` to `1.0.0` in the release train, after
-Command Line and before Runic SDK. An rc is a routine release, except:
+Command Line and before SDK. An rc is a routine release, except:
 
 - **Validate version** accepts `1.0.0-rc.N` and `1.0.0` (see
   [Release versions](#release-versions)).
@@ -476,7 +476,7 @@ configuration from the former SDK repository.
 
 ## Versions before 1.0
 
-Releases before 1.0 use plain `0.y.z` versions, as Runic SDK does from 0.9.0
+Releases before 1.0 use plain `0.y.z` versions, as SDK does from 0.9.0
 (no `-preview.N` suffix; the last such release was `0.7.0-preview.4`). Until 1.0:
 
 - A new minor release (`0.8.0`, `0.9.0`) may contain breaking changes, each listed
@@ -491,7 +491,7 @@ Releases before 1.0 use plain `0.y.z` versions, as Runic SDK does from 0.9.0
 ## Versioning and support from 1.0
 
 This policy takes effect with 1.0.0. The
-[Runic SDK release guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
+[SDK release guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
 has the shared policy for the three SDKs: SemVer rules and what counts as
 breaking, enforcement, package tiers, .NET versions, deprecation and fixes. The
 [documentation portal](https://docs.runic-artifex.eu/support/policy/) states the
@@ -513,14 +513,14 @@ same policy. For Translations:
 - The `lsp` command of `RunicArtifex.Translations.Tool` (hidden from help) is covered
   by these rules: the standard LSP surface it advertises in `initialize` and the
   `experimental.rax` protocol, including that capability key, with its `rax.*`
-  commands and `rax/*` requests. A change to the Runic protocol is a new revision
+  commands and `rax/*` requests. A change to the Runic Artifex protocol is a new revision
   that a client asks for, and removing a revision needs a major release (see
   [the language server's compatibility](../../docs/guides/translations/language-server.md#compatibility)).
-  Runic DevKit, the VS Code and Visual Studio extensions that launch it, is
+  Runic Artifex DevKit, the VS Code and Visual Studio extensions that launch it, is
   versioned and released by
-  [rax-editors](https://github.com/Runic-Artifex/editors), not here.
-- `RunicArtifex.Translations.CommandLine` depends on Runic Command Line. Translations
-  ships 1.0.0 after Command Line 1.0.0 and before Runic SDK 1.0.0 in one release
+  [editors](https://github.com/Runic-Artifex/editors), not here.
+- `RunicArtifex.Translations.CommandLine` depends on Command Line. Translations
+  ships 1.0.0 after Command Line 1.0.0 and before SDK 1.0.0 in one release
   train. Until 1.0 it references the Command Line minor it was tested with
   (`[0.y.0, 0.(y+1))`), and from 1.0 the tested major (`[1.y.0, 2.0)`); a plain
   Translations release never depends on a Command Line prerelease. Its release notes

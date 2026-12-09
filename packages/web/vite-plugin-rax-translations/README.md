@@ -1,6 +1,6 @@
 # @runic-artifex/vite-plugin-rax-translations
 
-Import generated Runic Translations messages through stable Vite virtual modules, with typed message inputs, production tree shaking, source watching, and HMR. The plugin maps compiler-produced ESM into Vite; it never parses translation authoring JSON in JavaScript.
+Import generated Runic Artifex Translations messages through stable Vite virtual modules, with typed message inputs, production tree shaking, source watching, and HMR. The plugin maps compiler-produced ESM into Vite; it never parses translation authoring JSON in JavaScript.
 
 ## Install
 
@@ -62,7 +62,7 @@ compares the regenerated catalog with the previous one:
   [text-change channel](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/esm.md#text-changes-during-development),
   once per update, and whatever listens re-renders its messages, as a locale
   switch does. `useMessageLocale` from `@runic-artifex/translations-svelte`
-  listens, and so do the rax-sdk text helpers (`@runic-artifex/views`, and the
+  listens, and so do the SDK's text helpers (`@runic-artifex/views`, and the
   React, Vue, Svelte and Angular packages) from their release that supports it.
   A page with no listener reloads, so it never shows stale text.
 - **Everything else reloads the page,** with the reason in the dev server's log,
@@ -88,7 +88,7 @@ ESM is the same.
 ### Message markers for inspectors
 
 Under `vite dev` the text-change channel also has a `markers` member. An
-inspector such as rax-sdk's Runic Inspect turns marker mode on while its select
+inspector such as the SDK's Runic Artifex Inspect turns marker mode on while its select
 mode is on; every `m.key()` call then puts an invisible marker in front of its
 text that names the message's catalog, key and locale, and the page renders
 again with them, as on a locale switch. Turning it off renders the plain text
@@ -129,7 +129,7 @@ change arrives.
 ### In-page editing API
 
 Under `vite dev` in project mode, the dev server offers a small HTTP API for
-editing a translation from the page itself, such as rax-sdk's Runic Inspect:
+editing a translation from the page itself, such as the SDK's Runic Artifex Inspect:
 read a message in every locale, then write one locale's text back to its source.
 The write goes through the same compile and comparison as a save in an editor,
 so the page shows the new text in place (see above). The API exists only on the
@@ -311,7 +311,7 @@ write your sources. Prefer addresses and networks, such as Tailscale's
 `100.64.0.0/10`. The environment variable takes the
 same entries separated by commas or spaces, and adds to the option.
 `RAX_DEV_ALLOW` is the setting vite-plugin-rax (`@runic-artifex/vite-plugin-rax`)
-also reads for Runic Inspect's dev endpoints, so one variable admits a client to
+also reads for Runic Artifex Inspect's dev endpoints, so one variable admits a client to
 both. `RUNIC_TRANSLATIONS_EDIT_ALLOW`, its former name, was removed in 0.13: the <!-- rax-rename: keep -->
 plugin ignores it and warns when it is set. An invalid
 entry stops the dev server with an error naming it. When the list is not empty,

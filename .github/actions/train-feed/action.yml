@@ -1,6 +1,6 @@
 name: Use the train feed
 description: >-
-  Downloads the Runic Command Line train feed that the train-feed job of this CI run prepared (eng/train-feed.mjs) and
+  Downloads the Command Line train feed that the train-feed job of this CI run prepared (eng/train-feed.mjs) and
   points RAX_TRAIN_FEED at it, so restores find the unpublished Command Line release of this train. Without one it
   does nothing.
 inputs:
@@ -19,4 +19,4 @@ runs:
       shell: bash
       run: |
         echo "RAX_TRAIN_FEED=$GITHUB_WORKSPACE/artifacts/train-feed/nuget" >> "$GITHUB_ENV"
-        echo "::notice title=Train feed::Built against an unpublished Runic Command Line candidate; Publish preview refuses this run."
+        echo "::notice title=Train feed::Built against an unpublished Command Line candidate; Publish preview refuses this run."

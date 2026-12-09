@@ -1,6 +1,6 @@
 # RunicArtifex.Translations.Authoring
 
-Create validated Runic Translations projects. The assembly renders a project plan, checks it with the compiler and writes it with safe filesystem operations, without imposing a user interface.
+Create validated Runic Artifex Translations projects. The assembly renders a project plan, checks it with the compiler and writes it with safe filesystem operations, without imposing a user interface.
 
 ## Install
 

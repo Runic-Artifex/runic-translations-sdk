@@ -1,6 +1,6 @@
 # RunicArtifex.Translations.Compiler
 
-This bundled assembly compiles Runic RAMF2 projects for the shipping Tooling,
+This bundled assembly compiles Runic Artifex RAMF2 projects for the shipping Tooling,
 Build, and CLI products. It accepts UTF-8 sources, returns deterministic
 diagnostics and v5 contract metadata, and supports direct `.mf2` and grouped
 `.ramf2` inputs through one semantic execution model.

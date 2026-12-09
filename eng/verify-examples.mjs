@@ -10,7 +10,7 @@ import { packageEntries, packageNuspec } from "./verify-packages.mjs";
 import { checkNugetManifests } from "./release/nuget-manifest.mjs";
 import { trainFeedNugetConfig } from "./train-feed.mjs";
 
-// The Runic Command Line train feed (eng/train-feed.mjs), mapped in every consumer NuGet.config when it is in use.
+// The Command Line train feed (eng/train-feed.mjs), mapped in every consumer NuGet.config when it is in use.
 const trainFeed = trainFeedNugetConfig();
 
 // Builds the examples that need packed packages: examples/shared-catalog/Frontend, a minimal Vite page, and

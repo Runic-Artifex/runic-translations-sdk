@@ -1,4 +1,4 @@
-# Runic Translations 0.18.0
+# Runic Artifex Translations 0.18.0
 
 Install matching `0.18.0` packages from NuGet and npm: the eight NuGet packages
 (`RunicArtifex.Translations`, `.Build`, `.CommandLine`, `.Hosting`, `.Tooling`,

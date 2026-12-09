@@ -395,7 +395,7 @@ internal static class TranslationDependencyCatalogs
             // rax-* and the former `runic-*` catalog IDs belong to the first-party packages, as in the Vite plugin.  // rax-rename: keep
             if ((catalog.StartsWith("rax-", StringComparison.Ordinal) || catalog.StartsWith("runic-", StringComparison.Ordinal)) && !name.StartsWith("@runic-artifex/", StringComparison.Ordinal))  // rax-rename: keep
             {
-                warnings.Add($"Dependency '{name}' ({packageRoot}) declares catalog ID '{catalog}', which is reserved for the Runic packages (RAXTR0106).");
+                warnings.Add($"Dependency '{name}' ({packageRoot}) declares catalog ID '{catalog}', which is reserved for the Runic Artifex packages (RAXTR0106).");
                 continue;
             }
             if (Path.IsPathRooted(project) || !IsWithin(packageRoot, projectPath) || !File.Exists(projectPath))

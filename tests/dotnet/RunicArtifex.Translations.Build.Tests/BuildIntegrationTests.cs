@@ -212,7 +212,7 @@ internal sealed class BuildIntegrationTests
         if (withGenerator) AddSourceGenerator(temporary);
         ProcessResult failed = Build(temporary);
         Assert.True(failed.ExitCode != 0, $"Build succeeded although the tool exited with {exitCode}:\n" + failed.Combined);
-        Assert.Contains(withGenerator && exitCode == 2 ? "The Runic Translations tool reported translation errors" : $"The Runic Translations tool exited with code {exitCode}.", failed.Combined);
+        Assert.Contains(withGenerator && exitCode == 2 ? "The Runic Artifex Translations tool reported translation errors" : $"The Runic Artifex Translations tool exited with code {exitCode}.", failed.Combined);
         Assert.False(failed.Combined.Contains("MSB3073", StringComparison.Ordinal), failed.Combined);
     }
 

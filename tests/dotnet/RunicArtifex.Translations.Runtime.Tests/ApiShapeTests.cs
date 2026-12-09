@@ -57,10 +57,10 @@ internal sealed class ApiShapeTests
         Assert.True(typeof(TranslationManager).Assembly.GetType("RunicArtifex.Translations.ITranslationSnapshotNotifier") is null, "ITranslationSnapshotNotifier still exists.");
     }
 
-    // rax-sdk's generated Bridge code (Runic.Application.Views.Codegen, BridgeTypeGraph) and its test host
+    // sdk's generated Bridge code (Runic.Application.Views.Codegen, BridgeTypeGraph) and its test host
     // (Runic.Application.Testing, RunicWireValue) use these members by name, without a reference to this package from
     // the Views packages: keep them, with these shapes, in every release (L3-19).
-    [Test, DisplayName("the members rax-sdk's generated Bridge code and test host call keep their shape")]
+    [Test, DisplayName("the members sdk's generated Bridge code and test host call keep their shape")]
     public void RaxSdkBridgeContract()
     {
         var reference = new TranslationReference("app", "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "saved",

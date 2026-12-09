@@ -103,7 +103,7 @@ if (import.meta.hot?.data) {
 export const formatCall = "return formatMessage(";
 
 /**
- * Lets a generated message module mark its text while marker mode is on (sdk#956: Runic Inspect's select mode), or
+ * Lets a generated message module mark its text while marker mode is on (sdk#956: Runic Artifex Inspect's select mode), or
  * returns undefined when its `formatMessage` call is missing or not unique. The call goes through `__raxFormat__`, a name
  * of the same length, so every column stays; `__raxFormat__` formats as before and passes the result to the dev client's
  * `marked`, which returns it unchanged unless marker mode is on. The runtime is imported as a namespace, so a runtime
@@ -138,7 +138,7 @@ export const markerCharacters = { start: "\u2063", zero: "\u2061", one: "\u2062"
  * prefixes its text with an invisible marker that names the message ("Message markers" in the same guide).
  */
 export const devClientCode = `const key = Symbol.for("rax.translations.text");
-// The channel's former name, which Runic Translations before 0.17 and Runic SDK 0.24's Views and Inspect use: both names
+// The channel's former name, which Translations before 0.17 and SDK 0.24's Views and Inspect use: both names
 // hold the same object through 1.0.x (D096.8), so nothing is copied between them.
 const formerKey = Symbol.for("runic.translations.text"); // rax-rename: keep
 const start = "\\u2063", zero = "\\u2061", one = "\\u2062", end = "\\u2064";

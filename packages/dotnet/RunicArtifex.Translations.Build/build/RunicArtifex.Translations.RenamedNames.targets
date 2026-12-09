@@ -4,7 +4,7 @@
        Old-name guards (D079.11), shipped through 1.0.x and removed in 2.0:
        RAXTR0110: an old package ID is in the package graph (a PackageReference, or a package that NuGet resolved);
        RAXTR0086: the project sets an old public MSBuild property or item;
-       RAXTR0111: an old environment variable is set.
+       RAXTR0111: an old environment variable is set, and its new name is not.
        Each name is reported once. A root package imports this file once, also when two of the family's packages ship it. -->
   <PropertyGroup>
     <_RaxTranslationsRenamedNamesImported>true</_RaxTranslationsRenamedNamesImported>
@@ -60,14 +60,18 @@
     <_RaxTranslationsRenamedName Include="RunicTranslationPackage" NewName="RaxTranslationPackage" Kind="property" Condition="'$(RunicTranslationPackage)' != ''" />
     <_RaxTranslationsRenamedName Include="RunicTranslationPackedCatalog" NewName="RaxTranslationPackedCatalog" Kind="property" Condition="'$(RunicTranslationPackedCatalog)' != ''" />
   </ItemGroup>
-  <!-- Old environment variables: none. -->
+  <!-- Old environment variables, reported while the new name is unset. -->
+  <ItemGroup>
+    <_RaxTranslationsRenamedEnvironmentVariable Include="RUNIC_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS" NewName="RAX_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS" Condition="'$([System.Environment]::GetEnvironmentVariable(`RUNIC_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS`))' != '' and '$([System.Environment]::GetEnvironmentVariable(`RAX_TRANSLATIONS_OMIT_SOURCE_DIAGNOSTICS`))' == ''" />
+    <_RaxTranslationsRenamedEnvironmentVariable Include="RUNIC_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS" NewName="RAX_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS" Condition="'$([System.Environment]::GetEnvironmentVariable(`RUNIC_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS`))' != '' and '$([System.Environment]::GetEnvironmentVariable(`RAX_TRANSLATIONS_LSP_SETTLE_DIAGNOSTICS`))' == ''" />
+  </ItemGroup>
 
   <!-- ErrorAndContinue reports every old name, not only the first. -->
   <Target Name="RaxTranslationsReportRenamedNames" BeforeTargets="PrepareForBuild"
           Condition="('@(_RaxTranslationsRenamedName)' != '' or '@(_RaxTranslationsRenamedEnvironmentVariable)' != '') and '$(DesignTimeBuild)' != 'true' and '$(_TargetAssemblyProjectName)' == '' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
     <Error Code="RAXTR0086" File="$(MSBuildProjectFullPath)" HelpKeyword="RAXTR0086" ContinueOnError="ErrorAndContinue"
            Condition="'@(_RaxTranslationsRenamedName)' != ''"
-           Text="The Runic Translations build %(_RaxTranslationsRenamedName.Kind) %(_RaxTranslationsRenamedName.Identity) is renamed to %(_RaxTranslationsRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
+           Text="The Runic Artifex Translations build %(_RaxTranslationsRenamedName.Kind) %(_RaxTranslationsRenamedName.Identity) is renamed to %(_RaxTranslationsRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
     <Error Code="RAXTR0111" File="$(MSBuildProjectFullPath)" HelpKeyword="RAXTR0111" ContinueOnError="ErrorAndContinue"
            Condition="'@(_RaxTranslationsRenamedEnvironmentVariable)' != ''"
            Text="The environment variable %(_RaxTranslationsRenamedEnvironmentVariable.Identity) is renamed to %(_RaxTranslationsRenamedEnvironmentVariable.NewName). The old name no longer applies; set %(_RaxTranslationsRenamedEnvironmentVariable.NewName) instead and remove %(_RaxTranslationsRenamedEnvironmentVariable.Identity) from the environment." />

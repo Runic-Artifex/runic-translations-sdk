@@ -1,7 +1,7 @@
 # Right-to-left text
 
 A placeholder whose value is written in the other direction can reorder the text around it: an Arabic name in an
-English sentence, or a Latin product code in a Hebrew one. Runic Translations isolates placeholders the way Unicode
+English sentence, or a Latin product code in a Hebrew one. Runic Artifex Translations isolates placeholders the way Unicode
 MessageFormat 2 specifies, gives every locale a direction from pinned CLDR data that .NET and the browser share, and
 marks content whose direction differs from the page.
 

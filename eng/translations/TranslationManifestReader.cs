@@ -40,7 +40,7 @@ internal sealed record TranslationManifestLayout(IReadOnlyList<string> SourceRoo
 internal static class TranslationManifestReader
 {
     internal const string InvalidJson = "rax.json is not valid JSON.";
-    internal const string NotAnObject = "Runic project root must be an object.";
+    internal const string NotAnObject = "The Translations project root must be an object.";
     internal const string SourceRootsNotArray = "sourceRoots must be an array.";
     internal const string SourceRootWithoutPath = "Each source root must declare a non-empty path.";
     internal const string SourceRootInvalidPath = "Each source root path must be a valid file-system path.";

@@ -23,9 +23,9 @@ namespace RunicArtifex.Translations.Tooling;
 /// </remarks>
 public static class TranslationInterchange
 {
-    /// <summary>The closed Runic XLIFF interchange profile identifier.</summary>
+    /// <summary>The closed Runic Artifex XLIFF interchange profile identifier.</summary>
     public const string XliffProfile = "rax.xliff21.closed-text";
-    /// <summary>The closed Runic XLIFF interchange profile version that export writes. Import also reads version 2.</summary>
+    /// <summary>The closed Runic Artifex XLIFF interchange profile version that export writes. Import also reads version 2.</summary>
     public const int XliffProfileVersion = 3;
     internal const string XliffNamespace = "urn:oasis:names:tc:xliff:document:2.0";
     internal const string NeedsReviewSubState = "rax:needs-review";
@@ -50,7 +50,7 @@ public static class TranslationInterchange
     private const int MaximumReviewEntries = 50_000;
     private const int MaximumReviewBytes = 8 * 1024 * 1024;
 
-    /// <summary>Exports a successful RAMF2 v5 project compilation as the closed Runic XLIFF 2.1 profile, one document per non-default locale.</summary>
+    /// <summary>Exports a successful RAMF2 v5 project compilation as the closed Runic Artifex XLIFF 2.1 profile, one document per non-default locale.</summary>
     /// <remarks>
     /// An approved review entry whose source fingerprint no longer matches the unit's current source fingerprint
     /// is exported as needs-review and reported as <c>REVIEW-STALE</c>. Entries for keys or locales that are not
@@ -94,7 +94,7 @@ public static class TranslationInterchange
         return new TranslationXliffExportResult(documents, new TranslationInterchangeReport(losses));
     }
 
-    /// <summary>Imports a Runic XLIFF 2.0 or 2.1 document (profile 2 or 3, or a file a TMS wrote from one) into MF2 message documents.</summary>
+    /// <summary>Imports a Runic Artifex XLIFF 2.0 or 2.1 document (profile 2 or 3, or a file a TMS wrote from one) into MF2 message documents.</summary>
     /// <remarks>
     /// Every unit is applied, skipped or refused on its own; see <see cref="TranslationXliffImportResult.Units"/>.
     /// <see cref="TranslationXliffImportResult.Messages"/> holds the applied units. Without the live compilation the
@@ -480,13 +480,13 @@ public sealed class TranslationXliffImportResult
     public string TargetLocale { get; }
     /// <summary>The MF2 message of every applied unit.</summary>
     public IReadOnlyList<TranslationMf2Document> Messages { get; }
-    /// <summary>The review state of the applied units that state one: through a Runic review note, an XLIFF segment state, or a changed source.</summary>
+    /// <summary>The review state of the applied units that state one: through a Runic Artifex review note, an XLIFF segment state, or a changed source.</summary>
     public TranslationInterchangeReview Review { get; }
     /// <summary>Notices that do not refuse a unit, such as an ignored translator note or a demoted approval.</summary>
     public TranslationInterchangeReport Report { get; }
     /// <summary>The outcome of every unit in document order: applied, skipped or refused, with its reason.</summary>
     public IReadOnlyList<TranslationXliffUnitResult> Units { get; }
-    /// <summary>The Runic profile version that the document's units record, or <see cref="TranslationInterchange.XliffProfileVersion"/> when they record none.</summary>
+    /// <summary>The Runic Artifex profile version that the document's units record, or <see cref="TranslationInterchange.XliffProfileVersion"/> when they record none.</summary>
     public int ProfileVersion { get; }
 }
 

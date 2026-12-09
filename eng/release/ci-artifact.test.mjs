@@ -257,7 +257,7 @@ test("from 1.0 the package validation baseline is a stable release, never a prer
 test("publication reuses the CI artifacts and never reruns tests or packing", () => {
   const ci = workflow("ci.yml"), release = workflow("publish-preview.yml");
   expect(ci.jobs["build-and-test"].steps.find(s => s.uses?.startsWith("actions/upload-artifact@")).with.name).toBe(ARTIFACT);
-  // The editor extensions release from rax-editors: neither workflow builds or downloads a VSIX.
+  // The editor extensions release from editors: neither workflow builds or downloads a VSIX.
   expect(JSON.stringify([ci, release])).not.toMatch(/vsix/i);
   expect(release.jobs.candidate.steps.find(s => s.id === "ci").run).toBe("bun eng/release/ci-artifact.mjs find-ci");
   expect(release.jobs.candidate.if).toContain("github.ref == 'refs/heads/main'");

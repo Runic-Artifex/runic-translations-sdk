@@ -10,7 +10,7 @@ import { verifyComponentLibraryExample, verifySharedCatalogFrontend } from "./ve
 import { checkNugetManifests, packageNuspec } from "./release/nuget-manifest.mjs";
 import { trainFeedNugetConfig } from "./train-feed.mjs";
 
-// The Runic Command Line train feed (eng/train-feed.mjs), mapped in every consumer NuGet.config when it is in use.
+// The Command Line train feed (eng/train-feed.mjs), mapped in every consumer NuGet.config when it is in use.
 const trainFeed = trainFeedNugetConfig();
 
 function quoted(value) {
@@ -450,7 +450,7 @@ export async function verifyPackages(version = workspace.version) {
     }
 
     // Exercise the documented typed API from an application's own library
-    // reference. Runic dependencies must still come entirely from the feed.
+    // reference. Runic Artifex dependencies must still come entirely from the feed.
     const consoleApp = join(directory, "console-app");
     mkdirSync(consoleApp);
     writeFileSync(join(consoleApp, "Consumer.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><ProjectReference Include="../GeneratedTranslations/GeneratedTranslations.csproj"/></ItemGroup></Project>`);

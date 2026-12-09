@@ -1,4 +1,4 @@
-# Runic Translations package consumer
+# Runic Artifex Translations package consumer
 
 This executable restores the runtime, generator, and Build packages from an isolated
 local feed, verifies the exact runtime/compiler/generator/Build/tool package split,

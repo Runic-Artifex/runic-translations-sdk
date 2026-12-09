@@ -6,7 +6,7 @@
     <AssemblyName>RunicArtifex.Translations.Tool</AssemblyName>
     <RootNamespace>RunicArtifex.Translations.Tool</RootNamespace>
     <PackageId>RunicArtifex.Translations.Tool</PackageId>
-    <Description>Deterministic validation and generation tool for Runic Translations.</Description>
+    <Description>Deterministic validation and generation tool for Runic Artifex Translations.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>rax-translations</ToolCommandName>

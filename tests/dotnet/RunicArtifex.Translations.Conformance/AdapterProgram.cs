@@ -11,7 +11,7 @@ using RunicArtifex.Translations.Generated;
 
 namespace RunicArtifex.Translations.Conformance;
 
-// The conformance adapter of the .NET Translations runtime (rax-sdk's eng/conformance/PROTOCOL.md): one JSON request
+// The conformance adapter of the .NET Translations runtime (sdk's eng/conformance/PROTOCOL.md): one JSON request
 // per line on stdin, one response per line on stdout; everything else goes to stderr. The driver
 // (eng/conformance/translations) reads the corpus, applies the pack recipes and matches the results. This program maps
 // the tr.* operations onto the public API that generated code and applications use: TranslationPackLoader for exact

@@ -1,4 +1,4 @@
-# Runic Translations contracts
+# Runic Artifex Translations contracts
 
 This directory defines the single translation contract emitted by the current
 release. Source organization can be direct `.mf2` messages or grouped `.ramf2`

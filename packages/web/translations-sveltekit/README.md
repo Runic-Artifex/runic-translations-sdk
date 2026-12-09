@@ -1,7 +1,7 @@
 # `@runic-artifex/translations-sveltekit`
 
 SvelteKit locale routing, request handling, and browser-navigation helpers for
-Runic Translations. It resolves each request's locale from the URL, a cookie,
+Runic Artifex Translations. It resolves each request's locale from the URL, a cookie,
 the application, or `Accept-Language`. It rewrites localized paths onto your
 normal routes and scopes generated message calls to the request during server
 rendering.
@@ -19,7 +19,7 @@ npm install --save-dev --save-exact \
   @runic-artifex/vite-plugin-rax-translations@<VERSION>
 ```
 
-Use one exact release for all Runic packages and the `RunicArtifex.Translations.Tool`
+Use one exact release for all Runic Artifex packages and the `RunicArtifex.Translations.Tool`
 tool. The package requires `@sveltejs/kit` 3. Request-scoped rendering uses the
 generated `/server` module, which imports `AsyncLocalStorage` from
 `node:async_hooks`. Node adapters work as-is. Edge platforms such as Cloudflare
@@ -89,7 +89,7 @@ is `rtl` for a right-to-left locale such as `ar` or `he` and `ltr` otherwise
 (`textDirection(locale)`). With the generated `runWithLocale`, message
 calls during the request use the request's locale and concurrent renders stay
 isolated. One `runWithLocale` covers every catalog in the server process that
-Runic Translations 0.9 or later generated, such as a component library's: the
+Translations 0.9 or later generated, such as a component library's: the
 generated server modules share one `AsyncLocalStorage`, and each catalog
 resolves the request's tag under its own locales. Library text therefore renders
 in the request's locale on the server and does not change at hydration when the

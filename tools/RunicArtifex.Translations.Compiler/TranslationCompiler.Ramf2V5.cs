@@ -717,7 +717,7 @@ public static partial class TranslationCompiler
             callerContract = callerMemo.Json;
         else
         {
-            // Each message's JSON is reused from the last compile while its contract is the same. Runic's built-in markup is
+            // Each message's JSON is reused from the last compile while its contract is the same. Translations' built-in markup is
             // written with its names from before the Runic Artifex rename (rax:strong as the former namespace's strong), so a
             // catalog keeps its contract fingerprint across the rename and references, packs and state that 0.16 persisted
             // stay valid (D096.1). The caller contract is only hashed, never shipped.

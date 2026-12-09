@@ -1,6 +1,6 @@
 # RunicArtifex.Translations.Build
 
-Connect a conventional Runic MF2 project to MSBuild. The package discovers the
+Connect a conventional Translations project to MSBuild. The package discovers the
 project, feeds its inputs to the typed C# source generator, and can invoke a
 pinned local tool to produce locale-v5 JSON or the ESM ABI-4 package.
 
@@ -152,8 +152,8 @@ skipped, so that a misspelled assertion is not silently ignored.
 Design-time content is not checked: attributes and elements in namespaces listed
 by `mc:Ignorable` (such as `d:`) are skipped, as is everything inside
 `mc:AlternateContent`, because the branch WPF compiles depends on the namespaces
-it understands. The Runic and WPF namespaces stay checked even when listed.
-Runic declarations are recognized through the
+it understands. The Translations and WPF namespaces stay checked even when listed.
+Translations declarations are recognized through the
 `https://runic-artifex.eu/xaml/translations` URI that RunicArtifex.Translations.Wpf
 defines with `XmlnsDefinition`, or through the
 `clr-namespace:RunicArtifex.Translations.Wpf` mapping, with or without
@@ -187,7 +187,7 @@ See [Pseudo-locales](https://github.com/Runic-Artifex/translations/blob/main/doc
 and ESM groups; C# remains source-generator owned. Generated C# is never written
 to disk by this package—it belongs to the source generator.
 
-Every public property, item and metadata name starts with `Runic`. The names
+Every public property, item and metadata name starts with `Rax` (from 0.8 to 0.16, `Runic`). The names
 from before 0.8 (`TranslationsOutputPath`, `TranslationProject`, …) and the
 retired `TranslationsEmitTypeScript`, `TranslationsEmitTemplateManifest` and
 `TranslationsEmitCpp` selections fail the build with
@@ -248,9 +248,9 @@ CLDR data. The build fails with
 [`RAXTR0108`](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/diagnostics.md#raxtr0108)
 when it finds no catalog locale or no `RunicArtifex.Translations` reference.
 
-## The application's languages for Runic packaging
+## The application's languages for Runic Artifex packaging
 
-A Runic Desktop application declares the languages it is translated into with the MSBuild property
+A Runic Artifex Desktop application declares the languages it is translated into with the MSBuild property
 `RaxApplicationLocales` and `RaxApplicationLocale` items: `dotnet runic package` writes them into the macOS,
 MSIX and Linux packages, and the macOS development bundle of `dotnet run` lists them in `CFBundleLocalizations`. When
 the project leaves `RaxApplicationLocales` empty, this package fills them from `rax.json`: `baseLocale` first, as

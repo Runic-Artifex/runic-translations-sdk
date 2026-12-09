@@ -24,7 +24,7 @@ internal static class InputFiles
         string supplied = Path.GetFullPath(projectPath, currentDirectory);
         string configPath = Directory.Exists(supplied) ? Path.Combine(supplied, "rax.json") : supplied;
         if (!File.Exists(configPath))
-            throw new ToolUsageException($"Runic translation project '{NormalizePath(projectPath)}' does not contain rax.json.");
+            throw new ToolUsageException($"Translations project '{NormalizePath(projectPath)}' does not contain rax.json.");
         if (!string.Equals(Path.GetFileName(configPath), "rax.json", StringComparison.Ordinal))
             throw new ToolUsageException("--project must name a translations directory or its rax.json file.");
 

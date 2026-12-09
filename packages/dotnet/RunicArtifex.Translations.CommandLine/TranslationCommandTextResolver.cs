@@ -11,7 +11,7 @@ using RunicArtifex.Translations.CommandLine.Translations;
 
 namespace RunicArtifex.Translations.CommandLine;
 
-/// <summary>Translates RunicArtifex.CommandLine framework and application text with Runic Translations.</summary>
+/// <summary>Translates RunicArtifex.CommandLine framework and application text with Runic Artifex Translations.</summary>
 /// <remarks>
 /// <para>
 /// Each text key is looked up by name: <see cref="GetMessageName"/> removes the hyphens of the key and capitalizes

@@ -14,7 +14,7 @@ public static partial class TranslationCompiler
     internal static readonly string[] LocaleMembers = { "tag", "fallback", "validation" };
     internal static readonly string[] RuntimeMembers = { "unsupportedLocale", "missingKey", "bidiIsolation" };
 
-    /// <summary>Compiles a convention-based Runic project whose messages are standard MF2 files.</summary>
+    /// <summary>Compiles a convention-based Translations project whose messages are standard MF2 files.</summary>
     /// <remarks>
     /// The project file is named <c>rax.json</c>. Message paths are relative to its directory and
     /// use the convention <c>{locale}/{message-id}.mf2</c>.
@@ -58,17 +58,17 @@ public static partial class TranslationCompiler
         JsonValue root = parsed.Root!;
         if (root.Kind != JsonKind.Object)
         {
-            diagnostics.Add("RAXTR0019", TranslationDiagnosticSeverity.Error, "Runic project root must be an object.", parsed.Source, root.Span);
+            diagnostics.Add("RAXTR0019", TranslationDiagnosticSeverity.Error, "The Translations project root must be an object.", parsed.Source, root.Span);
             return null;
         }
         ValidateKnownMembers(root, Mf2ProjectMembers, parsed.Source, diagnostics);
         JsonProperty? version = Required(root, "schemaVersion", JsonKind.Number, parsed.Source, diagnostics);
         if (version is not null && !string.Equals(version.Value.Text, "1", StringComparison.Ordinal))
-            diagnostics.Add("RAXTR0003", TranslationDiagnosticSeverity.Error, "Unsupported Runic project schemaVersion.", parsed.Source, version.Value.Span);
+            diagnostics.Add("RAXTR0003", TranslationDiagnosticSeverity.Error, "Unsupported Translations project schemaVersion.", parsed.Source, version.Value.Span);
         JsonProperty? schema = root.Property("$schema");
         if (schema is not null && (schema.Value.Kind != JsonKind.String ||
             !string.Equals(schema.Value.Text, "https://runic-artifex.eu/schemas/translations/project-v1.schema.json", StringComparison.Ordinal)))
-            diagnostics.Add("RAXTR0003", TranslationDiagnosticSeverity.Error, "The Runic project uses an unknown $schema URI.", parsed.Source, schema.Value.Span);
+            diagnostics.Add("RAXTR0003", TranslationDiagnosticSeverity.Error, "The Translations project uses an unknown $schema URI.", parsed.Source, schema.Value.Span);
 
         var model = new ManifestModel(parsed.Source);
         JsonProperty? catalog = Required(root, "catalog", JsonKind.String, parsed.Source, diagnostics);

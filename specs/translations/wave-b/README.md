@@ -1,4 +1,4 @@
-# Runic Translations kernel contract
+# Runic Artifex Translations kernel contract
 
 This contract defines the runtime, generated-output, build, and external-pack
 edges for the selected semantic translation contract. All current writers use

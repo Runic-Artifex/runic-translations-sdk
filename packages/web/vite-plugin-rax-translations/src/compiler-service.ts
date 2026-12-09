@@ -28,7 +28,7 @@ export class CompilerFailure extends Error {
   readonly stderr: string;
 
   constructor(message: string, exitCode: number, diagnostics: readonly CompilerDiagnostic[]) {
-    super(message || `The Runic Translations compiler failed with exit code ${exitCode}.`);
+    super(message || `The Runic Artifex Translations compiler failed with exit code ${exitCode}.`);
     this.name = "CompilerFailure";
     this.exitCode = exitCode;
     this.diagnostics = diagnostics;

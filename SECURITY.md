@@ -33,7 +33,7 @@ Every published NuGet package, npm package and GitHub release asset has a signed
 build-provenance attestation, and each release has a CycloneDX SBOM that is
 attached to the release and attested for its packages. The VS Code and Visual
 Studio extensions release from
-[rax-editors](https://github.com/Runic-Artifex/editors) (until 0.11.0
+[editors](https://github.com/Runic-Artifex/editors) (until 0.11.0
 their VSIX files were attested release assets here). Verify a file with
 `gh attestation verify <file> -R Runic-Artifex/translations --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml`.
 The attestation shows that the publish workflow of this repository, which runs

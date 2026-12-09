@@ -2,7 +2,7 @@
 
 ## Unicode CLDR
 
-Runic Translations contains a normalized subset derived from Unicode Common
+Runic Artifex Translations contains a normalized subset derived from Unicode Common
 Locale Data Repository (CLDR) 48.2 data.
 
 - Copyright © 2019–2025 Unicode, Inc.

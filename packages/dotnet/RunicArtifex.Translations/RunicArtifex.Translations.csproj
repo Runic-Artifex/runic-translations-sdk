@@ -7,7 +7,7 @@
     <RaxTranslationsShippingProject>true</RaxTranslationsShippingProject>
     <!-- Packed under lib/; its public API is tracked in PublicAPI.*.txt. -->
     <RaxTrackPublicApi>true</RaxTrackPublicApi>
-    <Description>Runtime contracts for compiled Runic Translations.</Description>
+    <Description>Runtime contracts for compiled Runic Artifex Translations.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- These identifiers are fixed by the portable v1 source/runtime contract. -->
     <NoWarn>$(NoWarn);CA1716;CA1720</NoWarn>

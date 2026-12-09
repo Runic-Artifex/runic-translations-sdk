@@ -10,14 +10,14 @@ namespace RunicArtifex.Translations;
 /// <summary>
 /// A locale artifact written by a release from before the Runic Artifex rename (0.8 to 0.16), such as a translation pack
 /// made for such a build, read as the current format through 1.0.x (D096.10). It names the execution profile by its former
-/// name and spells Runic's functions, options, annotations and markup, in its messages and in its markup contract, in the
+/// name and spells Translations' functions, options, annotations and markup, in its messages and in its markup contract, in the
 /// former namespace; the content is the same. With D096.1 its contract fingerprint is the current build's for the same
 /// catalog, so after this respelling the pack is checked and loaded as one of the current release.
 /// </summary>
 /// <remarks>
 /// Only names are respelled, never text: the function, option, annotation and markup names of each message, and the
 /// markup contract's contract names, slot kinds and markup lists, each re-sorted as the current compiler orders them.
-/// Variable and input names cannot hold a colon, so a name in the former namespace is always one of Runic's. Any other
+/// Variable and input names cannot hold a colon, so a name in the former namespace is always one of Translations'. Any other
 /// artifact is returned unchanged, and so is one that cannot be read, which the loader then rejects as before.
 /// </remarks>
 internal static class TranslationPackFormerSpelling

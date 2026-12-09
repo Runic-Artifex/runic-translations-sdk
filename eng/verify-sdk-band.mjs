@@ -1,5 +1,5 @@
 // Builds and runs a consumer of the packed Translations packages on one .NET SDK, by default 10.0.115: the 10.0.1xx band,
-// whose compiler is Roslyn 5.0, the oldest Runic supports (sdk#1454, D088.6). The bundled source generator must load
+// whose compiler is Roslyn 5.0, the oldest Translations supports (sdk#1454, D088.6). The bundled source generator must load
 // there (no CS8032 or CS9057) and produce the typed catalog, and a compiler older than the generator's Roslyn 4.14 must
 // stop the build with RAXTR0112 instead of skipping it.
 //

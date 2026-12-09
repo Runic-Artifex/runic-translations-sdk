@@ -63,7 +63,7 @@ look inert.
 
 ## WPF quick start
 
-Localize one screen with Runic Translations while the rest of the application
+Localize one screen with Runic Artifex Translations while the rest of the application
 keeps its `.resx` and `ResourceDictionary` resources. WPF on .NET 10 for Windows.
 
 ### 1. Install

@@ -1,6 +1,6 @@
 # RAMF2 implementation guide
 
-Runic projects use either direct `.mf2` messages or recursive grouped `.ramf2`
+Translations projects use either direct `.mf2` messages or recursive grouped `.ramf2`
 resources with inline markup contracts. The representation is inferred from the
 source files; mixing them in one project is rejected. This implementation is a
 bounded execution profile of the supported contract, **not full Unicode MF2 conformance**.
@@ -763,7 +763,7 @@ including mounted files and unsaved buffers. Locals remain scoped to their own
 message, and same-named translation locals are excluded from caller-input results.
 Definitions return explicit declarations; an implicitly used input has no
 declaration target unless another translation declares it. Application call-site
-navigation remains owned by native language services; Runic's resource
+navigation remains owned by native language services; Translations' resource
 references are intentionally scoped to catalog sources. Standard resource F2
 therefore never returns a partial edit unasked in a workspace containing
 application or other non-resource sources: the server asks whether to rename
@@ -850,11 +850,11 @@ evidence for the implemented contract, not a claim of general Unicode MF2 or
 general XLIFF conformance.
 
 The VS Code and Visual Studio extensions in
-[rax-editors](https://github.com/Runic-Artifex/editors) run this language
+[editors](https://github.com/Runic-Artifex/editors) run this language
 server from the project's local tool and add native IDE navigation and preview
 commands; their READMEs describe configuration, supported refactor scope and host
-checks. The VS Code extension is becoming one Runic extension for Translations
-and the Runic SDK ([editors#2](https://github.com/Runic-Artifex/editors/issues/2)).
+checks. The VS Code extension is becoming one Runic Artifex extension for Translations
+and the Runic Artifex SDK ([editors#2](https://github.com/Runic-Artifex/editors/issues/2)).
 See [Language server](language-server.md) for the protocol, how editors launch
 it and which versions work together.
 
