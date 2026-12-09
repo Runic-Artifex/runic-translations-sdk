@@ -216,7 +216,8 @@ internal sealed class WorkspaceChangeTracker : IDisposable
         string? within = PathContainment.RelativeWithin(_root, fullPath);
         if (within is null) return;
         string relativePath = NormalizeRelativePath(within);
-        if (relativePath.StartsWith(".rax-translations/", StringComparison.Ordinal)) return;
+        if (relativePath.StartsWith(".rax-translations/", StringComparison.Ordinal) ||
+            relativePath.StartsWith(TranslationEditorStateStore.FormerDirectory + "/", StringComparison.Ordinal)) return;
         if (membershipChanged || string.Equals(Path.GetFileName(fullPath), "rax.json", StringComparison.OrdinalIgnoreCase))
             _files.InvalidateDiscoveredProjects();
         _pendingChanges.TryAdd(relativePath, 0);
