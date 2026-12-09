@@ -61,7 +61,15 @@ function assertNoSourceReferences(directory) {
 // depend on [0.15.1, 0.16.0-0.0): against a 0.16.0 candidate that is NU1608 by design, so this check then expects the
 // warning and still runs the library.
 function verifyPreviousReleaseLibrary(directory, nuget, version, environment) {
-  const previous = readFileSync(join(root, "eng/Versions.props"), "utf8").match(/<RaxTranslationsPackageValidationBaselineVersion>([^<]+)</)?.[1];
+  const props = readFileSync(join(root, "eng/Versions.props"), "utf8");
+  // No RunicArtifex.Translations release exists before 0.17.0, the Runic Artifex rename: a library on the old IDs would put
+  // them in the graph beside the renamed ones, which RAXTR0110 rejects by design. The check is back with the release after
+  // 0.17.0, against 0.17.0 (D096.2), as package validation is (RaxTranslationsPackageValidationBaselineMissing).
+  if (/<RaxTranslationsPackageValidationBaselineMissing>true</.test(props)) {
+    console.log("Skipped the previous-release library: no RunicArtifex.Translations release exists yet (D096.2).");
+    return;
+  }
+  const previous = props.match(/<RaxTranslationsPackageValidationBaselineVersion>([^<]+)</)?.[1];
   assert.ok(previous, "eng/Versions.props has no RaxTranslationsPackageValidationBaselineVersion");
   const library = join(directory, "previous-release-library");
   const feed = join(directory, "previous-release-feed");
