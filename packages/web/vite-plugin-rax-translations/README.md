@@ -343,7 +343,7 @@ A library package ships its catalog for applications with three things in its `p
 }
 ```
 
-- `runic/acme.grid/` holds the catalog's `rax.json` and sources, so the application can regenerate it;
+- `rax/acme.grid/` holds the catalog's `rax.json` and sources, so the application can regenerate it;
 - `./rax-translations` exports the prebuilt catalog's web module manifest (`rax-translations generate --emit-esm`);
 - the library's own code imports its catalog by a relative path (`./translations/acme.grid.esm-v5/messages.js`), not a
   virtual ID. Catalog IDs that start with `runic-` are reserved for the `@runic-artifex` packages.
@@ -368,7 +368,7 @@ warning. Each catalog is regenerated into `<output>/dependencies/` with the same
   `en-GB` its `en-001`), their fallbacks and the library's base locale are bundled. An invalid tag is an error;
 - over one `runtime-core.js` that all regenerated catalogs share, so the runtime code is bundled once.
 
-The regenerated catalog must keep the contract fingerprint of the library's prebuilt one; if the package's `runic/`
+The regenerated catalog must keep the contract fingerprint of the library's prebuilt one; if the package's `rax/`
 sources do not match its prebuilt catalog, the build fails instead of loading the prebuilt modules with a second
 runtime. An import of a prebuilt module that the regenerated catalog lacks is an error for the same reason. Regenerating
 replaces the catalog's directory under `<output>/dependencies/` completely, so no stale module remains.

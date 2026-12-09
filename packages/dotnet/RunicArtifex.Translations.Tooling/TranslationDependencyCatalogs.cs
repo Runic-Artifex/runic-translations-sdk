@@ -11,7 +11,7 @@ namespace RunicArtifex.Translations.Tooling;
 /// <summary>Where a library catalog comes from.</summary>
 internal enum TranslationDependencyOrigin
 {
-    /// <summary>A NuGet package that packs <c>runic/&lt;catalog&gt;/</c> (<c>RaxTranslationsPackCatalog</c>).</summary>
+    /// <summary>A NuGet package that packs <c>rax/&lt;catalog&gt;/</c> (<c>RaxTranslationsPackCatalog</c>), or the former folder.</summary>
     NuGet,
     /// <summary>An npm package whose <c>package.json#raxTranslations</c> names its packed rax.json.</summary>
     Npm,
@@ -19,7 +19,7 @@ internal enum TranslationDependencyOrigin
 
 /// <summary>
 /// A library catalog that an application can override: the packed <c>rax.json</c> of an installed package, with the
-/// sources beside it (<c>runic/&lt;catalog&gt;/</c>). Found from the restore output and <c>node_modules</c>, as the build
+/// sources beside it (<c>rax/&lt;catalog&gt;/</c>, or the former folder). Found from the restore output and <c>node_modules</c>, as the build
 /// and the Vite plugin find it; nothing is downloaded or restored.
 /// </summary>
 /// <param name="Catalog">The catalog ID.</param>
@@ -110,7 +110,7 @@ internal sealed record TranslationDependencyResolution(string ProjectPath, strin
 /// Finds the library catalogs of an application's dependencies and the catalogs its rax.json overrides, for the
 /// Translations Editor, the language server and <c>rax-translations overrides</c>. NuGet catalogs come from the
 /// project's restore output (<c>obj/project.assets.json</c>): every package whose files include
-/// <c>runic/&lt;catalog&gt;/rax.json</c>, which is what <c>RaxTranslationsPackCatalog</c> packs. npm catalogs come
+/// <c>rax/&lt;catalog&gt;/rax.json</c>, which is what <c>RaxTranslationsPackCatalog</c> packs (or the former names). npm catalogs come
 /// from <c>node_modules</c> by the Vite plugin's rules: the dependencies of the nearest package.json that declare
 /// <c>raxTranslations</c>, and transitively theirs. Nothing is restored or installed; a project that was not restored
 /// shows no NuGet catalogs.
@@ -246,7 +246,7 @@ internal static class TranslationDependencyCatalogs
                     int slash = library.Name.IndexOf('/');
                     if (slash <= 0) continue;
                     string package = library.Name[..slash], version = library.Name[(slash + 1)..];
-                    // A package's catalog as runic/<catalog>/rax.json or, from a package built after the rename,
+                    // A package's catalog under the former names (built before the rename) or as
                     // rax/<catalog>/rax.json; the new format first when a package ships both (TranslationCatalogFormats).
                     var packedFiles = new List<(TranslationCatalogFormat Format, string Catalog)>();
                     foreach (JsonElement file in files.EnumerateArray())

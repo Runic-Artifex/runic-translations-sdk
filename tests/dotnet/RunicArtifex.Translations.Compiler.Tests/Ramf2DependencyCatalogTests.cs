@@ -121,9 +121,9 @@ internal sealed class Ramf2DependencyCatalogTests
                 "[{ \"catalog\": \"acme.grid\", \"from\": \"@acme/grid\" }, { \"catalog\": \"acme.menu\", \"from\": \"@acme/menu\" }]", StringComparison.Ordinal));
             Ramf2EsmV5Tests.Run("bun", [Path.Combine(root, "fail.mjs"), "RAXTR0104: Catalog 'acme\\.menu' to override is not shipped by any dependency"], root);
             Write(root, "translations/rax.json", rax);
-            Write(Path.Combine(root, "node_modules", "acme-chart"), "runic/acme.chart/en.ramf2", "axis = Axis\nlegend = Legend\n");
-            Write(Path.Combine(root, "node_modules", "acme-chart"), "runic/acme.chart/de.ramf2", "axis = Achse\nlegend = Legende\n");
-            Ramf2EsmV5Tests.Run("bun", [Path.Combine(root, "fail.mjs"), "regenerated from the packed runic\\.json of 'acme-chart@1\\.0\\.0' has contract fingerprint"], root);
+            Write(Path.Combine(root, "node_modules", "acme-chart"), "rax/acme.chart/en.ramf2", "axis = Axis\nlegend = Legend\n");
+            Write(Path.Combine(root, "node_modules", "acme-chart"), "rax/acme.chart/de.ramf2", "axis = Achse\nlegend = Legende\n");
+            Ramf2EsmV5Tests.Run("bun", [Path.Combine(root, "fail.mjs"), "regenerated from the packed rax\\.json of 'acme-chart@1\\.0\\.0' has contract fingerprint"], root);
         }
         finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
     }
@@ -134,8 +134,8 @@ internal sealed class Ramf2DependencyCatalogTests
         // The library declares en only; the application adds de (every key) and de-CH (one key). The compiler chooses de for
         // de-CH (Ramf2OverrideTests.AddedLocaleFallbacks, and CompositionTests.CompiledOverrideFallbacks for .NET).
         const string project = """{ "schemaVersion": 1, "catalog": "acme.grid", "code": { "namespace": "Acme.Grid", "className": "GridText" }, "baseLocale": "en", "locales": ["en"] }""";
-        Ramf2ProjectCompilation compilation = TranslationCompiler.CompileRamf2OverlayV5(new TranslationSource("runic/acme.grid/rax.json", Encoding.UTF8.GetBytes(project)),
-            [new TranslationSource("runic/acme.grid/en.ramf2", Encoding.UTF8.GetBytes("empty = No rows\ntitle = Grid\n"))],
+        Ramf2ProjectCompilation compilation = TranslationCompiler.CompileRamf2OverlayV5(new TranslationSource("rax/acme.grid/rax.json", Encoding.UTF8.GetBytes(project)),
+            [new TranslationSource("rax/acme.grid/en.ramf2", Encoding.UTF8.GetBytes("empty = No rows\ntitle = Grid\n"))],
             [new TranslationSource("translations/overrides/acme.grid/de-CH.ramf2", Encoding.UTF8.GetBytes("title = Raster (CH)\n")),
              new TranslationSource("translations/overrides/acme.grid/de.ramf2", Encoding.UTF8.GetBytes("empty = Keine Zeilen\ntitle = Raster\n"))]);
         Assert.True(compilation.Success, string.Join("; ", compilation.Diagnostics.Select(item => item.Message)));
@@ -161,8 +161,8 @@ internal sealed class Ramf2DependencyCatalogTests
         Write(package, "package.json", "{ \"name\": " + Json(name) + ", \"version\": \"1.0.0\", \"type\": \"module\", " + members +
             "\"exports\": { \".\": \"./index.js\", \"./rax-translations\": \"./translations/" + catalog + ".esm-v5/web-module-manifest-v3.json\" }, " +
             "\"raxTranslations\": { \"catalog\": " + Json(catalog) + ", \"project\": \"./rax/" + catalog + "/rax.json\", \"futureMember\": true } }");
-        Write(package, "runic/" + catalog + "/rax.json", project);
-        foreach ((string locale, string source) in sources) Write(package, "runic/" + catalog + "/" + locale + ".ramf2", source);
+        Write(package, "rax/" + catalog + "/rax.json", project);
+        foreach ((string locale, string source) in sources) Write(package, "rax/" + catalog + "/" + locale + ".ramf2", source);
         Ramf2ProjectCompilation compilation = TranslationCompiler.CompileRamf2ProjectV5(new TranslationSource("rax.json", Encoding.UTF8.GetBytes(project)),
             sources.Select(source => new TranslationSource(source.Locale + ".ramf2", Encoding.UTF8.GetBytes(source.Source))).ToArray());
         Assert.True(compilation.Success, string.Join("; ", compilation.Diagnostics.Select(item => item.Message)));

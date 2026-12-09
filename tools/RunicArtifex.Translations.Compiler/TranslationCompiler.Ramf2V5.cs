@@ -221,7 +221,7 @@ public static partial class TranslationCompiler
     }
 
     /// <summary>
-    /// Compiles a library catalog, from the <c>rax.json</c> and sources its package ships (<c>runic/&lt;catalog&gt;/</c>),
+    /// Compiles a library catalog, from the <c>rax.json</c> and sources its package ships (<c>rax/&lt;catalog&gt;/</c>, or the former folder),
     /// together with an application's override sources (<c>translations/overrides/&lt;catalog&gt;/&lt;locale&gt;.ramf2</c>).
     /// </summary>
     /// <remarks>

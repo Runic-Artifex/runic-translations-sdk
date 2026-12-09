@@ -39,7 +39,7 @@ and `web-module-manifest-v3.json`; consume it with the Vite adapter.
 
 A component library that ships a catalog sets
 `<RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog>`. `dotnet pack`
-then adds `runic/<catalog>/` (its `rax.json`, sources and `contract.json`) and
+then adds `rax/<catalog>/` (its `rax.json`, sources and `contract.json`) and
 `buildTransitive/<PackageId>.props`, which declares the packed catalog as a
 `RaxTranslationsPackedCatalog` item to every project that references the
 package. Name the catalog after the package in lower case (`RAXTR0105` warns

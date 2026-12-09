@@ -414,7 +414,7 @@ export function raxTranslations(options: RaxTranslationsOptions = {}): Plugin {
           if (copy.contractFingerprint !== loaded.document.contractFingerprint)
             throw new Error(`The catalog '${dependency.catalog}' regenerated from the packed rax.json of '${dependency.packageName}@${dependency.version}' ` +
               `has contract fingerprint ${loaded.document.contractFingerprint}, but the prebuilt catalog its code imports (${copy.prebuiltRoot}) has ` +
-              `${copy.contractFingerprint}: the package's runic/ sources do not match its prebuilt catalog. Ask its author to republish it ` +
+              `${copy.contractFingerprint}: the package's packed sources do not match its prebuilt catalog. Ask its author to republish it ` +
               `with both generated from the same sources, or leave dependencies off.`);
         if (typeDeclarationsPath) {
           const declarations = await safeTypeDeclarationsPath(join(dependencyOutput, `${dependency.catalog}.d.ts`), manifest, loaded.assets, applicationOutput);
@@ -447,7 +447,7 @@ export function raxTranslations(options: RaxTranslationsOptions = {}): Plugin {
         const target = join(existsSync(directory) ? await realpath(directory) : directory, relativePath);
         if (dependencyPaths.has(target)) return { target };
         return { error: `'${dependency.packageName}' imports '${toVitePath(relativePath)}' of its prebuilt catalog '${dependency.catalog}', which the ` +
-          `regenerated catalog does not have. The package's packed runic/ sources do not match its prebuilt catalog.` };
+          `regenerated catalog does not have. The package's packed sources do not match its prebuilt catalog.` };
       }
     }
     return undefined;

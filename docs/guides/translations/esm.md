@@ -337,7 +337,7 @@ Navigation from a message back to its callers is not part of the map.
   relative path and is left out; Go to Definition on its messages stays in
   `messages.d.ts`. A library's prebuilt catalog keeps its map: it works for an
   application as long as the package ships the sources at the same place
-  relative to the catalog, as the `runic/` directory of a packed library does.
+  relative to the catalog, as the `rax/` directory of a packed library does.
 - **Vite.** The plugin copies `messages.d.ts` into its generated `virtual.d.ts`
   and `dependencies/<catalog>.d.ts` and writes the matching `.d.ts.map` beside
   each, so an import from `virtual:rax-translations/<catalog>` navigates the

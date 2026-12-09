@@ -17,7 +17,7 @@ public sealed class Ramf2SourceDiscovery : ITask
     public ITaskItem[] Projects { get; set; } = Array.Empty<ITaskItem>();
     /// <summary>
     /// The packed library catalogs of referenced packages, with Package and Catalog metadata: <c>RaxTranslationsPackedCatalog</c>
-    /// items naming <c>runic/&lt;catalog&gt;/rax.json</c>, and <c>RaxTranslationsPackedCatalog</c> items naming
+    /// items naming the former project file in the former package folder, and <c>RaxTranslationsPackedCatalog</c> items naming
     /// <c>rax/&lt;catalog&gt;/rax.json</c> from packages built after the rename. A package that declares a catalog in both
     /// formats is read in the new one (<see cref="TranslationCatalogFormats.PackagePreference"/>).
     /// </summary>
