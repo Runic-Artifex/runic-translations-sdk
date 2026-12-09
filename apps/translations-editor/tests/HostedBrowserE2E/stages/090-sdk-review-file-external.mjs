@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-// Another writer (runic-translations review mark, the language server) changes the review file: the editor's
+// Another writer (rax-translations review mark, the language server) changes the review file: the editor's
 // external-change check reloads the review data without a workspace reload.
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function sdkReviewFileExternal(context) {

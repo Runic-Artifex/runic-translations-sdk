@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.eu/schemas/translations/translations-serve-v1.schema.json",
-  "title": "runic-translations-serve/1",
-  "description": "One line written by runic-translations serve on standard output: the ready event, then one response per request. The protocol is a contract between the Vite plugin and the tool of the same release; a minor release may change both together. Requests are described in $defs/request.",
+  "title": "rax-translations-serve/1",
+  "description": "One line written by rax-translations serve on standard output: the ready event, then one response per request. The protocol is a contract between the Vite plugin and the tool of the same release; a minor release may change both together. Requests are described in $defs/request.",
   "oneOf": [
     {
       "$ref": "#/$defs/ready"
@@ -21,7 +21,7 @@
       ],
       "properties": {
         "protocol": {
-          "const": "runic-translations-serve/1"
+          "const": "rax-translations-serve/1"
         },
         "event": {
           "const": "ready"
@@ -124,8 +124,8 @@
       "properties": {
         "code": {
           "type": "string",
-          "pattern": "^RTR[0-9]{4}$",
-          "description": "The RTR code."
+          "pattern": "^RAXTR[0-9]{4}$",
+          "description": "The RAXTR code."
         },
         "severity": {
           "enum": [
@@ -202,7 +202,7 @@
         },
         "pseudoLocales": {
           "type": "boolean",
-          "description": "Also generate the development pseudo-locales that runic.json declares (pseudoLocales), as --pseudo-locales does. Defaults to false."
+          "description": "Also generate the development pseudo-locales that rax.json declares (pseudoLocales), as --pseudo-locales does. Defaults to false."
         },
         "key": {
           "type": "string",
@@ -244,7 +244,7 @@
           "items": {
             "type": "string"
           },
-          "description": "set-message: the absolute paths of the files written (the source, and for a new library override also runic.json and the review file when they changed)."
+          "description": "set-message: the absolute paths of the files written (the source, and for a new library override also rax.json and the review file when they changed)."
         },
         "error": {
           "enum": [

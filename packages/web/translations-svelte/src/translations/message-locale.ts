@@ -18,7 +18,7 @@ interface LocaleChannel {
   resolvers: (() => string)[];
 }
 
-const localeChannelKey = Symbol.for("runic.translations.locale");
+const localeChannelKey = Symbol.for("rax.translations.locale");
 
 function localeChannel(): LocaleChannel {
   const host = globalThis as unknown as Record<symbol, LocaleChannel | undefined>;
@@ -38,7 +38,7 @@ interface TextChannel {
   listeners: Set<() => void>;
 }
 
-const textChannelKey = Symbol.for("runic.translations.text");
+const textChannelKey = Symbol.for("rax.translations.text");
 
 function textChannel(): TextChannel {
   const host = globalThis as unknown as Record<symbol, TextChannel | undefined>;
@@ -83,14 +83,14 @@ const followTextChanges = createSubscriber(update => {
  * With the generated `configureLocaleResolver` as the first argument, it sets that catalog's own resolver only, as
  * before 0.9.
  *
- * In development with `@runic-artifex/vite-plugin-runic-translations` 0.12 or later, an edited message updates in place:
+ * In development with `@runic-artifex/vite-plugin-rax-translations` 0.12 or later, an edited message updates in place:
  * whatever reads `m.*()` through the resolver runs again with the new text, and component state is kept. It follows the
- * plugin's text-change channel (`Symbol.for("runic.translations.text")`) in the browser; production builds never write it.
+ * plugin's text-change channel (`Symbol.for("rax.translations.text")`) in the browser; production builds never write it.
  *
  * @example
  * ```svelte
  * <script lang="ts">
- *   import { m } from "virtual:runic-translations/app";
+ *   import { m } from "virtual:rax-translations/app";
  *   import { useMessageLocale } from "@runic-artifex/translations-svelte";
  *
  *   const locale = localeContext.provide(source);

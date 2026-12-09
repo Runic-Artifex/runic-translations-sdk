@@ -1,0 +1,36 @@
+<Project>
+  <PropertyGroup>
+    <!-- Artifact generation is opt-in. Mapping declared inputs to AdditionalFiles is always enabled. -->
+    <RaxTranslationsGenerateOnBuild Condition="'$(RaxTranslationsGenerateOnBuild)' == ''">false</RaxTranslationsGenerateOnBuild>
+    <RaxTranslationsEmitJson Condition="'$(RaxTranslationsEmitJson)' == ''">false</RaxTranslationsEmitJson>
+    <RaxTranslationsEmitEsm Condition="'$(RaxTranslationsEmitEsm)' == ''">false</RaxTranslationsEmitEsm>
+    <!-- Opt-in (D072.6): embed only the catalog languages' CLDR data; see the README's RaxTranslationsCldrSubset. -->
+    <RaxTranslationsCldrSubset Condition="'$(RaxTranslationsCldrSubset)' == ''">false</RaxTranslationsCldrSubset>
+
+    <!-- Keep the launcher replaceable for local tools, pinned tool manifests, and package tests. -->
+    <RaxTranslationsToolCommand Condition="'$(RaxTranslationsToolCommand)' == ''">dotnet tool run rax-translations --</RaxTranslationsToolCommand>
+    <RaxTranslationsToolAdditionalArguments Condition="'$(RaxTranslationsToolAdditionalArguments)' == ''"></RaxTranslationsToolAdditionalArguments>
+
+    <_RaxTranslationsBuildPropsImported>true</_RaxTranslationsBuildPropsImported>
+  </PropertyGroup>
+
+  <!-- dotnet tool run resolves manifests from the project directory upward, usually at the repository root. -->
+  <PropertyGroup>
+    <_TranslationsToolManifestDirectory>$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', '.config/dotnet-tools.json'))</_TranslationsToolManifestDirectory>
+    <_TranslationsBareToolManifestDirectory>$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', 'dotnet-tools.json'))</_TranslationsBareToolManifestDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RaxTranslationsToolInput Include="$(_TranslationsToolManifestDirectory)\.config\dotnet-tools.json"
+                           Condition="'$(_TranslationsToolManifestDirectory)' != ''" />
+    <RaxTranslationsToolInput Include="$(_TranslationsBareToolManifestDirectory)\dotnet-tools.json"
+                           Condition="'$(_TranslationsBareToolManifestDirectory)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Analyzer Include="$(MSBuildThisFileDirectory)..\analyzers\dotnet\cs\RunicArtifex.Translations.Compiler.dll"
+              Condition="Exists('$(MSBuildThisFileDirectory)..\analyzers\dotnet\cs\RunicArtifex.Translations.Compiler.dll')" />
+    <Analyzer Include="$(MSBuildThisFileDirectory)..\analyzers\dotnet\cs\RunicArtifex.Translations.Generator.dll"
+              Condition="Exists('$(MSBuildThisFileDirectory)..\analyzers\dotnet\cs\RunicArtifex.Translations.Generator.dll')" />
+  </ItemGroup>
+</Project>

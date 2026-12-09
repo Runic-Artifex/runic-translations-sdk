@@ -1,0 +1,101 @@
+#nullable enable
+RunicArtifex.Translations.Tooling.ArtifactInspection
+RunicArtifex.Translations.Tooling.ArtifactInspection.ByteLength.get -> long
+RunicArtifex.Translations.Tooling.ArtifactInspection.Catalog.get -> string?
+RunicArtifex.Translations.Tooling.ArtifactInspection.ContractFingerprint.get -> string?
+RunicArtifex.Translations.Tooling.ArtifactInspection.Findings.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Tooling.ArtifactInspectionFinding!>!
+RunicArtifex.Translations.Tooling.ArtifactInspection.FormatVersion.get -> int?
+RunicArtifex.Translations.Tooling.ArtifactInspection.HasIntegrityMetadata.get -> bool
+RunicArtifex.Translations.Tooling.ArtifactInspection.Kind.get -> RunicArtifex.Translations.Tooling.ArtifactKind
+RunicArtifex.Translations.Tooling.ArtifactInspection.Layer.get -> string?
+RunicArtifex.Translations.Tooling.ArtifactInspection.Locale.get -> string?
+RunicArtifex.Translations.Tooling.ArtifactInspection.MessageCount.get -> int
+RunicArtifex.Translations.Tooling.ArtifactInspection.ResourceCount.get -> int
+RunicArtifex.Translations.Tooling.ArtifactInspection.ReviewEntryCount.get -> int
+RunicArtifex.Translations.Tooling.ArtifactInspection.StructuredMessageCount.get -> int
+RunicArtifex.Translations.Tooling.ArtifactInspection.ToReport() -> string!
+RunicArtifex.Translations.Tooling.ArtifactInspection.UnitCount.get -> int
+RunicArtifex.Translations.Tooling.ArtifactInspectionFinding
+RunicArtifex.Translations.Tooling.ArtifactInspectionFinding.Code.get -> string!
+RunicArtifex.Translations.Tooling.ArtifactInspectionFinding.Message.get -> string!
+RunicArtifex.Translations.Tooling.ArtifactInspector
+RunicArtifex.Translations.Tooling.ArtifactKind
+RunicArtifex.Translations.Tooling.ArtifactKind.Unknown = 0 -> RunicArtifex.Translations.Tooling.ArtifactKind
+RunicArtifex.Translations.Tooling.ArtifactKind.Xliff = 1 -> RunicArtifex.Translations.Tooling.ArtifactKind
+RunicArtifex.Translations.Tooling.ArtifactKind.Xliff21 = 2 -> RunicArtifex.Translations.Tooling.ArtifactKind
+RunicArtifex.Translations.Tooling.TranslationInterchange
+RunicArtifex.Translations.Tooling.TranslationInterchangeException
+RunicArtifex.Translations.Tooling.TranslationInterchangeException.Code.get -> string!
+RunicArtifex.Translations.Tooling.TranslationInterchangeLoss
+RunicArtifex.Translations.Tooling.TranslationInterchangeLoss.Code.get -> string!
+RunicArtifex.Translations.Tooling.TranslationInterchangeLoss.Location.get -> string!
+RunicArtifex.Translations.Tooling.TranslationInterchangeLoss.Message.get -> string!
+RunicArtifex.Translations.Tooling.TranslationInterchangeLoss.SemanticLoss.get -> bool
+RunicArtifex.Translations.Tooling.TranslationInterchangeReport
+RunicArtifex.Translations.Tooling.TranslationInterchangeReport.IsLossless.get -> bool
+RunicArtifex.Translations.Tooling.TranslationInterchangeReport.Losses.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Tooling.TranslationInterchangeLoss!>!
+RunicArtifex.Translations.Tooling.TranslationInterchangeReview
+RunicArtifex.Translations.Tooling.TranslationInterchangeReview.CatalogId.get -> string!
+RunicArtifex.Translations.Tooling.TranslationInterchangeReview.Entries.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry!>!
+RunicArtifex.Translations.Tooling.TranslationInterchangeReview.TranslationInterchangeReview(string! catalogId, System.Collections.Generic.IEnumerable<RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry!>! entries) -> void
+RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry
+RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry.Key.get -> string!
+RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry.Locale.get -> string!
+RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry.Note.get -> string?
+RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry.SourceFingerprint.get -> string?
+RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry.State.get -> RunicArtifex.Translations.Tooling.TranslationReviewState
+RunicArtifex.Translations.Tooling.TranslationInterchangeReviewEntry.TranslationInterchangeReviewEntry(string! key, string! locale, RunicArtifex.Translations.Tooling.TranslationReviewState state, string? note = null, string? sourceFingerprint = null) -> void
+RunicArtifex.Translations.Tooling.TranslationMf2Document
+RunicArtifex.Translations.Tooling.TranslationMf2Document.Bytes.get -> System.ReadOnlyMemory<byte>
+RunicArtifex.Translations.Tooling.TranslationMf2Document.MessageId.get -> string!
+RunicArtifex.Translations.Tooling.TranslationReviewState
+RunicArtifex.Translations.Tooling.TranslationReviewState.Approved = 3 -> RunicArtifex.Translations.Tooling.TranslationReviewState
+RunicArtifex.Translations.Tooling.TranslationReviewState.Draft = 0 -> RunicArtifex.Translations.Tooling.TranslationReviewState
+RunicArtifex.Translations.Tooling.TranslationReviewState.NeedsReview = 2 -> RunicArtifex.Translations.Tooling.TranslationReviewState
+RunicArtifex.Translations.Tooling.TranslationReviewState.Translated = 1 -> RunicArtifex.Translations.Tooling.TranslationReviewState
+RunicArtifex.Translations.Tooling.TranslationSourceChangePolicy
+RunicArtifex.Translations.Tooling.TranslationSourceChangePolicy.NeedsReview = 0 -> RunicArtifex.Translations.Tooling.TranslationSourceChangePolicy
+RunicArtifex.Translations.Tooling.TranslationSourceChangePolicy.Refuse = 1 -> RunicArtifex.Translations.Tooling.TranslationSourceChangePolicy
+RunicArtifex.Translations.Tooling.TranslationXliffDocument
+RunicArtifex.Translations.Tooling.TranslationXliffDocument.Bytes.get -> System.ReadOnlyMemory<byte>
+RunicArtifex.Translations.Tooling.TranslationXliffDocument.CatalogId.get -> string!
+RunicArtifex.Translations.Tooling.TranslationXliffDocument.SourceLocale.get -> string!
+RunicArtifex.Translations.Tooling.TranslationXliffDocument.TargetLocale.get -> string!
+RunicArtifex.Translations.Tooling.TranslationXliffExportResult
+RunicArtifex.Translations.Tooling.TranslationXliffExportResult.Documents.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Tooling.TranslationXliffDocument!>!
+RunicArtifex.Translations.Tooling.TranslationXliffExportResult.Report.get -> RunicArtifex.Translations.Tooling.TranslationInterchangeReport!
+RunicArtifex.Translations.Tooling.TranslationXliffImportOptions
+RunicArtifex.Translations.Tooling.TranslationXliffImportOptions.SourceChangePolicy.get -> RunicArtifex.Translations.Tooling.TranslationSourceChangePolicy
+RunicArtifex.Translations.Tooling.TranslationXliffImportOptions.SourceChangePolicy.init -> void
+RunicArtifex.Translations.Tooling.TranslationXliffImportOptions.TranslationXliffImportOptions() -> void
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult.CatalogId.get -> string!
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult.Messages.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Tooling.TranslationMf2Document!>!
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult.ProfileVersion.get -> int
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult.Report.get -> RunicArtifex.Translations.Tooling.TranslationInterchangeReport!
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult.Review.get -> RunicArtifex.Translations.Tooling.TranslationInterchangeReview!
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult.SourceLocale.get -> string!
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult.TargetLocale.get -> string!
+RunicArtifex.Translations.Tooling.TranslationXliffImportResult.Units.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Tooling.TranslationXliffUnitResult!>!
+RunicArtifex.Translations.Tooling.TranslationXliffUnitOutcome
+RunicArtifex.Translations.Tooling.TranslationXliffUnitOutcome.Applied = 0 -> RunicArtifex.Translations.Tooling.TranslationXliffUnitOutcome
+RunicArtifex.Translations.Tooling.TranslationXliffUnitOutcome.Refused = 2 -> RunicArtifex.Translations.Tooling.TranslationXliffUnitOutcome
+RunicArtifex.Translations.Tooling.TranslationXliffUnitOutcome.Skipped = 1 -> RunicArtifex.Translations.Tooling.TranslationXliffUnitOutcome
+RunicArtifex.Translations.Tooling.TranslationXliffUnitResult
+RunicArtifex.Translations.Tooling.TranslationXliffUnitResult.Code.get -> string?
+RunicArtifex.Translations.Tooling.TranslationXliffUnitResult.Key.get -> string!
+RunicArtifex.Translations.Tooling.TranslationXliffUnitResult.Message.get -> string?
+RunicArtifex.Translations.Tooling.TranslationXliffUnitResult.Outcome.get -> RunicArtifex.Translations.Tooling.TranslationXliffUnitOutcome
+RunicArtifex.Translations.Tooling.TranslationXliffUnitResult.SourceChanged.get -> bool
+RunicArtifex.Translations.Tooling.TranslationXliffUnitResult.SourceFingerprint.get -> string?
+RunicArtifex.Translations.Tooling.TranslationXliffUnitResult.State.get -> RunicArtifex.Translations.Tooling.TranslationReviewState?
+const RunicArtifex.Translations.Tooling.ArtifactInspector.DefaultMaximumBytes = 8388608 -> int
+const RunicArtifex.Translations.Tooling.TranslationInterchange.XliffProfile = "rax.xliff21.closed-text" -> string!
+const RunicArtifex.Translations.Tooling.TranslationInterchange.XliffProfileVersion = 3 -> int
+static RunicArtifex.Translations.Tooling.ArtifactInspector.Inspect(System.ReadOnlyMemory<byte> content, int maximumBytes = 8388608) -> RunicArtifex.Translations.Tooling.ArtifactInspection!
+static RunicArtifex.Translations.Tooling.TranslationInterchange.ComputeSourceFingerprints(RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation! compilation) -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+static RunicArtifex.Translations.Tooling.TranslationInterchange.ExportReviewJson(RunicArtifex.Translations.Tooling.TranslationInterchangeReview! review) -> byte[]!
+static RunicArtifex.Translations.Tooling.TranslationInterchange.ExportXliff21(RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation! compilation, RunicArtifex.Translations.Tooling.TranslationInterchangeReview? review = null) -> RunicArtifex.Translations.Tooling.TranslationXliffExportResult!
+static RunicArtifex.Translations.Tooling.TranslationInterchange.ImportReviewJson(System.ReadOnlyMemory<byte> source) -> RunicArtifex.Translations.Tooling.TranslationInterchangeReview!
+static RunicArtifex.Translations.Tooling.TranslationInterchange.ImportXliff21(System.ReadOnlyMemory<byte> source) -> RunicArtifex.Translations.Tooling.TranslationXliffImportResult!
+static RunicArtifex.Translations.Tooling.TranslationInterchange.ImportXliff21(System.ReadOnlyMemory<byte> source, RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation! compilation, RunicArtifex.Translations.Tooling.TranslationXliffImportOptions? options = null) -> RunicArtifex.Translations.Tooling.TranslationXliffImportResult!

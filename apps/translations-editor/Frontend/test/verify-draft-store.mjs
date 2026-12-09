@@ -6,7 +6,7 @@ import { mockExecute } from "../src/lib/mock-bridge.ts";
 
 const { DraftStore } = await import("../src/lib/state/draft-store.svelte.ts");
 
-const path = "en.rmf2";
+const path = "en.ramf2";
 const saved = "greeting = Hi\n";
 const authoring = { supported: true, revision: "r1", selectors: [], inputs: [] };
 const workspace = (root = "/work") => ({
@@ -367,7 +367,7 @@ const outcomes = () => {
   second.store.discardRecovered();
   assert.deepEqual(second.store.recovered, {});
   assert.equal(storage.values.size, 0);
-  storage.set([...storage.values.keys()][0] ?? "runic-translations:drafts:1:/work\nproduct", "{not json");
+  storage.set([...storage.values.keys()][0] ?? "rax-translations:drafts:1:/work\nproduct", "{not json");
   second.store.reset(workspace());
   assert.deepEqual(second.store.recovered, {}, "An unreadable stored copy offers nothing.");
 }

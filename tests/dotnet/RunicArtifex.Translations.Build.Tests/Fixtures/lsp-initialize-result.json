@@ -1,0 +1,85 @@
+{
+  "capabilities": {
+    "positionEncoding": "utf-16",
+    "textDocumentSync": 2,
+    "documentSymbolProvider": true,
+    "semanticTokensProvider": {
+      "legend": {
+        "tokenTypes": [
+          "namespace",
+          "property",
+          "variable",
+          "function",
+          "keyword",
+          "string",
+          "comment",
+          "type"
+        ],
+        "tokenModifiers": []
+      },
+      "full": true
+    },
+    "referencesProvider": true,
+    "foldingRangeProvider": true,
+    "hoverProvider": true,
+    "definitionProvider": true,
+    "documentFormattingProvider": true,
+    "renameProvider": {
+      "prepareProvider": true
+    },
+    "codeActionProvider": {
+      "codeActionKinds": [
+        "quickfix",
+        "refactor.extract",
+        "refactor.inline"
+      ],
+      "resolveProvider": true
+    },
+    "executeCommandProvider": {
+      "commands": [
+        "rax.extractGroup",
+        "rax.inlineResource",
+        "rax.markReviewed",
+        "rax.preview",
+        "rax.renameInput",
+        "rax.renameSlot",
+        "rax.renameResource",
+        "rax.renderPreview"
+      ]
+    },
+    "completionProvider": {
+      "triggerCharacters": [
+        "$",
+        ":",
+        "#",
+        "/",
+        "="
+      ]
+    },
+    "experimental": {
+      "rax": {
+        "protocol": 2,
+        "commands": [
+          "rax.extractGroup",
+          "rax.inlineResource",
+          "rax.markReviewed",
+          "rax.preview",
+          "rax.renameInput",
+          "rax.renameSlot",
+          "rax.renameResource",
+          "rax.renderPreview"
+        ],
+        "requests": [
+          "runic/documentInfo",
+          "runic/libraryCatalogs",
+          "runic/libraryDocument",
+          "runic/message"
+        ]
+      }
+    }
+  },
+  "serverInfo": {
+    "name": "Runic RAMF2",
+    "version": "(tool version)"
+  }
+}

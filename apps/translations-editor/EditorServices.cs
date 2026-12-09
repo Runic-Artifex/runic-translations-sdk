@@ -8,7 +8,7 @@ using Runic.Navigation;
 using Runic.Platform;
 using Splat;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>The services of the editor's window: its session and ViewModel per window scope, and the Views.</summary>
 /// <remarks>Outside Program.cs, so the frontend bootstrap build (a library without Program.cs) and the smoke test use
@@ -47,7 +47,7 @@ internal static class EditorServices
             .Map<EditorDocumentViewModel>(() => new EditorDocumentView());
         services.AddScoped<IRunicViewLocator>(_ => new ReactiveRunicViewLocator(locator));
         services.AddRunicWindowService();
-        services.AddRunicViews();
+        services.AddRaxViews();
         // The window's native services, bound to its owner when it opens: the workspace folder dialog belongs to the
         // editor window (EditorWorkspacePicker).
         services.AddRunicPlatformServices();

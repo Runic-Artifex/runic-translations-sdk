@@ -161,7 +161,7 @@ function memoryStorage() {
   first.setNote("common_save", "de", "Recovered note", true);
   first.addTerm({ source: "Cancel", preferred: "Abbrechen", locale: "de" });
   const key = [...storage.values.keys()][0];
-  assert.match(key, /^runic-translations:review-drafts:1:/);
+  assert.match(key, /^rax-translations:review-drafts:1:/);
   const stored = JSON.parse(storage.values.get(key));
   assert.equal(stored.version, 1);
   assert.deepEqual(stored.entries.map((change) => `${change.entry?.key}/${change.base?.key}`).sort(),
@@ -207,7 +207,7 @@ function memoryStorage() {
   assert.equal(third.recovered, undefined, "An unreadable stored copy offers nothing.");
 }
 
-// A stale state (approved for source text that changed since, RTR0090) is confirmed in the editor (#225 P20): the
+// A stale state (approved for source text that changed since, RAXTR0090) is confirmed in the editor (#225 P20): the
 // current state is recorded again for the base text the editor loaded, as an unsaved review change the one save writes.
 {
   const staleSnapshot = structuredClone({ ...snapshot, history: undefined });

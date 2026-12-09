@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { createStaging, stageAndPromote, stampNpmManifest } from "./candidate.mjs";
 
 function scratch(callback) {
-  const directory = mkdtempSync(join(tmpdir(), "runic-candidate-test-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-candidate-test-"));
   try { return callback(directory); } finally { rmSync(directory, { recursive: true, force: true }); }
 }
 const tree = path => readdirSync(path, { recursive: true }).sort();
@@ -62,11 +62,11 @@ test("stamping points the README and homepage at the release tag and rejects mai
   const source = join(directory, "source");
   mkdirSync(source);
   const manifest = { name: "@runic-artifex/candidate-test", version: "1.0.0", files: ["README.md"],
-    homepage: "https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/packages/web/candidate-test#readme" };
+    homepage: "https://github.com/Runic-Artifex/translations/tree/main/packages/web/candidate-test#readme" };
   writeFileSync(join(source, "package.json"), JSON.stringify(manifest));
-  const readme = "[Guide](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/README.md) and [notes](docs/notes.md)\n";
+  const readme = "[Guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/README.md) and [notes](docs/notes.md)\n";
   writeFileSync(join(source, "README.md"), readme);
-  const links = { repository: "Runic-Artifex/runic-translations-sdk", tag: "v1.0.0-local", directory: "packages/web/candidate-test" };
+  const links = { repository: "Runic-Artifex/translations", tag: "v1.0.0-local", directory: "packages/web/candidate-test" };
   const pack = () => {
     execFileSync("bun", ["pm", "pack", "--quiet", "--destination", directory], { cwd: source, stdio: "ignore" });
     return join(directory, "runic-artifex-candidate-test-1.0.0.tgz");
@@ -75,12 +75,12 @@ test("stamping points the README and homepage at the release tag and rejects mai
   stampNpmManifest(archive, { version: "1.0.0-local" }, links);
   expect(readFileSync(join(source, "README.md"), "utf8")).toBe(readme);
   expect(execFileSync("tar", ["-xzOf", archive, "package/README.md"], { encoding: "utf8" })).toBe(
-    "[Guide](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v1.0.0-local/docs/guides/translations/README.md) and " +
-    "[notes](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v1.0.0-local/packages/web/candidate-test/docs/notes.md)\n");
+    "[Guide](https://github.com/Runic-Artifex/translations/blob/v1.0.0-local/docs/guides/translations/README.md) and " +
+    "[notes](https://github.com/Runic-Artifex/translations/blob/v1.0.0-local/packages/web/candidate-test/docs/notes.md)\n");
   expect(JSON.parse(execFileSync("tar", ["-xzOf", archive, "package/package.json"], { encoding: "utf8" })).homepage)
-    .toBe("https://github.com/Runic-Artifex/runic-translations-sdk/tree/v1.0.0-local/packages/web/candidate-test#readme");
+    .toBe("https://github.com/Runic-Artifex/translations/tree/v1.0.0-local/packages/web/candidate-test#readme");
 
-  writeFileSync(join(source, "README.md"), "[Views](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views)\n");
+  writeFileSync(join(source, "README.md"), "[Views](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views)\n");
   expect(() => stampNpmManifest(pack(), { version: "1.0.0-local" }, links))
-    .toThrow("runic-artifex-candidate-test-1.0.0.tgz README.md links to a main branch (github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views)");
+    .toThrow("runic-artifex-candidate-test-1.0.0.tgz README.md links to a main branch (github.com/Runic-Artifex/sdk/tree/main/packages/web/views)");
 }));

@@ -1,8 +1,8 @@
 # Editor localization inventory
 
-The runtime catalog is `EditorResources/runic.json` with grouped `en.rmf2` and
-`de.rmf2` resources. The example workspace uses `en.rmf2`, `de.rmf2`, and
-`fr.rmf2`; no private inputs are used.
+The runtime catalog is `EditorResources/rax.json` with grouped `en.ramf2` and
+`de.ramf2` resources. The example workspace uses `en.ramf2`, `de.ramf2`, and
+`fr.ramf2`; no private inputs are used.
 
 | Surface | Locale keys / ownership |
 | --- | --- |
@@ -43,7 +43,7 @@ Every routine editor-owned backend notice uses the following stable resource key
 | `ui_backend_bundle_reveal_unsupported` | Revealing diagnostic bundles is not supported on this platform. |
 | `ui_backend_bundle_size` | The diagnostic bundle exceeded its size limit. |
 | `ui_backend_committed_reload` | The change was committed; reload the workspace to refresh it. |
-| `ui_backend_config_required` | The workspace does not contain runic.json. |
+| `ui_backend_config_required` | The workspace does not contain rax.json. |
 | `ui_backend_confirm_change` | Preview this destructive change again and confirm the exact affected files. |
 | `ui_backend_confirm_import` | Preview this import again to obtain a valid confirmation token. |
 | `ui_backend_document_conflict` | '{$path}' changed on disk. Reload before saving your draft. |
@@ -76,8 +76,8 @@ Every routine editor-owned backend notice uses the following stable resource key
 | `ui_backend_picker_start` | The native folder picker could not be started. |
 | `ui_backend_picker_unavailable` | No native folder picker is available. Enter the workspace directory instead. |
 | `ui_backend_preview_key_missing` | The compiled locale has no message '{$key}'. |
-| `ui_backend_project_config_missing` | The Runic translation project has no runic.json file. |
-| `ui_backend_project_required` | The workspace must contain translations/runic.json or runic.json and translation source files. |
+| `ui_backend_project_config_missing` | The Runic translation project has no rax.json file. |
+| `ui_backend_project_required` | The workspace must contain translations/rax.json or rax.json and translation source files. |
 | `ui_backend_recovered_reload` | Recovery completed; reload the workspace to refresh it. |
 | `ui_backend_recovery_change` | Recover the interrupted transaction before making another change. |
 | `ui_backend_recovery_history` | Recover the interrupted transaction before changing history. |
@@ -97,10 +97,10 @@ Every routine editor-owned backend notice uses the following stable resource key
 | `ui_backend_refusal_9` | The document targets default locale '{$value1}', which is canonical source text and cannot be imported through XLIFF. |
 | `ui_backend_review_compile` | Review export requires a successfully compiled catalog. |
 | `ui_backend_review_migrated` | Review states moved to {$path}: {$count}. Need review again because their source changed: {$demoted}. Dropped for removed or renamed messages and locales: {$dropped}. Already in the review file, which was kept: {$kept}. The previous editor state is saved as {$backup}. |
-| `ui_backend_review_migration_pending` | The editor's review states move to {$path} once runic.json and the base locale have no errors; until then they are shown read-only. |
-| `ui_backend_review_unstamped` | Review states without the base text they were reviewed against cannot be recorded ({$count}: {$entries}). Fix the errors in runic.json or the base locale, reload, then set them again. |
+| `ui_backend_review_migration_pending` | The editor's review states move to {$path} once rax.json and the base locale have no errors; until then they are shown read-only. |
+| `ui_backend_review_unstamped` | Review states without the base text they were reviewed against cannot be recorded ({$count}: {$entries}). Fix the errors in rax.json or the base locale, reload, then set them again. |
 | `ui_backend_review_conflict` | These review entries changed both here and on disk: {$entries}. Discard your review changes or reload, then set them again. |
-| `ui_backend_review_saved_stale` | Review data saved. {$count} states were recorded for base text that changed on disk after it was loaded, so they show as stale (RTR0090). |
+| `ui_backend_review_saved_stale` | Review data saved. {$count} states were recorded for base text that changed on disk after it was loaded, so they show as stale (RAXTR0090). |
 | `ui_backend_review_file_changed` | The review file changed after it was previewed. Import it again. |
 | `ui_backend_saved_reload` | The document was saved; reload the workspace to refresh it. |
 | `ui_backend_select_catalog_mutation` | Select a catalog before changing locales or keys. |

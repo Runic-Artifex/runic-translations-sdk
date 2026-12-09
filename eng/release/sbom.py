@@ -34,7 +34,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 MAX_ENTRY = 16 * 1024 * 1024  # largest metadata entry read from an archive
-TOOL = 'runic-release-sbom'
+TOOL = 'rax-release-sbom'
 TOOL_VERSION = '1'
 
 
@@ -123,7 +123,7 @@ def declared(graph, owner, kind, name, requested, shipped):
     identity = npm_name(name) if kind == 'npm' else {'name': name}
     graph.depend(owner, graph.add({'type': 'library', 'bom-ref': f'{purl(kind, name)}#{requested}' if requested else purl(kind, name), **identity,
                                    'purl': purl(kind, name),
-                                   **({'properties': property_list({'runic:requested-range': requested})} if requested else {})}))
+                                   **({'properties': property_list({'rax:requested-range': requested})} if requested else {})}))
 
 
 def deps_json(graph, owner, document, shipped):
@@ -145,7 +145,7 @@ def deps_json(graph, owner, document, shipped):
                 refs[key] = shipped_ref
                 continue
             component = {'type': 'library', 'bom-ref': f'project:{name}@{version}', 'name': name, 'version': version,
-                         'properties': property_list({'runic:deps-type': 'project'})}
+                         'properties': property_list({'rax:deps-type': 'project'})}
         else:
             continue  # framework references and runtime packs come from the installed runtime
         refs[key] = graph.add(component)
@@ -173,7 +173,7 @@ def nuget(path):
                      'version': version, 'purl': purl('nuget', name, version),
                      'licenses': license_of(license_element.text if license_element is not None and license_element.get('type') == 'expression' else None),
                      'externalReferences': [{'type': 'distribution', 'url': f'https://www.nuget.org/packages/{name}/{version}'}],
-                     'properties': {'runic:source-commit': repository.get('commit') if repository is not None else None}}
+                     'properties': {'rax:source-commit': repository.get('commit') if repository is not None else None}}
         requested = sorted({(item.get('id'), (item.get('version') or '').strip()) for item in descendants(metadata, 'dependency')})
         documents = [json.loads(zip_entry(archive, entry).decode('utf-8-sig')) for entry in sorted(archive.namelist()) if entry.endswith('.deps.json')]
     return component, [('nuget', *item) for item in requested], lambda graph, ref, shipped: [deps_json(graph, ref, document, shipped) for document in documents]
@@ -186,7 +186,7 @@ def npm(path):
     component = {'type': 'library', 'bom-ref': purl('npm', name, version), **npm_name(name), 'version': version,
                  'purl': purl('npm', name, version), 'licenses': license_of(manifest.get('license')),
                  'externalReferences': [{'type': 'distribution', 'url': f'https://www.npmjs.com/package/{name}/v/{version}'}],
-                 'properties': {'runic:source-commit': manifest.get('gitHead')}}
+                 'properties': {'rax:source-commit': manifest.get('gitHead')}}
     requested = sorted({('npm', key, value) for field in ('dependencies', 'optionalDependencies', 'peerDependencies')
                         for key, value in (manifest.get(field) or {}).items()})
     return component, requested, None
@@ -212,7 +212,7 @@ def build(repository, version, source, epoch, paths):
             raise ValueError(f"{path.name} is version {component['version']}, not {version}")
         component['hashes'] = [{'alg': 'SHA-256', 'content': hashlib.sha256(data).hexdigest()}]
         component['externalReferences'] = [*component.get('externalReferences', []), {'type': 'vcs', 'url': f'https://github.com/{repository}'}]
-        component['properties'] = property_list({**component['properties'], 'runic:file': path.name})
+        component['properties'] = property_list({**component['properties'], 'rax:file': path.name})
         if not component.get('licenses'):
             component.pop('licenses', None)
         if component['bom-ref'] in graph.components:
@@ -228,7 +228,7 @@ def build(repository, version, source, epoch, paths):
                'purl': f'pkg:github/{owner.lower()}/{project.lower()}@v{quote(version, safe="+")}',
                'externalReferences': [{'type': 'vcs', 'url': f'https://github.com/{repository}'},
                                       {'type': 'distribution', 'url': f'https://github.com/{repository}/releases/tag/v{version}'}],
-               'properties': property_list({'runic:source-commit': source})}
+               'properties': property_list({'rax:source-commit': source})}
     identity = hashlib.sha256(json.dumps([repository, version, source, epoch, sorted(graph.components)]).encode()).digest()
     return {
         '$schema': 'http://cyclonedx.org/schema/bom-1.6.schema.json',

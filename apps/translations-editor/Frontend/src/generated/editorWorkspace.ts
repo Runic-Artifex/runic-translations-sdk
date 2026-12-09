@@ -30,7 +30,7 @@ const members: BridgeMemberDecoders<EditorWorkspaceState> = {
   isListLocalesExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isDescribeLocaleExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "Runic.Translations.Editor.EditorWorkspaceViewModel:468A3B1588F6505DB27A6A6E80FD22132320A14630126F5075495FEACA32927F";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorWorkspaceViewModel:468A3B1588F6505DB27A6A6E80FD22132320A14630126F5075495FEACA32927F";
 const loadOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const checkExternalChangesOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const pickWorkspaceOperation: BridgeOperationCodec<void> = { decode: value => undefined };

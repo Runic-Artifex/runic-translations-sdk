@@ -6,7 +6,7 @@ import { deferred, settle } from "./svelte-modules.mjs";
 const { MutationController } = await import("../src/lib/state/mutation-controller.svelte.ts");
 const { EditorFeedback } = await import("../src/lib/state/feedback.svelte.ts");
 
-// A .rmf2 document's messages are read from its entries, so each `key = value` line of the content becomes one entry.
+// A .ramf2 document's messages are read from its entries, so each `key = value` line of the content becomes one entry.
 const documentOf = (path, locale, content) => ({
   path, locale, layer: "base", isManifest: false, isMalformed: false, revision: `rev-${path}`, content,
   entries: content.split("\n").flatMap((line) => {
@@ -21,7 +21,7 @@ const workspace = (contents = { en: "greeting = Hi\nfarewell = Bye\n", de: "gree
     id: "product", schemaVersion: 1, defaultLocale: "en", locales: locales.map((tag) => ({ tag })), layers: [],
   },
   catalogs: [],
-  documents: Object.entries(contents).map(([locale, content]) => documentOf(`${locale}.rmf2`, locale, content)),
+  documents: Object.entries(contents).map(([locale, content]) => documentOf(`${locale}.ramf2`, locale, content)),
   review: { path: "product.review.json", revision: "review-1", entries: [], terminology: [] },
   diagnostics: [],
   success: true,

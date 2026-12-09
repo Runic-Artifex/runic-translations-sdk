@@ -152,7 +152,7 @@
   authoringBusy={drafts.authoringPending > 0 || messageDrafts.pending > 0}
   onoperation={(operation) => editing.applyAuthoringOperation(operation)}
   maxLength={selection.currentStarter !== undefined ? selection.currentStarter.maxLength : selection.currentCell?.entry?.maxLength}
-  lengthWarning={view.currentQuality.find((issue) => issue.code === "RTR0098")?.message}
+  lengthWarning={view.currentQuality.find((issue) => issue.code === "RAXTR0098")?.message}
   starterLoading={selection.starterLoading}
   oncopysource={!source && selection.currentStarter !== undefined && selection.sourceAuthoring?.supported === true ? () => editing.copySource() : undefined}
   sourceSelection={selection.sourceSelection}

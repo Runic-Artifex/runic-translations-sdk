@@ -12,7 +12,7 @@ export default async function externalFileConflict(context) {
   handoff.set("externalBytes", externalBytes);
   await writeFile(diskPath, externalBytes);
   await page.keyboard.press("Control+s");
-  await waitFor(async () => (await page.getByText(/de\.rmf2.*changed on disk/i).count()) > 0, "external conflict notice");
+  await waitFor(async () => (await page.getByText(/de\.ramf2.*changed on disk/i).count()) > 0, "external conflict notice");
   assert.equal(await readFile(diskPath, "utf8"), externalBytes, "A stale save must not overwrite the external edit.");
   assert.equal(await editor().inputValue(), "Unsaved conflicting editor draft");
   if (reportDirectory) await page.screenshot({ path: join(reportDirectory, "conflict-en.png"), fullPage: true });

@@ -47,7 +47,7 @@ export interface EditorMock extends MockTypedView<EditorMockState, EditorClient,
 const spec: MockTypedViewSpec = {
   kind: "editor",
   route: "editor",
-  contract: "Runic.Translations.Editor.EditorViewModel:E3776D3B3F08942EC858F54381FB9A41B79C580651403848202D773861C2A4B4",
+  contract: "RunicArtifex.Translations.Editor.EditorViewModel:E3776D3B3F08942EC858F54381FB9A41B79C580651403848202D773861C2A4B4",
   fields: {},
   defaults: { isSetUiLocaleExecuting: false, canCloseWindow: true, isCloseWindowExecuting: false },
   commands: {

@@ -1,5 +1,5 @@
 <Project>
-  <Import Project="eng/Versions.props" Condition="'$(RunicSdkVersion)' == ''" />
+  <Import Project="eng/Versions.props" Condition="'$(RaxSdkVersion)' == ''" />
   <PropertyGroup><ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally><CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled></PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
@@ -11,22 +11,22 @@
     <PackageVersion Include="JsonSchema.Net" Version="9.7.1" />
     <!-- Build tests check the dependency range with NuGet's own version ordering. -->
     <PackageVersion Include="NuGet.Versioning" Version="7.9.0" />
-    <!-- The floor only: the packed range is stamped after pack (eng/Versions.props, RunicCommandLineVersion). -->
-    <PackageVersion Include="Runic.CommandLine" Version="$(RunicCommandLineVersion)" />
-    <PackageVersion Include="Runic.CommandLine.Spectre" Version="$(RunicCommandLineVersion)" />
-    <PackageVersion Include="Runic.Application.Testing" Version="$(RunicSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Application.Views.ReactiveUI" Version="$(RunicSdkDependencyVersion)" />
+    <!-- The floor only: the packed range is stamped after pack (eng/Versions.props, RaxCommandLineVersion). -->
+    <PackageVersion Include="RunicArtifex.CommandLine" Version="$(RaxCommandLineVersion)" />
+    <PackageVersion Include="RunicArtifex.CommandLine.Spectre" Version="$(RaxCommandLineVersion)" />
+    <PackageVersion Include="Runic.Application.Testing" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="Runic.Application.Views.ReactiveUI" Version="$(RaxSdkDependencyVersion)" />
     <!-- The editor's Runic Desktop host: native windows (GTK 4 and WebKitGTK 6 on Linux, WebView2, WKWebView) and the
          native presentation server. -->
-    <PackageVersion Include="Runic.Application.Views.Desktop" Version="$(RunicSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Desktop.Gtk4" Version="$(RunicSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Desktop.NativeServer" Version="$(RunicSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux" Version="$(RunicSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux.Portal" Version="$(RunicSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Platform.Windows" Version="$(RunicSdkDependencyVersion)" />
-    <PackageVersion Include="Runic.Platform.MacOS" Version="$(RunicSdkDependencyVersion)" />
-    <!-- The editor's spell checker (D074.10, D086.2): a preview package of runic-sdk on a version line of its own,
-         outside the 1.0 promise, released with runic-sdk 0.24.0. -->
+    <PackageVersion Include="Runic.Application.Views.Desktop" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="Runic.Desktop.Gtk4" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="Runic.Desktop.NativeServer" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="Runic.Platform.Linux" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="Runic.Platform.Linux.Portal" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="Runic.Platform.Windows" Version="$(RaxSdkDependencyVersion)" />
+    <PackageVersion Include="Runic.Platform.MacOS" Version="$(RaxSdkDependencyVersion)" />
+    <!-- The editor's spell checker (D074.10, D086.2): a preview package of rax-sdk on a version line of its own,
+         outside the 1.0 promise, released with rax-sdk 0.24.0. -->
     <PackageVersion Include="Runic.Spelling" Version="0.24.0-preview.1" />
     <!-- TUnit test projects (see CONTRIBUTING.md); keep TUnit.Core and TUnit.Engine on one version. -->
     <PackageVersion Include="TUnit.Core" Version="1.90.6" />

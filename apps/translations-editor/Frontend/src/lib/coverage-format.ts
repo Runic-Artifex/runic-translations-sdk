@@ -1,4 +1,4 @@
-/** A locale's coverage as runic-translations status reports it: translated plus fallback messages, in percent. */
+/** A locale's coverage as rax-translations status reports it: translated plus fallback messages, in percent. */
 export interface CoverageCounts {
   readonly percent: number;
   /** Messages with neither a translation nor a fallback; absent when unknown. */

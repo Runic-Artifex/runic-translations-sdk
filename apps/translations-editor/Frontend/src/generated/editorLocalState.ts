@@ -16,7 +16,7 @@ const members: BridgeMemberDecoders<EditorLocalStateState> = {
   isSaveLocalStateExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isClearLocalStateExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "Runic.Translations.Editor.EditorLocalStateViewModel:2BA0D414B769D28EBF85AEFBB99DC078AF6ECF86B9F3C37F047B03E3DF89FEAE";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorLocalStateViewModel:2BA0D414B769D28EBF85AEFBB99DC078AF6ECF86B9F3C37F047B03E3DF89FEAE";
 const loadLocalStateOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const saveLocalStateOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const clearLocalStateOperation: BridgeOperationCodec<void> = { decode: value => undefined };

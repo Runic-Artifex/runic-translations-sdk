@@ -7,7 +7,7 @@
 #     changes a path in eng/ci/full-run-paths.txt, runs both;
 #   - every other event (schedule, workflow_dispatch): both.
 # The macOS and Windows jobs are the only jobs a run can skip, so a run that runs both runs every job: a full run, which
-# CI marks with the ci-full-run artifact for Publish preview and the runic-sdk train.
+# CI marks with the ci-full-run artifact for Publish preview and the rax-sdk train.
 #
 #   eng/ci/platform-changes.sh [--event <event>] <base> [<head>]   the paths `git diff --name-only <base> <head>` lists (head: HEAD)
 #   eng/ci/platform-changes.sh [--event <event>] --stdin           changed paths, one per line, on standard input

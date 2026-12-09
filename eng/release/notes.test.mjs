@@ -12,7 +12,7 @@ const exists = repositoryPaths();
 const anywhere = () => true;
 
 function scratch(body) {
-  const base = mkdtempSync(join(tmpdir(), 'runic-notes-'));
+  const base = mkdtempSync(join(tmpdir(), 'rax-notes-'));
   try { return body(join(base, '9.9.0')); } finally { rmSync(base, {recursive: true, force: true}); }
 }
 function files(directory, entries) {
@@ -33,16 +33,16 @@ test('split names fragments by section and issue', () => scratch(directory => {
   split(fixture, directory);
   const listed = section => readdirSync(join(directory, section)).sort();
   // A feature heading without (#issue) is named by its words; a cross-repository
-  // reference (runic-cli-sdk#98) is not this repository's issue.
-  expect(listed('features')).toEqual(['command-line-text-for-runic-command.md', 'tool.md']);
+  // reference (command-line#98) is not this repository's issue.
+  expect(listed('features')).toEqual(['command-line-text-for-rax-command.md', 'tool.md']);
   expect(listed('upgrading')).toHaveLength(5);
   expect(readFileSync(join(directory, 'upgrading/_intro.md'), 'utf8')).toBe('## Upgrading from 0.10\n');
-  expect(listed('ci')).toEqual(['ci-builds-against-runic-command-line.md']);
+  expect(listed('ci')).toEqual(['ci-builds-against-rax-command-line.md']);
   expect(readFileSync(join(directory, '_intro.md'), 'utf8')).toStartWith(`# Runic Translations ${FIXTURE}\n`);
 }));
 
 test('split names a feature by the issue line under its heading', () => scratch(directory => {
-  split(`${intro}\n## Edited messages update in place\n\n([#176](https://github.com/Runic-Artifex/runic-translations-sdk/issues/176))\nText.\n`, directory);
+  split(`${intro}\n## Edited messages update in place\n\n([#176](https://github.com/Runic-Artifex/translations/issues/176))\nText.\n`, directory);
   expect(readdirSync(join(directory, 'features'))).toEqual(['176.md']);
 }));
 

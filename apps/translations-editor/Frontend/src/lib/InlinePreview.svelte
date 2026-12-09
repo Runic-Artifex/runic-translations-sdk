@@ -7,23 +7,23 @@
   {#each children as node (node)}
     {#if node.kind === "text"}
       <span class="text">{node.value}</span>
-    {:else if node.name === "runic:strong"}
+    {:else if node.name === "rax:strong"}
       <strong>{@render renderNodes(node.children)}</strong>
-    {:else if node.name === "runic:em"}
+    {:else if node.name === "rax:em"}
       <em>{@render renderNodes(node.children)}</em>
-    {:else if node.name === "runic:bold"}
+    {:else if node.name === "rax:bold"}
       <span class="bold">{@render renderNodes(node.children)}</span>
-    {:else if node.name === "runic:italic"}
+    {:else if node.name === "rax:italic"}
       <span class="italic">{@render renderNodes(node.children)}</span>
-    {:else if node.name === "runic:code"}
+    {:else if node.name === "rax:code"}
       <code>{@render renderNodes(node.children)}</code>
-    {:else if node.name === "runic:br"}
+    {:else if node.name === "rax:br"}
       <br />
-    {:else if node.name === "runic:link"}
+    {:else if node.name === "rax:link"}
       <span class="link" role="link" aria-disabled="true" title={node.attributes.ref}>{@render renderNodes(node.children)}</span>
-    {:else if node.name === "runic:action"}
+    {:else if node.name === "rax:action"}
       <button type="button" disabled title={node.attributes.ref}>{@render renderNodes(node.children)}</button>
-    {:else if node.name === "runic:icon"}
+    {:else if node.name === "rax:icon"}
       <span role="img" aria-label={node.attributes.ref ?? node.name} title={node.attributes.ref}>◇</span>
     {:else}
       <span class="custom" data-markup={node.name} title={Object.entries(node.attributes).map(([key, value]) => `${key}=${value}`).join(" · ")}>

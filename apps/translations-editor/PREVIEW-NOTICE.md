@@ -10,17 +10,17 @@ in [eng/release](../../eng/release/README.md).
 
 The Editor is the public demonstration for English and German
 localization and parameterized MF2 count messages. Its resources use grouped
-RMF2 documents declared by `runic.json`.
+RAMF2 documents declared by `rax.json`.
 
-The editor supports grouped `.rmf2` and direct `.mf2` projects. Its edits remain
+The editor supports grouped `.ramf2` and direct `.mf2` projects. Its edits remain
 resource-only and never rewrite application call sites. Plain direct resources
 use the closed, deterministic XLIFF 2.1 text profile. Structured exports carry
 an explicit loss report and their units are refused on import through that text
 profile instead of being flattened. V5 preview is rendered through the verified
 .NET artifact/pack path; the browser receives only inert semantic runs and does
 not load application callbacks or renderers.
-RMF2 is a bounded profile rather than full Unicode MF2 conformance; see the
-[RMF2 implementation guide](../../docs/guides/translations/rmf2.md) for its
+RAMF2 is a bounded profile rather than full Unicode MF2 conformance; see the
+[RAMF2 implementation guide](../../docs/guides/translations/ramf2.md) for its
 supported resource and markup contracts.
 
 Back up or commit translation files before evaluating editing or interchange flows.
@@ -28,7 +28,7 @@ Preview APIs and file-format behavior may change with documented migrations. The
 editor never updates itself; no application download is implied by SDK package
 publication.
 
-See the [RMF2 guide](../../docs/guides/translations/rmf2.md) for package
+See the [RAMF2 guide](../../docs/guides/translations/ramf2.md) for package
 scope and compatibility. The [distribution guide](docs/editor-distribution.md) describes
 each package, its checksum and package manifest, and the steps for each system.
 

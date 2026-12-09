@@ -1,5 +1,5 @@
-import index from "../../../../specs/translations/corpus/rmf2-document-v1/index.json" with { type: "json" };
-import oracle from "../../../../specs/translations/corpus/rmf2-document-v1/html.json" with { type: "json" };
+import index from "../../../../specs/translations/corpus/ramf2-document-v1/index.json" with { type: "json" };
+import oracle from "../../../../specs/translations/corpus/ramf2-document-v1/html.json" with { type: "json" };
 import { documentFactory, type DocumentNode } from "../src/document/index.js";
 import type { InlineBinding, InlineNode } from "../src/inline/index.js";
 
@@ -9,7 +9,7 @@ export type CorpusExecution = { id: string; key: string; locale: string; expecte
 
 export const executions = index.executions as unknown as CorpusExecution[];
 export const expectedHtml: Readonly<Record<string, string>> = oracle.executions;
-export const standalone = new Set(["runic:br", "runic:icon"]);
+export const standalone = new Set(["rax:br", "rax:icon"]);
 
 /**
  * Rebuilds the shared corpus' expected block tree as documentFactory output, the shape a catalog's
@@ -22,8 +22,8 @@ export function corpusNodes(id: string, onActivate: () => void = () => undefined
   const binding = (ref: string | undefined): InlineBinding | undefined => {
     if (ref === undefined) return undefined;
     const slot = (index.slots as Record<string, { kind: string; href?: string; asset?: string; accessibleName?: string }>)[ref];
-    if (slot.kind === "runic:icon") return { kind: "runic:icon", asset: slot.asset!, decorative: false, accessibleName: () => slot.accessibleName! };
-    return slot.kind === "runic:link" ? { kind: "runic:link", href: slot.href! } : { kind: "runic:action", onActivate };
+    if (slot.kind === "rax:icon") return { kind: "rax:icon", asset: slot.asset!, decorative: false, accessibleName: () => slot.accessibleName! };
+    return slot.kind === "rax:link" ? { kind: "rax:link", href: slot.href! } : { kind: "rax:action", onActivate };
   };
   const inline = (node: ExpectedInline): InlineNode => typeof node === "string"
     ? documentFactory.text(node) as InlineNode

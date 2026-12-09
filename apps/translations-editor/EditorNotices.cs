@@ -1,7 +1,7 @@
 using System.Globalization;
-using Runic.Translations.Editor.Generated;
+using RunicArtifex.Translations.Editor.Generated;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal sealed record EditorNoticeArgument(string Name, string? Value = null, double? Number = null);
 

@@ -3,7 +3,7 @@ description: >-
   Install Ubuntu packages with eng/ci/apt-install.sh, reusing the downloaded .deb archives from a cache keyed by
   Ubuntu release, architecture, package list, runner image and the resolved package versions. On main the archives
   are saved as soon as the packages are installed, so a later failure in the job does not discard a slow download;
-  other branches only restore. Ported from runic-sdk's action of the same name (#258).
+  other branches only restore. Ported from rax-sdk's action of the same name (#258).
 inputs:
   packages:
     description: Package names, separated by spaces
@@ -23,7 +23,7 @@ runs:
         PACKAGES: ${{ inputs.packages }}
         RECOMMENDS: ${{ inputs.install-recommends }}
       run: |
-        archives=/var/cache/runic-apt
+        archives=/var/cache/rax-apt
         sudo install -d -o "$(id -u)" -g "$(id -g)" "$archives"
         . /etc/os-release
         # shellcheck disable=SC2086 # one package per word
@@ -34,7 +34,7 @@ runs:
           echo "prefix=apt-$ID-$VERSION_ID-$RUNNER_ARCH-$list-"
           echo "image=${ImageVersion:-local}"
         } >> "$GITHUB_OUTPUT"
-    # runic-sdk#1131: apt-get update before the restore, so the key names the archive versions
+    # sdk#1131: apt-get update before the restore, so the key names the archive versions
     # the packages need; a new package version gets a new entry instead of being downloaded on
     # every run. The install reuses these indexes. Unresolved versions are not saved.
     - name: Resolve the package versions
@@ -55,7 +55,7 @@ runs:
     - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       id: cache
       with:
-        path: /var/cache/runic-apt/*.deb
+        path: /var/cache/rax-apt/*.deb
         key: ${{ steps.apt.outputs.prefix }}${{ steps.apt.outputs.image }}-${{ steps.resolve.outputs.versions || 'unresolved' }}
         restore-keys: |
           ${{ steps.apt.outputs.prefix }}${{ steps.apt.outputs.image }}-
@@ -81,5 +81,5 @@ runs:
     - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       if: github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true' && steps.install.outputs.archives != '0' && steps.resolve.outputs.versions != ''
       with:
-        path: /var/cache/runic-apt/*.deb
+        path: /var/cache/rax-apt/*.deb
         key: ${{ steps.apt.outputs.prefix }}${{ steps.apt.outputs.image }}-${{ steps.resolve.outputs.versions || 'unresolved' }}

@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.Json;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// Owns the editor's small per-user state independently of a WebView/browser
@@ -11,7 +11,7 @@ namespace Runic.Translations.Editor;
 /// </summary>
 internal static class EditorLocalStateStore
 {
-    private const string Schema = "runic.translations.editor-local-state/1";
+    private const string Schema = "rax.translations.editor-local-state/1";
     private const int MaximumEntries = 64;
     private const int MaximumKeyLength = 512;
     private const int MaximumValueLength = 2 * 1024 * 1024;
@@ -19,25 +19,25 @@ internal static class EditorLocalStateStore
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
     private static readonly HashSet<string> ExactKeys = new(StringComparer.Ordinal)
     {
-        "runic-translations.theme-mode",
+        "rax-translations.theme-mode",
         // Comfortable or compact.
-        "runic-translations.density",
+        "rax-translations.density",
         // The workbench or the list.
-        "runic-translations.workspace-layout",
-        "runic-translations.pseudo-localization",
-        "runic-translations.ui-direction",
-        "runic-translations.ui-locale",
+        "rax-translations.workspace-layout",
+        "rax-translations.pseudo-localization",
+        "rax-translations.ui-direction",
+        "rax-translations.ui-locale",
         // Spell checking on or off, and whether the system language's dictionary downloads on its own (D086.2).
-        "runic-translations.spelling",
-        "runic-translations.spelling-download",
-        "runic-translations:recent:1",
+        "rax-translations.spelling",
+        "rax-translations.spelling-download",
+        "rax-translations:recent:1",
         // The last selected locale and message of the most recent catalogs (one bounded record, not one entry per catalog).
-        "runic-translations:catalog-selection:1",
-        "runic.sidebar.languages",
-        "runic.sidebar.messages",
-        "runic.sidebar.languages-share",
+        "rax-translations:catalog-selection:1",
+        "rax.sidebar.languages",
+        "rax.sidebar.messages",
+        "rax.sidebar.languages-share",
         // Collapsed message groups of the most recent catalogs (one bounded record, not one entry per catalog).
-        "runic-translations:message-tree:1",
+        "rax-translations:message-tree:1",
         // Where the editor window was and how large (EditorWindowPlacements): one entry per kind of window, written by
         // the host when the window closes. The page keeps it in its projection and writes it back unchanged.
         EditorWindowPlacements.EditorWindowKey,
@@ -46,7 +46,7 @@ internal static class EditorLocalStateStore
     // them instead of rejecting the record, and the next save writes the record without them.
     private static readonly HashSet<string> RetiredKeys = new(StringComparer.Ordinal)
     {
-        "runic-translations.theme-palette",
+        "rax-translations.theme-palette",
     };
 
     /// <summary>The record's file instead of the per-user one, for the smoke test; <see langword="null"/> otherwise.</summary>
@@ -199,8 +199,8 @@ internal static class EditorLocalStateStore
 
     // Recovery copies of unsaved work per workspace and catalog: document drafts and review changes.
     private static bool IsAllowedKey(string key) => ExactKeys.Contains(key) ||
-        key.StartsWith("runic-translations:drafts:1:", StringComparison.Ordinal) ||
-        key.StartsWith("runic-translations:review-drafts:1:", StringComparison.Ordinal);
+        key.StartsWith("rax-translations:drafts:1:", StringComparison.Ordinal) ||
+        key.StartsWith("rax-translations:review-drafts:1:", StringComparison.Ordinal);
 
     private static byte[] ReadBounded(string path)
     {
@@ -242,6 +242,6 @@ internal static class EditorLocalStateStore
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "state");
         }
         if (string.IsNullOrWhiteSpace(root)) throw new InvalidOperationException("The per-user application-data directory is unavailable.");
-        return Path.Combine(root, "RunicArtifex", "Runic.Translations.Editor", "editor-state-v1.json");
+        return Path.Combine(root, "RunicArtifex", "RunicArtifex.Translations.Editor", "editor-state-v1.json");
     }
 }

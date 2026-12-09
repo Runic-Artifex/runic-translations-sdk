@@ -43,7 +43,7 @@ export interface EditorSpellingMock extends MockTypedView<EditorSpellingMockStat
 const spec: MockTypedViewSpec = {
   kind: "editorSpelling",
   route: "editorSpelling",
-  contract: "Runic.Translations.Editor.EditorSpellingViewModel:D64A6339BD1DF9E8915642084C307417B67CE6D27585D6B6FD80F15B766FCFEA",
+  contract: "RunicArtifex.Translations.Editor.EditorSpellingViewModel:D64A6339BD1DF9E8915642084C307417B67CE6D27585D6B6FD80F15B766FCFEA",
   fields: {
     spellingStatusResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     checkSpellingResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

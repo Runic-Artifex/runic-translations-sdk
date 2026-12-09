@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
-    <RunicPolicyShippingProject>$(RunicTranslationsShippingProject)</RunicPolicyShippingProject>
-    <RunicPackageValidationBaselineVersion>$(RunicTranslationsPackageValidationBaselineVersion)</RunicPackageValidationBaselineVersion>
+    <RaxPolicyShippingProject>$(RaxTranslationsShippingProject)</RaxPolicyShippingProject>
+    <RaxPackageValidationBaselineVersion>$(RaxTranslationsPackageValidationBaselineVersion)</RaxPackageValidationBaselineVersion>
   </PropertyGroup>
   <Import Project="common.targets" />
   <Import Project="public-api.targets" />

@@ -3,7 +3,7 @@
 An application can load translation packs at run time: corrected wording, a
 translation that was missing when the release was built, or a locale added
 later. A pack is the same locale artifact v5 that
-`runic-translations generate --emit-json` writes. The application downloads it,
+`rax-translations generate --emit-json` writes. The application downloads it,
 checks it, and installs it over the text compiled into the release. This guide
 covers building packs, hosting them, verifying their integrity, caching them,
 and loading them in .NET and on the web.
@@ -22,17 +22,17 @@ was built with. Text that a pack does not supply keeps the release's own text.
 Use overlays in new code. They let one pack serve every release in the field
 that runs Runic Translations 0.15 or later. Packs of 0.15 carry markup contract
 version 3, which runtimes before 0.15 do not read
-([details](../../../specs/translations/rmf2-execution-v2.md#markup-contract-version-3)).
+([details](../../../specs/translations/ramf2-execution-v2.md#markup-contract-version-3)).
 Releases built before 0.15, and code that uses the exact-pack loaders, need a
 pack built for their contract, which keeps their version 2; see [Packs for a
 shipped release](#packs-for-a-shipped-release).
 
-A .NET application built with `RunicTranslationsCldrSubset` embeds only the
+A .NET application built with `RaxTranslationsCldrSubset` embeds only the
 CLDR formatting data of its catalog's languages. A pack that adds a locale of
 another language then formats its numbers, lists and relative times without
-that locale's CLDR data; list such locales as `RunicTranslationsCldrLocale`
-items, or leave the property off (see the [Runic.Translations.Build
-README](../../../packages/dotnet/Runic.Translations.Build/README.md#embed-only-your-catalogs-cldr-data)).
+that locale's CLDR data; list such locales as `RaxTranslationsCldrLocale`
+items, or leave the property off (see the [RunicArtifex.Translations.Build
+README](../../../packages/dotnet/RunicArtifex.Translations.Build/README.md#embed-only-your-catalogs-cldr-data)).
 
 ## Build packs
 
@@ -40,7 +40,7 @@ Keep the translations of a shipped catalog in source control as usual, and
 build the packs from the current sources:
 
 ```bash
-dotnet tool run runic-translations -- generate --project translations --output packs --emit-json
+dotnet tool run rax-translations -- generate --project translations --output packs --emit-json
 ```
 
 `packs/` then holds one `<catalog>.<locale>.locale-v5.json` per locale and
@@ -57,7 +57,7 @@ the base-locale artifact of every release you ship, for example
 release:
 
 ```bash
-dotnet tool run runic-translations -- generate --project translations --output packs/1.4.0 \
+dotnet tool run rax-translations -- generate --project translations --output packs/1.4.0 \
   --emit-json --contract releases/1.4.0/app.en.locale-v5.json
 ```
 
@@ -83,9 +83,9 @@ accept the message features of the newest release its own messages use (at
 least 0.8.0) and prints that assumption first. A release that never used a
 later feature, such as a 0.9 release without a `medium` date, is therefore
 treated as the earlier one, and messages with that feature wait for the next
-release. `:currency`, `:unit` and compact notation (`runic:notation`) need 0.9.0,
+release. `:currency`, `:unit` and compact notation (`rax:notation`) need 0.9.0,
 and so does the artifact's `formatData` member, which a 0.8 loader rejects as
-`RTR0023/unknown-member`: a pack for a 0.8 release leaves those messages out and
+`RAXTR0023/unknown-member`: a pack for a 0.8 release leaves those messages out and
 has no `formatData`, so it formats numbers with that release's own data.
 
 A locale the release declares but the current sources no longer do gets no
@@ -187,7 +187,7 @@ bytes as an [overlay](esm.md#overlays). The ordinary `m.*()` calls then use its
 text:
 
 ```ts
-import { installLocalePack, onOverlayChange } from 'virtual:runic-translations/app/dynamic';
+import { installLocalePack, onOverlayChange } from 'virtual:rax-translations/app/dynamic';
 
 async function updateTranslations(locale: string) {
   const response = await fetch(`/translations/app/${version}/${locale}.json`);

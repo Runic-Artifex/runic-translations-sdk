@@ -1,4 +1,4 @@
-import { m } from "virtual:runic-translations/editor";
+import { m } from "virtual:rax-translations/editor";
 import type { ProjectKind, TextRole } from "./project-kind";
 
 /**

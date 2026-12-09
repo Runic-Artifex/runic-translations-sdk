@@ -6,7 +6,7 @@ import { join } from "node:path";
 // different heights, and keeps the grid's row count and positions for screen readers. Keyboard navigation goes
 // across the rendered window (Down, End, Home), Tab edits row after row past it, the edited row keeps the focus while
 // it scrolls out of view, and a selection from outside (Next missing) is revealed. Adds four namespaces of 150
-// messages to de.rmf2 and en.rmf2 (en lacks bulk2.m120) and restores both files at the end. Leaves the workbench,
+// messages to de.ramf2 and en.ramf2 (en lacks bulk2.m120) and restores both files at the end. Leaves the workbench,
 // English, files.selected selected, nothing unsaved.
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function listViewVirtualization(context) {

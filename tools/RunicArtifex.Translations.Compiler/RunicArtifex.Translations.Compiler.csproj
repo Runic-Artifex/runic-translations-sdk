@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../eng/build/translations.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxTranslationsGeneratorTargetFramework)</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.Compiler</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.Compiler</RootNamespace>
+    <!-- Packed under lib/ of RunicArtifex.Translations.Tooling; its public API is tracked in PublicAPI.*.txt. -->
+    <RaxTrackPublicApi>true</RaxTrackPublicApi>
+    <Description>Pure deterministic compiler kernel for Runic Translations.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Source-tree analyzer hosts resolve compiler dependencies from this output directory. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <!-- These names deliberately mirror the normative serialized descriptor vocabulary. -->
+    <NoWarn>$(NoWarn);CA1720</NoWarn>
+    <!-- Selects the compiler namespace in the CLDR locale sources shared with the runtime. -->
+    <DefineConstants>$(DefineConstants);RAX_TRANSLATIONS_COMPILER</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Generation/Ramf2EsmRuntimeV5.js" />
+    <EmbeddedResource Include="Generation/Ramf2EsmTransportV5.js" />
+    <EmbeddedResource Include="GeneratedFormatData.bin" LogicalName="RunicArtifex.Translations.Compiler.GeneratedFormatData.bin" />
+    <!-- The pinned CLDR locale tables and algorithm are shared with the runtime (eng/generate-cldr.mjs). -->
+    <Compile Include="../../packages/dotnet/RunicArtifex.Translations/Formatting/CldrLocales.cs" Link="Cldr/CldrLocales.cs" />
+    <Compile Include="../../packages/dotnet/RunicArtifex.Translations/Runtime/PseudoLocaleTags.cs" Link="Cldr/PseudoLocaleTags.cs" />
+    <Compile Include="../../packages/dotnet/RunicArtifex.Translations/Formatting/GeneratedLocaleTables.cs" Link="Cldr/GeneratedLocaleTables.cs" />
+    <EmbeddedResource Include="../../packages/dotnet/RunicArtifex.Translations/Formatting/GeneratedLocaleData.bin" LogicalName="RunicArtifex.Translations.Compiler.GeneratedLocaleData.bin" Link="Cldr/GeneratedLocaleData.bin" />
+    <None Update="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\specs\translations\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\specs\translations\cldr\LICENSE" Pack="true" PackagePath="licenses" />
+  </ItemGroup>
+  <Import Project="../../eng/build/translations.targets" />
+</Project>

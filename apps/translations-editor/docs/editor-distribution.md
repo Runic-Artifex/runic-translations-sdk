@@ -10,15 +10,15 @@ also [build the editor from source](../README.md#build-from-source).
 
 The editor has its own version line, plain `0.y.z` before 1.0, starting at 0.1.0. It
 is independent of the version of the Runic Translations packages
-(`RunicTranslationsVersion` in `eng/Versions.props`): an editor release is built from
+(`RaxTranslationsVersion` in `eng/Versions.props`): an editor release is built from
 the Translations source of the same commit, and the editor's release notes say which
-Translations release that matches. The version is `RunicTranslationsEditorVersion` in
+Translations release that matches. The version is `RaxTranslationsEditorVersion` in
 [`Directory.Build.props`](../Directory.Build.props). `--version`, **About &
 diagnostics** and diagnostic bundles show it with the update channel (`preview`
 before 1.0), the source revision and the runtime identifier:
 
 ```text
-$ runic-translations-editor --version
+$ rax-translations-editor --version
 Runic Translations Editor 0.1.0+<commit>
 Channel: preview
 Commit: <commit>
@@ -33,16 +33,16 @@ are in `eng/release/notes/editor/` ([Release notes](../../../eng/release/README.
 
 | File | Built with | Contents |
 | --- | --- | --- |
-| `runic-translations-editor_<version>_amd64.deb` | `dotnet runic package deb` | The editor in `/usr/lib/eu.runicartifex.TranslationsEditor`, `/usr/bin/Runic.Translations.Editor`, the desktop entry, icon and AppStream metadata. Depends on `libgtk-4-1` and `libwebkitgtk-6.0-4` (Ubuntu 24.04, Debian 13). |
-| `runic-translations-editor-<version>-1.x86_64.rpm` | `dotnet runic package rpm` | The same files. Requires `webkitgtk6.0` (Fedora). |
-| `runic-translations-editor-<version>-x86_64.AppImage` | `dotnet runic package appimage` | The same files in an AppImage, which uses the system's GTK 4 and WebKitGTK 6. |
-| `runic-translations-editor-<version>-linux-x64.tar.gz` | the deb's files | The application folder with the `runic-translations-editor` launcher and `package-manifest.json`. |
-| `runic-translations-editor-<version>-osx-arm64.dmg` | `dotnet runic package macos` | `Runic Translations Editor.app`, ad-hoc signed, for Apple silicon. |
-| `runic-translations-editor-<version>-win-x64.zip` | `dotnet publish --self-contained` | The application folder with the `runic-translations-editor.cmd` launcher and `package-manifest.json`. |
+| `rax-translations-editor_<version>_amd64.deb` | `dotnet runic package deb` | The editor in `/usr/lib/eu.runicartifex.TranslationsEditor`, `/usr/bin/RunicArtifex.Translations.Editor`, the desktop entry, icon and AppStream metadata. Depends on `libgtk-4-1` and `libwebkitgtk-6.0-4` (Ubuntu 24.04, Debian 13). |
+| `rax-translations-editor-<version>-1.x86_64.rpm` | `dotnet runic package rpm` | The same files. Requires `webkitgtk6.0` (Fedora). |
+| `rax-translations-editor-<version>-x86_64.AppImage` | `dotnet runic package appimage` | The same files in an AppImage, which uses the system's GTK 4 and WebKitGTK 6. |
+| `rax-translations-editor-<version>-linux-x64.tar.gz` | the deb's files | The application folder with the `rax-translations-editor` launcher and `package-manifest.json`. |
+| `rax-translations-editor-<version>-osx-arm64.dmg` | `dotnet runic package macos` | `Runic Translations Editor.app`, ad-hoc signed, for Apple silicon. |
+| `rax-translations-editor-<version>-win-x64.zip` | `dotnet publish --self-contained` | The application folder with the `rax-translations-editor.cmd` launcher and `package-manifest.json`. |
 
-The Linux and macOS editors are NativeAOT executables, made by runic-sdk's
-`dotnet runic package` at the runic-sdk version the editor is built on
-(`RunicSdkDependencyVersion`). The Windows editor is a self-contained .NET
+The Linux and macOS editors are NativeAOT executables, made by rax-sdk's
+`dotnet runic package` at the rax-sdk version the editor is built on
+(`RaxSdkDependencyVersion`). The Windows editor is a self-contained .NET
 application. None needs an SDK, Node.js or a separate .NET runtime. Every package
 carries the static editor frontend, the example workspace, the licence, the
 third-party notices and the preview notice. The window's WebView comes from the
@@ -59,7 +59,7 @@ Windows installs only signed MSIX packages.
 
 `<file>.sha256` holds one line, `<sha256>  <file>`, as `sha256sum` writes it. The
 `.tar.gz` and `.zip` archives also hold `package-manifest.json`
-(`runic.translations.editor-package/1`): the version, channel, runtime identifier,
+(`rax.translations.editor-package/1`): the version, channel, runtime identifier,
 repository, source commit and tree, and the size and SHA-256 of every other file in
 the archive. The release workflow writes it from the built editor's own `--version`
 and refuses a build that reports another version or commit.
@@ -70,17 +70,17 @@ Check the download first. On Linux, `sha256sum -c <file>.sha256`; on macOS,
 `shasum -a 256 -c <file>.sha256`; in Windows PowerShell:
 
 ```powershell
-$file = 'runic-translations-editor-0.1.0-win-x64.zip'
+$file = 'rax-translations-editor-0.1.0-win-x64.zip'
 $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
 $expected = (Get-Content "$file.sha256").Split(' ')[0]
 if ($actual -ne $expected) { throw 'Checksum mismatch' }
 ```
 
-**Debian and Ubuntu:** `sudo apt install ./runic-translations-editor_0.1.0_amd64.deb`.
-**Fedora:** `sudo dnf install ./runic-translations-editor-0.1.0-1.x86_64.rpm`. Both
-add the editor to the applications menu and `Runic.Translations.Editor` to the
-`PATH`; remove them with `sudo apt remove runic-translations-editor` or
-`sudo dnf remove runic-translations-editor`.
+**Debian and Ubuntu:** `sudo apt install ./rax-translations-editor_0.1.0_amd64.deb`.
+**Fedora:** `sudo dnf install ./rax-translations-editor-0.1.0-1.x86_64.rpm`. Both
+add the editor to the applications menu and `RunicArtifex.Translations.Editor` to the
+`PATH`; remove them with `sudo apt remove rax-translations-editor` or
+`sudo dnf remove rax-translations-editor`.
 
 **AppImage:** install WebKitGTK 6 (`libwebkitgtk-6.0-4` on Debian and Ubuntu,
 `webkitgtk6.0` on Fedora, `libwebkitgtk-6_0-4` on openSUSE, `webkitgtk-6.0` on Arch
@@ -91,9 +91,9 @@ AppImageLauncher adds it to the applications menu. Without FUSE 2, run it with
 **Linux archive:**
 
 ```bash
-tar -xzf runic-translations-editor-0.1.0-linux-x64.tar.gz
-./runic-translations-editor-0.1.0-linux-x64/runic-translations-editor edit /path/to/workspace
-./runic-translations-editor-0.1.0-linux-x64/runic-translations-editor desktop-entry install
+tar -xzf rax-translations-editor-0.1.0-linux-x64.tar.gz
+./rax-translations-editor-0.1.0-linux-x64/rax-translations-editor edit /path/to/workspace
+./rax-translations-editor-0.1.0-linux-x64/rax-translations-editor desktop-entry install
 ```
 
 **macOS:** open the disk image and drag **Runic Translations Editor** to
@@ -109,8 +109,8 @@ xattr -dr com.apple.quarantine "/Applications/Runic Translations Editor.app"
 ```
 
 **Windows:** extract the zip (in PowerShell,
-`Expand-Archive runic-translations-editor-0.1.0-win-x64.zip -DestinationPath .`) and
-start `runic-translations-editor-0.1.0-win-x64\runic-translations-editor.cmd`. The
+`Expand-Archive rax-translations-editor-0.1.0-win-x64.zip -DestinationPath .`) and
+start `rax-translations-editor-0.1.0-win-x64\rax-translations-editor.cmd`. The
 files are not code-signed, so Microsoft Defender SmartScreen may show "Windows
 protected your PC" for a downloaded file: choose **More info**, then **Run anyway**.
 Unblocking the zip before extracting it (**Properties → Unblock**, or
@@ -118,8 +118,8 @@ Unblocking the zip before extracting it (**Properties → Unblock**, or
 
 The launcher accepts `edit [workspace]` and `validate [workspace]`; without
 arguments it edits the current directory. Started from the applications menu, the
-editor opens its example workspace. A workspace contains one `runic.json`
-translation project, which can use direct MF2 or grouped RMF2 resources.
+editor opens its example workspace. A workspace contains one `rax.json`
+translation project, which can use direct MF2 or grouped RAMF2 resources.
 
 ## Trust and updates
 
@@ -140,7 +140,7 @@ described below.
 
 Every step that publishes needs the maintainer's go-ahead, each time.
 
-1. **Prepare.** In a pull request, set `RunicTranslationsEditorVersion` in
+1. **Prepare.** In a pull request, set `RaxTranslationsEditorVersion` in
    `apps/translations-editor/Directory.Build.props`, write the introduction in
    `eng/release/notes/editor/<version>/_intro.md`, run
    `bun eng/release/notes.mjs --editor assemble <version>`, review the assembled
@@ -169,10 +169,10 @@ published release.
 The validation invocation for an extracted archive or source-built launcher is:
 
 ```bash
-./runic-translations-editor validate /path/to/workspace
+./rax-translations-editor validate /path/to/workspace
 ```
 
-On Windows, use `runic-translations-editor.cmd` with the same arguments. This command constructs the same `EditorWorkspace` and calls the same compiler-backed load path as the editor UI. A save is separately validated against the same compiler with its in-memory draft substituted before atomic replacement. There is no weaker editor-only schema or validator.
+On Windows, use `rax-translations-editor.cmd` with the same arguments. This command constructs the same `EditorWorkspace` and calls the same compiler-backed load path as the editor UI. A save is separately validated against the same compiler with its in-memory draft substituted before atomic replacement. There is no weaker editor-only schema or validator.
 
 Editor smoke tests apply identical key and review operations to two clean workspace copies and require byte-identical outputs. They also require structural changes to touch only the expected locale documents and review metadata to appear in one separate editor-state sidecar. Local `./verify.sh` snapshots the Git diff and status before generation and fails if verification introduces an unreviewed tracked or untracked change.
 

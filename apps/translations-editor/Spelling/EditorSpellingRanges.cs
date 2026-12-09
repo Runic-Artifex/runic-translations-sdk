@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>How the text of a spelling check is read: a pattern (the text of one variant) or a whole message's MF2
 /// source.</summary>

@@ -4,11 +4,11 @@ using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Text.Json;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal static class EditorDiagnostics
 {
-    private const string BundleSchema = "runic.translations.editor-diagnostics/1";
+    private const string BundleSchema = "rax.translations.editor-diagnostics/1";
     private const int MaximumDiagnosticGroups = 256;
     private const long MaximumLegalNoticeBytes = 1_048_576;
     private const long MaximumBundleBytes = 2_097_152;
@@ -21,7 +21,7 @@ internal static class EditorDiagnostics
             ?? "unknown";
         Dictionary<string, string> metadata = assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
             .ToDictionary(static value => value.Key, static value => value.Value ?? string.Empty, StringComparer.Ordinal);
-        metadata.TryGetValue("RunicUpdateChannel", out string? channel);
+        metadata.TryGetValue("RaxUpdateChannel", out string? channel);
         metadata.TryGetValue("RepositoryCommit", out string? commit);
         if (string.IsNullOrWhiteSpace(commit)) commit = CommitFromVersion(version);
         return new EditorAbout(
@@ -43,7 +43,7 @@ internal static class EditorDiagnostics
             string directory = BundleDirectory();
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory,
-                $"runic-translations-editor-diagnostics-{DateTimeOffset.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.zip");
+                $"rax-translations-editor-diagnostics-{DateTimeOffset.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.zip");
             EditorDiagnosticGroup[] diagnostics = snapshot.Diagnostics
                 .GroupBy(static item => (item.Id, item.Severity))
                 .OrderBy(static group => group.Key.Id, StringComparer.Ordinal)
@@ -142,7 +142,7 @@ internal static class EditorDiagnostics
         else if (OperatingSystem.IsMacOS()) root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "Application Support");
         else root = Environment.GetEnvironmentVariable("XDG_STATE_HOME")
             ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "state");
-        return Path.Combine(root, "RunicArtifex", "Runic.Translations.Editor", "Diagnostics");
+        return Path.Combine(root, "RunicArtifex", "RunicArtifex.Translations.Editor", "Diagnostics");
     }
 
     private static string? OwnedBundle(string path)
@@ -152,7 +152,7 @@ internal static class EditorDiagnostics
         string candidate = Path.GetFullPath(path);
         if (!candidate.StartsWith(directory + Path.DirectorySeparatorChar, StringComparison.Ordinal) ||
             !candidate.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) ||
-            !Path.GetFileName(candidate).StartsWith("runic-translations-editor-diagnostics-", StringComparison.Ordinal) ||
+            !Path.GetFileName(candidate).StartsWith("rax-translations-editor-diagnostics-", StringComparison.Ordinal) ||
             !File.Exists(candidate)) return null;
         return candidate;
     }

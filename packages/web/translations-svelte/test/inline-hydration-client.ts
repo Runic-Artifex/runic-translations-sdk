@@ -2,7 +2,7 @@ import { hydrate, mount, tick, unmount } from "svelte";
 import Fixture from "./InlineHydrationFixture.svelte";
 import { paymentNodes } from "./inline-hydration-data.js";
 
-declare global { interface Window { runicInlineResult?: Record<string, unknown>; } }
+declare global { interface Window { raxInlineResult?: Record<string, unknown>; } }
 let calls = 0;
 let accessibleNameCalls = 0;
 const target = document.querySelector<HTMLElement>("#fixture")!;
@@ -29,4 +29,4 @@ try {
 } catch (error) {
   blankRejected = String(error).includes("Meaningful icon alternate text is empty.");
 }
-window.runicInlineResult = { ...result, activatedCalls, disposedCalls: calls, linkRetired: !link.hasAttribute("href"), empty: target.textContent === "", blankRejected };
+window.raxInlineResult = { ...result, activatedCalls, disposedCalls: calls, linkRetired: !link.hasAttribute("href"), empty: target.textContent === "", blankRejected };

@@ -10,7 +10,7 @@ managed tests.
 From the SDK root, in the locked development environment:
 
 ```sh
-dotnet build Runic.Translations.slnx -c Release
+dotnet build RunicArtifex.Translations.slnx -c Release
 dotnet run --project tests/fixtures/translations/readable-consumer/ReadableConsumer.csproj -c Release
 ```
 
@@ -31,7 +31,7 @@ an action) and `checkout_rating` (`star` icon, `reviews` link), with `link`,
 | `text.Messages.checkout_help.Bind(new ShopTextSlots.checkout_rating(star: icon, reviews: link))` (another message's slots) | CS1503 |
 
 These errors are proven by
-[`GeneratorReadableTests.CompileFailures`](../../../dotnet/Runic.Translations.Generator.Tests/GeneratorReadableTests.cs),
+[`GeneratorReadableTests.CompileFailures`](../../../dotnet/RunicArtifex.Translations.Generator.Tests/GeneratorReadableTests.cs),
 which uses its own test catalog: there the messages are `help` and `other`, and
 the slot types are `AppTextSlots.help` and `AppTextSlots.other`. The calls above
 have the same shape against this fixture's `ShopText` catalog.

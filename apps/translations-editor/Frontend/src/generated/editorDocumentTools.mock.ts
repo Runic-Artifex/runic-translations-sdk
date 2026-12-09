@@ -46,7 +46,7 @@ export interface EditorDocumentToolsMock extends MockTypedView<EditorDocumentToo
 const spec: MockTypedViewSpec = {
   kind: "editorDocumentTools",
   route: "editorDocumentTools",
-  contract: "Runic.Translations.Editor.EditorDocumentToolsViewModel:8F6186DB056B1A670FD95C74F975C33B16B7F0E89DAD1159D0691AA975D54E0C",
+  contract: "RunicArtifex.Translations.Editor.EditorDocumentToolsViewModel:8F6186DB056B1A670FD95C74F975C33B16B7F0E89DAD1159D0691AA975D54E0C",
   fields: {
     applyAuthoringOperationResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     applyDiagnosticFixResultJson: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

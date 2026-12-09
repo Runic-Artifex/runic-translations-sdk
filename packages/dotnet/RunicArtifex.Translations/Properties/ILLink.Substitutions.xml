@@ -1,0 +1,26 @@
+<linker>
+  <!-- TranslationHotReload.SupportedOverride is a test hook. A trimmed or NativeAOT publish removes it unless it sets the
+       RunicArtifex.Translations.HotReloadTestOverride switch to true, so TranslationHotReload.IsSupported folds to
+       MetadataUpdater.IsSupported, which the SDK turns off there, and the trimmer drops Hot Reload's tracking and the
+       reflection it needs. featuredefault applies the stub when the switch is not set at all. -->
+  <assembly fullname="RunicArtifex.Translations" feature="RunicArtifex.Translations.HotReloadTestOverride" featurevalue="false" featuredefault="true">
+    <type fullname="RunicArtifex.Translations.TranslationHotReload">
+      <method signature="System.Boolean get_IsOverrideSupported()" body="stub" value="false" />
+    </type>
+  </assembly>
+  <!-- An application that builds with RaxTranslationsCldrSubset embeds the CLDR data of its catalogs' languages and sets
+       the RunicArtifex.Translations.CldrSubset switch (RunicArtifex.Translations.Build.targets); its trimmed or NativeAOT publish then
+       drops the full data, about 52 KB. Every other trimmed or NativeAOT publish folds GeneratedLocaleData.IsSubset to
+       false (featuredefault: the switch is not set at all) and drops the subset code. -->
+  <assembly fullname="RunicArtifex.Translations" feature="RunicArtifex.Translations.CldrSubset" featurevalue="true">
+    <resource name="RunicArtifex.Translations.GeneratedLocaleData.bin" action="remove" />
+    <type fullname="RunicArtifex.Translations.GeneratedLocaleData">
+      <method signature="System.Boolean get_IsSubset()" body="stub" value="true" />
+    </type>
+  </assembly>
+  <assembly fullname="RunicArtifex.Translations" feature="RunicArtifex.Translations.CldrSubset" featurevalue="false" featuredefault="true">
+    <type fullname="RunicArtifex.Translations.GeneratedLocaleData">
+      <method signature="System.Boolean get_IsSubset()" body="stub" value="false" />
+    </type>
+  </assembly>
+</linker>

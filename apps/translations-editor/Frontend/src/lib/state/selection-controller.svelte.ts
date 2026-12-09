@@ -19,12 +19,12 @@ import type { ReviewStore } from "./review-store.svelte";
 /** The view of a catalog restored when the user switches back to it: selection, list filter and editor mode. */
 export type CatalogView = { key: string; locale: string; filter: MessageFilter; query: string; mode: EditorMode };
 
-/** The open project's runic.json: the first catalog summary is the open one. */
+/** The open project's rax.json: the first catalog summary is the open one. */
 export function currentManifest(value: WorkspaceSnapshot | undefined): string {
   return value?.catalogs[0]?.manifestPaths[0] ?? value?.catalog?.id ?? "";
 }
 
-/** A catalog's identity for its remembered view: its runic.json, since two projects can share a catalog ID. */
+/** A catalog's identity for its remembered view: its rax.json, since two projects can share a catalog ID. */
 export function catalogViewKey(value: WorkspaceSnapshot): string {
   return `${value.root}\n${currentManifest(value)}`;
 }

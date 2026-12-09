@@ -12,7 +12,7 @@ export async function verifySvelteKitQuickStart({ directory, npmArchives, nugetC
   const app = join(directory, "sveltekit-quickstart");
   cpSync(resolve(root, "tests/fixtures/translations/sveltekit-quickstart"), app, { recursive: true });
   writeFileSync(join(app, "package.json"), JSON.stringify({
-    name: "runic-translations-sveltekit-quickstart", private: true, type: "module",
+    name: "rax-translations-sveltekit-quickstart", private: true, type: "module",
     scripts: { build: "vite build", check: "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings" },
     imports: { "#lib": "./src/lib/index.js", "#lib/*": "./src/lib/*" },
     devDependencies: {
@@ -23,8 +23,8 @@ export async function verifySvelteKitQuickStart({ directory, npmArchives, nugetC
   }, null, 2));
   run("bun", ["install", "--ignore-scripts"], app);
   run("dotnet", ["new", "tool-manifest", "--output", ".config"], app, environment);
-  run("dotnet", ["tool", "install", "dotnet-runic-translations", "--version", version, "--configfile", nugetConfig], app, environment);
-  run("dotnet", ["tool", "run", "runic-translations", "--", "validate", "--project", "translations"], app, environment);
+  run("dotnet", ["tool", "install", "RunicArtifex.Translations.Tool", "--version", version, "--configfile", nugetConfig], app, environment);
+  run("dotnet", ["tool", "run", "rax-translations", "--", "validate", "--project", "translations"], app, environment);
   run("bun", ["run", "build"], app, environment);
   // The layout passes the generated locale source to typed helpers without a cast.
   run("bun", ["run", "check"], app, environment);

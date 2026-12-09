@@ -1,9 +1,9 @@
 using System.Text;
-using Runic.Translations.Tooling;
-using static Runic.Translations.Editor.WorkspaceFiles;
-using static Runic.Translations.Editor.WorkspaceStateReader;
+using RunicArtifex.Translations.Tooling;
+using static RunicArtifex.Translations.Editor.WorkspaceFiles;
+using static RunicArtifex.Translations.Editor.WorkspaceStateReader;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>Saves one document atomically against its expected revision, then promotes the review drafts it edited.</summary>
 internal sealed class DocumentSaveService

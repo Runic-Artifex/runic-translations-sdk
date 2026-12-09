@@ -1,7 +1,7 @@
 // nuget.org's version rules for a pushed .nupkg or .snupkg (NuGetGallery ManifestValidator), checked before a push:
 // nuget.org answers 400 "The package manifest contains an invalid Version" otherwise, after earlier packages of the
 // same release may already be published. 0.9.0 stopped that way: the Build package stamped the upper bound
-// 0.10.0-0 into Runic.Translations.CommandLine.
+// 0.10.0-0 into RunicArtifex.Translations.CommandLine.
 //
 // The package version and each dependency's lower and upper bound must be SemVer 2.0 (a dotted prerelease label or,
 // for the package version only, build metadata) or match the NuGet 2.x pattern, whose prerelease label starts with a
@@ -73,7 +73,7 @@ export function nuspecVersionProblems(nuspec) {
 // Dependencies released in lockstep with this repository (COMPATIBILITY.md R2/R3, D061.13, D061.16): the Translations
 // runtime and Hosting, and Runic Command Line. Each must be [F, U) with U the next minor before 1.0 (the next major from
 // 1.0) in the -0.0 form, so one range form covers every cross-repository dependency and the next line's previews.
-const lockstepDependency = /^(Runic\.Translations|Runic\.Translations\.Hosting|Runic\.CommandLine(\..+)?)$/i;
+const lockstepDependency = /^(RunicArtifex\.Translations|RunicArtifex\.Translations\.Hosting|RunicArtifex\.CommandLine(\..+)?)$/i;
 
 // The upper bound of the version rule for a floor: 0.12.0 gives 0.13.0-0.0, 1.2.0 gives 2.0.0-0.0.
 export function lockstepUpperBound(floor) {

@@ -15,7 +15,7 @@ import {
 } from "./cldr-plural-rules.mjs";
 
 const subset = JSON.parse(
-  readFileSync(resolve(root, "specs/translations/cldr/runic-subset-48.2.json"), "utf8"),
+  readFileSync(resolve(root, "specs/translations/cldr/rax-subset-48.2.json"), "utf8"),
 );
 
 test("generated ESM plural rules select every pinned CLDR sample", () => {

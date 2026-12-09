@@ -2,10 +2,10 @@
 
 This Linux acceptance runs the packaged editor in the serve-only mode of the production Runic Desktop host (`serve`) with Chromium selected by this repository's optional locked `editor` Nix shell; it does not mock the frontend,
 filesystem, parser, authoring engine, validation, or save path. It prepares a
-disposable RMF2 v2 workspace, proves that two logical edits in one `.rmf2`
+disposable RAMF2 v2 workspace, proves that two logical edits in one `.ramf2`
 resource serialize through the UI transform queue before save, detects an
 external revision conflict without overwriting disk, and repairs a malformed
-RMF2 source through the production repair dialog.
+RAMF2 source through the production repair dialog.
 
 From the repository root, build with the default locked environment, install the
 harness's locked dependencies, then run the prebuilt assembly with the optional
@@ -15,9 +15,9 @@ browser runtime:
 direnv exec . bun run bootstrap
 direnv exec . bun run build
 direnv exec . bun install --frozen-lockfile --cwd apps/translations-editor/tests/HostedBrowserE2E
-RUNIC_EDITOR_HOSTED_E2E_REPORT_DIR="$PWD/artifacts/editor-hosted-rmf2-ui" \
-  nix develop .#editor -c bun apps/translations-editor/tests/HostedBrowserE2E/run-hosted-rmf2-ui.mjs \
-  apps/translations-editor/bin/Release/net10.0/Runic.Translations.Editor.dll
+RAX_EDITOR_HOSTED_E2E_REPORT_DIR="$PWD/artifacts/editor-hosted-ramf2-ui" \
+  nix develop .#editor -c bun apps/translations-editor/tests/HostedBrowserE2E/run-hosted-ramf2-ui.mjs \
+  apps/translations-editor/bin/Release/net10.0/RunicArtifex.Translations.Editor.dll
 ```
 
 The `editor` shell supplies `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` and native runtime libraries
@@ -26,7 +26,7 @@ Neither the harness nor shell entry installs Playwright browser downloads.
 Outside Nix, explicitly set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to a compatible installed
 Chromium executable. Serve-only mode starts no window toolkit, so it needs no GTK or WebKitGTK.
 
-The runner reads the host's first `RUNIC_APPLICATION_URL=<url>` line and the driver opens
+The runner reads the host's first `RAX_APPLICATION_URL=<url>` line and the driver opens
 that full capability URL in one Playwright page: it binds the browser context to the
 window's surface with a cookie and redirects to the page below the surface's own path,
 so every later reload of the page keeps its session. The surface admits one browser;
@@ -45,7 +45,7 @@ the page and a screenshot for diagnosis.
 
 ## Stages
 
-`hosted-rmf2-ui.mjs` prepares the fixture (`--prepare`), opens the editor page,
+`hosted-ramf2-ui.mjs` prepares the fixture (`--prepare`), opens the editor page,
 and then runs the stages in `stages/` one after another in the order of their
 file names. Each stage is one module, `stages/NNN-<stage-name>.mjs`, whose
 default export is an `async` function taking the shared context from
@@ -56,7 +56,7 @@ The context holds:
 
 - `page`, `workspace` and `reportDirectory` (unset outside the runner, so
   screenshots are taken only `if (reportDirectory)`);
-- `paths` (`diskPath` for `de.rmf2`, `enPath`, `frPath`, `reviewPath`) and
+- `paths` (`diskPath` for `de.ramf2`, `enPath`, `frPath`, `reviewPath`) and
   `fixture` (`preservedComment`, `staleFingerprint`);
 - the helpers `waitFor`, `select`, `editor`, `saveState`, `reloadFiles`,
   `messageRow`, `groupRow`, `focusedRow`, `branchEditor`, `variantBox`,

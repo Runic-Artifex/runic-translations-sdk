@@ -22,7 +22,7 @@ of `bun eng/verify-packages.mjs`. After `bun eng/run.mjs pack`, run
 
 ## The library
 
-`library/translations/runic.json` names the catalog after the package, in lower
+`library/translations/rax.json` names the catalog after the package, in lower
 case, and makes its generated classes public:
 
 ```json
@@ -34,7 +34,7 @@ case, and makes its generated classes public:
 }
 ```
 
-```rmf2
+```ramf2
 storage {
   empty = No files yet
   usage = {$used :unit unit=gigabyte} of {$total :unit unit=gigabyte} used
@@ -42,10 +42,10 @@ storage {
 ```
 
 **NuGet.** [`Acme.Widgets.csproj`](library/Acme.Widgets.csproj) references
-`Runic.Translations` and, as a development dependency, `Runic.Translations.Build`,
-and sets `RunicTranslationsPackCatalog`. `dotnet pack` then adds the catalog's
+`RunicArtifex.Translations` and, as a development dependency, `RunicArtifex.Translations.Build`,
+and sets `RaxTranslationsPackCatalog`. `dotnet pack` then adds the catalog's
 sources and contract under `runic/acme.widgets/`, and the package depends on
-`Runic.Translations` `[0.16.0, 0.17.0-0.0)`. The library's code takes the
+`RunicArtifex.Translations` `[0.16.0, 0.17.0-0.0)`. The library's code takes the
 application's `ITranslationContext` and creates no manager of its own:
 
 ```csharp
@@ -58,32 +58,32 @@ public sealed class StorageMeter(ITranslationContext translations)
 ```
 
 **npm.** [`package.json`](library/package.json) exports the prebuilt catalog as
-`./runic-translations` and declares its sources in `runicTranslations`;
+`./rax-translations` and declares its sources in `raxTranslations`;
 [`index.js`](library/index.js) imports the prebuilt modules by a relative path:
 
 ```json
 "exports": {
   ".": { "types": "./index.d.ts", "default": "./index.js" },
-  "./runic-translations": "./dist/translations/acme.widgets.esm-v5/web-module-manifest-v3.json"
+  "./rax-translations": "./dist/translations/acme.widgets.esm-v5/web-module-manifest-v3.json"
 },
-"runicTranslations": { "catalog": "acme.widgets", "project": "./translations/runic.json" }
+"raxTranslations": { "catalog": "acme.widgets", "project": "./translations/rax.json" }
 ```
 
-`bun run build` (`runic-translations generate --emit-esm`) writes the prebuilt
+`bun run build` (`rax-translations generate --emit-esm`) writes the prebuilt
 catalog to `dist/translations/` before the package is packed.
 
 ## The shared catalog
 
-[`translations/runic.json`](translations/runic.json) lists the library's catalog
+[`translations/rax.json`](translations/rax.json) lists the library's catalog
 under `overrides`, and `translations/overrides/acme.widgets/` holds the
 applications' text for it:
 
 ```text
 translations/
-  runic.json                       "overrides": [{ "catalog": "acme.widgets", "from": ["Acme.Widgets", "@acme/widgets"] }]
-  en.rmf2, de.rmf2, fr.rmf2        the applications' own catalog, shop
-  overrides/acme.widgets/en.rmf2   storage.empty = Your drive is empty
-  overrides/acme.widgets/fr.rmf2   every library message in French
+  rax.json                       "overrides": [{ "catalog": "acme.widgets", "from": ["Acme.Widgets", "@acme/widgets"] }]
+  en.ramf2, de.ramf2, fr.ramf2        the applications' own catalog, shop
+  overrides/acme.widgets/en.ramf2   storage.empty = Your drive is empty
+  overrides/acme.widgets/fr.ramf2   every library message in French
 ```
 
 `from` lists both packages of the library: the .NET build matches the NuGet
@@ -95,7 +95,7 @@ wording changed here changes in both applications.
 [`Shop.csproj`](app/Shop.csproj) names the shared catalog:
 
 ```xml
-<RunicTranslationProject Include="../translations/runic.json" />
+<RaxTranslationProject Include="../translations/rax.json" />
 ```
 
 The build checks each override against the packed catalog and compiles them into
@@ -142,10 +142,10 @@ overrides. [`vite.config.ts`](web/vite.config.ts) names the shared catalog and
 turns on `dependencies: "auto"`:
 
 ```ts
-runicTranslations({ project: '../translations', dependencies: 'auto' })
+raxTranslations({ project: '../translations', dependencies: 'auto' })
 ```
 
-The plugin finds `@acme/widgets` through its `runicTranslations` field,
+The plugin finds `@acme/widgets` through its `raxTranslations` field,
 regenerates its catalog with the overrides and the application's locales
 (`en`, `de`, `fr`), and redirects the library's own imports of its prebuilt
 modules to the regenerated ones. The library's code is unchanged.
@@ -184,7 +184,7 @@ package source and a local tool manifest, then:
 ```sh
 cd examples/component-library
 dotnet new tool-manifest --output .config
-dotnet tool install dotnet-runic-translations --version <VERSION>
+dotnet tool install RunicArtifex.Translations.Tool --version <VERSION>
 dotnet pack library/Acme.Widgets.csproj --output packages     # add ./packages as a package source
 dotnet run --project app/Shop.csproj
 (cd library && bun run build && bun pm pack --destination .)   # acme-widgets-1.0.0.tgz
@@ -197,7 +197,7 @@ the packed candidates, and `bun eng/verify-examples.mjs` checks that the rest of
 the install matches the committed lock exactly. `bun install` in `web/`
 therefore adds their entries; it is not stale, and those lines are not
 committed. After changing a third-party version, update the lock with
-`RUNIC_UPDATE_EXAMPLE_LOCKS=1 bun eng/verify-examples.mjs`.
+`RAX_UPDATE_EXAMPLE_LOCKS=1 bun eng/verify-examples.mjs`.
 
 There is no leg with a library built by the previous release: Runic
 Translations 0.8 packs no catalogs and generates no `Registration`, so its

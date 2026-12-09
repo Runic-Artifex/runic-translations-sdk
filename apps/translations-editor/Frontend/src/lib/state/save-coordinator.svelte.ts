@@ -31,7 +31,7 @@ export interface SaveCoordinatorOptions {
   install: (next: WorkspaceSnapshot) => void;
   /**
    * Receives the saved workspace's diagnostics, requested again after review data was saved: a stale review state
-   * (RTR0090) is computed from the review file, which the snapshot's diagnostics predate.
+   * (RAXTR0090) is computed from the review file, which the snapshot's diagnostics predate.
    */
   refreshed?: (snapshot: WorkspaceSnapshot, diagnostics: EditorDiagnostic[]) => void;
 }
@@ -122,7 +122,7 @@ export class SaveCoordinator {
 
   /**
    * After a save of review data (a confirmed or re-marked state, a state change, a note), the saved workspace's
-   * diagnostics are requested again through the validation request, so RTR0090 no longer reports a state the save
+   * diagnostics are requested again through the validation request, so RAXTR0090 no longer reports a state the save
    * recorded for the current source. Validating a saved document with its saved text gives the diagnostics a reload
    * would, without reloading the workspace. A failed request leaves the diagnostics as they were: the save succeeded.
    */

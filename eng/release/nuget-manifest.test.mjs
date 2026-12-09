@@ -39,23 +39,23 @@ test("both bounds of a dependency range are checked, an exact or open bound once
   expect(rangeBounds("0.9.*").floating).toBe(true);
   expect(rangeBounds("[0.9.1, 1.0").invalid).toBe(true);
 
-  expect(nuspecVersionProblems(nuspec("0.9.1", [["Runic.Translations", "[0.9.1, 0.10.0-0.0)"], ["Runic.CommandLine", "[0.9.1, 0.10.0)"]]))).toEqual([]);
-  expect(nuspecVersionProblems(nuspec("0.9.1", [["Runic.Translations", "[0.9.1, 0.10.0-0)"]])))
-    .toEqual([expect.stringContaining("dependency Runic.Translations version range '[0.9.1, 0.10.0-0)': '0.10.0-0'")]);
-  expect(nuspecVersionProblems(nuspec("0.9.1", [["Runic.Translations", "[0.10.0-0, 0.11.0-0.0)"]]))).toHaveLength(1);
+  expect(nuspecVersionProblems(nuspec("0.9.1", [["RunicArtifex.Translations", "[0.9.1, 0.10.0-0.0)"], ["RunicArtifex.CommandLine", "[0.9.1, 0.10.0)"]]))).toEqual([]);
+  expect(nuspecVersionProblems(nuspec("0.9.1", [["RunicArtifex.Translations", "[0.9.1, 0.10.0-0)"]])))
+    .toEqual([expect.stringContaining("dependency RunicArtifex.Translations version range '[0.9.1, 0.10.0-0)': '0.10.0-0'")]);
+  expect(nuspecVersionProblems(nuspec("0.9.1", [["RunicArtifex.Translations", "[0.10.0-0, 0.11.0-0.0)"]]))).toHaveLength(1);
   expect(nuspecVersionProblems(nuspec("1.0.0-1", []))).toEqual([expect.stringContaining("package version '1.0.0-1'")]);
-  expect(nuspecVersionProblems(nuspec("0.9.1", [["Runic.Translations", "0.9.*"]]))).toEqual([expect.stringContaining("floating")]);
-  expect(nuspecVersionProblems(nuspec("0.9.1", [["Runic.Translations", "[0.9.1, 1.0.0+meta)"]]))).toEqual([expect.stringContaining("build metadata")]);
+  expect(nuspecVersionProblems(nuspec("0.9.1", [["RunicArtifex.Translations", "0.9.*"]]))).toEqual([expect.stringContaining("floating")]);
+  expect(nuspecVersionProblems(nuspec("0.9.1", [["RunicArtifex.Translations", "[0.9.1, 1.0.0+meta)"]]))).toEqual([expect.stringContaining("build metadata")]);
 });
 
 test("a .nupkg or .snupkg with a -0 bound fails the check, naming the file, and -0.0 passes", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-manifest-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-manifest-"));
   try {
-    zip(join(directory, "Acme.Grid.1.0.0.nupkg"), nuspec("1.0.0", [["Runic.Translations", "[0.9.1, 0.10.0-0.0)"]]));
-    zip(join(directory, "Acme.Grid.1.0.0.snupkg"), nuspec("1.0.0", [["Runic.Translations", "[0.9.1, 0.10.0-0.0)"]]));
+    zip(join(directory, "Acme.Grid.1.0.0.nupkg"), nuspec("1.0.0", [["RunicArtifex.Translations", "[0.9.1, 0.10.0-0.0)"]]));
+    zip(join(directory, "Acme.Grid.1.0.0.snupkg"), nuspec("1.0.0", [["RunicArtifex.Translations", "[0.9.1, 0.10.0-0.0)"]]));
     expect(checkNugetManifests(directory)).toHaveLength(2);
-    zip(join(directory, "Acme.Grid.1.0.0.snupkg"), nuspec("1.0.0", [["Runic.Translations", "[0.9.1, 0.10.0-0)"]]));
-    expect(() => checkNugetManifests(directory)).toThrow(/Acme\.Grid\.1\.0\.0\.snupkg: dependency Runic\.Translations version range '\[0\.9\.1, 0\.10\.0-0\)'/);
+    zip(join(directory, "Acme.Grid.1.0.0.snupkg"), nuspec("1.0.0", [["RunicArtifex.Translations", "[0.9.1, 0.10.0-0)"]]));
+    expect(() => checkNugetManifests(directory)).toThrow(/Acme\.Grid\.1\.0\.0\.snupkg: dependency RunicArtifex\.Translations version range '\[0\.9\.1, 0\.10\.0-0\)'/);
     expect(() => checkNugetManifests(join(directory, "Acme.Grid.1.0.0.nupkg"))).not.toThrow();
     expect(() => checkNugetManifests(mkdtempSync(join(directory, "empty-")))).toThrow("No .nupkg or .snupkg");
   } finally {
@@ -64,13 +64,13 @@ test("a .nupkg or .snupkg with a -0 bound fails the check, naming the file, and 
 });
 
 test("publish stops on a package nuget.org would reject, before any registry read or push, also in the dry run", async () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-manifest-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-manifest-"));
   try {
-    const file = join(directory, "Runic.Translations.CommandLine.0.9.1.nupkg");
-    zip(file, nuspec("0.9.1", [["Runic.Translations", "[0.9.1, 0.10.0-0.0)"]]));
+    const file = join(directory, "RunicArtifex.Translations.CommandLine.0.9.1.nupkg");
+    zip(file, nuspec("0.9.1", [["RunicArtifex.Translations", "[0.9.1, 0.10.0-0.0)"]]));
     // dotnet nuget push sends the .snupkg beside a .nupkg too, so its manifest counts.
-    zip(file.replace(/\.nupkg$/, ".snupkg"), nuspec("0.9.1", [["Runic.Translations", "[0.9.1, 0.10.0-0)"]]));
-    const candidates = [{ registry: "nuget", name: "Runic.Translations.CommandLine", file }];
+    zip(file.replace(/\.nupkg$/, ".snupkg"), nuspec("0.9.1", [["RunicArtifex.Translations", "[0.9.1, 0.10.0-0)"]]));
+    const candidates = [{ registry: "nuget", name: "RunicArtifex.Translations.CommandLine", file }];
     for (const dryRun of [true, false]) {
       const calls = [];
       await expect(publishCandidates(candidates, "0.9.1", { dryRun, log: () => {},
@@ -79,11 +79,11 @@ test("publish stops on a package nuget.org would reject, before any registry rea
         .rejects.toThrow("nuget.org would reject these packages");
       expect(calls).toEqual([]);
     }
-    zip(file.replace(/\.nupkg$/, ".snupkg"), nuspec("0.9.1", [["Runic.Translations", "[0.9.1, 0.10.0-0.0)"]]));
+    zip(file.replace(/\.nupkg$/, ".snupkg"), nuspec("0.9.1", [["RunicArtifex.Translations", "[0.9.1, 0.10.0-0.0)"]]));
     const pushed = [];
     await publishCandidates(candidates, "0.9.1", { dryRun: false, log: () => {}, published: async () => false,
       checkPush: async () => {}, push: async candidate => { pushed.push(candidate.name); } });
-    expect(pushed).toEqual(["Runic.Translations.CommandLine"]);
+    expect(pushed).toEqual(["RunicArtifex.Translations.CommandLine"]);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -102,10 +102,10 @@ test("lockstep dependencies use one bound form: [F, next minor-0.0) before 1.0, 
   expect(lockstepUpperBound("0.10.0-preview.1")).toBe("0.11.0-0.0");
   expect(lockstepUpperBound("1.2.3")).toBe("2.0.0-0.0");
   expect(lockstepUpperBound("x")).toBeUndefined();
-  expect(lockstepRangeProblems(nuspec("0.10.0", [["Runic.Translations", "[0.10.0, 0.11.0-0.0)"], ["Runic.Translations.Hosting", "[0.10.0, 0.11.0-0.0)"],
-    ["Runic.CommandLine", "[0.12.0, 0.13.0-0.0)"], ["Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.14"]]))).toEqual([]);
+  expect(lockstepRangeProblems(nuspec("0.10.0", [["RunicArtifex.Translations", "[0.10.0, 0.11.0-0.0)"], ["RunicArtifex.Translations.Hosting", "[0.10.0, 0.11.0-0.0)"],
+    ["RunicArtifex.CommandLine", "[0.12.0, 0.13.0-0.0)"], ["Microsoft.Extensions.DependencyInjection.Abstractions", "10.0.14"]]))).toEqual([]);
   // 0.9.1's Command Line bound, an open Hosting/Wpf dependency (I4), a -0 bound and a range across two minors.
-  for (const [id, range] of [["Runic.CommandLine", "[0.9.1, 0.10.0)"], ["Runic.Translations", "0.9.1"], ["Runic.Translations.Hosting", "[0.10.0, 0.11.0-0)"],
-    ["Runic.CommandLine.Spectre", "[0.12.0, 0.14.0-0.0)"], ["Runic.Translations", "[0.10.0, )"]])
+  for (const [id, range] of [["RunicArtifex.CommandLine", "[0.9.1, 0.10.0)"], ["RunicArtifex.Translations", "0.9.1"], ["RunicArtifex.Translations.Hosting", "[0.10.0, 0.11.0-0)"],
+    ["RunicArtifex.CommandLine.Spectre", "[0.12.0, 0.14.0-0.0)"], ["RunicArtifex.Translations", "[0.10.0, )"]])
     expect(lockstepRangeProblems(nuspec("0.10.0", [[id, range]]))).toEqual([expect.stringContaining(`dependency ${id} has the range '${range}'`)]);
 });

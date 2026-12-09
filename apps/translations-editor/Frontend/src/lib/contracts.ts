@@ -31,11 +31,11 @@ export interface EditorCatalog {
   defaultLocale: string;
   locales: EditorLocale[];
   layers: EditorLayer[];
-  /** runic.json `pseudoLocales` (`en-XA`, `ar-XB`): generated from the base locale for previews, never edited. */
+  /** rax.json `pseudoLocales` (`en-XA`, `ar-XB`): generated from the base locale for previews, never edited. */
   pseudoLocales?: string[];
 }
 
-/** Import from .resx or i18next through the runic-translations importer: a dry run first. */
+/** Import from .resx or i18next through the rax-translations importer: a dry run first. */
 export interface EditorCatalogImportRequest {
   from: "resx" | "i18next";
   /** The .resx file, or the i18next JSON file or locales directory; relative to the workspace root, or absolute. */
@@ -140,7 +140,7 @@ export interface EditorDiagnostic {
   span?: EditorDiagnosticSpan;
   sourceRevision?: string;
   quickFixes?: EditorDiagnosticQuickFix[];
-  /** The message row a per-message check is about (RTR0010, RTR0090, RTR0094–RTR0098, or a diagnostic at a message name). */
+  /** The message row a per-message check is about (RAXTR0010, RAXTR0090, RAXTR0094–RAXTR0098, or a diagnostic at a message name). */
   key?: string;
   locale?: string;
   /** The logical path of that message (`["common", "cancel"]`). */
@@ -157,13 +157,13 @@ export interface WorkspaceSnapshot {
   pendingTransaction?: EditorPendingTransaction;
   review?: EditorReviewSnapshot;
   history?: EditorHistoryState;
-  /** `runic-translations status` for the saved files; absent while runic.json, the base locale or a translation's syntax has errors. */
+  /** `rax-translations status` for the saved files; absent while rax.json, the base locale or a translation's syntax has errors. */
   status?: EditorStatusProject;
   /** The library catalogs the open project can override (T5d). */
   libraries?: EditorLibrarySummary[];
 }
 
-/** A library catalog an installed package packs; `overridden` when runic.json "overrides" lists it. */
+/** A library catalog an installed package packs; `overridden` when rax.json "overrides" lists it. */
 export interface EditorLibrarySummary {
   catalog: string;
   package?: string;
@@ -231,7 +231,7 @@ export interface EditorLibraryResult {
   ok: boolean;
   message?: EditorNotice;
   library?: EditorLibraryView;
-  /** runic.json changed (the catalog joined "overrides"); reload the workspace. */
+  /** rax.json changed (the catalog joined "overrides"); reload the workspace. */
   projectChanged?: boolean;
   /** The canonical tag of the locale the operation added or wrote (fr-ca → fr-CA). */
   locale?: string;
@@ -247,7 +247,7 @@ export interface EditorLibraryOverrideRequest {
   expectedRevision?: string;
 }
 
-/** One project of `runic-translations status` (`runic.translations.status/1`). */
+/** One project of `rax-translations status` (`rax.translations.status/1`). */
 export interface EditorStatusProject {
   project: string;
   catalog: string;
@@ -294,7 +294,7 @@ export interface EditorReviewEntry {
    */
   sourceFingerprint?: string;
   samples: Record<string, string>;
-  /** The source changed since this state was recorded (RTR0090). Computed by the backend. */
+  /** The source changed since this state was recorded (RAXTR0090). Computed by the backend. */
   stale?: boolean;
   /** A note or samples without a review-file entry: the state is inferred, and saving writes no review-file entry. */
   implicit?: boolean;
@@ -315,7 +315,7 @@ export interface EditorReviewSnapshot {
   terminology: EditorTerminologyEntry[];
   /** A one-time notice, such as the move of editor approvals into the SDK review file. */
   notice?: EditorNotice;
-  /** The SDK per-unit fingerprint of each base message as loaded; absent when runic.json or the base locale has errors. */
+  /** The SDK per-unit fingerprint of each base message as loaded; absent when rax.json or the base locale has errors. */
   fingerprints?: Record<string, string>;
   /** Version 1 editor approvals wait to move into the review file: the entries are shown read-only. */
   migrationPending?: boolean;

@@ -21,12 +21,12 @@ export function setDesktopAppearance(value: DesktopAppearance | null): void {
 
 // One request at a time. Remount/reload obtains a fresh value; failures restore browser preferences.
 export function observeDesktopAppearance(): () => void {
-  if (!("runicDesktop" in globalThis)) return () => undefined;
+  if (!("raxDesktop" in globalThis)) return () => undefined;
   const stop = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   async function read(): Promise<void> {
     try {
-      const response = await fetch("/runic-desktop-appearance.json", { signal: stop.signal, cache: "no-store" });
+      const response = await fetch("/rax-desktop-appearance.json", { signal: stop.signal, cache: "no-store" });
       const value: unknown = response.ok ? await response.json() : null;
       if (!stop.signal.aborted) setDesktopAppearance(isDesktopAppearance(value) ? value : null);
     } catch { if (!stop.signal.aborted) setDesktopAppearance(null); }
@@ -44,8 +44,8 @@ function isDesktopAppearance(value: unknown): value is DesktopAppearance {
     && (v.accentColor === null || !!v.accentColor && [v.accentColor.red, v.accentColor.green, v.accentColor.blue].every(c => typeof c === "number" && c >= 0 && c <= 1));
 }
 
-const modeKey = "runic-translations.theme-mode";
-export const densityKey = "runic-translations.density";
+const modeKey = "rax-translations.theme-mode";
+export const densityKey = "rax-translations.density";
 
 /**
  * The stored appearance. Earlier versions also stored a colour palette; the palettes are gone (D074), so that value is

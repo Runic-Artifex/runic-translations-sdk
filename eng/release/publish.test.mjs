@@ -46,7 +46,7 @@ test("tag-latest waits through npm 401 and 404 for a just-published name, within
 });
 
 test("a published NuGet package compares by exact entry names, including [Content_Types].xml", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-translations-zip-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-translations-zip-"));
   try {
     const nupkg = join(directory, "Example.nupkg"), signed = join(directory, "Signed.nupkg");
     const zip = (path, names) => execFileSync("python3", ["-I", "-c",
@@ -66,9 +66,9 @@ test("a published NuGet package compares by exact entry names, including [Conten
 // one owned by another account, one whose versions are all unlisted, and a new ID.
 const search = "https://azuresearch-usnc.nuget.org/query";
 const fixtures = {
-  "runic.translations": { owners: ["runic-artifex"] },
-  "runic.translations.foreign": { owners: ["someone-else"] },
-  "runic.translations.unlisted": { unlisted: true },
+  "rax.translations": { owners: ["runic-artifex"] },
+  "rax.translations.foreign": { owners: ["someone-else"] },
+  "rax.translations.unlisted": { unlisted: true },
 };
 async function nugetFixture(url) {
   const json = value => new Response(JSON.stringify(value), { status: 200 });
@@ -87,58 +87,58 @@ async function nugetFixture(url) {
 const ownership = id => nugetOwnership(id, { fetchImpl: nugetFixture });
 
 test("nuget.org ownership lookups need no key and tell new IDs from published ones", async () => {
-  expect(await ownership("Runic.Translations")).toEqual({ exists: true, owners: ["runic-artifex"] });
-  expect(await ownership("Runic.Translations.Unlisted")).toEqual({ exists: true, owners: undefined });
-  expect(await ownership("Runic.Translations.New")).toEqual({ exists: false });
+  expect(await ownership("RunicArtifex.Translations")).toEqual({ exists: true, owners: ["runic-artifex"] });
+  expect(await ownership("RunicArtifex.Translations.Unlisted")).toEqual({ exists: true, owners: undefined });
+  expect(await ownership("RunicArtifex.Translations.New")).toEqual({ exists: false });
 });
 
 test("package globs follow nuget.org: * matches any run, case-insensitively", () => {
-  expect(globMatches("*", "dotnet-runic-translations")).toBe(true);
-  expect(globMatches("Runic.Translations*", "runic.translations.commandline")).toBe(true);
-  expect(globMatches("Runic.Translations", "Runic.Translations.CommandLine")).toBe(false);
-  expect(globMatches("Runic.*.Build", "RunicXTranslations.Build")).toBe(false);
+  expect(globMatches("*", "RunicArtifex.Translations.Tool")).toBe(true);
+  expect(globMatches("RunicArtifex.Translations*", "rax.translations.commandline")).toBe(true);
+  expect(globMatches("RunicArtifex.Translations", "RunicArtifex.Translations.CommandLine")).toBe(false);
+  expect(globMatches("Runic.*.Build", "RaxXTranslations.Build")).toBe(false);
 });
 
 test("a new ID outside the policy fails the check by name with the remedy; a published ID passes", async () => {
-  const policy = { owner: "runic-artifex", packageGlobs: ["Runic.Translations", "Runic.Translations.Build"], pushNewPackages: true };
-  await checkNugetPush(["Runic.Translations"], { policy, ownership, log: () => {} });
-  const failure = checkNugetPush(["Runic.Translations", "Runic.Translations.CommandLine"], { policy, ownership, log: () => {} });
-  await expect(failure).rejects.toThrow("Runic.Translations.CommandLine matches none of the policy's package globs (Runic.Translations, Runic.Translations.Build).");
+  const policy = { owner: "runic-artifex", packageGlobs: ["RunicArtifex.Translations", "RunicArtifex.Translations.Build"], pushNewPackages: true };
+  await checkNugetPush(["RunicArtifex.Translations"], { policy, ownership, log: () => {} });
+  const failure = checkNugetPush(["RunicArtifex.Translations", "RunicArtifex.Translations.CommandLine"], { policy, ownership, log: () => {} });
+  await expect(failure).rejects.toThrow("RunicArtifex.Translations.CommandLine matches none of the policy's package globs (RunicArtifex.Translations, RunicArtifex.Translations.Build).");
   await expect(failure).rejects.toThrow("eng/release/nuget-policy.json");
-  await expect(failure).rejects.not.toThrow("- Runic.Translations matches");
+  await expect(failure).rejects.not.toThrow("- RunicArtifex.Translations matches");
 });
 
 test("a covered new ID passes with a notice unless the policy may only push new versions", async () => {
   const messages = [];
   const policy = { owner: "runic-artifex", packageGlobs: ["*"], pushNewPackages: true };
-  await checkNugetPush(["Runic.Translations", "Runic.Translations.New", "Runic.Translations.Unlisted"], { policy, ownership, log: message => messages.push(message) });
+  await checkNugetPush(["RunicArtifex.Translations", "RunicArtifex.Translations.New", "RunicArtifex.Translations.Unlisted"], { policy, ownership, log: message => messages.push(message) });
   expect(messages).toEqual([
-    "::notice::Runic.Translations.New is a new nuget.org package ID; the mirrored policy of runic-artifex covers it (glob *).",
-    "::warning::Runic.Translations.Unlisted has no listed version on nuget.org, so its owners could not be checked.",
+    "::notice::RunicArtifex.Translations.New is a new nuget.org package ID; the mirrored policy of runic-artifex covers it (glob *).",
+    "::warning::RunicArtifex.Translations.Unlisted has no listed version on nuget.org, so its owners could not be checked.",
   ]);
-  await expect(checkNugetPush(["Runic.Translations.New"], { policy: { ...policy, pushNewPackages: false }, ownership, log: () => {} }))
-    .rejects.toThrow("Runic.Translations.New is a new nuget.org package ID, but the policy may only push new versions");
+  await expect(checkNugetPush(["RunicArtifex.Translations.New"], { policy: { ...policy, pushNewPackages: false }, ownership, log: () => {} }))
+    .rejects.toThrow("RunicArtifex.Translations.New is a new nuget.org package ID, but the policy may only push new versions");
 });
 
 test("an ID owned by another nuget.org account fails the check", async () => {
-  await expect(checkNugetPush(["Runic.Translations.Foreign"], { ownership, log: () => {} }))
-    .rejects.toThrow("Runic.Translations.Foreign is owned on nuget.org by someone-else, not by runic-artifex");
+  await expect(checkNugetPush(["RunicArtifex.Translations.Foreign"], { ownership, log: () => {} }))
+    .rejects.toThrow("RunicArtifex.Translations.Foreign is owned on nuget.org by someone-else, not by runic-artifex");
 });
 
 test("nothing is pushed when the NuGet check fails, and it runs in the dry run", async () => {
   const candidates = [
     { registry: "npm", name: "@runic-artifex/translations-svelte" },
-    { registry: "nuget", name: "Runic.Translations" },
-    { registry: "nuget", name: "Runic.Translations.CommandLine" },
+    { registry: "nuget", name: "RunicArtifex.Translations" },
+    { registry: "nuget", name: "RunicArtifex.Translations.CommandLine" },
   ];
   for (const dryRun of [false, true]) {
     const pushed = [], checked = [];
     await expect(publishCandidates(candidates, "1.0.0", {
       dryRun, log: () => {}, checkManifests: () => {}, push: async candidate => { pushed.push(candidate.name); },
-      published: async candidate => candidate.name === "Runic.Translations",
+      published: async candidate => candidate.name === "RunicArtifex.Translations",
       checkPush: async ids => { checked.push(...ids); throw new Error("refused"); },
     })).rejects.toThrow("refused");
-    expect(checked).toEqual(["Runic.Translations.CommandLine"]);
+    expect(checked).toEqual(["RunicArtifex.Translations.CommandLine"]);
     expect(pushed).toEqual([]);
   }
   const pushed = [];

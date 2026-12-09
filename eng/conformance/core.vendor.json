@@ -1,6 +1,6 @@
 {
   "format": "rax.conformance-core-vendor/1",
-  "source": "https://github.com/Runic-Artifex/runic-sdk",
+  "source": "https://github.com/Runic-Artifex/sdk",
   "path": "eng/conformance/core",
   "commit": "9066653b0e6ccc6660bf70578eea374a05f77591",
   "files": {

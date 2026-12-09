@@ -22,11 +22,11 @@ export default async function contentComposer(context) {
   await waitFor(async () => (await page.getByTestId("character-count").textContent())?.trim() === "6 characters", "common.cancel counts its text");
 
   const content = join(dirname(workspace), "content-composer");
-  const dePath = join(content, "de.rmf2");
+  const dePath = join(content, "de.ramf2");
   await mkdir(content);
-  await writeFile(join(content, "runic.json"), JSON.stringify({
+  await writeFile(join(content, "rax.json"), JSON.stringify({
     schemaVersion: 1,
-    catalog: "runic-content-composer-e2e",
+    catalog: "rax-content-composer-e2e",
     code: { namespace: "Runic.HostedBrowserProof.ContentComposer", className: "Texts" },
     baseLocale: "de", locales: ["de"],
   }, null, 2) + "\n");
@@ -50,7 +50,7 @@ export default async function contentComposer(context) {
     await page.getByRole("button", { name: `Project ${project}`, exact: true }).waitFor();
   };
   assert.equal(await saveState(), "Saved");
-  await openWorkspace(content, "runic-content-composer-e2e");
+  await openWorkspace(content, "rax-content-composer-e2e");
 
   const column = page.getByTestId("editor-column");
   await messageRow("notes_deleted").click();
@@ -89,7 +89,7 @@ export default async function contentComposer(context) {
   await page.locator('[data-slot="toggle-group-item"]').filter({ hasText: "Text" }).click();
   await page.getByRole("textbox", { name: /^Text for/ }).first().waitFor();
 
-  await openWorkspace(workspace, "runic-hosted-e2e");
+  await openWorkspace(workspace, "rax-hosted-e2e");
   await page.getByRole("button", { name: /^en / }).first().click();
   await select("common_cancel");
   assert.equal(await saveState(), "Saved");

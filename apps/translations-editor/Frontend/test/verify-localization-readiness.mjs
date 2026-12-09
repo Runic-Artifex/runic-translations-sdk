@@ -40,16 +40,16 @@ console.log(`PASS: mounted shared localization readiness fixtures (${localizatio
 
 // Exercise real generated MF2 functions through the same locale-reactive UI adapter.
 const resourceRoot = new URL("../../EditorResources/", import.meta.url);
-const config = JSON.parse(await readFile(new URL("runic.json", resourceRoot), "utf8"));
+const config = JSON.parse(await readFile(new URL("rax.json", resourceRoot), "utf8"));
 assert.ok(!Object.hasOwn(config, "sourceLayout"));
-assert.deepEqual((await readdir(resourceRoot)).filter((name) => name.endsWith(".rmf2")).sort(), ["de.rmf2", "en.rmf2"]);
-const manifestPath = process.env.RUNIC_TRANSLATIONS_MANIFEST;
-assert.ok(manifestPath, "Generate the editor ESM module and provide RUNIC_TRANSLATIONS_MANIFEST before plural acceptance.");
+assert.deepEqual((await readdir(resourceRoot)).filter((name) => name.endsWith(".ramf2")).sort(), ["de.ramf2", "en.ramf2"]);
+const manifestPath = process.env.RAX_TRANSLATIONS_MANIFEST;
+assert.ok(manifestPath, "Generate the editor ESM module and provide RAX_TRANSLATIONS_MANIFEST before plural acceptance.");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 const messageUrl = pathToFileURL(resolve(dirname(manifestPath), manifest.entrypoints.messages)).href;
 const adapterSource = (await readFile(new URL("../src/lib/ui-text.ts", import.meta.url), "utf8"))
   .replace('import { createContext } from "svelte";', 'const createContext = () => [() => undefined, () => undefined];')
-  .replace('"virtual:runic-translations/editor"', JSON.stringify(messageUrl));
+  .replace('"virtual:rax-translations/editor"', JSON.stringify(messageUrl));
 const adapterJs = ts.transpileModule(adapterSource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const { createUiText } = await import(`data:text/javascript;base64,${Buffer.from(adapterJs).toString("base64")}`);
 let locale = "en";
@@ -87,7 +87,7 @@ for (locale of ["en", "de"]) {
   assert.equal(ui.text("ui_loading"), locale === "en" ? "Loading" : "Wird geladen");
 }
 assert.doesNotMatch(page, /length === 1\s*\? ui\.text/, "UI count grammar must be chosen by MF2, not JavaScript.");
-console.log("PASS: real editor RMF2 messages format all plural stress counts in English and German through the reactive UI adapter.");
+console.log("PASS: real editor RAMF2 messages format all plural stress counts in English and German through the reactive UI adapter.");
 
 const { notice, displayNotice } = await import(`data:text/javascript;base64,${Buffer.from(adapterJs).toString("base64")}`);
 const stored = notice("ui_count_review_marked", { count: 2, state: "approved" });
@@ -95,10 +95,10 @@ locale = "en";
 assert.match(displayNotice(stored, ui), /2 visible messages marked approved/);
 locale = "de";
 assert.match(displayNotice(stored, ui), /2 sichtbare Nachrichten.*freigegeben/);
-const backendNotice = { code: "ui_backend_document_conflict", args: [{ name: "path", value: "de.rmf2" }] };
-assert.match(displayNotice(backendNotice, ui), /de\.rmf2.*Datenträger/);
+const backendNotice = { code: "ui_backend_document_conflict", args: [{ name: "path", value: "de.ramf2" }] };
+assert.match(displayNotice(backendNotice, ui), /de\.ramf2.*Datenträger/);
 locale = "en";
-assert.match(displayNotice(backendNotice, ui), /de\.rmf2.*changed on disk/);
+assert.match(displayNotice(backendNotice, ui), /de\.ramf2.*changed on disk/);
 const external = { code: "ui_backend_external_error", args: [], detail: "IO-E42" };
 assert.equal(displayNotice(external, ui), "The operation could not be completed. Technical details: IO-E42");
 locale = "de";

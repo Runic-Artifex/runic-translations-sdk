@@ -1,5 +1,5 @@
 // The length limit at the field (#225 P21): with `@maxLength` the character counter shows the text against the limit
-// ("16 / 24"), measured as RTR0098 measures it, the composer shows each variant's length, and a text over the limit is
+// ("16 / 24"), measured as RAXTR0098 measures it, the composer shows each variant's length, and a text over the limit is
 // marked and explained next to the field. Without a limit the counter stays as it was. Also: the workflow badge of a
 // translation that does not exist yet, and the composer's "Copy source" action of a starter (#225 P2).
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import { lengthLimit, messageLength, patternLength } from "../src/lib/message-st
 const { default: TranslationEditor } = await import("../src/lib/TranslationEditor.svelte");
 const { default: ReviewWorkflow } = await import("../src/lib/ReviewWorkflow.svelte");
 
-// What RTR0098 counts: literal text only (escapes resolved), no placeholders, formatted values or markup; NFC code points.
+// What RAXTR0098 counts: literal text only (escapes resolved), no placeholders, formatted values or markup; NFC code points.
 assert.equal(patternLength("Sort by {$column}"), 8);
 assert.equal(patternLength("{$count} files selected"), 15);
 assert.equal(patternLength("A \\{brace\\}"), 9, "An escaped brace is one character of text.");
@@ -51,15 +51,15 @@ assert.match(counter(within)[0], /data-over-limit="false"/);
 assert.match(counter(within)[0], /title="\[ui_count_characters_limit_title count=18 limit=24\]"/);
 assert.doesNotMatch(within, /data-testid="length-limit"/);
 
-// Over the limit: marked as a warning, with the compiler's RTR0098 text next to the field, or the editor's own text
+// Over the limit: marked as a warning, with the compiler's RAXTR0098 text next to the field, or the editor's own text
 // before the compiler has reported it.
-const rtr0098 = "The 'de' text of 'common.save' is 18 characters long, more than its @maxLength of 12; placeholder values are not counted.";
-const over = html(TranslationEditor, props({ maxLength: 12, lengthWarning: rtr0098 }));
+const raxtr0098 = "The 'de' text of 'common.save' is 18 characters long, more than its @maxLength of 12; placeholder values are not counted.";
+const over = html(TranslationEditor, props({ maxLength: 12, lengthWarning: raxtr0098 }));
 assert.match(counter(over)[0], /data-over-limit="true"/);
 assert.match(counter(over)[0], /text-warning/);
 assert.equal(counter(over)[1].trim(), "[ui_count_characters_limit count=18 limit=12]");
 const warning = /<p[^>]*data-testid="length-limit"[^>]*>([^<]*)<\/p>/.exec(over);
-assert.equal(warning?.[1].trim(), rtr0098);
+assert.equal(warning?.[1].trim(), raxtr0098);
 assert.match(warning[0], /role="status"/);
 assert.ok(over.indexOf('data-testid="length-limit"') < over.indexOf("[ui_composer_translate_message]"), "The warning is at the field, above the composer.");
 assert.match(text(html(TranslationEditor, props({ maxLength: 12 }))), /\[ui_translation_editor_over_limit limit=12\]/);
@@ -114,4 +114,4 @@ assert.equal(badge(workflow(true)), "[ui_resource_not_translated]");
 assert.match(badgeMatch(workflow(true))[1], /data-state-mark="missing"/);
 assert.equal(badge(workflow(false)), "[ui_workflow_draft]");
 assert.doesNotMatch(badgeMatch(workflow(false))[1], /data-state-mark/);
-console.log("PASS: the counter shows the text against @maxLength as RTR0098 counts it, per variant too, and explains a text over the limit at the field.");
+console.log("PASS: the counter shows the text against @maxLength as RAXTR0098 counts it, per variant too, and explains a text over the limit at the field.");

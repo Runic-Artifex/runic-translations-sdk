@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 // FrozenObjects and others) are IL streams: each record is `ldtoken <type|method|field>` or `ldstr <blob name>`, followed
 // by `ldc.i4` operands, the first of which is the node's size. It prints one record per line:
 // kind<TAB>size<TAB>owner<TAB>name, where owner is the assembly that defines the record's type or member ("<mstat>" for
-// the probe's own definitions, empty for blobs). runic-sdk's tests/scaling/aot-size/MstatReader with an owner column.
+// the probe's own definitions, empty for blobs). rax-sdk's tests/scaling/aot-size/MstatReader with an owner column.
 //   dotnet tests/aot-size/MstatReader/bin/Release/net10.0/MstatReader.dll <file.mstat>
 if (args is not [var path])
 {

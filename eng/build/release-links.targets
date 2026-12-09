@@ -1,84 +1,84 @@
 <Project>
-  <!-- Keep in sync with runic-sdk eng/build/release-links.targets. -->
+  <!-- Keep in sync with rax-sdk eng/build/release-links.targets. -->
   <!-- Links that leave a package point at the release tag, v$(PackageVersion),
        never at the main branch: the packed README, diagnostic help links and
-       experimental API links. runic-sdk keeps the same file and documents it in
+       experimental API links. rax-sdk keeps the same file and documents it in
        its eng/build/README.md. -->
   <PropertyGroup>
-    <RunicReleaseTag Condition="'$(RunicReleaseTag)' == ''">v$(PackageVersion)</RunicReleaseTag>
-    <RunicReleaseSourceUrl Condition="'$(RunicReleaseSourceUrl)' == ''">$(RepositoryUrl)/blob/$(RunicReleaseTag)/</RunicReleaseSourceUrl>
-    <RunicDiagnosticsCatalog Condition="'$(RunicDiagnosticsCatalog)' == ''">docs/diagnostics.md</RunicDiagnosticsCatalog>
-    <RunicDiagnosticsHelpLinkBase>$(RunicReleaseSourceUrl)$(RunicDiagnosticsCatalog)#</RunicDiagnosticsHelpLinkBase>
-    <_RunicRepositoryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</_RunicRepositoryRoot>
-    <RunicExperimentalHelpLinkBase Condition="'$(RunicExperimentalHelpLinkBase)' == ''">$(RunicReleaseSourceUrl)docs/experimental.md#</RunicExperimentalHelpLinkBase>
-    <RunicReleaseLinksNamespace Condition="'$(RunicReleaseLinksNamespace)' == ''">$(RootNamespace)</RunicReleaseLinksNamespace>
+    <RaxReleaseTag Condition="'$(RaxReleaseTag)' == ''">v$(PackageVersion)</RaxReleaseTag>
+    <RaxReleaseSourceUrl Condition="'$(RaxReleaseSourceUrl)' == ''">$(RepositoryUrl)/blob/$(RaxReleaseTag)/</RaxReleaseSourceUrl>
+    <RaxDiagnosticsCatalog Condition="'$(RaxDiagnosticsCatalog)' == ''">docs/diagnostics.md</RaxDiagnosticsCatalog>
+    <RaxDiagnosticsHelpLinkBase>$(RaxReleaseSourceUrl)$(RaxDiagnosticsCatalog)#</RaxDiagnosticsHelpLinkBase>
+    <_RaxRepositoryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</_RaxRepositoryRoot>
+    <RaxExperimentalHelpLinkBase Condition="'$(RaxExperimentalHelpLinkBase)' == ''">$(RaxReleaseSourceUrl)docs/experimental.md#</RaxExperimentalHelpLinkBase>
+    <RaxReleaseLinksNamespace Condition="'$(RaxReleaseLinksNamespace)' == ''">$(RootNamespace)</RaxReleaseLinksNamespace>
   </PropertyGroup>
 
-  <!-- RunicGenerateReleaseLinks=true compiles an internal RunicReleaseLinks class
+  <!-- RaxGenerateReleaseLinks=true compiles an internal RaxReleaseLinks class
        with the release's documentation links, so attributes can use them.
-       Diagnostic(id) is the ID's entry in RunicDiagnosticsCatalog, derived from
+       Diagnostic(id) is the ID's entry in RaxDiagnosticsCatalog, derived from
        the ID, so a new diagnostic needs only its catalog entry. -->
-  <Target Name="RunicGenerateReleaseLinks" BeforeTargets="CoreCompile" Condition="'$(RunicGenerateReleaseLinks)' == 'true'">
+  <Target Name="RaxGenerateReleaseLinks" BeforeTargets="CoreCompile" Condition="'$(RaxGenerateReleaseLinks)' == 'true'">
     <PropertyGroup>
       <!-- Named per project: a nested build, such as the Bridge bootstrap pass, can give
            several projects one IntermediateOutputPath. Set here, where IntermediateOutputPath
            is known even when this file is imported before the SDK targets. -->
-      <_RunicReleaseLinksFile>$(IntermediateOutputPath)$(MSBuildProjectName).RunicReleaseLinks.g.cs</_RunicReleaseLinksFile>
-      <_RunicReleaseLinksSource>
+      <_RaxReleaseLinksFile>$(IntermediateOutputPath)$(MSBuildProjectName).RaxReleaseLinks.g.cs</_RaxReleaseLinksFile>
+      <_RaxReleaseLinksSource>
 // &lt;auto-generated/&gt;
-namespace $(RunicReleaseLinksNamespace)%3B
+namespace $(RaxReleaseLinksNamespace)%3B
 
 /// &lt;summary&gt;Documentation links for the release this assembly ships in.&lt;/summary&gt;
-internal static class RunicReleaseLinks
+internal static class RaxReleaseLinks
 {
     /// &lt;summary&gt;The release tag.&lt;/summary&gt;
-    internal const string Tag = "$(RunicReleaseTag)"%3B
+    internal const string Tag = "$(RaxReleaseTag)"%3B
 
     /// &lt;summary&gt;An ExperimentalAttribute.UrlFormat for docs/experimental.md at the release tag: {0} is the ID, which has an anchor of the same case.&lt;/summary&gt;
-    internal const string ExperimentalUrlFormat = "$(RunicExperimentalHelpLinkBase){0}"%3B
+    internal const string ExperimentalUrlFormat = "$(RaxExperimentalHelpLinkBase){0}"%3B
 
     /// &lt;summary&gt;The diagnostics catalog at the release tag, ending in the fragment separator.&lt;/summary&gt;
-    internal const string DiagnosticsHelpBase = "$(RunicDiagnosticsHelpLinkBase)"%3B
+    internal const string DiagnosticsHelpBase = "$(RaxDiagnosticsHelpLinkBase)"%3B
 
     /// &lt;summary&gt;The catalog entry of a diagnostic ID: its lowercase heading anchor.&lt;/summary&gt;
     internal static string Diagnostic(string id) => DiagnosticsHelpBase + id.ToLowerInvariant()%3B
 }
-</_RunicReleaseLinksSource>
+</_RaxReleaseLinksSource>
     </PropertyGroup>
-    <WriteLinesToFile File="$(_RunicReleaseLinksFile)" Lines="$(_RunicReleaseLinksSource)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_RaxReleaseLinksFile)" Lines="$(_RaxReleaseLinksSource)" Overwrite="true" WriteOnlyWhenDifferent="true" />
     <ItemGroup>
-      <Compile Include="$(_RunicReleaseLinksFile)" />
-      <FileWrites Include="$(_RunicReleaseLinksFile)" />
+      <Compile Include="$(_RaxReleaseLinksFile)" />
+      <FileWrites Include="$(_RaxReleaseLinksFile)" />
     </ItemGroup>
   </Target>
 
-  <!-- RunicPackDiagnosticsHelpLinks=true packs buildTransitive/$(PackageId).props,
-       which gives package consumers RunicDiagnosticsHelpLinkBase at this release,
+  <!-- RaxPackDiagnosticsHelpLinks=true packs buildTransitive/$(PackageId).props,
+       which gives package consumers RaxDiagnosticsHelpLinkBase at this release,
        for the HelpLink of the Error and Warning tasks in the package's targets:
-       HelpLink="$(RunicDiagnosticsHelpLinkBase)runicbridge014". Repository
+       HelpLink="$(RaxDiagnosticsHelpLinkBase)runicbridge014". Repository
        builds get the property from this file. -->
-  <Target Name="RunicPackDiagnosticsHelpLinks" BeforeTargets="_GetPackageFiles" Condition="'$(RunicPackDiagnosticsHelpLinks)' == 'true'">
+  <Target Name="RaxPackDiagnosticsHelpLinks" BeforeTargets="_GetPackageFiles" Condition="'$(RaxPackDiagnosticsHelpLinks)' == 'true'">
     <PropertyGroup>
-      <_RunicHelpLinksProps>$(IntermediateOutputPath)runic-help-links/$(PackageId).props</_RunicHelpLinksProps>
-      <_RunicHelpLinksPropsText><![CDATA[<Project>
+      <_RaxHelpLinksProps>$(IntermediateOutputPath)rax-help-links/$(PackageId).props</_RaxHelpLinksProps>
+      <_RaxHelpLinksPropsText><![CDATA[<Project>
   <!-- Generated when $(PackageId) $(PackageVersion) was packed. -->
   <PropertyGroup>
-    <RunicDiagnosticsHelpLinkBase Condition="'%24(RunicDiagnosticsHelpLinkBase)' == ''">$(RunicDiagnosticsHelpLinkBase)</RunicDiagnosticsHelpLinkBase>
+    <RaxDiagnosticsHelpLinkBase Condition="'%24(RaxDiagnosticsHelpLinkBase)' == ''">$(RaxDiagnosticsHelpLinkBase)</RaxDiagnosticsHelpLinkBase>
   </PropertyGroup>
-</Project>]]></_RunicHelpLinksPropsText>
+</Project>]]></_RaxHelpLinksPropsText>
     </PropertyGroup>
-    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName($(_RunicHelpLinksProps)))" />
-    <WriteLinesToFile File="$(_RunicHelpLinksProps)" Lines="$(_RunicHelpLinksPropsText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName($(_RaxHelpLinksProps)))" />
+    <WriteLinesToFile File="$(_RaxHelpLinksProps)" Lines="$(_RaxHelpLinksPropsText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
     <ItemGroup>
-      <None Include="$(_RunicHelpLinksProps)" Pack="true" PackagePath="buildTransitive/" />
-      <FileWrites Include="$(_RunicHelpLinksProps)" />
+      <None Include="$(_RaxHelpLinksProps)" Pack="true" PackagePath="buildTransitive/" />
+      <FileWrites Include="$(_RaxHelpLinksProps)" />
     </ItemGroup>
   </Target>
 
   <!-- Writes text exactly. WriteLinesToFile takes its lines as task items, and
        MSBuild turns every backslash of an item into a slash on Unix, which broke
        the shell line continuations and escapes of a README. -->
-  <UsingTask TaskName="RunicWritePackageReadme" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+  <UsingTask TaskName="RaxWritePackageReadme" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
     <ParameterGroup>
       <File ParameterType="System.String" Required="true" />
       <Content ParameterType="System.String" Required="true" />
@@ -98,29 +98,29 @@ internal static class RunicReleaseLinks
        Runic Artifex repository fails the pack. Nothing else changes: the copy
        is the source text with those links rewritten. eng/release/readme-links.mjs
        applies the same rules to npm packages. -->
-  <Target Name="RunicStampPackageReadme" BeforeTargets="_GetPackageFiles" Condition="'$(PackageReadmeFile)' != '' and '$(IsPackable)' != 'false'">
+  <Target Name="RaxStampPackageReadme" BeforeTargets="_GetPackageFiles" Condition="'$(PackageReadmeFile)' != '' and '$(IsPackable)' != 'false'">
     <ItemGroup>
-      <_RunicPackageReadme Include="@(None)" Condition="'%(None.Pack)' == 'true' and '%(Filename)%(Extension)' == '$(PackageReadmeFile)' and ('%(None.PackagePath)' == '' or '%(None.PackagePath)' == '/' or '%(None.PackagePath)' == '\')" />
-      <_RunicPackageReadme Include="@(Content)" Condition="'%(Content.Pack)' == 'true' and '%(Filename)%(Extension)' == '$(PackageReadmeFile)' and ('%(Content.PackagePath)' == '' or '%(Content.PackagePath)' == '/' or '%(Content.PackagePath)' == '\')" />
+      <_RaxPackageReadme Include="@(None)" Condition="'%(None.Pack)' == 'true' and '%(Filename)%(Extension)' == '$(PackageReadmeFile)' and ('%(None.PackagePath)' == '' or '%(None.PackagePath)' == '/' or '%(None.PackagePath)' == '\')" />
+      <_RaxPackageReadme Include="@(Content)" Condition="'%(Content.Pack)' == 'true' and '%(Filename)%(Extension)' == '$(PackageReadmeFile)' and ('%(Content.PackagePath)' == '' or '%(Content.PackagePath)' == '/' or '%(Content.PackagePath)' == '\')" />
     </ItemGroup>
-    <Error Condition="'@(_RunicPackageReadme->Count())' != '1'" Text="Expected one packed $(PackageReadmeFile) at the package root, found '@(_RunicPackageReadme)'." />
+    <Error Condition="'@(_RaxPackageReadme->Count())' != '1'" Text="Expected one packed $(PackageReadmeFile) at the package root, found '@(_RaxPackageReadme)'." />
     <PropertyGroup>
-      <_RunicReadmeSource>@(_RunicPackageReadme->'%(FullPath)')</_RunicReadmeSource>
-      <_RunicReadmeOutput>$(IntermediateOutputPath)runic-readme/$(PackageReadmeFile)</_RunicReadmeOutput>
-      <_RunicReadmeDirectory>$([MSBuild]::MakeRelative('$(_RunicRepositoryRoot)', '$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetDirectoryName($(_RunicReadmeSource)))))').Replace('\', '/'))</_RunicReadmeDirectory>
-      <_RunicReadmeText>$([System.IO.File]::ReadAllText('$(_RunicReadmeSource)'))</_RunicReadmeText>
-      <_RunicReadmeText>$([System.Text.RegularExpressions.Regex]::Replace('$(_RunicReadmeText)', '$([System.Text.RegularExpressions.Regex]::Escape('$(RepositoryUrl)'))/(blob|tree)/main(?=[/#?)\s&gt;"]|$)', '$(RepositoryUrl)/$1/$(RunicReleaseTag)'))</_RunicReadmeText>
-      <_RunicReadmeText>$([System.Text.RegularExpressions.Regex]::Replace('$(_RunicReadmeText)', '\]\((?![A-Za-z][A-Za-z0-9+.-]*:|#|/)([^)\s]+)\)', ']($(RunicReleaseSourceUrl)$(_RunicReadmeDirectory)$1)'))</_RunicReadmeText>
-      <_RunicReadmeMainLink>$([System.Text.RegularExpressions.Regex]::Match('$(_RunicReadmeText)', 'github\.com/Runic-Artifex/[\w.-]+/(?:blob|tree)/main(?=[/#?)\s&gt;"]|$)[^\s)]*').Value)</_RunicReadmeMainLink>
+      <_RaxReadmeSource>@(_RaxPackageReadme->'%(FullPath)')</_RaxReadmeSource>
+      <_RaxReadmeOutput>$(IntermediateOutputPath)rax-readme/$(PackageReadmeFile)</_RaxReadmeOutput>
+      <_RaxReadmeDirectory>$([MSBuild]::MakeRelative('$(_RaxRepositoryRoot)', '$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::GetDirectoryName($(_RaxReadmeSource)))))').Replace('\', '/'))</_RaxReadmeDirectory>
+      <_RaxReadmeText>$([System.IO.File]::ReadAllText('$(_RaxReadmeSource)'))</_RaxReadmeText>
+      <_RaxReadmeText>$([System.Text.RegularExpressions.Regex]::Replace('$(_RaxReadmeText)', '$([System.Text.RegularExpressions.Regex]::Escape('$(RepositoryUrl)'))/(blob|tree)/main(?=[/#?)\s&gt;"]|$)', '$(RepositoryUrl)/$1/$(RaxReleaseTag)'))</_RaxReadmeText>
+      <_RaxReadmeText>$([System.Text.RegularExpressions.Regex]::Replace('$(_RaxReadmeText)', '\]\((?![A-Za-z][A-Za-z0-9+.-]*:|#|/)([^)\s]+)\)', ']($(RaxReleaseSourceUrl)$(_RaxReadmeDirectory)$1)'))</_RaxReadmeText>
+      <_RaxReadmeMainLink>$([System.Text.RegularExpressions.Regex]::Match('$(_RaxReadmeText)', 'github\.com/Runic-Artifex/[\w.-]+/(?:blob|tree)/main(?=[/#?)\s&gt;"]|$)[^\s)]*').Value)</_RaxReadmeMainLink>
     </PropertyGroup>
-    <Error Condition="'$(_RunicReadmeMainLink)' != ''" File="$(_RunicReadmeSource)"
-           Text="The packed $(PackageReadmeFile) links to a main branch ($(_RunicReadmeMainLink)). Link to a file of this repository, which packing rewrites to the release tag, or to the package registry or documentation portal." />
-    <RunicWritePackageReadme File="$(_RunicReadmeOutput)" Content="$(_RunicReadmeText)" />
+    <Error Condition="'$(_RaxReadmeMainLink)' != ''" File="$(_RaxReadmeSource)"
+           Text="The packed $(PackageReadmeFile) links to a main branch ($(_RaxReadmeMainLink)). Link to a file of this repository, which packing rewrites to the release tag, or to the package registry or documentation portal." />
+    <RaxWritePackageReadme File="$(_RaxReadmeOutput)" Content="$(_RaxReadmeText)" />
     <ItemGroup>
-      <None Remove="@(_RunicPackageReadme)" />
-      <Content Remove="@(_RunicPackageReadme)" />
-      <None Include="$(_RunicReadmeOutput)" Pack="true" PackagePath="/" />
-      <FileWrites Include="$(_RunicReadmeOutput)" />
+      <None Remove="@(_RaxPackageReadme)" />
+      <Content Remove="@(_RaxPackageReadme)" />
+      <None Include="$(_RaxReadmeOutput)" Pack="true" PackagePath="/" />
+      <FileWrites Include="$(_RaxReadmeOutput)" />
     </ItemGroup>
   </Target>
 </Project>

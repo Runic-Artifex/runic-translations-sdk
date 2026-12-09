@@ -21,7 +21,7 @@ try {
     rejection = String(error);
   }
   assert.match(rejection, /Meaningful icon alternate text is empty\./, "SSR accepted a whitespace-only meaningful icon label");
-  console.log("RMF2 Svelte SSR rejects blank meaningful icon accessibility labels.");
+  console.log("RAMF2 Svelte SSR rejects blank meaningful icon accessibility labels.");
 } finally {
   await vite.close();
 }

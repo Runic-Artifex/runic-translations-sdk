@@ -1,7 +1,7 @@
-# RMF2 v5 project fixture
+# RAMF2 v5 project fixture
 
-`runic.json` keeps project schema v1 and resource syntax `rmf2-v1`. Tests compile
-through the typed `Rmf2ExecutionV2` compiler entry point.
+`rax.json` keeps project schema v1 and resource syntax `ramf2-v1`. Tests compile
+through the typed `Ramf2ExecutionV2` compiler entry point.
 
 The English and German messages share caller and functional-slot contracts but
 use different selector trees and may omit source inputs. Both preserve formatted

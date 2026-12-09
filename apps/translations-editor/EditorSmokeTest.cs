@@ -1,5 +1,5 @@
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
 using ReactiveUI;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Signals;
@@ -7,19 +7,19 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Nodes;
-using Runic.Translations.Internal;
-using Runic.Translations.Tooling;
+using RunicArtifex.Translations.Internal;
+using RunicArtifex.Translations.Tooling;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveUI.Primitives.Concurrency;
 using Runic.Application.Testing;
 using Runic.Application.Views;
 using Runic.Application.Views.ReactiveUI;
-using Runic.CommandLine;
+using RunicArtifex.CommandLine;
 using Runic.Platform;
 using Runic.Navigation;
 using System.Xml.Linq;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal static partial class EditorSmokeTest
 {
@@ -30,12 +30,12 @@ internal static partial class EditorSmokeTest
                 [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
         const string source = "# Cart count context 🦊\n@tag checkout\n@example {\"count\":1}\n@example {\"count\":2}\ncart =\n  .input {$count :integer}\n  .match $count\n  one {{One item}}\n  * {{Many items}}\n";
         const string target = "# Warenkorbkontext\n@tag checkout\n@example {\"count\":1}\n@example {\"count\":2}\ncart =\n  .input {$count :integer}\n  .match $count\n  one {{Ein Artikel}}\n  * {{Viele Artikel}}\n";
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), source).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), target).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), source).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), target).ConfigureAwait(false);
         using var session = new EditorSession(project);
         var snapshot = await session.LoadAsync().ConfigureAwait(false);
         Require(snapshot.Success, "Authoring fixture did not compile.");
-        var document = snapshot.Documents.Single(document => document.Path == "de.rmf2");
+        var document = snapshot.Documents.Single(document => document.Path == "de.ramf2");
         var entry = document.Entries!.Single(entry => entry.Key == "cart");
         Require(entry.Authoring?.Supported == true && entry.Authoring.Variants.Count == 2, "Existing plural wasn't projected.");
         Require(entry.Context?.Comments.Count == 1 && entry.Context.Comments[0] == "Warenkorbkontext" && entry.Context.Tags.Contains("checkout") && entry.Context.Examples.Count == 2,
@@ -63,20 +63,20 @@ internal static partial class EditorSmokeTest
         Require(!vanished.Success && vanished.Diagnostics.Single().Notice?.Code == "ui_backend_messageMissing" && vanished.Diagnostics.Single().Message.Length == 0,
             "An operation on a missing message wasn't refused with ui_backend_messageMissing: " + vanished.Diagnostics.Single().Notice?.Code);
         Require((await session.SaveAsync(document.Path, draft.Content, document.Revision).ConfigureAwait(false)).Ok, "Authoring source wasn't saved.");
-        var reloaded = (await session.LoadAsync().ConfigureAwait(false)).Documents.Single(document => document.Path == "de.rmf2");
+        var reloaded = (await session.LoadAsync().ConfigureAwait(false)).Documents.Single(document => document.Path == "de.ramf2");
         Require(reloaded.Entries!.Single().Authoring?.Variants[0].Pattern == "Genau ein Artikel", "Branch edit didn't survive save/reload.");
         // Input renames update attached caller examples and @param metadata.
-        var rename = await session.ApplyAuthoringOperationAsync("en.rmf2", source, "cart", snapshot.Documents.Single(document => document.Path == "en.rmf2").Entries!.Single().Authoring!.Revision,
+        var rename = await session.ApplyAuthoringOperationAsync("en.ramf2", source, "cart", snapshot.Documents.Single(document => document.Path == "en.ramf2").Entries!.Single().Authoring!.Revision,
             new EditorMessageOperation("rename-input", Name: "count", NewName: "amount")).ConfigureAwait(false);
         Require(rename.Content.Contains("\"amount\":1", StringComparison.Ordinal) && !rename.Content.Contains("\"count\":1", StringComparison.Ordinal), "Input rename didn't update example contracts.");
         const string broken = "# 🦊 incomplete\nempty =\n";
-        var validation = await session.ValidateAsync("de.rmf2", broken).ConfigureAwait(false);
+        var validation = await session.ValidateAsync("de.ramf2", broken).ConfigureAwait(false);
         var diagnostic = validation.Diagnostics.Single(diagnostic => diagnostic.QuickFixes?.Count == 1);
         Require(diagnostic.Span?.StartUtf16 == broken.IndexOf("empty", StringComparison.Ordinal), "Diagnostic selection wasn't physical UTF16.");
         var fix = diagnostic.QuickFixes!.Single();
-        var repaired = await session.ApplyDiagnosticFixAsync("de.rmf2", broken, fix).ConfigureAwait(false);
+        var repaired = await session.ApplyDiagnosticFixAsync("de.ramf2", broken, fix).ConfigureAwait(false);
         Require(repaired.Content == "# 🦊 incomplete\nempty = {{}}\n" && !repaired.Diagnostics.Any(diagnostic => diagnostic.Id == "EDITOR-FIX"), "Safe repair didn't preserve unrelated content.");
-        var staleFix = await session.ApplyDiagnosticFixAsync("de.rmf2", broken + "other = New\n", fix).ConfigureAwait(false);
+        var staleFix = await session.ApplyDiagnosticFixAsync("de.ramf2", broken + "other = New\n", fix).ConfigureAwait(false);
         Require(staleFix.Diagnostics.Any(diagnostic => diagnostic.Id == "EDITOR-FIX"), "Stale repair wasn't refused as an operation result.");
         EditorDiagnostic fixRefusal = staleFix.Diagnostics.Single(diagnostic => diagnostic.Id == "EDITOR-FIX");
         Require(fixRefusal.Message.Length == 0 && fixRefusal.Notice is { Code: "ui_backend_external_error", Detail.Length: > 0 },
@@ -89,22 +89,22 @@ internal static partial class EditorSmokeTest
     private static async Task MessageDraftJourneyAsync(string project)
     {
         Directory.CreateDirectory(project);
-        await File.WriteAllTextAsync(Path.Combine(project, "runic.json"),
+        await File.WriteAllTextAsync(Path.Combine(project, "rax.json"),
             "{\"schemaVersion\":1,\"catalog\":\"drafts\",\"code\":{\"namespace\":\"Smoke.Translations\",\"className\":\"SmokeText\"},\"baseLocale\":\"en\",\"locales\":[\"en\",\"de\",\"pl\"]}\n").ConfigureAwait(false);
         const string english = "@maxLength 20\nsave = Save\nfiles =\n  .input {$count :integer}\n  .match $count\n  one {{One file}}\n  * {{{$count} files}}\n" +
             "greeting =\n  .input {$name :string}\n  {{Hello {$name}}}\n";
         const string german = "@maxLength 10\nsave = Speichern\ngreeting =\n  .input {$name :string}\n  {{Hallo {$name}}}\n";
         const string polish = "save = Zapisz\n";
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), english).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), german).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "pl.rmf2"), polish).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), english).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), german).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "pl.ramf2"), polish).ConfigureAwait(false);
         using var session = new EditorSession(project);
         var loaded = await session.LoadAsync().ConfigureAwait(false);
         string Describe(IEnumerable<EditorDiagnostic> diagnostics) => string.Join("; ", diagnostics.Select(item => item.Id + " " + item.Message));
 
         // P21: the effective @maxLength, the smaller of the base's and the translation's own.
         int? MaxLength(string path, string key) => loaded.Documents.Single(document => document.Path == path).Entries!.Single(entry => entry.Key == key).MaxLength;
-        Require(MaxLength("en.rmf2", "save") == 20 && MaxLength("de.rmf2", "save") == 10 && MaxLength("pl.rmf2", "save") == 20 && MaxLength("en.rmf2", "files") is null,
+        Require(MaxLength("en.ramf2", "save") == 20 && MaxLength("de.ramf2", "save") == 10 && MaxLength("pl.ramf2", "save") == 20 && MaxLength("en.ramf2", "files") is null,
             "Entries didn't carry their effective @maxLength.");
 
         // A missing plain message: the empty simple pattern, supported by the composer, empty, with the base's limit.
@@ -112,7 +112,7 @@ internal static partial class EditorSmokeTest
         Require(!plain.Success && plain.Diagnostics.Single().Id == "EDITOR-DRAFT", "A draft for an undeclared locale wasn't refused.");
         var unknown = await session.CreateMessageDraftAsync("nothing", "pl").ConfigureAwait(false);
         Require(!unknown.Success && unknown.Diagnostics.Single().Notice?.Code == "ui_backend_preview_key_missing", "A draft of an unknown key wasn't refused.");
-        await File.WriteAllTextAsync(Path.Combine(project, "pl.rmf2"), "").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "pl.ramf2"), "").ConfigureAwait(false);
         plain = await session.CreateMessageDraftAsync("save", "pl").ConfigureAwait(false);
         Require(plain.Success && plain.Text.Length == 0 && plain.Projection is { Supported: true, Empty: true, Variants.Count: 1 } && plain.MaxLength == 20,
             "A missing plain message didn't start as an empty supported draft: " + JsonSerializer.Serialize(plain, EditorJsonContext.Default.EditorMessageDraft));
@@ -143,18 +143,18 @@ internal static partial class EditorSmokeTest
             new EditorMessageOperation("remove-variant", "3")).ConfigureAwait(false);
         Require(!refused.Success && refused.Text == few.Text, "Removing the catch-all of a draft wasn't refused.");
         // Nothing was written; the frontend inserts the typed draft through the document transform.
-        Require(await File.ReadAllTextAsync(Path.Combine(project, "pl.rmf2")).ConfigureAwait(false) == "", "A draft wrote to the document.");
-        var inserted = await session.TransformDocumentAsync("pl.rmf2", "", "files", few.Text).ConfigureAwait(false);
+        Require(await File.ReadAllTextAsync(Path.Combine(project, "pl.ramf2")).ConfigureAwait(false) == "", "A draft wrote to the document.");
+        var inserted = await session.TransformDocumentAsync("pl.ramf2", "", "files", few.Text).ConfigureAwait(false);
         Require(inserted.Entries.Single(entry => entry.Key == "files").Authoring is { Supported: true, Variants.Count: 4, Empty: false },
             "The inserted draft wasn't a supported message entry: " + inserted.Content + Describe(inserted.Diagnostics));
 
         // P5: the preview names the previewed message's syntax error, not the first diagnostic of the catalog.
         const string broken = "save = Speichern\ngreeting =\n  .input {$name :string}\n  {{Hallo {$name}\n";
-        var preview = await session.PreviewMessageAsync("de.rmf2", broken, "de", "greeting").ConfigureAwait(false);
-        Require(!preview.Success && preview.PrimaryDiagnostic is { Severity: "error" } primary && primary.Id != "RTR0010" && primary.Line >= 2 &&
-            preview.Diagnostics.Any(item => item.Id == "RTR0010") && !ReferenceEquals(preview.Diagnostics[0], primary),
+        var preview = await session.PreviewMessageAsync("de.ramf2", broken, "de", "greeting").ConfigureAwait(false);
+        Require(!preview.Success && preview.PrimaryDiagnostic is { Severity: "error" } primary && primary.Id != "RAXTR0010" && primary.Line >= 2 &&
+            preview.Diagnostics.Any(item => item.Id == "RAXTR0010") && !ReferenceEquals(preview.Diagnostics[0], primary),
             "The preview's primary diagnostic wasn't the message's syntax error: " + preview.PrimaryDiagnostic?.Id + " of " + Describe(preview.Diagnostics));
-        var valid = await session.PreviewMessageAsync("de.rmf2", german, "de", "save").ConfigureAwait(false);
+        var valid = await session.PreviewMessageAsync("de.ramf2", german, "de", "save").ConfigureAwait(false);
         Require(valid.PrimaryDiagnostic is null || valid.PrimaryDiagnostic.Key == "save", "A preview chose a diagnostic of another message: " + valid.PrimaryDiagnostic?.Id);
     }
 
@@ -162,13 +162,13 @@ internal static partial class EditorSmokeTest
     {
         string project = Path.Combine(root, "translations"), feature = Path.Combine(root, "feature");
         Directory.CreateDirectory(project); Directory.CreateDirectory(feature);
-        await File.WriteAllTextAsync(Path.Combine(project, "runic.json"),
+        await File.WriteAllTextAsync(Path.Combine(project, "rax.json"),
             "{\"schemaVersion\":1,\"catalog\":\"context\",\"code\":{\"namespace\":\"Smoke.Translations\",\"className\":\"SmokeText\"},\"baseLocale\":\"en\",\"locales\":[\"en\"],\"sourceRoots\":[{\"path\":\"../feature\",\"namespace\":[\"shop\"]}]}\n").ConfigureAwait(false);
         const string text = "# Checkout context 🦊\n@tag checkout\n@example {\"count\":1}\ncart =\n  .input {$count :integer}\n  .match $count\n  one {{One item}}\n  * {{Many items}}\n";
-        await File.WriteAllTextAsync(Path.Combine(feature, "en.rmf2"), text).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(feature, "en.ramf2"), text).ConfigureAwait(false);
         using var session = new EditorSession(root);
         var loaded = await session.LoadAsync().ConfigureAwait(false);
-        var document = loaded.Documents.Single(document => document.Path == "feature/en.rmf2");
+        var document = loaded.Documents.Single(document => document.Path == "feature/en.ramf2");
         var entry = document.Entries!.Single();
         Require(loaded.Success && entry.Key == "shop_cart" && entry.Context?.Comments.Single() == "Checkout context 🦊" && entry.Context.Examples.Single()["count"] == "1", "Mounted context/examples weren't exposed under compiler identity.");
         Require(entry.Path?.SequenceEqual(["shop", "cart"]) == true, "A mounted message didn't carry its logical path: " + string.Join(".", entry.Path ?? []));
@@ -182,19 +182,19 @@ internal static partial class EditorSmokeTest
     }
 
     // L5-23, L5-24, L5-25: the preview formats for a requested locale and in a preview time zone, renders pseudo-locales
-    // through the SDK generator (also when runic.json does not configure them), and the locale picker's CLDR data.
+    // through the SDK generator (also when rax.json does not configure them), and the locale picker's CLDR data.
     private static async Task PreviewFormattingJourneyAsync(string project)
     {
         Directory.CreateDirectory(project);
-        await File.WriteAllTextAsync(Path.Combine(project, "runic.json"),
+        await File.WriteAllTextAsync(Path.Combine(project, "rax.json"),
             "{\"schemaVersion\":1,\"catalog\":\"formatting\",\"code\":{\"namespace\":\"Smoke.Translations\",\"className\":\"SmokeText\"},\"baseLocale\":\"en\",\"locales\":[\"en\",\"de\"],\"pseudoLocales\":[\"ar-XB\"]}\n").ConfigureAwait(false);
         const string english = "price = Total {$amount :number} at {$when :datetime style=short}\n";
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), english).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "price = Summe {$amount :number} am {$when :datetime style=short}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), english).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "price = Summe {$amount :number} am {$when :datetime style=short}\n").ConfigureAwait(false);
         using var session = new EditorSession(project);
         var loaded = await session.LoadAsync().ConfigureAwait(false);
         Require(loaded.Success && loaded.Catalog?.PseudoLocales?.SequenceEqual(["ar-XB"]) == true, "Configured pseudo-locales weren't listed.");
-        var german = loaded.Documents.Single(document => document.Path == "de.rmf2");
+        var german = loaded.Documents.Single(document => document.Path == "de.ramf2");
         const string samples = "{\"amount\":\"1234.5\",\"when\":\"2026-01-15T12:00:00Z\"}";
         var swiss = await session.PreviewMessageAsync(german.Path, german.Content, "de", "price", samples, "de-CH", "Asia/Tokyo").ConfigureAwait(false);
         Require(swiss.RenderedJson is { } swissJson && JsonNode.Parse(swissJson)!["runs"]![0]!["text"]!.GetValue<string>() == "Summe 1'234.5 am 15.01.2026 21:00" &&
@@ -210,21 +210,21 @@ internal static partial class EditorSmokeTest
             Require(text.StartsWith('[') && (pseudo == "ar-XB" ? text.Contains('\u202E') : !text.Contains("Total", StringComparison.Ordinal)),
                 $"The {pseudo} preview wasn't the generated pseudo-locale: " + generated.RenderedJson);
         }
-        // runic.json as the compiler reads it: with a UTF-8 BOM (as Visual Studio saves it) the pseudo-locales still
+        // rax.json as the compiler reads it: with a UTF-8 BOM (as Visual Studio saves it) the pseudo-locales still
         // preview; a duplicate member is the compiler's diagnostic, not an exception.
-        string manifestPath = Path.Combine(project, "runic.json");
+        string manifestPath = Path.Combine(project, "rax.json");
         string manifestText = await File.ReadAllTextAsync(manifestPath).ConfigureAwait(false);
         await File.WriteAllBytesAsync(manifestPath, [0xEF, 0xBB, 0xBF, .. Encoding.UTF8.GetBytes(manifestText)]).ConfigureAwait(false);
         foreach (string pseudo in new[] { "en-XA", "ar-XB" })
         {
             var bom = await session.PreviewMessageAsync(german.Path, german.Content, pseudo, "price", samples, null, "utc").ConfigureAwait(false);
-            Require(bom.Success && bom.RenderedJson?.Contains('[') == true, $"The {pseudo} preview failed on a runic.json with a BOM: " + string.Join("; ", bom.Diagnostics.Select(item => item.Id + " " + item.Message)));
+            Require(bom.Success && bom.RenderedJson?.Contains('[') == true, $"The {pseudo} preview failed on a rax.json with a BOM: " + string.Join("; ", bom.Diagnostics.Select(item => item.Id + " " + item.Message)));
         }
-        Require((await session.LoadAsync().ConfigureAwait(false)).Catalog?.PseudoLocales?.SequenceEqual(["ar-XB"]) == true, "A runic.json with a BOM lost its pseudo-locales.");
+        Require((await session.LoadAsync().ConfigureAwait(false)).Catalog?.PseudoLocales?.SequenceEqual(["ar-XB"]) == true, "A rax.json with a BOM lost its pseudo-locales.");
         await File.WriteAllTextAsync(manifestPath, manifestText.Replace("\"catalog\":\"formatting\"", "\"catalog\":\"formatting\",\"catalog\":\"formatting\"", StringComparison.Ordinal)).ConfigureAwait(false);
         var duplicate = await session.PreviewMessageAsync(german.Path, german.Content, "en-XA", "price", samples, null, "utc").ConfigureAwait(false);
         Require(!duplicate.Success && duplicate.Diagnostics.Any(item => item.Message.Contains("Duplicate JSON property 'catalog'", StringComparison.Ordinal)) &&
-            duplicate.Diagnostics.All(item => item.Id != "PREVIEW"), "A duplicate runic.json member wasn't the compiler's diagnostic: " + string.Join("; ", duplicate.Diagnostics.Select(item => item.Id + " " + item.Message)));
+            duplicate.Diagnostics.All(item => item.Id != "PREVIEW"), "A duplicate rax.json member wasn't the compiler's diagnostic: " + string.Join("; ", duplicate.Diagnostics.Select(item => item.Id + " " + item.Message)));
         await File.WriteAllTextAsync(manifestPath, manifestText).ConfigureAwait(false);
 
         // The picker suggests the script-level locale runtime negotiation produces (zh-TW → zh-Hant), and lists which
@@ -249,47 +249,47 @@ internal static partial class EditorSmokeTest
             "The CLDR locale list is incomplete.");
     }
 
-    // L5-24: adding and removing a locale goes through Tooling's planner (runic-translations locale add|remove):
-    // runic.json keeps its formatting, the copied starter messages get the plural categories the new locale needs, and
+    // L5-24: adding and removing a locale goes through Tooling's planner (rax-translations locale add|remove):
+    // rax.json keeps its formatting, the copied starter messages get the plural categories the new locale needs, and
     // a removed locale's review entries leave the review file.
     private static async Task LocaleChangeJourneyAsync(string project)
     {
         Directory.CreateDirectory(project);
         const string manifest = "{\n  \"schemaVersion\": 1,\n  \"catalog\": \"locales\",\n  \"code\": { \"namespace\": \"Smoke.Translations\", \"className\": \"SmokeText\" },\n  \"baseLocale\": \"en\",\n  \"locales\": [\"en\", \"de\"]\n}\n";
-        await File.WriteAllTextAsync(Path.Combine(project, "runic.json"), manifest).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "files =\n  .input {$count :integer}\n  .match $count\n  one {{One file}}\n  * {{{$count} files}}\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "files =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Datei}}\n  * {{{$count} Dateien}}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "rax.json"), manifest).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "files =\n  .input {$count :integer}\n  .match $count\n  one {{One file}}\n  * {{{$count} files}}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "files =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Datei}}\n  * {{{$count} Dateien}}\n").ConfigureAwait(false);
         using var session = new EditorSession(project);
         Require((await session.LoadAsync().ConfigureAwait(false)).Success, "The locale fixture did not load.");
 
         var add = new EditorMutationRequest("add-locale", "ru", null, null, "en", null, null, null);
         EditorMutationPreview preview = session.PreviewMutation(add);
-        Require(preview.Ok && preview.Files.Any(file => file.Path == "ru.rmf2" && file.Kind == "create"), "Adding ru wasn't planned: " + preview.Message?.Code);
+        Require(preview.Ok && preview.Files.Any(file => file.Path == "ru.ramf2" && file.Kind == "create"), "Adding ru wasn't planned: " + preview.Message?.Code);
         EditorOperationResult added = await session.ApplyMutationAsync(add with { ConfirmationToken = preview.ConfirmationToken }).ConfigureAwait(false);
         Require(added.Ok, "Adding ru failed: " + added.Message?.Code + " " + added.Message?.Detail);
-        string updated = await File.ReadAllTextAsync(Path.Combine(project, "runic.json")).ConfigureAwait(false);
-        Require(updated == manifest.Replace("[\"en\", \"de\"]", "[\"en\", \"de\", \"ru\"]", StringComparison.Ordinal), "runic.json lost its formatting: " + updated);
-        string russian = await File.ReadAllTextAsync(Path.Combine(project, "ru.rmf2")).ConfigureAwait(false);
+        string updated = await File.ReadAllTextAsync(Path.Combine(project, "rax.json")).ConfigureAwait(false);
+        Require(updated == manifest.Replace("[\"en\", \"de\"]", "[\"en\", \"de\", \"ru\"]", StringComparison.Ordinal), "rax.json lost its formatting: " + updated);
+        string russian = await File.ReadAllTextAsync(Path.Combine(project, "ru.ramf2")).ConfigureAwait(false);
         Require(russian.Contains("few {{{$count} files}}", StringComparison.Ordinal) && russian.Contains("many {{{$count} files}}", StringComparison.Ordinal) && russian.Contains("one {{One file}}", StringComparison.Ordinal),
             "The copied starter didn't get ru's plural categories: " + russian);
         // The starter copies are drafts: ru's coverage starts at 0 %, not 100 %; saving an edited one records it translated.
         Require(added.Snapshot?.Status?.Locales.SingleOrDefault(locale => locale.Locale == "ru") is { Translated: 0, Missing: 1, Coverage: 0 },
             "A new language's starter copies counted as translated: " + JsonSerializer.Serialize(added.Snapshot?.Status?.Locales.Select(locale => locale.Locale + " " + locale.Coverage), EditorSmokeJsonContext.Default.IEnumerableString));
         Require((await File.ReadAllTextAsync(Path.Combine(project, "locales.review.json")).ConfigureAwait(false)).Contains("\"draft\"", StringComparison.Ordinal), "The starter copies weren't recorded as drafts.");
-        EditorDocument starter = added.Snapshot!.Documents.Single(document => document.Path == "ru.rmf2");
+        EditorDocument starter = added.Snapshot!.Documents.Single(document => document.Path == "ru.ramf2");
         EditorOperationResult translated = await session.SaveAsync(starter.Path, starter.Content.Replace("One file", "Один файл", StringComparison.Ordinal), starter.Revision).ConfigureAwait(false);
         Require(translated.Ok && translated.Message is null, "Saving the edited starter failed: " + translated.Message);
         string promoted = await File.ReadAllTextAsync(Path.Combine(project, "locales.review.json")).ConfigureAwait(false);
         Require(promoted.Contains("\"translated\"", StringComparison.Ordinal) && !promoted.Contains("\"draft\"", StringComparison.Ordinal), "The edited starter wasn't recorded translated: " + promoted);
         Require((await session.LoadAsync().ConfigureAwait(false)).Status?.Locales.SingleOrDefault(locale => locale.Locale == "ru") is { Translated: 1, Coverage: 100 }, "The translated starter didn't count.");
 
-        await File.WriteAllTextAsync(Path.Combine(project, "locales.review.json"), "{\"$schema\":\"runic.translations.interchange-review/2\",\"catalog\":\"locales\",\"entries\":[{\"key\":\"files\",\"locale\":\"ru\",\"state\":\"approved\"},{\"key\":\"files\",\"locale\":\"de\",\"state\":\"approved\"}]}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "locales.review.json"), "{\"$schema\":\"rax.translations.interchange-review/2\",\"catalog\":\"locales\",\"entries\":[{\"key\":\"files\",\"locale\":\"ru\",\"state\":\"approved\"},{\"key\":\"files\",\"locale\":\"de\",\"state\":\"approved\"}]}\n").ConfigureAwait(false);
         var remove = new EditorMutationRequest("remove-locale", "ru", null, null, null, null, null, null);
         EditorMutationPreview removal = session.PreviewMutation(remove);
         Require(removal.Ok, "Removing ru wasn't planned: " + removal.Message?.Code + " " + removal.Message?.Detail);
         EditorOperationResult removed = await session.ApplyMutationAsync(remove with { ConfirmationToken = removal.ConfirmationToken }).ConfigureAwait(false);
-        Require(removed.Ok && !File.Exists(Path.Combine(project, "ru.rmf2")), "Removing ru failed: " + removed.Message?.Code);
-        Require(await File.ReadAllTextAsync(Path.Combine(project, "runic.json")).ConfigureAwait(false) == manifest, "Removing ru didn't restore runic.json byte for byte.");
+        Require(removed.Ok && !File.Exists(Path.Combine(project, "ru.ramf2")), "Removing ru failed: " + removed.Message?.Code);
+        Require(await File.ReadAllTextAsync(Path.Combine(project, "rax.json")).ConfigureAwait(false) == manifest, "Removing ru didn't restore rax.json byte for byte.");
         string review = await File.ReadAllTextAsync(Path.Combine(project, "locales.review.json")).ConfigureAwait(false);
         Require(!review.Contains("\"ru\"", StringComparison.Ordinal) && review.Contains("\"de\"", StringComparison.Ordinal), "The removed locale's review entries stayed: " + review);
 
@@ -300,12 +300,12 @@ internal static partial class EditorSmokeTest
             notice.Args.Any(argument => argument is { Name: "path", Value: "locales.review.json" }), "A corrupt review file wasn't a clear notice: " + corrupt.Message);
         File.Delete(Path.Combine(project, "locales.review.json"));
 
-        // L5-22: the snapshot carries runic-translations status, also while a translation is missing (RTR0010 errors).
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "").ConfigureAwait(false);
+        // L5-22: the snapshot carries rax-translations status, also while a translation is missing (RAXTR0010 errors).
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "").ConfigureAwait(false);
         WorkspaceSnapshot incomplete = await session.LoadAsync().ConfigureAwait(false);
         TranslationsStatusLocale? german = incomplete.Status?.Locales.SingleOrDefault(locale => locale.Locale == "de");
         Require(!incomplete.Success && german is { Missing: 1, Coverage: 0, Completeness: "error" } && incomplete.Status!.Messages == 1,
-            "The editor's status model doesn't match runic-translations status for an incomplete catalog.");
+            "The editor's status model doesn't match rax-translations status for an incomplete catalog.");
     }
 
     // P7: a missing key of an existing group is inserted into that group, not written to a second block at the end.
@@ -313,14 +313,14 @@ internal static partial class EditorSmokeTest
     {
         Directory.CreateDirectory(project);
         const string manifest = "{\n  \"schemaVersion\": 1,\n  \"catalog\": \"nested\",\n  \"code\": { \"namespace\": \"Smoke.Translations\", \"className\": \"SmokeText\" },\n  \"baseLocale\": \"en\",\n  \"locales\": [\"en\", \"de\"]\n}\n";
-        await File.WriteAllTextAsync(Path.Combine(project, "runic.json"), manifest).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "notes {\n  selected = Selected\n  empty = Empty\n  deleteConfirm = Delete?\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "rax.json"), manifest).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "notes {\n  selected = Selected\n  empty = Empty\n  deleteConfirm = Delete?\n}\n").ConfigureAwait(false);
         // The German file must load, so it keeps every base key; the edit starts from the same group without deleteConfirm.
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "notes {\n  selected = Ausgewählt\n  empty = Leer\n  deleteConfirm = Löschen?\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "notes {\n  selected = Ausgewählt\n  empty = Leer\n  deleteConfirm = Löschen?\n}\n").ConfigureAwait(false);
         using var session = new EditorSession(project);
         WorkspaceSnapshot loaded = await session.LoadAsync().ConfigureAwait(false);
         Require(loaded.Success, "The nested-key fixture did not load: " + string.Join("; ", loaded.Diagnostics.Select(item => item.Id + " " + item.Message)));
-        EditorDocument german = loaded.Documents.Single(document => document.Path.EndsWith("de.rmf2", StringComparison.OrdinalIgnoreCase));
+        EditorDocument german = loaded.Documents.Single(document => document.Path.EndsWith("de.ramf2", StringComparison.OrdinalIgnoreCase));
         string withoutKey = german.Content.Replace("  deleteConfirm = Löschen?\n", "", StringComparison.Ordinal);
         Require(withoutKey != german.Content, "The fixture's German group has no deleteConfirm line to remove.");
         EditorDocumentDraft draft = await session.TransformDocumentAsync(german.Path, withoutKey, "notes_deleteConfirm", "Löschen bestätigen?").ConfigureAwait(false);
@@ -334,7 +334,7 @@ internal static partial class EditorSmokeTest
         Require(lines.Contains("  deleteConfirm = Löschen bestätigen?"),
             "The missing nested key was not indented inside its existing group: " + draft.Content);
         EditorOperationResult saved = await session.SaveAsync(german.Path, draft.Content, german.Revision).ConfigureAwait(false);
-        Require(saved.Ok && await File.ReadAllTextAsync(Path.Combine(project, "de.rmf2")).ConfigureAwait(false) == draft.Content,
+        Require(saved.Ok && await File.ReadAllTextAsync(Path.Combine(project, "de.ramf2")).ConfigureAwait(false) == draft.Content,
             "The German document with the inserted nested key was not saved as drafted: " + saved.Message?.Code);
     }
 
@@ -344,10 +344,10 @@ internal static partial class EditorSmokeTest
     {
         string project = Path.Combine(root, "translations"), resx = Path.Combine(root, "resx"), i18next = Path.Combine(root, "locales");
         Directory.CreateDirectory(project); Directory.CreateDirectory(resx); Directory.CreateDirectory(Path.Combine(i18next, "en")); Directory.CreateDirectory(Path.Combine(i18next, "de"));
-        await File.WriteAllTextAsync(Path.Combine(project, "runic.json"),
+        await File.WriteAllTextAsync(Path.Combine(project, "rax.json"),
             "{\"schemaVersion\":1,\"catalog\":\"migrated\",\"code\":{\"namespace\":\"Smoke.Translations\",\"className\":\"SmokeText\"},\"baseLocale\":\"en\",\"locales\":[\"en\",\"de\"]}\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "existing = Existing\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "existing = Vorhanden\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "existing = Existing\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "existing = Vorhanden\n").ConfigureAwait(false);
         static string Resx(params (string Name, string Value)[] items) => "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root>\n" +
             string.Concat(items.Select(item => $"  <data name=\"{item.Name}\" xml:space=\"preserve\">\n    <value>{item.Value}</value>\n  </data>\n")) + "</root>\n";
         await File.WriteAllTextAsync(Path.Combine(resx, "Strings.resx"), Resx(("Greeting", "Hello, {0}!"), ("Existing", "Different"))).ConfigureAwait(false);
@@ -358,21 +358,21 @@ internal static partial class EditorSmokeTest
         using var session = new EditorSession(project);
         Require((await session.LoadAsync().ConfigureAwait(false)).Success, "The import fixture did not load.");
         EditorCatalogImportPlan plan = await session.PreviewCatalogImportAsync(new EditorCatalogImportRequest("resx", "../resx/Strings.resx")).ConfigureAwait(false);
-        Require(plan.Ok && plan.ConfirmationToken is not null && plan.Files.Contains("en.rmf2") &&
+        Require(plan.Ok && plan.ConfirmationToken is not null && plan.Files.Contains("en.ramf2") &&
             plan.Locales.Single(locale => locale.Locale == "en") is { Added: 2 } && plan.Locales.Single(locale => locale.Locale == "de") is { Added: 1 } &&
             plan.Entries.Any(entry => entry is { Key: "Greeting", Locale: "de", Outcome: "added" }),
             "The resx dry run isn't the importer's plan: " + JsonSerializer.Serialize(plan, EditorJsonContext.Default.EditorCatalogImportPlan));
-        Require(!File.ReadAllText(Path.Combine(project, "en.rmf2")).Contains("greeting", StringComparison.Ordinal), "The dry run wrote a file.");
+        Require(!File.ReadAllText(Path.Combine(project, "en.ramf2")).Contains("greeting", StringComparison.Ordinal), "The dry run wrote a file.");
         EditorOperationResult applied = await session.ApplyCatalogImportAsync(plan.ConfirmationToken!).ConfigureAwait(false);
-        string importedGerman = string.Concat(Directory.GetFiles(project, "de.rmf2", SearchOption.AllDirectories).Select(File.ReadAllText));
+        string importedGerman = string.Concat(Directory.GetFiles(project, "de.ramf2", SearchOption.AllDirectories).Select(File.ReadAllText));
         Require(applied.Ok && importedGerman.Contains("Hallo, ", StringComparison.Ordinal) &&
-            File.ReadAllText(Path.Combine(project, "en.rmf2")).Contains("existing = Existing", StringComparison.Ordinal),
+            File.ReadAllText(Path.Combine(project, "en.ramf2")).Contains("existing = Existing", StringComparison.Ordinal),
             "The resx import wasn't applied as planned: " + applied.Message?.Code + " " + string.Join(", ", plan.Files) + " " + importedGerman);
         Require(!(await session.ApplyCatalogImportAsync(plan.ConfirmationToken!).ConfigureAwait(false)).Ok, "A confirmation token applied twice.");
 
         EditorCatalogImportPlan i18n = await session.PreviewCatalogImportAsync(new EditorCatalogImportRequest("i18next", i18next)).ConfigureAwait(false);
         Require(i18n.Ok && i18n.ConfirmationToken is not null, "The i18next dry run failed: " + i18n.Message?.Code);
-        await File.AppendAllTextAsync(Path.Combine(project, "en.rmf2"), "late = Changed after the dry run\n").ConfigureAwait(false);
+        await File.AppendAllTextAsync(Path.Combine(project, "en.ramf2"), "late = Changed after the dry run\n").ConfigureAwait(false);
         Require(!(await session.ApplyCatalogImportAsync(i18n.ConfirmationToken!).ConfigureAwait(false)).Ok, "An import applied over a file that changed since its dry run.");
         EditorCatalogImportPlan missing = await session.PreviewCatalogImportAsync(new EditorCatalogImportRequest("resx", "../resx/Missing.resx")).ConfigureAwait(false);
         Require(!missing.Ok && missing.ConfirmationToken is null, "A missing source was planned.");
@@ -380,18 +380,18 @@ internal static partial class EditorSmokeTest
 
     private static async Task MalformedManifestJourneyAsync(string root)
     {
-        // A hand-edited or half-saved runic.json must produce diagnostics, not
+        // A hand-edited or half-saved rax.json must produce diagnostics, not
         // exceptions, in load, mutation planning and the external-change scan,
         // and the editor must recover once the manifest is fixed.
         string project = Path.Combine(root, "translations"), feature = Path.Combine(root, "feature");
         Directory.CreateDirectory(project); Directory.CreateDirectory(feature);
         const string valid = "{\"schemaVersion\":1,\"catalog\":\"manifest\",\"code\":{\"namespace\":\"Smoke.Translations\",\"className\":\"ManifestText\"},\"baseLocale\":\"en\",\"sourceRoots\":[{\"path\":\"../feature\",\"namespace\":[\"shop\"]}]}\n";
-        string manifest = Path.Combine(project, "runic.json");
+        string manifest = Path.Combine(project, "rax.json");
         await File.WriteAllTextAsync(manifest, valid).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(feature, "en.rmf2"), "title = Shop\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(feature, "en.ramf2"), "title = Shop\n").ConfigureAwait(false);
         using var session = new EditorSession(root);
         WorkspaceSnapshot initial = await session.LoadAsync().ConfigureAwait(false);
-        Require(initial.Success && initial.Documents.Any(document => document.Path == "feature/en.rmf2"), "The manifest fixture did not load.");
+        Require(initial.Success && initial.Documents.Any(document => document.Path == "feature/en.ramf2"), "The manifest fixture did not load.");
         await DrainExternalChangesAsync(session, null).ConfigureAwait(false);
 
         string Mount(string path) => valid.Replace("\"path\":\"../feature\"", "\"path\":\"" + path + "\"", StringComparison.Ordinal);
@@ -419,11 +419,11 @@ internal static partial class EditorSmokeTest
             // The scan must report the manifest change and then settle; a scan
             // that throws would fail again on every subsequent check. Scan before
             // loading: a load resets the external-change baseline.
-            await DrainExternalChangesAsync(session, "translations/runic.json").ConfigureAwait(false);
+            await DrainExternalChangesAsync(session, "translations/rax.json").ConfigureAwait(false);
             await session.CheckExternalChangesAsync().ConfigureAwait(false);
             WorkspaceSnapshot broken = await session.LoadAsync().ConfigureAwait(false);
             EditorDiagnostic[] manifestErrors = broken.Diagnostics
-                .Where(diagnostic => diagnostic.Path == "translations/runic.json" && diagnostic.Severity == "error").ToArray();
+                .Where(diagnostic => diagnostic.Path == "translations/rax.json" && diagnostic.Severity == "error").ToArray();
             Require(!broken.Success && manifestErrors.Length != 0, $"A malformed manifest ({malformed.Name}) did not produce a manifest diagnostic.");
             Require(manifestErrors.Any(diagnostic => diagnostic.Message == malformed.Message),
                 $"The {malformed.Name} manifest diagnostic was not '{malformed.Message}': {string.Join(" | ", manifestErrors.Select(diagnostic => diagnostic.Message))}");
@@ -434,9 +434,9 @@ internal static partial class EditorSmokeTest
         }
 
         await File.WriteAllTextAsync(manifest, valid).ConfigureAwait(false);
-        await DrainExternalChangesAsync(session, "translations/runic.json").ConfigureAwait(false);
+        await DrainExternalChangesAsync(session, "translations/rax.json").ConfigureAwait(false);
         WorkspaceSnapshot recovered = await session.LoadAsync().ConfigureAwait(false);
-        Require(recovered.Success && recovered.Documents.Any(document => document.Path == "feature/en.rmf2"), "The editor did not recover after the manifest was fixed.");
+        Require(recovered.Success && recovered.Documents.Any(document => document.Path == "feature/en.ramf2"), "The editor did not recover after the manifest was fixed.");
     }
 
     // A preview of a structural change reads the workspace but acknowledges nothing: an outside edit made just before it
@@ -444,19 +444,19 @@ internal static partial class EditorSmokeTest
     private static async Task PreviewKeepsExternalChangesJourneyAsync(string project)
     {
         Directory.CreateDirectory(project);
-        await File.WriteAllTextAsync(Path.Combine(project, "runic.json"),
+        await File.WriteAllTextAsync(Path.Combine(project, "rax.json"),
             "{\"schemaVersion\":1,\"catalog\":\"preview-external\",\"code\":{\"namespace\":\"Smoke.Translations\",\"className\":\"PreviewText\"},\"baseLocale\":\"en\",\"locales\":[\"en\",\"de\"]}\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "notes {\n  pinned = Pinned\n}\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "notes {\n  pinned = Angeheftet\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "notes {\n  pinned = Pinned\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "notes {\n  pinned = Angeheftet\n}\n").ConfigureAwait(false);
         using var session = new EditorSession(project);
         Require((await session.LoadAsync().ConfigureAwait(false)).Success, "The preview fixture did not load.");
         await DrainExternalChangesAsync(session, null).ConfigureAwait(false);
 
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "notes {\n  pinned = Von außen geändert\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "notes {\n  pinned = Von außen geändert\n}\n").ConfigureAwait(false);
         EditorMutationPreview preview = session.PreviewMutation(new EditorMutationRequest("create-key", null, null, null, null, null, "notes.archived", "Archived"));
         Require(preview.Ok, "The create-key preview failed: " + preview.Message?.Code + " " + preview.Message?.Detail);
-        await DrainExternalChangesAsync(session, "de.rmf2").ConfigureAwait(false);
-        Require(await File.ReadAllTextAsync(Path.Combine(project, "en.rmf2")).ConfigureAwait(false) == "notes {\n  pinned = Pinned\n}\n", "The preview wrote to the workspace.");
+        await DrainExternalChangesAsync(session, "de.ramf2").ConfigureAwait(false);
+        Require(await File.ReadAllTextAsync(Path.Combine(project, "en.ramf2")).ConfigureAwait(false) == "notes {\n  pinned = Pinned\n}\n", "The preview wrote to the workspace.");
     }
 
     private static async Task DrainExternalChangesAsync(EditorSession session, string? expectedPath)
@@ -483,8 +483,8 @@ internal static partial class EditorSmokeTest
         await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
             new TranslationProjectCreationRequest(project, "output-smoke", "en", "Smoke.Translations", "SmokeText",
                 [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "application {\n  title = Title\n}\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "application {\n  title = Titel\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "application {\n  title = Title\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "application {\n  title = Titel\n}\n").ConfigureAwait(false);
         EditorCommandRequest Export(string format, string output) => new(
             "export", [project], null, false, false, false, CommandOutputMode.Json, Format: format, Output: output);
 
@@ -513,9 +513,9 @@ internal static partial class EditorSmokeTest
             "The UI export wrote outside the workspace.");
     }
 
-    // Version 1 editor approvals move into the SDK review file (<catalog>.review.json beside runic.json) on first open:
+    // Version 1 editor approvals move into the SDK review file (<catalog>.review.json beside rax.json) on first open:
     // an approval whose recorded base value still matches stays approved, the rest become needs-review, with one notice.
-    // Afterwards "stale" is the SDK per-unit fingerprint (RTR0090): editing another key leaves an approval current,
+    // Afterwards "stale" is the SDK per-unit fingerprint (RAXTR0090): editing another key leaves an approval current,
     // editing its own source makes it stale, and marking it again records the current source.
     private static async Task ReviewStampJourneyAsync(string container)
     {
@@ -527,11 +527,11 @@ internal static partial class EditorSmokeTest
         await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
             new TranslationProjectCreationRequest(project, "stamp-smoke", "en", "Smoke.Translations", "SmokeText",
                 [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "title = Title\nother = Other\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "title = Titel\nother = Andere\n").ConfigureAwait(false);
-        string sidecar = Path.Combine(project, ".runic-translations", "stamp-smoke.editor-state.json");
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Title\nother = Other\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "title = Titel\nother = Andere\n").ConfigureAwait(false);
+        string sidecar = Path.Combine(project, ".rax-translations", "stamp-smoke.editor-state.json");
         Directory.CreateDirectory(Path.GetDirectoryName(sidecar)!);
-        await File.WriteAllTextAsync(sidecar, "{\"$schema\":\"runic.translations.editor-state/1\",\"catalog\":\"stamp-smoke\",\"messages\":{" +
+        await File.WriteAllTextAsync(sidecar, "{\"$schema\":\"rax.translations.editor-state/1\",\"catalog\":\"stamp-smoke\",\"messages\":{" +
             "\"title\":{\"de\":{\"state\":\"approved\",\"note\":\"Checked\",\"sourceFingerprint\":\"" + EditorWorkspace.EditorSourceFingerprint("Title") + "\"}}," +
             "\"other\":{\"de\":{\"state\":\"approved\",\"sourceFingerprint\":\"" + EditorWorkspace.EditorSourceFingerprint("Previous") + "\"}}," +
             "\"gone\":{\"de\":{\"state\":\"approved\"}}}," +
@@ -542,7 +542,7 @@ internal static partial class EditorSmokeTest
         Require(review.Notice is { Code: "ui_backend_review_migrated" } notice && notice.Args.Single(arg => arg.Name == "count").Value == "2" &&
             notice.Args.Single(arg => arg.Name == "demoted").Value == "1" && notice.Args.Single(arg => arg.Name == "dropped").Value == "1" &&
             notice.Args.Single(arg => arg.Name == "kept").Value == "0" &&
-            notice.Args.Single(arg => arg.Name == "backup").Value == ".runic-translations/stamp-smoke.editor-state.v1.json" && review.Path == "stamp-smoke.review.json",
+            notice.Args.Single(arg => arg.Name == "backup").Value == ".rax-translations/stamp-smoke.editor-state.v1.json" && review.Path == "stamp-smoke.review.json",
             "The move of editor approvals into the review file was not announced once with its counts: " + review.Notice);
         Require((await File.ReadAllTextAsync(sidecar[..^".json".Length] + ".v1.json").ConfigureAwait(false)).Contains("editor-state/1", StringComparison.Ordinal),
             "The version 1 editor state was not kept as a backup.");
@@ -570,15 +570,15 @@ internal static partial class EditorSmokeTest
         EditorReviewFileResult copy = await session.ExportReviewJsonAsync(null).ConfigureAwait(false);
         Require(copy.Ok && (await File.ReadAllTextAsync(Path.Combine(project, copy.Path!)).ConfigureAwait(false)).Contains("\"Checked\"", StringComparison.Ordinal),
             "The exported review data lost the editor's note.");
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "title = Title\nother = Other text\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Title\nother = Other text\n").ConfigureAwait(false);
         Require((await SegmentAsync().ConfigureAwait(false)).Contains("state=\"final\"", StringComparison.Ordinal), "Editing another key voided an approval.");
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "title = Main title\nother = Other text\n").ConfigureAwait(false);
-        Require((await SegmentAsync().ConfigureAwait(false)).Contains("subState=\"runic:needs-review\"", StringComparison.Ordinal),
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Main title\nother = Other text\n").ConfigureAwait(false);
+        Require((await SegmentAsync().ConfigureAwait(false)).Contains("subState=\"rax:needs-review\"", StringComparison.Ordinal),
             "An approval made before the source changed was exported as current.");
         WorkspaceSnapshot changed = await session.LoadAsync().ConfigureAwait(false);
         Require(changed.Review!.Entries.Single(entry => entry.Key == "title").Stale &&
-            changed.Diagnostics.Any(diagnostic => diagnostic is { Id: "RTR0090", Key: "title", Locale: "de" } && diagnostic.MessagePath?.SequenceEqual(["title"]) == true),
-            "A stale approval was not marked stale or reported as RTR0090 on its row.");
+            changed.Diagnostics.Any(diagnostic => diagnostic is { Id: "RAXTR0090", Key: "title", Locale: "de" } && diagnostic.MessagePath?.SequenceEqual(["title"]) == true),
+            "A stale approval was not marked stale or reported as RAXTR0090 on its row.");
 
         // Marking it again records the source the editor loaded (the snapshot's fingerprint), and the note moves onto the
         // review entry, so an edited or cleared note is what XLIFF exports.
@@ -590,7 +590,7 @@ internal static partial class EditorSmokeTest
             "Marking a stale approval again did not record the loaded source: " + saved.Message);
         Require(TranslationReviewFile.Read(Path.Combine(project, "stamp-smoke.review.json"), "stamp-smoke")!.Entries.Single(entry => entry.Key == "title").Note == "Checked",
             "The note did not move onto the review entry.");
-        Require(!(await session.LoadAsync().ConfigureAwait(false)).Diagnostics.Any(diagnostic => diagnostic is { Id: "RTR0090", Key: "title" }), "RTR0090 remained after the review.");
+        Require(!(await session.LoadAsync().ConfigureAwait(false)).Diagnostics.Any(diagnostic => diagnostic is { Id: "RAXTR0090", Key: "title" }), "RAXTR0090 remained after the review.");
         Require((await session.UndoAsync().ConfigureAwait(false)).Ok &&
             (await session.LoadAsync().ConfigureAwait(false)).Review!.Entries.Single(entry => entry.Key == "title").Stale,
             "Undo did not restore the earlier review file.");
@@ -600,7 +600,7 @@ internal static partial class EditorSmokeTest
         // text, so it shows as stale instead of approving text the reviewer never saw.
         WorkspaceSnapshot current = await session.LoadAsync().ConfigureAwait(false);
         EditorReviewSnapshot seen = current.Review!;
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "title = Main title, again\nother = Other text\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Main title, again\nother = Other text\n").ConfigureAwait(false);
         EditorReviewOperationResult unseen = await session.SaveReviewAsync(new EditorReviewSaveRequest(seen.Revision,
             seen.Entries.Select(entry => entry.Key == "title" ? entry with { State = "approved", SourceFingerprint = seen.Fingerprints!["title"], Note = null } : entry).ToArray(),
             seen.Terminology)).ConfigureAwait(false);
@@ -608,8 +608,8 @@ internal static partial class EditorSmokeTest
             "An approval of base text that changed on disk since it was loaded was not saved as stale, or the cleared note came back: " + unseen.Message);
     }
 
-    // A catalog being translated (a locale misses keys, RTR0010 is an error by default) still has review data: version 1
-    // approvals move, notes alone create no review entry, a state is recorded with its fingerprint, the RTR0095 quick fix
+    // A catalog being translated (a locale misses keys, RAXTR0010 is an error by default) still has review data: version 1
+    // approvals move, notes alone create no review entry, a state is recorded with its fingerprint, the RAXTR0095 quick fix
     // is offered, and a review file another writer changes is reported and merged with unsaved editor changes.
     private static async Task IncompleteCatalogReviewJourneyAsync(string container)
     {
@@ -617,16 +617,16 @@ internal static partial class EditorSmokeTest
         await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
             new TranslationProjectCreationRequest(project, "incomplete-smoke", "en", "Smoke.Translations", "SmokeText",
                 [new TranslationProjectLocale("cs", "en")]))).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"),
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"),
             "title = Title\nlater = Later\nother = Other\nitems =\n  .input {$n :integer}\n  .match $n\n  one {{One}}\n  * {{Many}}\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "cs.rmf2"), "title = Titulek\n").ConfigureAwait(false);
-        string sidecar = Path.Combine(project, ".runic-translations", "incomplete-smoke.editor-state.json");
+        await File.WriteAllTextAsync(Path.Combine(project, "cs.ramf2"), "title = Titulek\n").ConfigureAwait(false);
+        string sidecar = Path.Combine(project, ".rax-translations", "incomplete-smoke.editor-state.json");
         Directory.CreateDirectory(Path.GetDirectoryName(sidecar)!);
-        await File.WriteAllTextAsync(sidecar, "{\"$schema\":\"runic.translations.editor-state/1\",\"catalog\":\"incomplete-smoke\",\"messages\":{" +
+        await File.WriteAllTextAsync(sidecar, "{\"$schema\":\"rax.translations.editor-state/1\",\"catalog\":\"incomplete-smoke\",\"messages\":{" +
             "\"title\":{\"cs\":{\"state\":\"approved\",\"sourceFingerprint\":\"" + EditorWorkspace.EditorSourceFingerprint("Title") + "\"}}},\"terminology\":[]}").ConfigureAwait(false);
         using var session = new EditorSession(project);
         WorkspaceSnapshot opened = await session.LoadAsync().ConfigureAwait(false);
-        Require(!opened.Success && opened.Diagnostics.Any(diagnostic => diagnostic is { Id: "RTR0010", Severity: "error" }), "The fixture compiled without an RTR0010 error.");
+        Require(!opened.Success && opened.Diagnostics.Any(diagnostic => diagnostic is { Id: "RAXTR0010", Severity: "error" }), "The fixture compiled without an RAXTR0010 error.");
         EditorReviewSnapshot review = opened.Review!;
         Require(review is { MigrationPending: false, Error: null, Fingerprints.Count: 4, Notice.Code: "ui_backend_review_migrated" } &&
             review.Entries.Single() is { Key: "title", Locale: "cs", State: "approved", Stale: false },
@@ -645,13 +645,13 @@ internal static partial class EditorSmokeTest
         Require(saved.Review!.Entries.Single(entry => entry.Key == "later") is { Implicit: true, Note: "Ask the author" } && saved.Review.Terminology.Count == 1,
             "The note, samples or terminology were not kept in the editor state.");
 
-        // The RTR0095 quick fix is offered although the catalog does not compile.
-        await File.WriteAllTextAsync(Path.Combine(project, "cs.rmf2"), "title = Titulek\nitems =\n  .input {$n :integer}\n  .match $n\n  * {{Mnoho}}\n  one {{Jedna}}\n").ConfigureAwait(false);
+        // The RAXTR0095 quick fix is offered although the catalog does not compile.
+        await File.WriteAllTextAsync(Path.Combine(project, "cs.ramf2"), "title = Titulek\nitems =\n  .input {$n :integer}\n  .match $n\n  * {{Mnoho}}\n  one {{Jedna}}\n").ConfigureAwait(false);
         WorkspaceSnapshot plural = await session.LoadAsync().ConfigureAwait(false);
-        Require(!plural.Success && plural.Diagnostics.Any(diagnostic => diagnostic is { Id: "RTR0095", Key: "items", Locale: "cs", QuickFixes.Count: 1 }),
-            "The RTR0095 quick fix was not offered while the catalog has errors.");
+        Require(!plural.Success && plural.Diagnostics.Any(diagnostic => diagnostic is { Id: "RAXTR0095", Key: "items", Locale: "cs", QuickFixes.Count: 1 }),
+            "The RAXTR0095 quick fix was not offered while the catalog has errors.");
 
-        // Another writer (runic-translations review mark) records a state: the external-change check reports the new
+        // Another writer (rax-translations review mark) records a state: the external-change check reports the new
         // review data, and a save started from the older data keeps both sides' changes.
         EditorReviewSnapshot start = plural.Review!;
         TranslationReviewFile.Update(reviewPath, "incomplete-smoke", current => TranslationReviewFile.Mark(current, "incomplete-smoke", ["other"], "cs",
@@ -689,12 +689,12 @@ internal static partial class EditorSmokeTest
         await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
             new TranslationProjectCreationRequest(project, "import-smoke", "en", "Smoke.Translations", "SmokeText",
                 [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "title = Title\ncart {\n    empty = Empty\n    items = Items\n}\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "cart {\n    empty = Leer\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Title\ncart {\n    empty = Empty\n    items = Items\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "cart {\n    empty = Leer\n}\n").ConfigureAwait(false);
         // The German translation starts incomplete, so the import adds keys.
-        JsonObject manifest = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(project, "runic.json")).ConfigureAwait(false))!.AsObject();
+        JsonObject manifest = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(project, "rax.json")).ConfigureAwait(false))!.AsObject();
         manifest["validation"] = new JsonObject { ["translationCompleteness"] = "allow" };
-        await File.WriteAllTextAsync(Path.Combine(project, "runic.json"), manifest.ToJsonString()).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "rax.json"), manifest.ToJsonString()).ConfigureAwait(false);
         using var session = new EditorSession(project);
         EditorXliffExportResult export = await session.ExportXliffAsync("xliff").ConfigureAwait(false);
         Require(export.Ok, "The import-smoke export failed: " + export.Message?.Code + " " + export.Message?.Detail);
@@ -714,7 +714,7 @@ internal static partial class EditorSmokeTest
         Require(plan.Ok && plan.ConfirmationToken is not null,
             "The import-smoke XLIFF import was not planned: " + string.Join("; ", plan.Refusals.Select(refusal => refusal.Code)));
         Require((await session.ApplyXliffImportAsync(plan.ConfirmationToken!).ConfigureAwait(false)).Ok, "The import-smoke XLIFF import was not applied.");
-        string german = await File.ReadAllTextAsync(Path.Combine(project, "de.rmf2")).ConfigureAwait(false);
+        string german = await File.ReadAllTextAsync(Path.Combine(project, "de.ramf2")).ConfigureAwait(false);
         Require(german.StartsWith("cart {\n    empty = Leer\n    items = Artikel\n}\n", StringComparison.Ordinal) && german.Contains("title = Titel\n", StringComparison.Ordinal),
             "The editor import did not copy the group's indentation: " + german);
         EditorReviewEntry imported = (await session.LoadAsync().ConfigureAwait(false)).Review!.Entries.Single(entry => entry.Key == "title" && entry.Locale == "de");
@@ -730,8 +730,8 @@ internal static partial class EditorSmokeTest
                 .Elements().Single(element => element.Name.LocalName == "segment").ToString(SaveOptions.DisableFormatting);
         }
         Require((await SegmentAsync().ConfigureAwait(false)).Contains("state=\"final\"", StringComparison.Ordinal), "A current imported approval was not exported as final.");
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "title = Main title\ncart {\n    empty = Empty\n    items = Items\n}\n").ConfigureAwait(false);
-        Require((await SegmentAsync().ConfigureAwait(false)).Contains("subState=\"runic:needs-review\"", StringComparison.Ordinal),
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Main title\ncart {\n    empty = Empty\n    items = Items\n}\n").ConfigureAwait(false);
+        Require((await SegmentAsync().ConfigureAwait(false)).Contains("subState=\"rax:needs-review\"", StringComparison.Ordinal),
             "An imported approval whose base text changed was exported as current.");
 
         // The exported file still shows "Title"; after the source changed, its unit is imported as needs-review.
@@ -753,8 +753,8 @@ internal static partial class EditorSmokeTest
                 [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
         const string English = "actions {\n  save = Save all changes\n}\nwelcome =\n  .input {$name :string}\n  {{Welcome back, {$name}}}\n" +
             "files =\n  .input {$count :integer}\n  .match $count\n  one {{One file}}\n  * {{{$count} files}}\nother = Other\n";
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), English).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "actions {\n  save = Alle Änderungen speichern\n}\nwelcome =\n  .input {$name :string}\n  {{Willkommen zurück, {$name}}}\n" +
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), English).ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "actions {\n  save = Alle Änderungen speichern\n}\nwelcome =\n  .input {$name :string}\n  {{Willkommen zurück, {$name}}}\n" +
             "files =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Datei}}\n  * {{{$count} Dateien}}\nother = Andere\n").ConfigureAwait(false);
         using var session = new EditorSession(project);
         WorkspaceSnapshot opened = await session.LoadAsync().ConfigureAwait(false);
@@ -768,13 +768,13 @@ internal static partial class EditorSmokeTest
         string reviewPath = Path.Combine(project, "stale-source-smoke.review.json");
         string sourcesPath = Path.Combine(project, "stale-source-smoke.review-sources.json");
         string reviewText = await File.ReadAllTextAsync(reviewPath).ConfigureAwait(false);
-        Require(reviewText.Contains("runic.translations.interchange-review/2", StringComparison.Ordinal) && !reviewText.Contains("\"source\"", StringComparison.Ordinal),
+        Require(reviewText.Contains("rax.translations.interchange-review/2", StringComparison.Ordinal) && !reviewText.Contains("\"source\"", StringComparison.Ordinal),
             "The review file changed its format: " + reviewText);
         IReadOnlyDictionary<string, string> recorded = TranslationReviewSources.Read(reviewPath, "stale-source-smoke");
         Require(recorded.Count == 3 && TranslationReviewSources.Text(recorded, "actions_save", fingerprints["actions_save"]) == "Save all changes",
             "The approvals' base texts were not recorded beside the review file.");
         // The recorded text is the base message as the source panel shows it, also for a multi-line message.
-        IReadOnlyList<EditorMessageEntry> baseEntries = opened.Documents.Single(document => document.Path == "en.rmf2").Entries ?? [];
+        IReadOnlyList<EditorMessageEntry> baseEntries = opened.Documents.Single(document => document.Path == "en.ramf2").Entries ?? [];
         foreach (string key in new[] { "welcome", "files" })
             Require(TranslationReviewSources.Text(recorded, key, fingerprints[key]) == baseEntries.Single(entry => entry.Key == key).Content,
                 $"The recorded text of {key} is not the base message's text as the editor shows it.");
@@ -783,7 +783,7 @@ internal static partial class EditorSmokeTest
         TranslationReviewFile.Update(reviewPath, "stale-source-smoke", current => TranslationReviewFile.Mark(current, "stale-source-smoke", ["other"], "de",
             TranslationReviewState.Approved, null, fingerprints));
         // The source changes: both entries are stale, and only the recorded one has its text.
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), English.Replace("Save all changes", "Save the changes", StringComparison.Ordinal)
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), English.Replace("Save all changes", "Save the changes", StringComparison.Ordinal)
             .Replace("other = Other", "other = Others", StringComparison.Ordinal)).ConfigureAwait(false);
         EditorReviewSnapshot stale = (await session.LoadAsync().ConfigureAwait(false)).Review!;
         Require(stale.Entries.Where(static entry => entry.Stale).Select(static entry => entry.Key).Order(StringComparer.Ordinal).SequenceEqual(["actions_save", "other"]),
@@ -814,8 +814,8 @@ internal static partial class EditorSmokeTest
         await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
             new TranslationProjectCreationRequest(project, "linked-smoke", "en", "Smoke.Translations", "SmokeText",
                 [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "application {\n  title = Title\n}\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "application {\n  title = Titel\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "application {\n  title = Title\n}\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "application {\n  title = Titel\n}\n").ConfigureAwait(false);
         string linkedDevelopment = Path.Combine(container, "linked-development");
         string linkedProject = Path.Combine(container, "linked-translations");
         try
@@ -838,13 +838,13 @@ internal static partial class EditorSmokeTest
         {
             using var session = new EditorSession(opened);
             WorkspaceSnapshot loaded = await session.LoadAsync().ConfigureAwait(false);
-            Require(loaded.Success && loaded.Root == physical && loaded.Documents.Any(document => document.Path == "de.rmf2"),
+            Require(loaded.Success && loaded.Root == physical && loaded.Documents.Any(document => document.Path == "de.ramf2"),
                 $"The workspace opened through the link '{opened}' did not load from its physical folder.");
-            EditorDocument german = loaded.Documents.Single(document => document.Path == "de.rmf2");
+            EditorDocument german = loaded.Documents.Single(document => document.Path == "de.ramf2");
             string text = $"Titel {++edits}";
             EditorDocumentDraft draft = await session.TransformDocumentAsync(german.Path, german.Content, "application_title", text).ConfigureAwait(false);
             EditorOperationResult saved = await session.SaveAsync(german.Path, draft.Content, german.Revision).ConfigureAwait(false);
-            Require(draft.Success && saved.Ok && File.ReadAllText(Path.Combine(project, "de.rmf2")).Contains(text, StringComparison.Ordinal),
+            Require(draft.Success && saved.Ok && File.ReadAllText(Path.Combine(project, "de.ramf2")).Contains(text, StringComparison.Ordinal),
                 $"The workspace opened through the link '{opened}' did not save to its physical folder.");
         }
         CommandOutcome<EditorCommandResult> linkedValidation = await commandLine.ExecuteAsync(new EditorCommandRequest(
@@ -854,7 +854,7 @@ internal static partial class EditorSmokeTest
         // A relative link whose target crosses another link resolves to the same physical folder; a cycle fails.
         string chained = Path.Combine(container, "chained");
         Directory.CreateSymbolicLink(chained, Path.Combine("linked-development", "translations"));
-        Require(WorkspaceFiles.PhysicalPath(Path.Combine(chained, "de.rmf2")) == Path.Combine(physical, "de.rmf2"),
+        Require(WorkspaceFiles.PhysicalPath(Path.Combine(chained, "de.ramf2")) == Path.Combine(physical, "de.ramf2"),
             "A relative link across another link did not resolve to the physical folder.");
         string loopA = Path.Combine(container, "loop-a");
         string loopB = Path.Combine(container, "loop-b");
@@ -876,9 +876,9 @@ internal static partial class EditorSmokeTest
             try { await session.LoadAsync().ConfigureAwait(false); }
             catch (EditorUserException exception) { refusal = exception.Notice.Code; }
             Require(refusal == "ui_backend_path_link", "A link inside a workspace below a linked folder was not refused: " + refusal);
-            EditorOperationResult escaped = await session.SaveAsync("planted/de.rmf2", "application {\n  title = Titel\n}\n",
+            EditorOperationResult escaped = await session.SaveAsync("planted/de.ramf2", "application {\n  title = Titel\n}\n",
                 EditorWorkspace.NewMf2DocumentRevision).ConfigureAwait(false);
-            Require(!escaped.Ok && escaped.Message?.Code == "ui_backend_path_link" && !File.Exists(Path.Combine(outside, "de.rmf2")),
+            Require(!escaped.Ok && escaped.Message?.Code == "ui_backend_path_link" && !File.Exists(Path.Combine(outside, "de.ramf2")),
                 "A save through a link inside the workspace was not refused.");
         }
         TextWriter standardError = Console.Error;
@@ -908,7 +908,7 @@ internal static partial class EditorSmokeTest
     // bootstrap build does not compile.
     public static async Task<int> RunAsync(string workspacePath, IEditorCommandOperations commandLine)
     {
-        string container = Path.Combine(Path.GetTempPath(), $"runic-editor-smoke-{Guid.NewGuid():N}");
+        string container = Path.Combine(Path.GetTempPath(), $"rax-editor-smoke-{Guid.NewGuid():N}");
         try
         {
             await WorkspacePickerJourneyAsync(Path.Combine(container, "picker")).ConfigureAwait(false);
@@ -939,24 +939,24 @@ internal static partial class EditorSmokeTest
             await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
                 new TranslationProjectCreationRequest(project, "editor-smoke", "en", "Smoke.Translations", "SmokeText",
                     [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
-            await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "application {\n  title = Title\n}\n").ConfigureAwait(false);
-            await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "application {\n  title = Titel\n}\n").ConfigureAwait(false);
+            await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "application {\n  title = Title\n}\n").ConfigureAwait(false);
+            await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "application {\n  title = Titel\n}\n").ConfigureAwait(false);
 
             using var session = new EditorSession(project);
             WorkspaceSnapshot initial = await session.LoadAsync().ConfigureAwait(false);
-            Require(initial.Success, "The RMF2 project did not load.");
-            EditorDocument german = initial.Documents.Single(document => document.Path.EndsWith("de.rmf2", StringComparison.OrdinalIgnoreCase));
+            Require(initial.Success, "The RAMF2 project did not load.");
+            EditorDocument german = initial.Documents.Single(document => document.Path.EndsWith("de.ramf2", StringComparison.OrdinalIgnoreCase));
             EditorDocumentDraft draft = await session.TransformDocumentAsync(german.Path, german.Content, "application_title", "Titel 🦊").ConfigureAwait(false);
-            Require(draft.Success, "The RMF2 message edit did not compile.");
-            Require((await session.SaveAsync(german.Path, draft.Content, german.Revision).ConfigureAwait(false)).Ok, "The RMF2 document was not saved.");
+            Require(draft.Success, "The RAMF2 message edit did not compile.");
+            Require((await session.SaveAsync(german.Path, draft.Content, german.Revision).ConfigureAwait(false)).Ok, "The RAMF2 document was not saved.");
             var mutation = new EditorMutationRequest("create-key", null, null, null, null, null, "application.subtitle", "Untertitel");
             EditorMutationPreview preview = session.PreviewMutation(mutation);
-            Require(preview.Ok, $"The RMF2 mutation could not be prepared: {preview.Message?.Detail ?? preview.Message?.Code ?? "unknown error"}");
+            Require(preview.Ok, $"The RAMF2 mutation could not be prepared: {preview.Message?.Detail ?? preview.Message?.Code ?? "unknown error"}");
             EditorOperationResult applied = await session.ApplyMutationAsync(mutation with { ConfirmationToken = preview.ConfirmationToken }).ConfigureAwait(false);
             Require(applied.Ok && applied.Snapshot?.Documents.Any(document =>
                 string.Equals(document.Locale, initial.Catalog!.DefaultLocale, StringComparison.OrdinalIgnoreCase) &&
                 document.Entries?.Any(entry => entry.Key == "application_subtitle" && entry.Content == "Untertitel") == true) == true,
-                "The RMF2 create-key mutation did not produce the expected resource.");
+                "The RAMF2 create-key mutation did not produce the expected resource.");
 
             // Exercise each generated feature owner with a real compiler-backed
             // session. The hosted browser test covers routed document editing.
@@ -964,7 +964,7 @@ internal static partial class EditorSmokeTest
             var windowServices = new ServiceCollection();
             windowServices.AddRunicReactiveModelContext();
             windowServices.AddRunicWindowService();
-            windowServices.AddRunicViews();
+            windowServices.AddRaxViews();
             await using var windowProvider = windowServices.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
             await using var windowScope = windowProvider.CreateAsyncScope();
             var windowLocale = windowScope.ServiceProvider.GetRequiredService<IRunicWindowLocale>();
@@ -1060,7 +1060,7 @@ internal static partial class EditorSmokeTest
             string mountedFeature = Path.Combine(mountedRoot, "feature");
             Directory.CreateDirectory(mountedProject);
             Directory.CreateDirectory(Path.Combine(mountedFeature, "en"));
-            await File.WriteAllTextAsync(Path.Combine(mountedProject, "runic.json"),
+            await File.WriteAllTextAsync(Path.Combine(mountedProject, "rax.json"),
                 "{\"schemaVersion\":1,\"catalog\":\"mounted-direct\",\"code\":{\"namespace\":\"Smoke.Translations\",\"className\":\"SmokeText\"},\"baseLocale\":\"en\",\"locales\":[{\"tag\":\"en\"},{\"tag\":\"de\",\"fallback\":\"en\"}],\"validation\":{\"translationCompleteness\":\"allow\"},\"sourceRoots\":[{\"path\":\"../feature\",\"namespace\":[\"shop\"]}]}\n").ConfigureAwait(false);
             await File.WriteAllTextAsync(Path.Combine(mountedFeature, "en", "greeting.mf2"), "Hello\n").ConfigureAwait(false);
             await File.WriteAllTextAsync(Path.Combine(mountedFeature, "en", "farewell.mf2"), "Goodbye\n").ConfigureAwait(false);
@@ -1097,7 +1097,7 @@ internal static partial class EditorSmokeTest
             // An import planned while the manifest's source layout is unusable
             // (a whitespace mount path compiles with no sources) is refused as a
             // failed compilation, not planned against an empty project.
-            string mountedManifest = Path.Combine(mountedProject, "runic.json");
+            string mountedManifest = Path.Combine(mountedProject, "rax.json");
             string mountedValid = await File.ReadAllTextAsync(mountedManifest).ConfigureAwait(false);
             await File.WriteAllTextAsync(mountedManifest, mountedValid.Replace("\"path\":\"../feature\"", "\"path\":\"   \"", StringComparison.Ordinal)).ConfigureAwait(false);
             EditorXliffImportPlan brokenImport = await mountedSession.PreviewXliffImportAsync(xliffExport.Documents.Single().Path).ConfigureAwait(false);
@@ -1124,7 +1124,7 @@ internal static partial class EditorSmokeTest
                 .All(document => document.Locale is "en" or "de" && document.Entries?.Single().Key == "shop_salutation"),
                 "The editor did not apply compiler-consistent mounted direct MF2 mutation.");
 
-            Console.WriteLine("PASS: editor feature ViewModels and grouped/mounted RMF2 v5 authoring journeys.");
+            Console.WriteLine("PASS: editor feature ViewModels and grouped/mounted RAMF2 v5 authoring journeys.");
             return 0;
         }
         catch (Exception exception)
@@ -1148,8 +1148,8 @@ internal static partial class EditorSmokeTest
         await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
             new TranslationProjectCreationRequest(project, "close-guard", "en", "Smoke.Translations", "SmokeText",
                 [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "title = Title\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "title = Titel\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Title\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "title = Titel\n").ConfigureAwait(false);
 
         // No page has mounted its handler (it is loading, or gone): nothing unsaved can be in it, so the window closes.
         await using (var services = EditorServices.Create(project))
@@ -1212,11 +1212,11 @@ internal static partial class EditorSmokeTest
         try
         {
             Require(EditorWindowPlacements.Read() is null, "A placement was read without a native editor state.");
-            EditorLocalStateStore.Save([new EditorLocalStateEntry("runic-translations.theme-mode", "dark")]);
+            EditorLocalStateStore.Save([new EditorLocalStateEntry("rax-translations.theme-mode", "dark")]);
             var maximized = new Runic.Desktop.DesktopWindowPlacement { Width = 1280, Height = 800, X = 40, Y = 60, Maximized = true };
             Require(EditorWindowPlacements.Remember(maximized), "The window placement was not stored.");
             EditorLocalStateSnapshot stored = EditorLocalStateStore.Load();
-            Require(stored.Entries.Count == 2 && stored.Entries.Any(entry => entry.Key == "runic-translations.theme-mode" && entry.Value == "dark"),
+            Require(stored.Entries.Count == 2 && stored.Entries.Any(entry => entry.Key == "rax-translations.theme-mode" && entry.Value == "dark"),
                 "Storing the window placement changed the page's entries.");
             Require(EditorWindowPlacements.Read() is { Width: 1280, Height: 800, X: 40, Y: 60, Maximized: true, FullScreen: false },
                 "The window placement did not round-trip through the native editor state.");
@@ -1364,7 +1364,7 @@ internal static partial class EditorSmokeTest
         byte[] png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, (byte)'I', (byte)'H', (byte)'D', (byte)'R', 0, 0, 0, 64, 0, 0, 0, 64, 8, 6, 0, 0, 0];
         File.WriteAllBytes(icon, png);
         var entry = new EditorDesktopEntry(id, dataHome);
-        string program = Path.Combine(dataHome, "Editor Build", "Runic.Translations.Editor");
+        string program = Path.Combine(dataHome, "Editor Build", "RunicArtifex.Translations.Editor");
         IReadOnlyList<string> written = entry.Install([program], "Runic Translations Editor", "An editor.", icon);
         string desktop = Path.Combine(dataHome, "applications", id + ".desktop");
         string installedIcon = Path.Combine(dataHome, "icons", "hicolor", "64x64", "apps", id + ".png");
@@ -1407,8 +1407,8 @@ internal static partial class EditorSmokeTest
         await TranslationProjectWriter.CreateAsync(TranslationProjectScaffolder.Render(
             new TranslationProjectCreationRequest(project, "window-dialog", "en", "Smoke.Translations", "SmokeText",
                 [new TranslationProjectLocale("de", "en")]))).ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "en.rmf2"), "title = Title\n").ConfigureAwait(false);
-        await File.WriteAllTextAsync(Path.Combine(project, "de.rmf2"), "title = Titel\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "en.ramf2"), "title = Title\n").ConfigureAwait(false);
+        await File.WriteAllTextAsync(Path.Combine(project, "de.ramf2"), "title = Titel\n").ConfigureAwait(false);
         string chosen = Path.GetFullPath(project);
         await using var services = EditorServices.Create(project, configure: static services => services.AddRunicTestPlatform());
         await using var window = await RunicWindowTestHost.CreateWindowAsync<EditorWindow>(services).ConfigureAwait(false);

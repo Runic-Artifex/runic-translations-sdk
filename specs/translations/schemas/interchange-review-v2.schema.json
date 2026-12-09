@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.eu/schemas/translations/interchange-review-v2.schema.json",
-  "title": "runic.translations.interchange-review/2",
-  "description": "Review state of translations: the optional <catalog>.review.json beside runic.json that runic-translations review mark and xliff import write, the review export of the Translations Editor, and the review data of TranslationInterchange.ExportReviewJson. Each entry records the per-unit source fingerprint of the source its translation was made or approved for; validate warns (RTR0090) when the current source differs. Readers also accept runic.translations.interchange-review/1, whose approval fingerprints covered the whole catalog.",
+  "title": "rax.translations.interchange-review/2",
+  "description": "Review state of translations: the optional <catalog>.review.json beside rax.json that rax-translations review mark and xliff import write, the review export of the Translations Editor, and the review data of TranslationInterchange.ExportReviewJson. Each entry records the per-unit source fingerprint of the source its translation was made or approved for; validate warns (RAXTR0090) when the current source differs. Readers also accept rax.translations.interchange-review/1, whose approval fingerprints covered the whole catalog.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,14 +13,14 @@
   "properties": {
     "$schema": {
       "enum": [
-        "runic.translations.interchange-review/2",
-        "runic.translations.interchange-review/1"
+        "rax.translations.interchange-review/2",
+        "rax.translations.interchange-review/1"
       ]
     },
     "catalog": {
       "type": "string",
       "minLength": 1,
-      "description": "The catalog identifier of runic.json."
+      "description": "The catalog identifier of rax.json."
     },
     "entries": {
       "type": "array",
@@ -58,7 +58,7 @@
             "needs-review",
             "approved"
           ],
-          "description": "XLIFF initial, translated, translated with subState runic:needs-review, and final."
+          "description": "XLIFF initial, translated, translated with subState rax:needs-review, and final."
         },
         "note": {
           "type": "string",

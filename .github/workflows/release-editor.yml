@@ -20,7 +20,7 @@ on:
     paths:
       - .github/workflows/release-editor.yml
       - apps/translations-editor/Directory.Build.props
-      - apps/translations-editor/Runic.Translations.Editor.csproj
+      - apps/translations-editor/RunicArtifex.Translations.Editor.csproj
       - apps/translations-editor/packaging/**
       - apps/translations-editor/launchers/**
       - eng/ci/editor-native-canary.sh
@@ -87,8 +87,8 @@ jobs:
           path: artifacts/editor-release/notes.md
           if-no-files-found: error
 
-  # deb, rpm and AppImage from runic-sdk's dotnet runic package, at the runic-sdk version the editor is built on
-  # (RunicSdkDependencyVersion), each a NativeAOT build of the editor; and a .tar.gz of the same files for systems
+  # deb, rpm and AppImage from rax-sdk's dotnet runic package, at the rax-sdk version the editor is built on
+  # (RaxSdkDependencyVersion), each a NativeAOT build of the editor; and a .tar.gz of the same files for systems
   # without those formats. No Flatpak: flatpak-builder installs the GNOME runtime and SDK from Flathub on every run,
   # well over a gigabyte, and the sandbox would need its own filesystem permissions for an editor that writes
   # workspaces anywhere on disk; the deb, rpm and AppImage already use the system's GTK 4 and WebKitGTK 6.
@@ -99,7 +99,7 @@ jobs:
     timeout-minutes: 60
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
-      PROJECT: apps/translations-editor/Runic.Translations.Editor.csproj
+      PROJECT: apps/translations-editor/RunicArtifex.Translations.Editor.csproj
       APP_ID: eu.runicartifex.TranslationsEditor
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -118,7 +118,7 @@ jobs:
         with:
           packages: rpm desktop-file-utils appstream clang zlib1g-dev libgtk-4-1 libwebkitgtk-6.0-4 xvfb dbus-x11 at-spi2-core
           install-recommends: "false"
-      # appimagetool and the type2 runtime, pinned by release and SHA-256 as in runic-sdk's packaging job, so packaging
+      # appimagetool and the type2 runtime, pinned by release and SHA-256 as in rax-sdk's packaging job, so packaging
       # downloads nothing; both AppImages run with APPIMAGE_EXTRACT_AND_RUN, because the runner has no FUSE 2.
       - name: Download appimagetool and the AppImage runtime
         env:
@@ -135,7 +135,7 @@ jobs:
           chmod +x "$tools/appimagetool"
           echo "$tools" >> "$GITHUB_PATH"
       - name: Install dotnet runic
-        run: bash eng/ci/install-dotnet-runic.sh "$RUNNER_TEMP/dotnet-runic"
+        run: bash eng/ci/install-dotnet-rax.sh "$RUNNER_TEMP/dotnet-runic"
       - run: bun install --frozen-lockfile
       - name: Build the web packages the editor's frontend uses
         run: bun eng/run.mjs build-web
@@ -148,17 +148,17 @@ jobs:
           done
           out=artifacts/editor-release
           mkdir -p "$out"
-          cp "artifacts/package/deb/runic-translations-editor_${VERSION}_amd64.deb" "$out/"
-          cp "artifacts/package/rpm/runic-translations-editor-${VERSION}-1.x86_64.rpm" "$out/"
-          cp "artifacts/package/appimage/Runic_Translations_Editor-${VERSION}-x86_64.AppImage" "$out/runic-translations-editor-${VERSION}-x86_64.AppImage"
-          chmod +x "$out/runic-translations-editor-${VERSION}-x86_64.AppImage"
+          cp "artifacts/package/deb/rax-translations-editor_${VERSION}_amd64.deb" "$out/"
+          cp "artifacts/package/rpm/rax-translations-editor-${VERSION}-1.x86_64.rpm" "$out/"
+          cp "artifacts/package/appimage/Rax_Translations_Editor-${VERSION}-x86_64.AppImage" "$out/rax-translations-editor-${VERSION}-x86_64.AppImage"
+          chmod +x "$out/rax-translations-editor-${VERSION}-x86_64.AppImage"
       # The archive holds the deb's application folder with package-manifest.json; the launcher and
       # `desktop-entry install` make it a desktop application.
       - name: Make the tar.gz archive
         run: |
-          name="runic-translations-editor-${VERSION}-linux-x64"
+          name="rax-translations-editor-${VERSION}-linux-x64"
           tree="$RUNNER_TEMP/deb-tree"
-          dpkg-deb -x "artifacts/editor-release/runic-translations-editor_${VERSION}_amd64.deb" "$tree"
+          dpkg-deb -x "artifacts/editor-release/rax-translations-editor_${VERSION}_amd64.deb" "$tree"
           mkdir -p "$RUNNER_TEMP/archive"
           cp -a "$tree/usr/lib/$APP_ID" "$RUNNER_TEMP/archive/$name"
           bun eng/release/editor-release.mjs manifest "$RUNNER_TEMP/archive/$name" linux-x64
@@ -170,12 +170,12 @@ jobs:
           cat ./*.sha256
       - name: Permit the WebKit sandbox on Ubuntu
         run: eng/ci/permit-webkit-sandbox.sh
-      # Each window opens as runic-sdk's GTK 4 checks open theirs: Xvfb with a D-Bus session and in-memory settings.
+      # Each window opens as rax-sdk's GTK 4 checks open theirs: Xvfb with a D-Bus session and in-memory settings.
       # Without the session bus the WebKitGTK 6 page never connects to the editor (presentation-connection-timeout).
       - name: Install the deb and open the editor
         timeout-minutes: 5
         run: |
-          deb="artifacts/editor-release/runic-translations-editor_${VERSION}_amd64.deb"
+          deb="artifacts/editor-release/rax-translations-editor_${VERSION}_amd64.deb"
           test "$(dpkg-deb -f "$deb" Depends)" = 'libc6, libgtk-4-1, libwebkitgtk-6.0-4'
           sudo dpkg -i "$deb"
           desktop-file-validate "/usr/share/applications/$APP_ID.desktop"
@@ -183,14 +183,14 @@ jobs:
           grep -qx 'Categories=Development;Translation;' "/usr/share/applications/$APP_ID.desktop"
           test -f "/usr/share/icons/hicolor/512x512/apps/$APP_ID.png"
           appstreamcli validate --no-net "/usr/share/metainfo/$APP_ID.metainfo.xml"
-          test "$(readlink -f /usr/bin/Runic.Translations.Editor)" = "/usr/lib/$APP_ID/Runic.Translations.Editor"
+          test "$(readlink -f /usr/bin/RunicArtifex.Translations.Editor)" = "/usr/lib/$APP_ID/RunicArtifex.Translations.Editor"
           GDK_BACKEND=x11 GSETTINGS_BACKEND=memory xvfb-run -a dbus-run-session -- bash eng/ci/editor-native-canary.sh "/usr/lib/$APP_ID" gtk4-webkitgtk6 artifacts/editor-canary/deb "$VERSION"
-          sudo dpkg -r runic-translations-editor
+          sudo dpkg -r rax-translations-editor
       # The rpm installs on Fedora; on Ubuntu its requirement is checked and its files are extracted and started.
       - name: Check the rpm, extract it and open the editor
         timeout-minutes: 5
         run: |
-          rpm="artifacts/editor-release/runic-translations-editor-${VERSION}-1.x86_64.rpm"
+          rpm="artifacts/editor-release/rax-translations-editor-${VERSION}-1.x86_64.rpm"
           test "$(rpm -qp --requires "$rpm" | grep -v '^rpmlib(')" = webkitgtk6.0
           test "$(rpm -qp --queryformat '%{LICENSE}' "$rpm")" = MIT
           root="$RUNNER_TEMP/rpm-root"
@@ -203,7 +203,7 @@ jobs:
         env:
           APPIMAGE_EXTRACT_AND_RUN: "1"
         run: |
-          appimage="$PWD/artifacts/editor-release/runic-translations-editor-${VERSION}-x86_64.AppImage"
+          appimage="$PWD/artifacts/editor-release/rax-translations-editor-${VERSION}-x86_64.AppImage"
           (cd "$RUNNER_TEMP" && "$appimage" --appimage-extract >/dev/null)
           root="$RUNNER_TEMP/squashfs-root"
           desktop-file-validate "$root/$APP_ID.desktop"
@@ -213,13 +213,13 @@ jobs:
       - name: Extract the tar.gz and open the editor
         timeout-minutes: 5
         run: |
-          name="runic-translations-editor-${VERSION}-linux-x64"
+          name="rax-translations-editor-${VERSION}-linux-x64"
           bun eng/release/editor-release.mjs verify-checksum "artifacts/editor-release/$name.tar.gz"
           clean="$RUNNER_TEMP/clean-tar"
           mkdir -p "$clean"
           tar -C "$clean" -xzf "artifacts/editor-release/$name.tar.gz"
           bun eng/release/editor-release.mjs verify-manifest "$clean/$name"
-          "$clean/$name/runic-translations-editor" --version | head -n 1 | grep -qx "Runic Translations Editor ${VERSION}+$(git rev-parse HEAD)"
+          "$clean/$name/rax-translations-editor" --version | head -n 1 | grep -qx "Runic Translations Editor ${VERSION}+$(git rev-parse HEAD)"
           GDK_BACKEND=x11 GSETTINGS_BACKEND=memory xvfb-run -a dbus-run-session -- bash eng/ci/editor-native-canary.sh "$clean/$name" gtk4-webkitgtk6 artifacts/editor-canary/tar "$VERSION"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -234,7 +234,7 @@ jobs:
           path: artifacts/editor-canary
           if-no-files-found: ignore
 
-  # A self-contained dotnet publish, zipped with the runic-translations-editor.cmd launcher and package-manifest.json.
+  # A self-contained dotnet publish, zipped with the rax-translations-editor.cmd launcher and package-manifest.json.
   # Not an MSIX: Windows installs only signed MSIX packages (D078.4).
   win-x64:
     name: win-x64 / zip
@@ -250,7 +250,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # runic-sdk I-176: WebView2's fresh profile under TEMP waits for its cookie database on C:; RUNNER_TEMP is on D:.
+      # rax-sdk I-176: WebView2's fresh profile under TEMP waits for its cookie database on C:; RUNNER_TEMP is on D:.
       - name: Temporary files on the runner's local disk
         shell: pwsh
         run: |
@@ -267,15 +267,15 @@ jobs:
         run: bun eng/run.mjs build-web
       - name: Publish the editor self-contained for win-x64
         run: |
-          name="runic-translations-editor-${VERSION}-win-x64"
-          dotnet publish apps/translations-editor/Runic.Translations.Editor.csproj --configuration Release --runtime win-x64 \
+          name="rax-translations-editor-${VERSION}-win-x64"
+          dotnet publish apps/translations-editor/RunicArtifex.Translations.Editor.csproj --configuration Release --runtime win-x64 \
             --self-contained true -p:PublishDocumentationFiles=false -p:PublishReferencesDocumentationFiles=false \
             --output "$RUNNER_TEMP/archive/$name" --nologo
           find "$RUNNER_TEMP/archive/$name" -name '*.pdb' -delete
           bun eng/release/editor-release.mjs manifest "$RUNNER_TEMP/archive/$name" win-x64
       - name: Make the zip archive and its checksum
         run: |
-          name="runic-translations-editor-${VERSION}-win-x64"
+          name="rax-translations-editor-${VERSION}-win-x64"
           mkdir -p artifacts/editor-release
           # Windows' own tar (bsdtar) writes a zip for a .zip name with -a. Git Bash's tar is GNU tar, which reads the
           # drive letter of D:\a\... as a remote host, so call System32's by its path.
@@ -287,13 +287,13 @@ jobs:
       - name: Extract the zip and open the editor (WebView2)
         timeout-minutes: 5
         run: |
-          name="runic-translations-editor-${VERSION}-win-x64"
+          name="rax-translations-editor-${VERSION}-win-x64"
           bun eng/release/editor-release.mjs verify-checksum "artifacts/editor-release/$name.zip"
           clean="$RUNNER_TEMP/clean-zip"
           mkdir -p "$clean"
           pwsh -NoProfile -Command "Expand-Archive -LiteralPath 'artifacts/editor-release/$name.zip' -DestinationPath '$clean'"
           bun eng/release/editor-release.mjs verify-manifest "$clean/$name"
-          cmd //c "$(cygpath -w "$clean/$name/runic-translations-editor.cmd")" --version | head -n 1 | tr -d '\r' \
+          cmd //c "$(cygpath -w "$clean/$name/rax-translations-editor.cmd")" --version | head -n 1 | tr -d '\r' \
             | grep -qx "Runic Translations Editor ${VERSION}+$(git rev-parse HEAD)"
           bash eng/ci/editor-native-canary.sh "$clean/$name" webview2 artifacts/editor-canary "$VERSION"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -329,23 +329,23 @@ jobs:
         with:
           bun-version: 1.4.4
       - name: Install dotnet runic
-        run: bash eng/ci/install-dotnet-runic.sh "$RUNNER_TEMP/dotnet-runic"
+        run: bash eng/ci/install-dotnet-rax.sh "$RUNNER_TEMP/dotnet-runic"
       - run: bun install --frozen-lockfile
       - name: Build the web packages the editor's frontend uses
         run: bun eng/run.mjs build-web
       - name: Package the disk image
         run: |
-          "$RUNNER_TEMP/dotnet-runic/dotnet-runic" package macos --project apps/translations-editor/Runic.Translations.Editor.csproj \
+          "$RUNNER_TEMP/dotnet-runic/dotnet-runic" package macos --project apps/translations-editor/RunicArtifex.Translations.Editor.csproj \
             --output-directory artifacts/package/macos
           mkdir -p artifacts/editor-release
-          cp "artifacts/package/macos/Runic Translations Editor-${VERSION}.dmg" "artifacts/editor-release/runic-translations-editor-${VERSION}-osx-arm64.dmg"
+          cp "artifacts/package/macos/Runic Translations Editor-${VERSION}.dmg" "artifacts/editor-release/rax-translations-editor-${VERSION}-osx-arm64.dmg"
           cd artifacts/editor-release
           bun ../../eng/release/editor-release.mjs checksum ./*.dmg
           cat ./*.sha256
       - name: Install the bundle from the disk image and open the editor (WKWebView)
         timeout-minutes: 5
         run: |
-          dmg="artifacts/editor-release/runic-translations-editor-${VERSION}-osx-arm64.dmg"
+          dmg="artifacts/editor-release/rax-translations-editor-${VERSION}-osx-arm64.dmg"
           bun eng/release/editor-release.mjs verify-checksum "$dmg"
           mount="$RUNNER_TEMP/editor-dmg"
           hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$dmg"

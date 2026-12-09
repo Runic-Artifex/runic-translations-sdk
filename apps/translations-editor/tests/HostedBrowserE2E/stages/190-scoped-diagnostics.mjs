@@ -19,7 +19,7 @@ export default async function scopedDiagnostics(context) {
   await select("common_cancel");
   await page.locator('[data-slot="toggle-group-item"]', { hasText: /^File$/ }).click();
   const fileText = page.locator("#translation-value");
-  await waitFor(async () => (await fileText.inputValue()).startsWith(preservedComment), "file view of en.rmf2");
+  await waitFor(async () => (await fileText.inputValue()).startsWith(preservedComment), "file view of en.ramf2");
   const enText = await fileText.inputValue();
   assert.ok(enText.includes("  cancel = Cancel\n") && enText.includes("  save = Save\n"));
   const brokenCancel = enText.replace("  cancel = Cancel\n", "  cancel = Cancel {$what :nosuch}\n");
@@ -44,7 +44,7 @@ export default async function scopedDiagnostics(context) {
   await disclosure.focus();
   await page.keyboard.press("Enter");
   await waitFor(async () => await disclosure.getAttribute("aria-expanded") === "true", "expanded other warnings");
-  await otherIssues.getByRole("button", { name: /RTR0090.*in common\.save \(fr\)/ }).first().waitFor();
+  await otherIssues.getByRole("button", { name: /RAXTR0090.*in common\.save \(fr\)/ }).first().waitFor();
   assert.deepEqual(await otherIssues.locator("[data-severity]").evaluateAll(items => [...new Set(items.map(item => item.getAttribute("data-severity")))]),
     ["warning"], "The collapsed section holds warnings only.");
   await disclosure.click();
@@ -52,7 +52,7 @@ export default async function scopedDiagnostics(context) {
   // An error in another message of the file: pinned under its own heading, visible while the warnings stay collapsed.
   await fileText.fill(brokenCancel.replace("  save = Save\n", "  save = Save {$what :nosuch}\n"));
   const elsewhere = page.getByRole("region", { name: "Errors that block saving", exact: true });
-  const saveError = elsewhere.getByRole("button", { name: /RTR0065.*in common\.save \(en\)/ });
+  const saveError = elsewhere.getByRole("button", { name: /RAXTR0065.*in common\.save \(en\)/ });
   await saveError.waitFor();
   assert.equal(await saveError.isVisible(), true, "The other message's error is not visible without expanding.");
   assert.equal(await disclosure.getAttribute("aria-expanded"), "false");
@@ -65,19 +65,19 @@ export default async function scopedDiagnostics(context) {
   await waitFor(async () => await messageRow("common_save").getAttribute("aria-selected") === "true", "pinned error selects its message");
   assert.equal(await messageRow("common_save").isVisible(), true, "The pinned error's message is not revealed in the tree.");
   await page.getByRole("region", { name: "Issues in common.save (en)", exact: true })
-    .getByRole("button", { name: /RTR0065/ }).first().waitFor();
+    .getByRole("button", { name: /RAXTR0065/ }).first().waitFor();
   // A collapsed warning navigates to its message in its file's locale (French) too.
   await disclosure.click();
   await waitFor(async () => await disclosure.getAttribute("aria-expanded") === "true", "expanded other warnings again");
-  await otherIssues.getByRole("button", { name: /RTR0096.*in files\.deleted \(fr\)/ }).first().click();
-  await page.getByRole("region", { name: "Issues in files.deleted (fr)", exact: true }).getByRole("button", { name: /RTR0096/ }).first().waitFor();
+  await otherIssues.getByRole("button", { name: /RAXTR0096.*in files\.deleted \(fr\)/ }).first().click();
+  await page.getByRole("region", { name: "Issues in files.deleted (fr)", exact: true }).getByRole("button", { name: /RAXTR0096/ }).first().waitFor();
   await waitFor(async () => await messageRow("files_deleted").getAttribute("aria-selected") === "true", "warning selects its message");
   assert.equal(await messageRow("files_deleted").isVisible(), true, "The warning's message is not revealed in the tree.");
   // Back to the English file: revert the draft and the review file.
   await page.getByRole("button", { name: /^en / }).first().click();
   await messageRow("common_cancel").click();
   await page.locator('[data-slot="toggle-group-item"]', { hasText: /^File$/ }).click();
-  await waitFor(async () => (await fileText.inputValue()).startsWith(preservedComment), "file view of the en.rmf2 draft");
+  await waitFor(async () => (await fileText.inputValue()).startsWith(preservedComment), "file view of the en.ramf2 draft");
   await fileText.fill(enText);
   await waitFor(async () => await saveState() === "Saved", "scoped-diagnostics edit reverted");
   await writeFile(reviewPath, reviewBefore);

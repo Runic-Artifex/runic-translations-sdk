@@ -70,7 +70,7 @@ export function copySourcePlan(starter: readonly (PatternVariant & { id: string 
 }
 
 /**
- * The length of a pattern as RTR0098 counts it against `@maxLength`: its literal text only (escapes resolved,
+ * The length of a pattern as RAXTR0098 counts it against `@maxLength`: its literal text only (escapes resolved,
  * placeholders, formatted values and markup not counted), normalized to NFC, in code points.
  */
 export function patternLength(pattern: string): number {
@@ -94,7 +94,7 @@ export function patternLength(pattern: string): number {
 interface LengthSource { supported: boolean; variants: { pattern: string }[] }
 
 /**
- * The length a message's `@maxLength` limits: that of its longest variant, as RTR0098 measures it. A message without
+ * The length a message's `@maxLength` limits: that of its longest variant, as RAXTR0098 measures it. A message without
  * a visual projection is counted from its text (a quoted pattern without its braces).
  */
 export function messageLength(authoring: LengthSource | undefined, value: string): number {

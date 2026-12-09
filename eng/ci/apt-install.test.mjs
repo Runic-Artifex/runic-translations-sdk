@@ -86,7 +86,7 @@ exit 0
 };
 
 const run = (setup, env, args = ['pkg']) => {
-  const directory = mkdtempSync(resolve(tmpdir(), 'runic-apt-test-'));
+  const directory = mkdtempSync(resolve(tmpdir(), 'rax-apt-test-'));
   try {
     const bin = resolve(directory, 'bin');
     const etc = resolve(directory, 'etc/apt');
@@ -132,7 +132,7 @@ const linux = { skip: process.platform === 'win32' };
 const us = 'us-east-2.ec2.archive.ubuntu.com';
 const azure = 'azure.archive.ubuntu.com';
 
-// runic-sdk#1129 (here #258): the EC2 mirror delivered about 100 kB/s while the Azure one delivered 3-8 MB/s; the probe picks the fast one.
+// sdk#1129 (here #258): the EC2 mirror delivered about 100 kB/s while the Azure one delivered 3-8 MB/s; the probe picks the fast one.
 test('apt-install probes the mirrors and downloads from the fastest', linux, () => {
   const result = run(mirrorList, {
     FAKE_SIZE: '300000', FAKE_PROBES: `${us}=100000 ${azure}=5000000 archive.ubuntu.com=3000000`,
@@ -226,7 +226,7 @@ test('apt-install fails within the download budget and says how far it got', lin
   assert.doesNotMatch(result.output, /Attempt 2/);
 });
 
-// runic-sdk#1131: the action keys its archive cache by this hash, so a new package version gets its own entry.
+// sdk#1131: the action keys its archive cache by this hash, so a new package version gets its own entry.
 test('apt-install --resolve prints a hash of the archive versions from a cold cache', linux, () => {
   const resolved = env => run(mirrorList, { FAKE_SIZE: '50000', ...env }, ['--resolve', '--no-install-recommends', 'pkg']);
   const first = resolved({});

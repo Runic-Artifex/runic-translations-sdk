@@ -13,11 +13,11 @@ public sealed partial class @SnapshotText
 }
 
 /// <summary>Readable accessors for the snapshot translation catalog. Each member forwards to its encoded accessor.</summary>
-public sealed class @SnapshotTextMessages : global::Runic.Translations.IReadableMessages
+public sealed class @SnapshotTextMessages : global::RunicArtifex.Translations.IReadableMessages
 {
     /// <summary>The readable C# name policy version of this surface.</summary>
     public const int ReadableNameVersion = 1;
-    int global::Runic.Translations.IReadableMessages.ReadableNameVersion => ReadableNameVersion;
+    int global::RunicArtifex.Translations.IReadableMessages.ReadableNameVersion => ReadableNameVersion;
     private readonly global::@Snapshot.@SnapshotText __text;
 
     internal @SnapshotTextMessages(global::@Snapshot.@SnapshotText text) => this.__text = text;
@@ -28,7 +28,7 @@ public sealed class @SnapshotTextMessages : global::Runic.Translations.IReadable
         this.__text.r_6772656574696e67(r_6e616d65: @name);
 
     /// <summary>Formats <c>help</c>.</summary>
-    public global::Runic.Translations.LocalizedTextContent<global::@Snapshot.@SnapshotTextSlots.@help> @help => new(this.__text.r_68656c70);
+    public global::RunicArtifex.Translations.LocalizedTextContent<global::@Snapshot.@SnapshotTextSlots.@help> @help => new(this.__text.r_68656c70);
 
     /// <summary>Formats <c>items</c>.</summary>
     /// <param name="count">Input <c>count</c>.</param>
@@ -40,18 +40,18 @@ public sealed class @SnapshotTextMessages : global::Runic.Translations.IReadable
 public static class @SnapshotTextSlots
 {
     /// <summary>Slot bindings for <c>help</c>.</summary>
-    public sealed class @help : global::Runic.Translations.IRmf2SlotBindings<global::@Snapshot.@SnapshotTextSlots.@help>
+    public sealed class @help : global::RunicArtifex.Translations.IRamf2SlotBindings<global::@Snapshot.@SnapshotTextSlots.@help>
     {
         /// <summary>Binds every slot. Use named arguments: slots of the same kind share a type.</summary>
         /// <param name="link">Binding for slot <c>link</c>.</param>
-        public @help(global::Runic.Translations.InlineLinkBinding @link)
+        public @help(global::RunicArtifex.Translations.InlineLinkBinding @link)
         {
             this.@link = @link ?? throw new global::System.ArgumentNullException("link");
         }
         /// <summary>Binding for slot <c>link</c>.</summary>
-        public global::Runic.Translations.InlineLinkBinding @link { get; }
-        static string global::Runic.Translations.IRmf2SlotBindings<global::@Snapshot.@SnapshotTextSlots.@help>.MessageKey => "help";
-        void global::Runic.Translations.IRmf2SlotBindings<global::@Snapshot.@SnapshotTextSlots.@help>.CopyTo(global::System.Collections.Generic.IDictionary<string, global::Runic.Translations.MarkupBinding> __destination)
+        public global::RunicArtifex.Translations.InlineLinkBinding @link { get; }
+        static string global::RunicArtifex.Translations.IRamf2SlotBindings<global::@Snapshot.@SnapshotTextSlots.@help>.MessageKey => "help";
+        void global::RunicArtifex.Translations.IRamf2SlotBindings<global::@Snapshot.@SnapshotTextSlots.@help>.CopyTo(global::System.Collections.Generic.IDictionary<string, global::RunicArtifex.Translations.MarkupBinding> __destination)
         {
             __destination.Add("link", this.@link);
         }

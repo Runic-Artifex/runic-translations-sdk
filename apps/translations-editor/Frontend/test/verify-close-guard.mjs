@@ -11,7 +11,7 @@ const { CloseGuard } = await import("../src/lib/state/close-guard.svelte.ts");
 function createGuard(options = {}) {
   const log = [];
   const state = {
-    documents: options.documents ?? ["de.rmf2"],
+    documents: options.documents ?? ["de.ramf2"],
     review: options.review ?? false,
     repair: options.repair,
     closed: false,
@@ -64,10 +64,10 @@ function createGuard(options = {}) {
 // With unsaved work the window stays open and the question names it: the documents with unsaved text, the review
 // changes and a repair, which the one save does not include.
 {
-  const { guard, log } = createGuard({ documents: ["de.rmf2", "fr.rmf2"], review: true, repair: "broken.rmf2" });
+  const { guard, log } = createGuard({ documents: ["de.ramf2", "fr.ramf2"], review: true, repair: "broken.ramf2" });
   assert.equal(await guard.answer(), false);
   assert.equal(guard.open, true);
-  assert.deepEqual(guard.summary, { documents: ["de.rmf2", "fr.rmf2"], review: true, repair: "broken.rmf2" });
+  assert.deepEqual(guard.summary, { documents: ["de.ramf2", "fr.ramf2"], review: true, repair: "broken.ramf2" });
   assert.deepEqual(log, [], "The answer waited for something, or wrote state, while work is unsaved.");
   // While the question is shown, a second close (the user clicks the close button again) keeps the window open.
   assert.equal(await guard.answer(), false);
@@ -81,7 +81,7 @@ function createGuard(options = {}) {
   guard.cancel();
   assert.equal(guard.open, false);
   assert.equal(state.closed, false);
-  assert.deepEqual(state.documents, ["de.rmf2"]);
+  assert.deepEqual(state.documents, ["de.ramf2"]);
   assert.deepEqual(log, []);
 }
 
@@ -99,20 +99,20 @@ function createGuard(options = {}) {
 // Save that an invalid document blocks writes nothing and keeps the window open, saying which document.
 {
   const { guard, log, state } = createGuard({
-    saveAll: async () => { log.push("saveAll"); return { kind: "invalid", path: "de.rmf2", result: { success: false, diagnostics: [] } }; },
+    saveAll: async () => { log.push("saveAll"); return { kind: "invalid", path: "de.ramf2", result: { success: false, diagnostics: [] } }; },
   });
   await guard.answer();
   await guard.save();
   assert.deepEqual(log, ["saveAll"]);
   assert.equal(state.closed, false);
   assert.equal(guard.open, true);
-  assert.deepEqual(guard.message, { code: "ui_close_save_invalid", args: [{ name: "path", value: "de.rmf2" }] });
+  assert.deepEqual(guard.message, { code: "ui_close_save_invalid", args: [{ name: "path", value: "de.ramf2" }] });
 }
 
 // A save the host refuses, a review save that fails, and a failed save keep the window open with their reason.
 for (const [outcome, expected] of [
-  [{ kind: "refused", saved: [], path: "de.rmf2", message: { code: "ui_backend_document_conflict", args: [] } }, "ui_backend_document_conflict"],
-  [{ kind: "review-failed", saved: ["de.rmf2"], newer: false, message: { code: "ui_feedback_review_save_failed", args: [] } }, "ui_feedback_review_save_failed"],
+  [{ kind: "refused", saved: [], path: "de.ramf2", message: { code: "ui_backend_document_conflict", args: [] } }, "ui_backend_document_conflict"],
+  [{ kind: "review-failed", saved: ["de.ramf2"], newer: false, message: { code: "ui_feedback_review_save_failed", args: [] } }, "ui_feedback_review_save_failed"],
   [{ kind: "failed", saved: [], error: new Error("disk full") }, "ui_backend_external_error"],
 ]) {
   const { guard, state } = createGuard({ saveAll: async () => outcome });
@@ -145,7 +145,7 @@ for (const [outcome, expected] of [
 // Work the save leaves unsaved (a newer draft, a repair) keeps the window open and says what is left.
 {
   const { guard, state } = createGuard({
-    saveAll: async () => ({ kind: "saved", saved: ["de.rmf2"], newer: true, message: "Saved." }),
+    saveAll: async () => ({ kind: "saved", saved: ["de.ramf2"], newer: true, message: "Saved." }),
   });
   await guard.answer();
   await guard.save();
@@ -153,16 +153,16 @@ for (const [outcome, expected] of [
   assert.equal(guard.message.code, "ui_close_still_unsaved");
 }
 {
-  const { guard, state } = createGuard({ repair: "broken.rmf2" });
+  const { guard, state } = createGuard({ repair: "broken.ramf2" });
   await guard.answer();
   await guard.save();
   assert.equal(state.closed, false);
-  assert.deepEqual(guard.message, { code: "ui_close_repair_unsaved", args: [{ name: "path", value: "broken.rmf2" }] });
+  assert.deepEqual(guard.message, { code: "ui_close_repair_unsaved", args: [{ name: "path", value: "broken.ramf2" }] });
 }
 
 // Discard drops the work and its recovery copy (UnsavedWork.discard), writes the native state and closes the window.
 {
-  const { guard, log, state } = createGuard({ review: true, repair: "broken.rmf2" });
+  const { guard, log, state } = createGuard({ review: true, repair: "broken.ramf2" });
   await guard.answer();
   await guard.discard();
   assert.deepEqual(log, ["discard", "flush", "closeWindow", "flush", "closed"]);
@@ -177,7 +177,7 @@ for (const [outcome, expected] of [
       log.push("saveAll");
       await pending.promise;
       state.documents = [];
-      return { kind: "saved", saved: ["de.rmf2"], newer: false, message: "Saved." };
+      return { kind: "saved", saved: ["de.ramf2"], newer: false, message: "Saved." };
     },
   });
   await guard.answer();
@@ -200,14 +200,14 @@ for (const [outcome, expected] of [
   const original = guard.answer.bind(guard);
   let typed = false;
   guard.answer = async () => {
-    if (!typed) { typed = true; state.documents = ["fr.rmf2"]; }
+    if (!typed) { typed = true; state.documents = ["fr.ramf2"]; }
     return original();
   };
   await original();
   await guard.save();
   assert.equal(state.closed, false);
   assert.equal(guard.open, true);
-  assert.deepEqual(guard.summary.documents, ["fr.rmf2"]);
+  assert.deepEqual(guard.summary.documents, ["fr.ramf2"]);
 }
 
 // A native state write that hangs or fails does not keep a clean window open.

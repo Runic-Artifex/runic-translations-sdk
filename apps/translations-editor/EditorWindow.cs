@@ -1,6 +1,6 @@
 using Runic.Application.Views;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The editor's window. A close the user starts (the title-bar close button, Alt+F4, the window manager) and the

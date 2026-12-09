@@ -1,0 +1,91 @@
+#nullable enable
+RunicArtifex.Translations.Wpf.CatalogSourceExtension
+RunicArtifex.Translations.Wpf.CatalogSourceExtension.Catalog.get -> string?
+RunicArtifex.Translations.Wpf.CatalogSourceExtension.Catalog.set -> void
+RunicArtifex.Translations.Wpf.CatalogSourceExtension.CatalogSourceExtension() -> void
+RunicArtifex.Translations.Wpf.CatalogSourceExtension.CatalogSourceExtension(string! catalog) -> void
+RunicArtifex.Translations.Wpf.MessageExtension
+RunicArtifex.Translations.Wpf.MessageExtension.Arg0.get -> System.Windows.Data.BindingBase?
+RunicArtifex.Translations.Wpf.MessageExtension.Arg0.set -> void
+RunicArtifex.Translations.Wpf.MessageExtension.Arg1.get -> System.Windows.Data.BindingBase?
+RunicArtifex.Translations.Wpf.MessageExtension.Arg1.set -> void
+RunicArtifex.Translations.Wpf.MessageExtension.Arg2.get -> System.Windows.Data.BindingBase?
+RunicArtifex.Translations.Wpf.MessageExtension.Arg2.set -> void
+RunicArtifex.Translations.Wpf.MessageExtension.Arg3.get -> System.Windows.Data.BindingBase?
+RunicArtifex.Translations.Wpf.MessageExtension.Arg3.set -> void
+RunicArtifex.Translations.Wpf.MessageExtension.Catalog.get -> string?
+RunicArtifex.Translations.Wpf.MessageExtension.Catalog.set -> void
+RunicArtifex.Translations.Wpf.MessageExtension.Inputs.get -> System.Collections.ObjectModel.Collection<RunicArtifex.Translations.Wpf.MessageInput!>!
+RunicArtifex.Translations.Wpf.MessageExtension.Key.get -> string?
+RunicArtifex.Translations.Wpf.MessageExtension.Key.set -> void
+RunicArtifex.Translations.Wpf.MessageExtension.MessageExtension() -> void
+RunicArtifex.Translations.Wpf.MessageExtension.MessageExtension(string! key) -> void
+RunicArtifex.Translations.Wpf.MessageExtension.Source.get -> RunicArtifex.Translations.Wpf.TranslationSource?
+RunicArtifex.Translations.Wpf.MessageExtension.Source.set -> void
+RunicArtifex.Translations.Wpf.MessageInput
+RunicArtifex.Translations.Wpf.MessageInput.MessageInput() -> void
+RunicArtifex.Translations.Wpf.MessageInput.Name.get -> string?
+RunicArtifex.Translations.Wpf.MessageInput.Name.set -> void
+RunicArtifex.Translations.Wpf.MessageInput.Value.get -> System.Windows.Data.BindingBase?
+RunicArtifex.Translations.Wpf.MessageInput.Value.set -> void
+RunicArtifex.Translations.Wpf.TranslationProperties
+RunicArtifex.Translations.Wpf.TranslationSource
+RunicArtifex.Translations.Wpf.TranslationSource.Dispose() -> void
+RunicArtifex.Translations.Wpf.TranslationSource.Invalidate() -> void
+RunicArtifex.Translations.Wpf.TranslationSource.Manager.get -> RunicArtifex.Translations.ITranslationManager!
+RunicArtifex.Translations.Wpf.TranslationSource.Messages.get -> RunicArtifex.Translations.IReadableMessages!
+RunicArtifex.Translations.Wpf.TranslationSource.PropertyChanged -> System.ComponentModel.PropertyChangedEventHandler?
+RunicArtifex.Translations.Wpf.TranslationSource.RefreshAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.Wpf.TranslationSource.Renderer.get -> RunicArtifex.Translations.Wpf.WpfInlineRenderer?
+RunicArtifex.Translations.Wpf.TranslationSource.TranslationSource(RunicArtifex.Translations.ITranslationManager! manager, RunicArtifex.Translations.IReadableMessages! messages, RunicArtifex.Translations.Wpf.WpfInlineRenderer? renderer = null, System.Windows.Threading.Dispatcher? dispatcher = null) -> void
+RunicArtifex.Translations.Wpf.TranslationSource.Version.get -> int
+RunicArtifex.Translations.Wpf.TranslationSource.this[string! key].get -> string!
+RunicArtifex.Translations.Wpf.WpfDocumentRenderer
+RunicArtifex.Translations.Wpf.WpfDocumentRenderer.HeadingBase.get -> int
+RunicArtifex.Translations.Wpf.WpfDocumentRenderer.HeadingBase.init -> void
+RunicArtifex.Translations.Wpf.WpfDocumentRenderer.SetContent(System.Windows.Controls.FlowDocumentScrollViewer! target, RunicArtifex.Translations.BoundLocalizedDocumentContent! content) -> void
+RunicArtifex.Translations.Wpf.WpfDocumentRenderer.SetContent(System.Windows.Controls.FlowDocumentScrollViewer! target, string! key, RunicArtifex.Translations.LocalizedDocumentContent! content, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.MarkupBinding!>! slots) -> void
+RunicArtifex.Translations.Wpf.WpfDocumentRenderer.WpfDocumentRenderer(RunicArtifex.Translations.Ramf2MarkupContract! contract, System.Action<System.Uri!>! navigate) -> void
+RunicArtifex.Translations.Wpf.WpfDocumentRenderer.WpfDocumentRenderer(RunicArtifex.Translations.Ramf2MarkupContract! contract, System.Action<System.Uri!>! navigate, RunicArtifex.Translations.Wpf.WpfDocumentRendererOptions! options) -> void
+RunicArtifex.Translations.Wpf.WpfDocumentRenderer.WpfDocumentRenderer(string! contractJson, System.Action<System.Uri!>! navigate, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.Wpf.WpfMarkupFactory!>? custom = null, System.Action<string!, System.Windows.Documents.TextElement!>? theme = null) -> void
+RunicArtifex.Translations.Wpf.WpfDocumentRendererOptions
+RunicArtifex.Translations.Wpf.WpfDocumentRendererOptions.Custom.get -> System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.Wpf.WpfMarkupFactory!>?
+RunicArtifex.Translations.Wpf.WpfDocumentRendererOptions.Custom.init -> void
+RunicArtifex.Translations.Wpf.WpfDocumentRendererOptions.Theme.get -> System.Action<string!, System.Windows.Documents.TextElement!>?
+RunicArtifex.Translations.Wpf.WpfDocumentRendererOptions.Theme.init -> void
+RunicArtifex.Translations.Wpf.WpfDocumentRendererOptions.WpfDocumentRendererOptions() -> void
+RunicArtifex.Translations.Wpf.WpfInlineRenderer
+RunicArtifex.Translations.Wpf.WpfInlineRenderer.SetContent(System.Windows.Controls.TextBlock! target, RunicArtifex.Translations.BoundLocalizedTextContent! content) -> void
+RunicArtifex.Translations.Wpf.WpfInlineRenderer.SetContent(System.Windows.Controls.TextBlock! target, string! key, RunicArtifex.Translations.LocalizedTextContent! content, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.InlineMarkupBinding!>! slots) -> void
+RunicArtifex.Translations.Wpf.WpfInlineRenderer.WpfInlineRenderer(RunicArtifex.Translations.Ramf2MarkupContract! contract, System.Action<System.Uri!>! navigate) -> void
+RunicArtifex.Translations.Wpf.WpfInlineRenderer.WpfInlineRenderer(RunicArtifex.Translations.Ramf2MarkupContract! contract, System.Action<System.Uri!>! navigate, RunicArtifex.Translations.Wpf.WpfInlineRendererOptions! options) -> void
+RunicArtifex.Translations.Wpf.WpfInlineRenderer.WpfInlineRenderer(string! contractJson, System.Action<System.Uri!>! navigate, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.Wpf.WpfMarkupFactory!>? custom = null, System.Action<string!, System.Windows.Documents.Inline!>? theme = null) -> void
+RunicArtifex.Translations.Wpf.WpfInlineRendererOptions
+RunicArtifex.Translations.Wpf.WpfInlineRendererOptions.Custom.get -> System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.Wpf.WpfMarkupFactory!>?
+RunicArtifex.Translations.Wpf.WpfInlineRendererOptions.Custom.init -> void
+RunicArtifex.Translations.Wpf.WpfInlineRendererOptions.Theme.get -> System.Action<string!, System.Windows.Documents.Inline!>?
+RunicArtifex.Translations.Wpf.WpfInlineRendererOptions.Theme.init -> void
+RunicArtifex.Translations.Wpf.WpfInlineRendererOptions.WpfInlineRendererOptions() -> void
+RunicArtifex.Translations.Wpf.WpfMarkupFactory
+override RunicArtifex.Translations.Wpf.CatalogSourceExtension.ProvideValue(System.IServiceProvider! serviceProvider) -> object?
+override RunicArtifex.Translations.Wpf.MessageExtension.ProvideValue(System.IServiceProvider! serviceProvider) -> object!
+static RunicArtifex.Translations.Wpf.TranslationProperties.GetArguments(System.Windows.DependencyObject! element) -> object?
+static RunicArtifex.Translations.Wpf.TranslationProperties.GetRichMessage(System.Windows.DependencyObject! element) -> string?
+static RunicArtifex.Translations.Wpf.TranslationProperties.GetSlots(System.Windows.DependencyObject! element) -> object?
+static RunicArtifex.Translations.Wpf.TranslationProperties.GetSource(System.Windows.DependencyObject! element) -> RunicArtifex.Translations.Wpf.TranslationSource?
+static RunicArtifex.Translations.Wpf.TranslationProperties.SetArguments(System.Windows.DependencyObject! element, object? value) -> void
+static RunicArtifex.Translations.Wpf.TranslationProperties.SetRichMessage(System.Windows.DependencyObject! element, string? value) -> void
+static RunicArtifex.Translations.Wpf.TranslationProperties.SetSlots(System.Windows.DependencyObject! element, object? value) -> void
+static RunicArtifex.Translations.Wpf.TranslationProperties.SetSource(System.Windows.DependencyObject! element, RunicArtifex.Translations.Wpf.TranslationSource? value) -> void
+static RunicArtifex.Translations.Wpf.TranslationSource.Context.get -> RunicArtifex.Translations.ITranslationContext?
+static RunicArtifex.Translations.Wpf.TranslationSource.Default.get -> RunicArtifex.Translations.Wpf.TranslationSource?
+static RunicArtifex.Translations.Wpf.TranslationSource.Default.set -> void
+static RunicArtifex.Translations.Wpf.TranslationSource.ForCatalog(string! catalogId) -> RunicArtifex.Translations.Wpf.TranslationSource!
+static RunicArtifex.Translations.Wpf.TranslationSource.UseContext(RunicArtifex.Translations.ITranslationContext? context, System.Func<RunicArtifex.Translations.TranslationCatalogRegistration!, RunicArtifex.Translations.Wpf.WpfInlineRenderer?>? renderers = null) -> void
+static RunicArtifex.Translations.Wpf.WpfDocumentRenderer.ClearContent(System.Windows.Controls.FlowDocumentScrollViewer! target) -> void
+static RunicArtifex.Translations.Wpf.WpfInlineRenderer.ClearContent(System.Windows.Controls.TextBlock! target) -> void
+static readonly RunicArtifex.Translations.Wpf.TranslationProperties.ArgumentsProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Translations.Wpf.TranslationProperties.RichMessageProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Translations.Wpf.TranslationProperties.SlotsProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Translations.Wpf.TranslationProperties.SourceProperty -> System.Windows.DependencyProperty!
+virtual RunicArtifex.Translations.Wpf.WpfMarkupFactory.Invoke(RunicArtifex.Translations.InlineMarkupRun! run, System.Collections.Generic.IReadOnlyList<System.Windows.Documents.Inline!>! children) -> System.Windows.Documents.Inline!

@@ -1,9 +1,9 @@
 using System.Globalization;
 using LocalizedCli.Translations;
-using Runic.CommandLine;
-using Runic.CommandLine.Generated;
-using Runic.Translations;
-using Runic.Translations.CommandLine;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
+using RunicArtifex.Translations;
+using RunicArtifex.Translations.CommandLine;
 
 CultureInfo culture = CultureInfo.GetCultureInfo(Environment.GetEnvironmentVariable("RCLI_EXAMPLE_CULTURE") ?? "en");
 ITranslationManager manager = await CliTextCatalog.CreateManagerAsync(culture.Name);

@@ -155,7 +155,7 @@ export async function routeMessagePreview(previewMessage, request, previousSampl
  */
 export function parseMessageArtifact(astJson) {
   const ast = JSON.parse(astJson);
-  if (!isRecord(ast) || ast.astVersion !== 5 || ast.profile !== "rmf2-execution-v2" || !Array.isArray(ast.inputs)) {
+  if (!isRecord(ast) || ast.astVersion !== 5 || ast.profile !== "ramf2-execution-v2" || !Array.isArray(ast.inputs)) {
     throw new TypeError("The compiler host returned an unsupported message preview contract.");
   }
   const names = new Set();
@@ -171,7 +171,7 @@ export function parseMessageArtifact(astJson) {
   return /** @type {import("./message-model").MessageArtifact} */ (/** @type {unknown} */ (ast));
 }
 
-// How the host formatted a preview (eng/translations/Rmf2Preview.cs), each member optional.
+// How the host formatted a preview (eng/translations/Ramf2Preview.cs), each member optional.
 const formattingKeys = ["requestedLocale", "resolution", "formattingLocale", "direction", "timeZone"];
 
 /**

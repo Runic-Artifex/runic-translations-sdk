@@ -1,4 +1,4 @@
-// Derives specs/translations/cldr/runic-subset-<version>.json and runic-formats-<version>.json from the unpacked
+// Derives specs/translations/cldr/rax-subset-<version>.json and rax-formats-<version>.json from the unpacked
 // cldr-json npm packages cldr-core, cldr-misc-full, cldr-dates-full, cldr-numbers-full and cldr-units-full of the pinned tag.
 // Offline and deterministic: the caller downloads and verifies the packages (README.md).
 //
@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { dataId, formatTag, maximize, parentId, parseTag } from "./cldr-locales.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const subsetPath = resolve(root, "specs/translations/cldr/runic-subset-48.2.json");
+const subsetPath = resolve(root, "specs/translations/cldr/rax-subset-48.2.json");
 const args = process.argv.slice(2);
 const check = args.includes("--check");
 const input = args.find((arg) => arg !== "--check");
@@ -17,7 +17,7 @@ if (!input || args.length > (check ? 2 : 1))
   throw new Error("Usage: bun eng/extract-cldr.mjs <cldr-json packages directory> [--check]");
 
 const packages = ["cldr-core", "cldr-misc-full", "cldr-dates-full", "cldr-numbers-full", "cldr-units-full"];
-const formatsPath = resolve(root, "specs/translations/cldr/runic-formats-48.2.json");
+const formatsPath = resolve(root, "specs/translations/cldr/rax-formats-48.2.json");
 const packageRoot = (name) => join(input, name, "package");
 const json = async (name, path) => JSON.parse(await readFile(join(packageRoot(name), path), "utf8"));
 
@@ -240,7 +240,7 @@ const subset = {
   availableLocales: [...resolved.keys()].sort(ordinalSort),
   locales: Object.fromEntries(localeEntries),
   // CLDR root (main/und): the list and relative-time patterns of a .NET application's CLDR subset
-  // (RunicTranslationsCldrSubset) for a locale outside it.
+  // (RaxTranslationsCldrSubset) for a locale outside it.
   root: await listAndRelativeTime("und"),
 };
 if (!subset.source.packageIntegrity || packages.some((name) => typeof subset.source.packageIntegrity[name] !== "string"))
@@ -277,7 +277,7 @@ if (check) {
   await writeFile(subsetPath, text, "utf8");
 }
 
-// ---- Currencies, units and compact notation (runic-formats-<version>.json) ----
+// ---- Currencies, units and compact notation (rax-formats-<version>.json) ----
 // The compiler embeds only the entries a catalog uses (D055.4), so this data is not in the runtime resource. Every
 // value is copied verbatim from the resolved cldr-json files and stored only where it differs from the nearest
 // ancestor's, per currency, unit, numbering system and compact style.

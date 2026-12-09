@@ -11,7 +11,7 @@ const snapshotOf = (root = "/work", catalogId = "product") => ({
   root,
   catalog: catalogId === null ? undefined : { id: catalogId, schemaVersion: 1, defaultLocale: "en", locales: [{ tag: "en" }], layers: [] },
   catalogs: [],
-  documents: [{ path: "en.rmf2", locale: "en", isManifest: false, entries: [{ key: "greeting" }] }, { path: "fr/welcome.mf2", locale: "fr", isManifest: false }],
+  documents: [{ path: "en.ramf2", locale: "en", isManifest: false, entries: [{ key: "greeting" }] }, { path: "fr/welcome.mf2", locale: "fr", isManifest: false }],
   diagnostics: [],
   success: true,
 });
@@ -156,12 +156,12 @@ function createWorkspace(options = {}) {
 
 // The one save reports its outcome; written documents show the selection again.
 for (const [outcome, expected] of [
-  [{ kind: "saved", saved: ["en.rmf2"], newer: false, message: { code: "app_saved", args: [] } }, { operation: "app_saved", configured: true }],
+  [{ kind: "saved", saved: ["en.ramf2"], newer: false, message: { code: "app_saved", args: [] } }, { operation: "app_saved", configured: true }],
   [{ kind: "saved", saved: [], newer: true, message: { code: "app_saved", args: [] } }, { operation: "ui_feedback_newer_draft", configured: false }],
-  [{ kind: "refused", saved: [], path: "en.rmf2", message: { code: "ui_backend_document_conflict", args: [] } }, { error: "ui_backend_document_conflict", configured: false }],
-  [{ kind: "review-failed", saved: ["en.rmf2"], newer: true, message: { code: "ui_feedback_review_failed", args: [] } }, { error: "ui_feedback_review_failed", operation: "ui_feedback_newer_draft", configured: true }],
+  [{ kind: "refused", saved: [], path: "en.ramf2", message: { code: "ui_backend_document_conflict", args: [] } }, { error: "ui_backend_document_conflict", configured: false }],
+  [{ kind: "review-failed", saved: ["en.ramf2"], newer: true, message: { code: "ui_feedback_review_failed", args: [] } }, { error: "ui_feedback_review_failed", operation: "ui_feedback_newer_draft", configured: true }],
   [{ kind: "failed", saved: [], error: new Error("disk full") }, { error: "ui_backend_external_error", configured: false }],
-  [{ kind: "invalid", path: "en.rmf2", result: { success: false, diagnostics: [] } }, { configured: false }],
+  [{ kind: "invalid", path: "en.ramf2", result: { success: false, diagnostics: [] } }, { configured: false }],
 ]) {
   const { workspace, calls, feedback } = createWorkspace({ saveAll: async () => outcome });
   feedback.operationMessage = { code: "old", args: [] };
@@ -233,21 +233,21 @@ for (const [outcome, expected] of [
   const calls = [];
   const feedback = new EditorFeedback();
   const drafts = {
-    recovered: { "en.rmf2": { content: "x", baseRevision: "rev-1" } },
+    recovered: { "en.ramf2": { content: "x", baseRevision: "rev-1" } },
     drafts: {},
-    restoreRecovered() { calls.push("drafts.restore"); this.drafts = { "en.rmf2": "x", "de.rmf2": "y" }; },
+    restoreRecovered() { calls.push("drafts.restore"); this.drafts = { "en.ramf2": "x", "de.ramf2": "y" }; },
     discardRecovered() { calls.push("drafts.discard"); },
-    parse: async (path) => { calls.push(`parse ${path}`); if (path === "de.rmf2") throw new Error("bad"); return true; },
+    parse: async (path) => { calls.push(`parse ${path}`); if (path === "de.ramf2") throw new Error("bad"); return true; },
   };
   const review = { recovered: undefined, restoreRecovered() { calls.push("review.restore"); }, discardRecovered() { calls.push("review.discard"); } };
   const recovery = new RecoveryController({
     bridge: {}, workspace: {}, drafts, review, feedback, historyBusy: () => false,
-    selection: { configureEditor: () => calls.push("configure"), selectedDocumentPath: "en.rmf2" },
+    selection: { configureEditor: () => calls.push("configure"), selectedDocumentPath: "en.ramf2" },
   });
   assert.equal(recovery.hasRecoveredWork, true);
   recovery.restoreRecoveredWork();
   await settle();
-  assert.deepEqual(calls, ["drafts.restore", "review.restore", "configure", "parse en.rmf2", "parse de.rmf2", "configure"]);
+  assert.deepEqual(calls, ["drafts.restore", "review.restore", "configure", "parse en.ramf2", "parse de.ramf2", "configure"]);
   assert.equal(feedback.clientError.detail, "bad");
   recovery.discardRecoveredWork();
   assert.deepEqual(calls.slice(-2), ["drafts.discard", "review.discard"]);

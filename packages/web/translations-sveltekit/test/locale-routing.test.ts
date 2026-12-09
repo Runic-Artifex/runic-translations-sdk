@@ -23,7 +23,7 @@ function requestEvent(pathname: string, options: Readonly<{
 }> = {}) {
   const url = new URL(pathname, "https://example.test");
   const values = new Map<string, string>();
-  if (options.cookie) values.set("runic_locale", options.cookie);
+  if (options.cookie) values.set("rax_locale", options.cookie);
   const set = vi.fn((name: string, value: string) => values.set(name, value));
   const cookies = {
     get: (name: string) => values.get(name),
@@ -110,7 +110,7 @@ describe("Runic SvelteKit request integration", () => {
       event,
       resolve: async (_event, options) => {
         const html = await options?.transformPageChunk?.({
-          html: '<html lang="%runic.locale%"><body>Setup</body></html>',
+          html: '<html lang="%rax.locale%"><body>Setup</body></html>',
           done: true,
         });
         return new Response(html);
@@ -119,15 +119,15 @@ describe("Runic SvelteKit request integration", () => {
 
     expect(localeFromLocals(event.locals, routing)).toBe("de");
     expect(await response.text()).toContain('lang="de"');
-    expect(set).toHaveBeenCalledWith("runic_locale", "de", expect.objectContaining({
+    expect(set).toHaveBeenCalledWith("rax_locale", "de", expect.objectContaining({
       path: "/",
       httpOnly: true,
       sameSite: "lax",
     }));
   });
 
-  test("replaces %runic.dir% with the locale's writing direction", async () => {
-    const page = '<html lang="%runic.locale%" dir="%runic.dir%"><body>Setup</body></html>';
+  test("replaces %rax.dir% with the locale's writing direction", async () => {
+    const page = '<html lang="%rax.locale%" dir="%rax.dir%"><body>Setup</body></html>';
     const render = async (handle: Handle, pathname: string) => {
       const { event } = requestEvent(pathname);
       const response = await handle({ event, resolve: async (_event, options) => new Response(await options?.transformPageChunk?.({ html: page, done: true })) });
@@ -137,8 +137,8 @@ describe("Runic SvelteKit request integration", () => {
     expect(await render(createLocaleHandle(rtl), "/ar/setup")).toContain('<html lang="ar" dir="rtl">');
     expect(await render(createLocaleHandle(rtl), "/setup")).toContain('<html lang="en" dir="ltr">');
     expect(await render(createLocaleHandle(rtl, { direction: () => "rtl" }), "/setup")).toContain('dir="rtl"');
-    expect(await render(createLocaleHandle(rtl, { htmlDirectionToken: false }), "/ar/setup")).toContain('<html lang="ar" dir="%runic.dir%">');
-    expect(await render(createLocaleHandle(rtl, { htmlLanguageToken: false }), "/ar/setup")).toContain('<html lang="%runic.locale%" dir="rtl">');
+    expect(await render(createLocaleHandle(rtl, { htmlDirectionToken: false }), "/ar/setup")).toContain('<html lang="ar" dir="%rax.dir%">');
+    expect(await render(createLocaleHandle(rtl, { htmlLanguageToken: false }), "/ar/setup")).toContain('<html lang="%rax.locale%" dir="rtl">');
     expect(textDirection("he-IL")).toBe("rtl");
     expect(textDirection("en")).toBe("ltr");
     // Extension and private-use subtags are never the script (the same rule as translations-svelte and the runtime).

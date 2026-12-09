@@ -7,22 +7,22 @@ namespace Snapshot;
 internal static class SnapshotTextCatalogData
 {
     internal const int GeneratedRuntimeAbiVersion = 1;
-    internal const int RequiredRmf2RuntimeAbiVersion = 5;
+    internal const int RequiredRamf2RuntimeAbiVersion = 5;
     internal const int CanonicalMessageCount = 3;
 
-    internal static global::Runic.Translations.CompiledTranslationCatalog CreateDefinition()
+    internal static global::RunicArtifex.Translations.CompiledTranslationCatalog CreateDefinition()
     {
-        return new global::Runic.Translations.CompiledTranslationCatalog(
+        return new global::RunicArtifex.Translations.CompiledTranslationCatalog(
             "snapshot",
             "en",
-            global::Runic.Translations.Generated.GeneratedCatalogSupport.ReadDefinitions(MessageTable, CanonicalMessageCount),
-            new global::Runic.Translations.CompiledTranslationLocale[]
+            global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDefinitions(MessageTable, CanonicalMessageCount),
+            new global::RunicArtifex.Translations.CompiledTranslationLocale[]
             {
-                global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale("de", "en", static () => global::Runic.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedBinaryValues(Locale0Data, Locale0Length)),
-                global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale("en", null, static () => global::Runic.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedBinaryValues(Locale1Data, Locale1Length)),
+                global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale("de", "en", static () => global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedBinaryValues(Locale0Data, Locale0Length)),
+                global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale("en", null, static () => global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedBinaryValues(Locale1Data, Locale1Length)),
             },
-            global::Runic.Translations.UnsupportedLocalePolicy.ParentsThenDefault,
-            global::Runic.Translations.MissingTranslationPolicy.Throw);
+            global::RunicArtifex.Translations.UnsupportedLocalePolicy.ParentsThenDefault,
+            global::RunicArtifex.Translations.MissingTranslationPolicy.Throw);
     }
 
     // The message table: one line per message in ID order, its key and " name:type" per caller input. The first
@@ -30,7 +30,7 @@ internal static class SnapshotTextCatalogData
     // and the external-pack contracts are read from it (GeneratedCatalogSupport).
     // As DEFLATE data, inflated once, on first use.
     private static byte[]? __messageTable;
-    internal static global::System.ReadOnlySpan<byte> MessageTable => __messageTable ??= global::Runic.Translations.Generated.GeneratedCatalogSupport.InflateData(MessageTableData, MessageTableLength);
+    internal static global::System.ReadOnlySpan<byte> MessageTable => __messageTable ??= global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.InflateData(MessageTableData, MessageTableLength);
     private static int MessageTableLength => 44;
     private static global::System.ReadOnlySpan<byte> MessageTableData => new byte[]
     {
@@ -60,7 +60,7 @@ internal static class SnapshotTextCatalogData
         0x38,0x6C,0xF3,0x07,
     };
 
-    // The markup contract JSON (SnapshotTextCatalog.Rmf2MarkupContract) as DEFLATE data, inflated when it is read.
+    // The markup contract JSON (SnapshotTextCatalog.Ramf2MarkupContract) as DEFLATE data, inflated when it is read.
     internal static int MarkupContractLength => 344;
     internal static global::System.ReadOnlySpan<byte> MarkupContractData => new byte[]
     {
@@ -72,13 +72,13 @@ internal static class SnapshotTextCatalogData
         0xD1,0x3C,0x5F,0x30,0xCD,0x2F,0x91,0x1E,0x3F,0xE7,0x5D,0x9D,0xED,0x69,0x6F,0xB5,0xB4,0xF3,0xEC,0x9A,0xB2,0x4C,0x18,0xB0,0x1E,0xF4,0x5D,0xDF,0x5A,0x7B,0x03,
     };
 
-    internal static global::Runic.Translations.TranslationPackContract CreateExternalPackContract(string locale)
+    internal static global::RunicArtifex.Translations.TranslationPackContract CreateExternalPackContract(string locale)
     {
         if (locale is null) throw new global::System.ArgumentNullException(nameof(locale));
         if (global::System.String.Equals(locale, "de", global::System.StringComparison.Ordinal))
-            return global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackContract("snapshot", "de", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", MessageTable, CanonicalMessageCount, default, SnapshotTextCatalog.Rmf2MarkupContract);
+            return global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract("snapshot", "de", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", MessageTable, CanonicalMessageCount, default, SnapshotTextCatalog.Ramf2MarkupContract);
         if (global::System.String.Equals(locale, "en", global::System.StringComparison.Ordinal))
-            return global::Runic.Translations.Generated.GeneratedCatalogSupport.CreatePackContract("snapshot", "en", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", MessageTable, CanonicalMessageCount, default, SnapshotTextCatalog.Rmf2MarkupContract);
+            return global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract("snapshot", "en", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", MessageTable, CanonicalMessageCount, default, SnapshotTextCatalog.Ramf2MarkupContract);
         throw new global::System.ArgumentException("The locale is not declared by this generated catalog.", nameof(locale));
     }
 

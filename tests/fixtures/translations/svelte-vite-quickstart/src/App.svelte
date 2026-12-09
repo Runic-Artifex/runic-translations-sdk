@@ -1,8 +1,8 @@
 <script lang="ts">
   import { LocalizedInline, inlineFactory, type InlineElement } from "@runic-artifex/translations-svelte/inline";
   import { useMessageLocale } from "@runic-artifex/translations-svelte";
-  import { m } from "virtual:runic-translations/app";
-  import { configureLocaleResolver, createInlineRenderer, linkBinding } from "virtual:runic-translations/app/runtime";
+  import { m } from "virtual:rax-translations/app";
+  import { configureLocaleResolver, createInlineRenderer, linkBinding } from "virtual:rax-translations/app/runtime";
 
   // The application owns the locale, as a ViewModel's language setting would.
   let locale = $state(new URLSearchParams(location.search).get("lang") ?? "en");
@@ -12,7 +12,7 @@
 
   const inline = createInlineRenderer(inlineFactory);
   const terms = $derived(inline.render(m.app_terms(), { slots: { terms: linkBinding({ href: "/terms" }) } }));
-  // app:highlight is declared in translations/runic.json; LocalizedInline renders it with the snippet of that name.
+  // app:highlight is declared in translations/rax.json; LocalizedInline renders it with the snippet of that name.
   const pending = $derived(inline.render(m.app_pending({ count: 1234 }), { slots: {} }));
 </script>
 

@@ -114,11 +114,11 @@ assert(JSON.stringify(simulatedTitles) === JSON.stringify([
 
 // The palette names Undo and Redo as the toolbar does: the unsaved step, else the saved change (#225 P4).
 const named = palette.buildEditorCommandPalette(actions, {
-  ...state, canRedo: true, undoTitle: "Undo: edit in files.selected", redoTitle: "Redo saved change: Save en.rmf2",
+  ...state, canRedo: true, undoTitle: "Undo: edit in files.selected", redoTitle: "Redo saved change: Save en.ramf2",
 });
 assert(named.find((command) => command.id === "document.undo").title === "Undo: edit in files.selected",
   "The palette's Undo is not named after the unsaved step.");
-assert(named.find((command) => command.id === "document.redo").title === "Redo saved change: Save en.rmf2",
+assert(named.find((command) => command.id === "document.redo").title === "Redo saved change: Save en.ramf2",
   "The palette's Redo is not named after the saved change.");
 assert(named.find((command) => command.id === "document.redo").disabled !== true, "Redo with a step must be enabled.");
 assert(commands.find((command) => command.id === "document.undo").title === "Undo saved change",

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../../eng/build/translations.props" />
+  <PropertyGroup>
+    <!-- A NativeAOT TUnit test application: the linked runtime cases run from the published executable. -->
+    <OutputType>Exe</OutputType>
+    <!-- The linked cases use runtime internals, which RunicArtifex.Translations exposes to this assembly name only. -->
+    <AssemblyName>RunicArtifex.Translations.Runtime.Tests</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <PublishAot>true</PublishAot>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Translations/RunicArtifex.Translations.csproj" />
+    <Compile Include="../../../dotnet/RunicArtifex.Translations.Runtime.Tests/Assert.cs" Link="Assert.cs" />
+    <Compile Include="../../../dotnet/RunicArtifex.Translations.Runtime.Tests/Ramf2RuntimeV5Tests.cs" Link="Ramf2RuntimeV5Tests.cs" />
+    <Compile Include="../../../dotnet/RunicArtifex.Translations.Runtime.Tests/TypedSlotBindingsTests.cs" Link="TypedSlotBindingsTests.cs" />
+    <Compile Include="../../../dotnet/RunicArtifex.Translations.Runtime.Tests/TranslationReferenceTests.cs" Link="TranslationReferenceTests.cs" />
+  </ItemGroup>
+</Project>

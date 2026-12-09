@@ -61,10 +61,10 @@ const documentOf = (path, locale, keys) => ({
 const snapshot = {
   root: "/work",
   catalog: { id: "product", schemaVersion: 1, defaultLocale: "en", locales: [{ tag: "en" }, { tag: "de", fallback: "en" }], layers: [] },
-  catalogs: [{ id: "product", manifestPaths: ["/work/runic.json"] }],
+  catalogs: [{ id: "product", manifestPaths: ["/work/rax.json"] }],
   documents: [
-    documentOf("en.rmf2", "en", entries.map(([key]) => key)),
-    documentOf("de.rmf2", "de", ["alpha_gamma", "beta_one", "files_x"]),
+    documentOf("en.ramf2", "en", entries.map(([key]) => key)),
+    documentOf("de.ramf2", "de", ["alpha_gamma", "beta_one", "files_x"]),
   ],
   review: {
     path: "product.review.json",
@@ -187,11 +187,11 @@ assert.equal(next.saveAndNextKind, "stale");
 
 // A blocked save (invalid text) stays on the message and says why.
 select("beta_two");
-saveResult = { kind: "invalid", path: "de.rmf2", result: { success: false, diagnostics: [] } };
+saveResult = { kind: "invalid", path: "de.ramf2", result: { success: false, diagnostics: [] } };
 assert.equal(await next.saveAndNext(), false);
 assert.equal(selection.selectedKey, "beta_two");
 assert.deepEqual(next.notice, { code: "ui_workbench_save_and_next_invalid", args: [] });
-saveResult = { kind: "refused", saved: [], path: "de.rmf2", message: "changed on disk" };
+saveResult = { kind: "refused", saved: [], path: "de.ramf2", message: "changed on disk" };
 assert.equal(await next.saveAndNext(), false);
 assert.equal(selection.selectedKey, "beta_two");
 assert.deepEqual(next.notice, { code: "ui_workbench_save_and_next_failed", args: [] });
@@ -207,8 +207,8 @@ busy.value = false;
 
 // A save that writes the message: the selected message is no longer missing, and Save and next still goes to the next
 // missing message after it.
-saveResult = { kind: "saved", saved: ["de.rmf2"], newer: false, message: "Saved" };
-const saved = { ...snapshot, documents: [snapshot.documents[0], documentOf("de.rmf2", "de", ["alpha_gamma", "beta_one", "beta_two", "files_x"])] };
+saveResult = { kind: "saved", saved: ["de.ramf2"], newer: false, message: "Saved" };
+const saved = { ...snapshot, documents: [snapshot.documents[0], documentOf("de.ramf2", "de", ["alpha_gamma", "beta_one", "beta_two", "files_x"])] };
 const nextAfterSave = next.saveAndNext();
 workspace.value = saved;
 assert.equal(await nextAfterSave, true);

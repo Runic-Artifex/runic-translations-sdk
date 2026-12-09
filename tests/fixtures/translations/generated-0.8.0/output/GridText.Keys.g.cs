@@ -9,20 +9,20 @@ public static partial class GridTextKeys
 {
     /// <summary>Key for <c>grid_empty</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_677269645f656d707479 { get; } = new global::Runic.Translations.TranslationKey("acme-grid", 0, "grid_empty");
+    public static global::RunicArtifex.Translations.TranslationKey r_677269645f656d707479 { get; } = new global::RunicArtifex.Translations.TranslationKey("acme-grid", 0, "grid_empty");
     /// <summary>Key for <c>grid_hint</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_677269645f68696e74 { get; } = new global::Runic.Translations.TranslationKey("acme-grid", 1, "grid_hint");
+    public static global::RunicArtifex.Translations.TranslationKey r_677269645f68696e74 { get; } = new global::RunicArtifex.Translations.TranslationKey("acme-grid", 1, "grid_hint");
     /// <summary>Key for <c>grid_new</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_677269645f6e6577 { get; } = new global::Runic.Translations.TranslationKey("acme-grid", 2, "grid_new");
+    public static global::RunicArtifex.Translations.TranslationKey r_677269645f6e6577 { get; } = new global::RunicArtifex.Translations.TranslationKey("acme-grid", 2, "grid_new");
     /// <summary>Key for <c>grid_rows</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_677269645f726f7773 { get; } = new global::Runic.Translations.TranslationKey("acme-grid", 3, "grid_rows");
+    public static global::RunicArtifex.Translations.TranslationKey r_677269645f726f7773 { get; } = new global::RunicArtifex.Translations.TranslationKey("acme-grid", 3, "grid_rows");
     /// <summary>Key for <c>grid_total</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_677269645f746f74616c { get; } = new global::Runic.Translations.TranslationKey("acme-grid", 4, "grid_total");
+    public static global::RunicArtifex.Translations.TranslationKey r_677269645f746f74616c { get; } = new global::RunicArtifex.Translations.TranslationKey("acme-grid", 4, "grid_total");
     /// <summary>Key for <c>grid_updated</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_677269645f75706461746564 { get; } = new global::Runic.Translations.TranslationKey("acme-grid", 5, "grid_updated");
+    public static global::RunicArtifex.Translations.TranslationKey r_677269645f75706461746564 { get; } = new global::RunicArtifex.Translations.TranslationKey("acme-grid", 5, "grid_updated");
 }

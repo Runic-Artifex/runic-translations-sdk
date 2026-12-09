@@ -1,7 +1,7 @@
 // The source commit of an npm archive (D069.2; eng/release/README.md, "npm archive source commit"): the commit that
 // last changed the package's inputs, not the build's HEAD. Bun packs with fixed mtimes, modes and entry order, so the
 // archive bytes depend only on these inputs and the stamped version, and a commit outside them (a workflow, a .NET
-// project, the editor, a document) leaves the archive, and so its integrity in runic-sdk's template locks, unchanged.
+// project, the editor, a document) leaves the archive, and so its integrity in rax-sdk's template locks, unchanged.
 //
 // A package's inputs are its directory, the directories of the workspace packages it depends on (transitively), and
 // the shared build inputs. Keep the set conservative: a missing input lets two different archives share a gitHead.

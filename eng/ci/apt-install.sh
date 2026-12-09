@@ -5,7 +5,7 @@
 # Downloading and installing are separate phases. The x64 runners' mirror list
 # (/etc/apt/apt-mirrors.txt) starts with an Azure or an EC2 mirror depending on the
 # runner image, and either can crawl: in November 2026 the EC2 mirror delivered
-# about 100 kB/s while the Azure one delivered 3-8 MB/s (runic-sdk#1129), and 40 kB/s
+# about 100 kB/s while the Azure one delivered 3-8 MB/s (sdk#1129), and 40 kB/s
 # here (#258). Neither is assumed slow. Instead, before the first download the
 # script measures each candidate mirror with a ranged GET (APT_PROBE_BYTES, 2 MB)
 # of the largest archive to fetch, in parallel and at most APT_PROBE_SECONDS (8)
@@ -37,7 +37,7 @@
 #
 # --resolve only runs apt-get update and prints a 16-character hash of the archive
 # file names (name_version_arch.deb) the packages need from a cold archive cache, or
-# nothing when apt cannot tell; the action puts it in its cache key (runic-sdk#1131), so
+# nothing when apt cannot tell; the action puts it in its cache key (sdk#1131), so
 # a new package version gets a new entry. A later install with APT_UPDATED=true reuses
 # those indexes and skips its first apt-get update.
 set -euo pipefail
@@ -163,8 +163,8 @@ apply_order() {
       tags=$(tr -s ' \t' '\n' <<<"${entry#"$uri"}" | grep -v -e '^$' -e '^priority:' | paste -sd'\t' - || true)
       i=$((i + 1))
       printf '%s\tpriority:%d%s\n' "$uri" "$i" "${tags:+$tab$tags}"
-    done | sudo tee "$mirror_list.runic" >/dev/null
-    sudo mv "$mirror_list.runic" "$mirror_list"
+    done | sudo tee "$mirror_list.rax" >/dev/null
+    sudo mv "$mirror_list.rax" "$mirror_list"
   elif [ "$mode" = plain ]; then
     while IFS= read -r file; do
       sed "s#://${original//./\\.}/#://${order[0]}/#g" "$file" | sudo tee "${file#"$originals/files"}" >/dev/null

@@ -5,10 +5,10 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
-using Runic.CommandLine;
-using Runic.CommandLine.Generated;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// Generated command catalog that routes the editor's interactive and headless surface.
@@ -24,7 +24,7 @@ namespace Runic.Translations.Editor;
 /// editor-only <c>--browser</c> and <c>--smoke-test</c> options as unknown options with a
 /// usage error; repeated or unknown options fail fast with focused usage diagnostics
 /// instead of being silently ignored or resolved last-one-wins; and a build without
-/// the embedded packaged web UI fails gracefully as unavailable (fault <c>REDIT0004</c>,
+/// the embedded packaged web UI fails gracefully as unavailable (fault <c>RAXEDIT0004</c>,
 /// exit code 1) instead of crashing with an unhandled directory exception.
 /// </para>
 /// </remarks>
@@ -36,14 +36,14 @@ internal static class EditorCommandModule
 
     /// <summary>
     /// Creates the single parser-neutral editor command catalog. <c>--format human|json</c> selects the output, as in
-    /// every Runic tool; <c>--runic-output</c>, its spelling before Runic.CommandLine 0.8, is a hidden alias. Each
+    /// every Runic tool; <c>--rax-output</c>, its spelling before RunicArtifex.CommandLine 0.8, is a hidden alias. Each
     /// command's human output is its result's summary or its failure, written by <see cref="PresentOutcomeAsync"/>;
-    /// JSON output is the default <c>runic.commandline/1</c> envelope.
+    /// JSON output is the default <c>rax.commandline/1</c> envelope.
     /// </summary>
     public static CommandCatalog CreateCatalog() =>
         GeneratedCommandCatalog.Create(static builder =>
         {
-            builder.OutputSelector("--format", "--runic-output");
+            builder.OutputSelector("--format", "--rax-output");
             foreach (string command in Commands) builder.PresentOutcome<EditorCommandResult>(command, PresentOutcomeAsync);
         });
 
@@ -89,7 +89,7 @@ internal static class EditorCommandModule
             new CommandPath([command]),
             outputMode,
             culture,
-            "runic-translations-editor");
+            "rax-translations-editor");
         CommandOutcome<EditorCommandResult> outcome = fault is null
             ? CommandOutcome.Success(result!, null)
             : CommandOutcome.Failure<EditorCommandResult>(exitCategory, fault, null, humanFailureOutput);
@@ -106,7 +106,7 @@ internal static class EditorCommandModule
     /// <summary>Opens the interactive editor workspace; this is the root fallback for bare invocations.</summary>
     [Command("edit", Description = "Open the translations editor.")]
     [DefaultCommand]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> Edit(
         [FromServices] IEditorCommandOperations operations,
         [Argument(AllowMultipleValues = true)] IReadOnlyList<string> workspace,
@@ -132,7 +132,7 @@ internal static class EditorCommandModule
     /// Editor-only options (<c>--browser</c>, <c>--smoke-test</c>) are rejected with a usage error.
     /// </summary>
     [Command("validate", Description = "Validate the selected workspace.")]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> Validate(
         [FromServices] IEditorCommandOperations operations,
         [Argument(AllowMultipleValues = true)] IReadOnlyList<string> workspace,
@@ -149,7 +149,7 @@ internal static class EditorCommandModule
 
     /// <summary>Creates the privacy-bounded diagnostic ZIP for explicit local support collection.</summary>
     [Command("diagnostics", Description = "Report workspace diagnostics.")]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> Diagnostics(
         [FromServices] IEditorCommandOperations operations,
         [Argument(AllowMultipleValues = true)] IReadOnlyList<string> workspace,
@@ -160,7 +160,7 @@ internal static class EditorCommandModule
 
     /// <summary>Exports XLIFF documents or portable review JSON from one workspace.</summary>
     [Command("export", Description = "Export translations for review.")]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> Export(
         [FromServices] IEditorCommandOperations operations,
         [Argument(AllowMultipleValues = true)] IReadOnlyList<string> workspace,
@@ -174,7 +174,7 @@ internal static class EditorCommandModule
 
     /// <summary>Reports the reviewable diff and refusals for an XLIFF or review JSON import without writing files.</summary>
     [Command("report", Description = "Preview an import without applying changes.")]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> Report(
         [FromServices] IEditorCommandOperations operations,
         [Argument(AllowMultipleValues = true)] IReadOnlyList<string> workspace,
@@ -188,7 +188,7 @@ internal static class EditorCommandModule
 
     /// <summary>Previews and, only with <c>--apply</c>, commits one XLIFF or review JSON import.</summary>
     [Command("import", Description = "Apply reviewed translation changes.")]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> Import(
         [FromServices] IEditorCommandOperations operations,
         [Argument(AllowMultipleValues = true)] IReadOnlyList<string> workspace,
@@ -206,7 +206,7 @@ internal static class EditorCommandModule
     /// window's loopback surface serves the page to one browser, and no native window opens.
     /// </summary>
     [Command("serve", Description = "Serve the editor in a browser.")]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> Serve(
         [FromServices] IEditorCommandOperations operations,
         [Argument(AllowMultipleValues = true)] IReadOnlyList<string> workspace,
@@ -227,7 +227,7 @@ internal static class EditorCommandModule
     /// desktop shows the editor's window with its icon and lists it with the applications. Nothing else writes them.
     /// </summary>
     [Command("desktop-entry install", Description = "Install the editor's desktop entry and icon for the current user (Linux).")]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> InstallDesktopEntry(
         [FromServices] IEditorCommandOperations operations,
         CommandExecutionContext context) =>
@@ -235,7 +235,7 @@ internal static class EditorCommandModule
 
     /// <summary>Removes the desktop entry and icon that <c>desktop-entry install</c> wrote.</summary>
     [Command("desktop-entry uninstall", Description = "Remove the editor's desktop entry and icon (Linux).")]
-    [CommandResult("runic.editor.command/1", typeof(EditorCommandJsonContext))]
+    [CommandResult("rax.editor.command/1", typeof(EditorCommandJsonContext))]
     public static Task<CommandOutcome<EditorCommandResult>> UninstallDesktopEntry(
         [FromServices] IEditorCommandOperations operations,
         CommandExecutionContext context) =>
@@ -305,7 +305,7 @@ internal sealed class EditorCommandResultCodec : ICommandResultCodec<EditorComma
 {
     internal static EditorCommandResultCodec Instance { get; } = new();
 
-    public string PayloadType => "runic.editor.command/1";
+    public string PayloadType => "rax.editor.command/1";
 
     public JsonTypeInfo<EditorCommandResult> TypeInfo => EditorCommandJsonContext.Default.EditorCommandResult;
 

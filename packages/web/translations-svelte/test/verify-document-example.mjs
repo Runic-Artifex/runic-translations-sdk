@@ -1,4 +1,4 @@
-// Maintains specs/translations/examples/rmf2-document: generates its ESM output with the repository CLI and
+// Maintains specs/translations/examples/ramf2-document: generates its ESM output with the repository CLI and
 // checks the page in Chromium for semantics, keyboard access, selection and copy, locale changes and callback retirement.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -9,12 +9,12 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const repository = fileURLToPath(new URL("../../../../", import.meta.url));
-const example = resolve(repository, "specs/translations/examples/rmf2-document");
-const generated = mkdtempSync(join(tmpdir(), "runic-document-example-"));
+const example = resolve(repository, "specs/translations/examples/ramf2-document");
+const generated = mkdtempSync(join(tmpdir(), "rax-document-example-"));
 const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json" };
 let browser;
 try {
-  execFileSync("dotnet", ["run", "--project", resolve(repository, "tools/dotnet-runic-translations"), "--",
+  execFileSync("dotnet", ["run", "--project", resolve(repository, "tools/RunicArtifex.Translations.Tool"), "--",
     "generate", "--project", example, "--output", generated, "--emit-esm"], { cwd: repository, stdio: ["ignore", "ignore", "inherit"] });
 
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.WEBUI_BROWSER_PATH, headless: true });
@@ -28,7 +28,7 @@ try {
     catch { route.fulfill({ status: 404, body: "" }); }
   });
   await page.goto("http://example.test/browser.html");
-  await page.waitForSelector("#help .runic-leaf");
+  await page.waitForSelector("#help .rax-leaf");
   const help = page.locator("#help");
   const status = () => page.locator("#status").textContent();
 
@@ -104,7 +104,7 @@ try {
   assert.equal(await page.evaluate(() => window.retained.action.isConnected), false);
 
   assert.deepEqual(errors, []);
-  console.log("PASS RMF2 document example: semantics, keyboard, selection and copy, locale change and callback retirement.");
+  console.log("PASS RAMF2 document example: semantics, keyboard, selection and copy, locale change and callback retirement.");
 } finally {
   await browser?.close();
   rmSync(generated, { recursive: true, force: true });

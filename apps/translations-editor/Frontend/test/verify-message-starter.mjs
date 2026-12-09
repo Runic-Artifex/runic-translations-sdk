@@ -46,7 +46,7 @@ const { MessageDraftStore } = await import("../src/lib/state/message-draft-store
 }
 
 await mockExecute("LoadWorkspace", {});
-const path = "fr.rmf2";
+const path = "fr.ramf2";
 const saved = "files {\n  open = Ouvrir\n}\n";
 const snapshot = {
   root: "/work",

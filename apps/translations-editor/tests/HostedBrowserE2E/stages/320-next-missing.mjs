@@ -4,8 +4,8 @@ import { readFile, writeFile } from "node:fs/promises";
 // D074.1, Next missing: the toolbar button and Alt+↓ select the next message missing in the selected locale in the
 // order of the tree, Alt+↑ the previous one. At the end of the list they wrap to the other end and say so. With the
 // outdated filter on, the button steps through outdated messages and is named for them.
-// Adds alpha.first and zeta to the base locale (de.rmf2), so English misses alpha.first, files.deleted and zeta, and
-// hands the original de.rmf2 on as `deBeforeNextMissing`. Leaves English, zeta selected and nothing unsaved.
+// Adds alpha.first and zeta to the base locale (de.ramf2), so English misses alpha.first, files.deleted and zeta, and
+// hands the original de.ramf2 on as `deBeforeNextMissing`. Leaves English, zeta selected and nothing unsaved.
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function nextMissing(context) {
   const { page, pageErrors, waitFor, select, saveState, reloadFiles, messageRow, handoff } = context;

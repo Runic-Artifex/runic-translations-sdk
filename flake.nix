@@ -47,12 +47,12 @@
             DOTNET_NOLOGO = "1";
             # .NET, Node and Bun load the same ICU major here, so LocalizedFormatComparisonTests must compare dates
             # strictly; it fails instead of only reporting them when a toolchain update splits the versions.
-            RUNIC_EXPECT_STRICT_DATES = "1";
+            RAX_EXPECT_STRICT_DATES = "1";
             DOTNET_ROOT = "${dotnet}/share/dotnet";
             shellHook = ''export NUGET_PACKAGES="$PWD/.cache/nuget"'';
           };
           # Optional editor runtime from this flake's lock. Desktop D-Bus and portal services remain owned by the
-          # user session. gtk4 and webkitgtk_6_0 are what the editor's Runic Desktop host loads on Linux (runic-sdk's
+          # user session. gtk4 and webkitgtk_6_0 are what the editor's Runic Desktop host loads on Linux (rax-sdk's
           # `desktop-gtk4` host), with glib, glib-networking, gsettings-desktop-schemas and the gst plugins.
           editorRuntime = with pkgs; [
             gtk4 webkitgtk_6_0 glib glib-networking

@@ -3,44 +3,44 @@
   "version": "0.16.0",
   "nuget": [
     {
-      "name": "Runic.Translations",
-      "project": "packages/dotnet/Runic.Translations/Runic.Translations.csproj"
+      "name": "RunicArtifex.Translations",
+      "project": "packages/dotnet/RunicArtifex.Translations/RunicArtifex.Translations.csproj"
     },
     {
-      "name": "Runic.Translations.Build",
-      "project": "packages/dotnet/Runic.Translations.Build/Runic.Translations.Build.csproj"
+      "name": "RunicArtifex.Translations.Build",
+      "project": "packages/dotnet/RunicArtifex.Translations.Build/RunicArtifex.Translations.Build.csproj"
     },
     {
-      "name": "Runic.Translations.CommandLine",
-      "project": "packages/dotnet/Runic.Translations.CommandLine/Runic.Translations.CommandLine.csproj"
+      "name": "RunicArtifex.Translations.CommandLine",
+      "project": "packages/dotnet/RunicArtifex.Translations.CommandLine/RunicArtifex.Translations.CommandLine.csproj"
     },
     {
-      "name": "Runic.Translations.Hosting",
-      "project": "packages/dotnet/Runic.Translations.Hosting/Runic.Translations.Hosting.csproj"
+      "name": "RunicArtifex.Translations.Hosting",
+      "project": "packages/dotnet/RunicArtifex.Translations.Hosting/RunicArtifex.Translations.Hosting.csproj"
     },
     {
-      "name": "Runic.Translations.Tooling",
-      "project": "packages/dotnet/Runic.Translations.Tooling/Runic.Translations.Tooling.csproj"
+      "name": "RunicArtifex.Translations.Tooling",
+      "project": "packages/dotnet/RunicArtifex.Translations.Tooling/RunicArtifex.Translations.Tooling.csproj"
     },
     {
-      "name": "Runic.Translations.Wpf",
-      "project": "packages/dotnet/Runic.Translations.Wpf/Runic.Translations.Wpf.csproj"
+      "name": "RunicArtifex.Translations.Wpf",
+      "project": "packages/dotnet/RunicArtifex.Translations.Wpf/RunicArtifex.Translations.Wpf.csproj"
     },
     {
-      "name": "Runic.Translations.Templates",
-      "project": "tools/Runic.Translations.Templates/Runic.Translations.Templates.csproj",
+      "name": "RunicArtifex.Translations.Templates",
+      "project": "tools/RunicArtifex.Translations.Templates/RunicArtifex.Translations.Templates.csproj",
       "kind": "template"
     },
     {
-      "name": "dotnet-runic-translations",
-      "project": "tools/dotnet-runic-translations/dotnet-runic-translations.csproj",
+      "name": "RunicArtifex.Translations.Tool",
+      "project": "tools/RunicArtifex.Translations.Tool/RunicArtifex.Translations.Tool.csproj",
       "kind": "tool"
     }
   ],
   "npm": [
     {
-      "name": "@runic-artifex/vite-plugin-runic-translations",
-      "path": "packages/web/vite-plugin-runic-translations"
+      "name": "@runic-artifex/vite-plugin-rax-translations",
+      "path": "packages/web/vite-plugin-rax-translations"
     },
     {
       "name": "@runic-artifex/translations-svelte",
@@ -52,6 +52,6 @@
     }
   ],
   "editor": {
-    "project": "apps/translations-editor/Runic.Translations.Editor.csproj"
+    "project": "apps/translations-editor/RunicArtifex.Translations.Editor.csproj"
   }
 }

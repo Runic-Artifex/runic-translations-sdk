@@ -65,7 +65,7 @@ that may receive message arguments.
 
 - `version` is the integer `2`, `catalog` the catalog ID and
   `contractFingerprint` the writer's lowercase `sha256:` caller fingerprint.
-- `key` is the message's key name (.NET `TranslationKey.Name`). For an RMF2
+- `key` is the message's key name (.NET `TranslationKey.Name`). For an RAMF2
   catalog that is the generated ID (`steps_build` for the source path
   `steps.build`); the dotted path is not a key and is never matched. It is never
   a process-local integer.

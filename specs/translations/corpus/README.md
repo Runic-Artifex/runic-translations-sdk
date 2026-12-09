@@ -2,25 +2,25 @@
 
 The current release contract is exercised by sixteen complementary fixtures:
 
-- [`rmf2-v1/index.json`](rmf2-v1/index.json) is the cross-backend release oracle
-  for resource syntax `rmf2-v1` executed as `rmf2-execution-v2`, grammar/AST and
+- [`ramf2-v1/index.json`](ramf2-v1/index.json) is the cross-backend release oracle
+  for resource syntax `ramf2-v1` executed as `ramf2-execution-v2`, grammar/AST and
   artifact 5, runtime ABI 3, ESM ABI 4, and generated-name mapping 1;
-- [`rmf2-document-v1`](rmf2-document-v1/README.md) is the cross-backend oracle
+- [`ramf2-document-v1`](ramf2-document-v1/README.md) is the cross-backend oracle
   for document profile v1: block structure, skeletons, occurrences, plain-text
   projection and pack rejection;
 - [`semantic-v5`](semantic-v5/README.md) isolates normalized AST and semantic
   validation cases;
 - [`v5-project`](v5-project/README.md) isolates project linking, caller and
   freshness hashes, generated backends, and strict pack decoding;
-- [`rmf2-list-conformance.json`](rmf2-list-conformance.json) is the
-  cross-backend oracle for `:runic:list`: the 0.8 locale families and locales
+- [`ramf2-list-conformance.json`](ramf2-list-conformance.json) is the
+  cross-backend oracle for `:rax:list`: the 0.8 locale families and locales
   whose patterns differ in kind (`pt-PT`, scripts, `mi` text after `{1}`), each
   type and style, the Spanish `y`/`e` and `o`/`u` forms and the Hebrew `ו-`.
   Each case must format exactly as expected in a linked .NET message, a loaded
   .NET pack, generated ESM and a dynamically decoded ESM artifact. The
   expectations are `Intl.ListFormat`'s output;
-- [`rmf2-relative-time-conformance.json`](rmf2-relative-time-conformance.json)
-  is the cross-backend oracle for `:runic:relative-time`: CLDR plural
+- [`ramf2-relative-time-conformance.json`](ramf2-relative-time-conformance.json)
+  is the cross-backend oracle for `:rax:relative-time`: CLDR plural
   categories, past and future, `numeric=auto` texts and localized digits. The
   expectations are `Intl.RelativeTimeFormat`'s output; .NET and the ESM
   runtime must format each case exactly;
@@ -33,14 +33,14 @@ The current release contract is exercised by sixteen complementary fixtures:
   canonicalization and negotiation of non-canonical inputs (case, `_`, POSIX
   code sets, extensions, grandfathered and malformed tags) and of 1,500
   generated two- to four-entry preference lists;
-- [`rmf2-grouping-conformance.json`](rmf2-grouping-conformance.json) is the
+- [`ramf2-grouping-conformance.json`](ramf2-grouping-conformance.json) is the
   cross-backend oracle for `useGrouping` on `:integer` and `:number`: the
   `auto` default in every supported locale family, each value in `en`, `de`,
   `es` and `it`, dynamic and inherited options. The expectations are
   `Intl.NumberFormat`'s output for the same option and must format exactly in
   the same four routes as the list corpus;
-- [`rmf2-date-percent-conformance.json`](rmf2-date-percent-conformance.json) is
-  the cross-backend oracle for [localized formatting](../rmf2-execution-v2.md#localized-formatting):
+- [`ramf2-date-percent-conformance.json`](ramf2-date-percent-conformance.json) is
+  the cross-backend oracle for [localized formatting](../ramf2-execution-v2.md#localized-formatting):
   every supported locale family's `:date`, `:time` and `:datetime` styles and
   percentages, IANA time zones, and the formatting locale of a requested tag
   (`requested`, default `locale`) over the case's content `locale`, including the
@@ -83,9 +83,9 @@ The current release contract is exercised by sixteen complementary fixtures:
   comparison writes it with `--test-parameter update-engine-coverage=true` and
   fails when Node, or Bun on Linux, covers a different set under the recorded
   ICU version;
-- [`rmf2-currency-unit-conformance.json`](rmf2-currency-unit-conformance.json)
+- [`ramf2-currency-unit-conformance.json`](ramf2-currency-unit-conformance.json)
   is the cross-backend oracle for `:currency`, `:unit` and `:number
-  runic:notation=compact` (D055.4): 3,794 cases over 41 requested locales
+  rax:notation=compact` (D055.4): 3,794 cases over 41 requested locales
   (regional ones such as `de-CH` and `en-IN`, native digits in `ar-EG`, `bn`,
   `fa`, `my` and `mr`, right-to-left `ar`, `fa`, `he` and `ur`, and rich plurals
   in `ru`, `pl`, `cs`, `ga` and `cy`), with every currency display, accounting,
@@ -95,17 +95,17 @@ The current release contract is exercised by sixteen complementary fixtures:
   values are `Intl.NumberFormat` output on ICU 78 except where a `note` records
   ICU departing from CLDR; all four routes must match exactly, with isolation off
   (the bidi corpus covers it);
-- [`rmf2-format-data-invalid.json`](rmf2-format-data-invalid.json) holds
+- [`ramf2-format-data-invalid.json`](ramf2-format-data-invalid.json) holds
   [pack recipes](#pack-recipes) that craft the `formatData` of a compiled locale
-  artifact (`packBase`) so that both runtimes reject it as `RTR0023/malformed`
-  in exact packs and overlays (`Rmf2FormatDataValidationTests`, the
-  [embedded format data rules](../rmf2-execution-v2.md#embedded-format-data));
+  artifact (`packBase`) so that both runtimes reject it as `RAXTR0023/malformed`
+  in exact packs and overlays (`Ramf2FormatDataValidationTests`, the
+  [embedded format data rules](../ramf2-execution-v2.md#embedded-format-data));
 - [`currency-unit-divergences.json`](currency-unit-divergences.json) lists, by
   locale and kind, where `CurrencyUnitComparisonTests` (every CLDR locale, .NET
   and ESM agreeing exactly) differs from `Intl.NumberFormat` on ICU 78, with the
   reason; the test fails when a listed difference no longer occurs;
-- [`rmf2-bidi-conformance.json`](rmf2-bidi-conformance.json) is the cross-backend
-  oracle for [placeholder isolation](../rmf2-execution-v2.md#bidirectional-text):
+- [`ramf2-bidi-conformance.json`](ramf2-bidi-conformance.json) is the cross-backend
+  oracle for [placeholder isolation](../ramf2-execution-v2.md#bidirectional-text):
   MF2's default bidi strategy in left-to-right (`en`) and right-to-left (`ar`,
   `he`) messages, with the catalog's `bidiIsolation` on, off and default (decided
   per call, including a right-to-left request on a left-to-right catalog through
@@ -135,10 +135,10 @@ produces for these corpora, so that a runtime without the C# compiler can run
 them.
 
 [`xliff-v3`](xliff-v3/README.md) holds XLIFF profile v3 interchange cases: modeled TMS
-files, partial and stale files, placeholders, nested groups and the expected `.rmf2` sources after
+files, partial and stale files, placeholders, nested groups and the expected `.ramf2` sources after
 `xliff import`.
 
-The name `rmf2-v1` denotes the resource-file syntax. It does not select a retired
+The name `ramf2-v1` denotes the resource-file syntax. It does not select a retired
 runtime, artifact, or emitter. Current runners compile every fixture through the
 typed v5 project model.
 
@@ -149,7 +149,7 @@ locale artifact v5. [`compiled/`](compiled/index.json) commits what it produces,
 so that a runtime with only a pack reader (Rust, C++) runs the same cases. Each
 entry of `compiled/index.json` is one group:
 
-- `id`, such as `rmf2-v1/de` or `list/en`, and `corpus`, the corpus file the
+- `id`, such as `ramf2-v1/de` or `list/en`, and `corpus`, the corpus file the
   group serves, relative to this directory;
 - `artifact`, the exact bytes of the locale artifact (an exact pack), and its
   `sha256`;
@@ -164,9 +164,9 @@ The message corpora (list, grouping, date and percent, bidi, currency and unit)
 compile one project per locale (bidi: per locale and `bidiIsolation`), with the
 locale as base locale, the corpus's `formats` for currency and unit, isolation
 `off` except in the bidi corpus, and the cases as `vector0`, `vector1`, … in
-corpus order. `rmf2-v1`, `rmf2-document-v1` and `v5-project` compile their own
+corpus order. `ramf2-v1`, `ramf2-document-v1` and `v5-project` compile their own
 project, the transport corpus its `writer` and `reader` catalogs, and
-`format-data-invalid` the English catalog that `rmf2-format-data-invalid.json`
+`format-data-invalid` the English catalog that `ramf2-format-data-invalid.json`
 describes. The relative-time, plural and negotiation corpora need no compiled
 message.
 
@@ -179,8 +179,8 @@ only for the linked and generated routes.
 
 ## Pack recipes
 
-A rejection case (`invalidPacks` in `rmf2-v1` and `rmf2-document-v1`,
-`validPacks`, the cases of `rmf2-format-data-invalid.json`) builds its pack from
+A rejection case (`invalidPacks` in `ramf2-v1` and `ramf2-document-v1`,
+`validPacks`, the cases of `ramf2-format-data-invalid.json`) builds its pack from
 the compiled artifact that the file's `packBase` names, with one of:
 
 - `patch`, an [RFC 6902](https://www.rfc-editor.org/rfc/rfc6902) JSON Patch
@@ -213,7 +213,7 @@ corpus value uses the member names `$text`, `$items` or `$arguments` otherwise.
 Every case and every divergence entry has an `id`, unique within its file
 (`locale-negotiation.json` names its groups), so that status files and reports
 can key a case as `<file stem>/<id>`, such as
-`rmf2-list-conformance/en-conjunction-long-two`. A change to an existing case's
+`ramf2-list-conformance/en-conjunction-long-two`. A change to an existing case's
 content gets a new id.
 
 ## Published 0.3 historical fixture boundary

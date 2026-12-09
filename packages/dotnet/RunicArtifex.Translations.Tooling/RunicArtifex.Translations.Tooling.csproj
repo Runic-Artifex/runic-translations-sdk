@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/translations.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxTranslationsGeneratorTargetFramework)</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.Tooling</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.Tooling</RootNamespace>
+    <PackageId>RunicArtifex.Translations.Tooling</PackageId>
+    <!-- Packed under lib/; its public API is tracked in PublicAPI.*.txt. -->
+    <RaxTrackPublicApi>true</RaxTrackPublicApi>
+    <Description>MF2 compiler, interchange, and transactional authoring facade for Runic Translations.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);BundleToolingAssemblies</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+  <Target Name="BuildToolingAssemblies" BeforeTargets="BundleToolingAssemblies" DependsOnTargets="ResolveProjectReferences" Condition="'$(NoBuild)' != 'true'" />
+  <Target Name="BundleToolingAssemblies">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(OutputPath)RunicArtifex.Translations.Authoring.dll" PackagePath="lib/$(TargetFramework)" />
+      <TfmSpecificPackageFile Include="$(OutputPath)RunicArtifex.Translations.Compiler.dll" PackagePath="lib/$(TargetFramework)" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <InternalsVisibleTo Include="RunicArtifex.Translations.Editor" />
+    <InternalsVisibleTo Include="RunicArtifex.Translations.Tool" />
+    <InternalsVisibleTo Include="RunicArtifex.Translations.Tooling.Tests" />
+    <ProjectReference Include="..\..\..\tools\RunicArtifex.Translations.Compiler\RunicArtifex.Translations.Compiler.csproj" PrivateAssets="all" />
+    <ProjectReference Include="..\RunicArtifex.Translations.Authoring\RunicArtifex.Translations.Authoring.csproj" PrivateAssets="all" />
+    <None Include="..\..\..\specs\translations\schemas\project-v1.schema.json" Pack="true" PackagePath="schemas" />
+    <None Include="..\..\..\specs\translations\schemas\message-ast-v5.schema.json" Pack="true" PackagePath="schemas" />
+    <None Include="..\..\..\specs\translations\schemas\locale-artifact-v5.schema.json" Pack="true" PackagePath="schemas" />
+    <None Include="..\..\..\specs\translations\schemas\external-pack-v5.schema.json" Pack="true" PackagePath="schemas" />
+    <None Include="..\..\..\specs\translations\schemas\web-module-manifest-v3.schema.json" Pack="true" PackagePath="schemas" />
+    <None Include="..\..\..\specs\translations\schemas\interchange-review-v2.schema.json" Pack="true" PackagePath="schemas" />
+    <None Include="..\..\..\specs\translations\schemas\review-sources-v1.schema.json" Pack="true" PackagePath="schemas" />
+    <None Update="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\..\specs\translations\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\..\specs\translations\cldr\LICENSE" Pack="true" PackagePath="licenses" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/translations.targets" />
+</Project>

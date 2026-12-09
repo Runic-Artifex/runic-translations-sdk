@@ -43,7 +43,7 @@
     onformatraw: () => void;
     /** The message's `@maxLength` in this locale: the counter shows the text against it (#225 P21). */
     maxLength?: number;
-    /** The compiler's RTR0098 text for this message, shown at the field while the text is over the limit. */
+    /** The compiler's RAXTR0098 text for this message, shown at the field while the text is over the limit. */
     lengthWarning?: string;
     /** The empty starter of a missing translation is being prepared. */
     starterLoading?: boolean;
@@ -83,7 +83,7 @@
   }: Props = $props();
 
   const ui = getUiText();
-  // The composer counts what the translator writes, as RTR0098 measures it with a limit: the literal text of the longest
+  // The composer counts what the translator writes, as RAXTR0098 measures it with a limit: the literal text of the longest
   // variant, without placeholders or the MF2 syntax around it, so an empty starter counts 0. The file view counts the file.
   let length = $derived(mode === "translation" ? messageLength(authoring, value) : value.length);
   let limit = $derived(mode === "translation" ? lengthLimit(length, maxLength) : undefined);

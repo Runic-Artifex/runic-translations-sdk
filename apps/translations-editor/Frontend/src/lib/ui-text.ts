@@ -1,5 +1,5 @@
 import { createContext } from "svelte";
-import { m } from "virtual:runic-translations/editor";
+import { m } from "virtual:rax-translations/editor";
 
 /**
  * The editor's UI text is deliberately scoped to one rendered application.

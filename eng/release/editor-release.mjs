@@ -21,20 +21,20 @@ import { assemble, check, editorNotesDirectory, repositoryPaths } from "./notes.
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const MANIFEST = "package-manifest.json";
-export const MANIFEST_SCHEMA = "runic.translations.editor-package/1";
-export const REPOSITORY = "Runic-Artifex/runic-translations-sdk";
+export const MANIFEST_SCHEMA = "rax.translations.editor-package/1";
+export const REPOSITORY = "Runic-Artifex/translations";
 
-// apps/translations-editor/Directory.Build.props, RunicTranslationsEditorVersion: plain x.y.z (D026, D078.3).
+// apps/translations-editor/Directory.Build.props, RaxTranslationsEditorVersion: plain x.y.z (D026, D078.3).
 export function editorVersion(repository = root) {
   const props = readFileSync(join(repository, "apps/translations-editor/Directory.Build.props"), "utf8");
-  const version = /<RunicTranslationsEditorVersion>([^<]+)<\/RunicTranslationsEditorVersion>/.exec(props)?.[1];
+  const version = /<RaxTranslationsEditorVersion>([^<]+)<\/RaxTranslationsEditorVersion>/.exec(props)?.[1];
   if (!version || !/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`The editor's version must be a plain x.y.z, not ${version ?? "(none)"}.`);
   return version;
 }
 
 export function checkTag(tag, version = editorVersion()) {
   if (tag !== `editor-v${version}`)
-    throw new Error(`The tag ${tag} does not name the editor's version: tag editor-v${version}, or raise RunicTranslationsEditorVersion first.`);
+    throw new Error(`The tag ${tag} does not name the editor's version: tag editor-v${version}, or raise RaxTranslationsEditorVersion first.`);
 }
 
 // The notes of the editor's release: eng/release/notes/editor/<version>.md, which the release pull request assembles
@@ -112,8 +112,8 @@ export function manifestProblems(directory) {
 export const checksumLine = path => `${sha256(path)}  ${basename(path)}\n`;
 
 function editorExecutable(directory) {
-  const windows = join(directory, "Runic.Translations.Editor.exe");
-  return existsSync(windows) ? windows : join(directory, "Runic.Translations.Editor");
+  const windows = join(directory, "RunicArtifex.Translations.Editor.exe");
+  return existsSync(windows) ? windows : join(directory, "RunicArtifex.Translations.Editor");
 }
 
 function git(...args) {

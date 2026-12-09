@@ -44,7 +44,7 @@ function createHistory(options = {}) {
     snapshot: () => snapshot.value,
     drafts,
     diagnostics: { record: (source, path) => calls.push(`record ${source} ${path}`) },
-    selection: { currentDocument: { path: "de.rmf2" }, showStep: (step) => calls.push(`show ${step.path} ${step.key ?? ""}`.trim()) },
+    selection: { currentDocument: { path: "de.ramf2" }, showStep: (step) => calls.push(`show ${step.path} ${step.key ?? ""}`.trim()) },
     feedback,
     load: async () => { calls.push("load"); },
     install: () => calls.push("install"),
@@ -102,8 +102,8 @@ function createHistory(options = {}) {
 
 // An unsaved step of the selected document is undone first: shown, validated again, and the fields redrawn.
 {
-  const step = { path: "de.rmf2", key: "greeting", kind: "edit", message: "greeting" };
-  const { history, calls, steps, blocked, feedback, settleQueue } = createHistory({ steps: { "de.rmf2": [step], "en.rmf2": [{ path: "en.rmf2", kind: "file-edit" }] } });
+  const step = { path: "de.ramf2", key: "greeting", kind: "edit", message: "greeting" };
+  const { history, calls, steps, blocked, feedback, settleQueue } = createHistory({ steps: { "de.ramf2": [step], "en.ramf2": [{ path: "en.ramf2", kind: "file-edit" }] } });
   assert.equal(history.undoStep, step);
   assert.equal(history.undoLabel, 'ui_toolbar_undo_unsaved {"change":"ui_history_change_edit","message":"greeting"}');
   assert.equal(history.changeName({ kind: "copy-source" }), "ui_history_change_copy_source");
@@ -112,13 +112,13 @@ function createHistory(options = {}) {
   assert.equal(history.canUndo, true, "Unsaved steps do not wait for the saved history.");
   history.undo();
   await settleQueue();
-  assert.deepEqual(calls, ["settled", "drafts.undo de.rmf2", "show de.rmf2 greeting", "refresh de.rmf2", "record validation de.rmf2"]);
+  assert.deepEqual(calls, ["settled", "drafts.undo de.ramf2", "show de.ramf2 greeting", "refresh de.ramf2", "record validation de.ramf2"]);
   assert.equal(feedback.clientError, undefined);
   assert.equal(history.revision, 1);
-  assert.deepEqual(steps.value["de.rmf2"], []);
+  assert.deepEqual(steps.value["de.ramf2"], []);
 
   // Then another document's latest step; a blocked unsaved history waits.
-  assert.equal(history.undoStep.path, "en.rmf2");
+  assert.equal(history.undoStep.path, "en.ramf2");
   blocked.value = { history: false, drafts: true };
   assert.equal(history.canUndo, false);
   calls.length = 0;

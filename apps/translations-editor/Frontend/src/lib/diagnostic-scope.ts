@@ -32,7 +32,7 @@ export interface DiagnosticSelection {
 export interface DiagnosticGroups {
   /** The selected message's diagnostics in the selected locale. */
   message: PlacedDiagnostic[];
-  /** Every other error (other messages, other locales, runic.json, a file's structure): any error blocks saving, so they are never collapsed. */
+  /** Every other error (other messages, other locales, rax.json, a file's structure): any error blocks saving, so they are never collapsed. */
   blocking: PlacedDiagnostic[];
   /** The other warnings: other messages, other locales, and warnings about no message. */
   other: PlacedDiagnostic[];

@@ -1,0 +1,208 @@
+{
+  "corpusVersion": 2,
+  "identity": "rax-ramf2-v1-conformance",
+  "contracts": {
+    "messageAstVersion": 5,
+    "localeArtifactVersion": 5,
+    "runtimeAbiVersion": 3,
+    "markupContractVersion": 2,
+    "generatedNameVersion": 1
+  },
+  "project": {
+    "manifest": "rax.json",
+    "sources": ["en.ramf2", "de.ramf2", "fr.ramf2"]
+  },
+  "canonicalKeys": ["core_direct", "core_hostile", "core_rank", "core_rich", "core_total"],
+  "messagePaths": {
+    "core_direct": ["core", "direct"],
+    "core_hostile": ["core", "hostile"],
+    "core_rank": ["core", "rank"],
+    "core_rich": ["core", "rich"],
+    "core_total": ["core", "total"]
+  },
+  "localeOnlyKeys": ["locale_extra"],
+  "determinism": {
+    "callerFingerprint": "sha256:24d36009f62f0b673275388c3463953e91af2765fe55996c22b69191e36a8adf",
+    "sourceHash": "sha256:2cbe590dba3e210aa805f13e3458876a796e7a64636c4345601c5a775b46ec60",
+    "assetManifestSha256": "sha256:ae8c9dbb262414ab210f7d42e390f7ae4cb31728c5abdd2d23e158f301986691",
+    "localeArtifactSha256": {
+      "de": "sha256:33cde1aabe1227403f5bc8f8d5314c4371049ca6423dde0e87af542ab98060fa",
+      "en": "sha256:fc184ee19eae039bb002ba2a344c966debe0325552e8a6a85c8f6ef5c30a5715",
+      "fr": "sha256:b49cdafac81ce1b8b162510957cc50316afeea81f8e7e77f6e3085557db74151",
+      "fr-FR": "sha256:36490e70684d35a64f9adf0e795ba90c94609bbeb29ebd557da22f7aa4c132dc"
+    }
+  },
+  "locales": [
+    { "requested": "en", "fallback": null },
+    { "requested": "de", "fallback": "en" },
+    { "requested": "fr", "fallback": "de" },
+    { "requested": "fr-FR", "fallback": "fr" }
+  ],
+  "executions": [
+    {
+      "id": "exact-decimal-en",
+      "locale": "en",
+      "key": "core_total",
+      "arguments": {
+        "rate": { "type": "decimal", "value": "0.125" },
+        "digits": { "type": "int64", "value": "2" },
+        "style": { "type": "string", "value": "percent" }
+      },
+      "expected": { "kind": "text", "value": "12.50%", "contentLocale": "en" }
+    },
+    {
+      "id": "exact-decimal-de",
+      "locale": "de",
+      "key": "core_total",
+      "arguments": {
+        "rate": { "type": "decimal", "value": "0.125" },
+        "digits": { "type": "int64", "value": "2" },
+        "style": { "type": "string", "value": "percent" }
+      },
+      "expected": { "kind": "text", "value": "12,50\u00a0%", "contentLocale": "de" }
+    },
+    {
+      "id": "regional-fallback",
+      "locale": "fr-FR",
+      "key": "core_total",
+      "arguments": {
+        "rate": { "type": "decimal", "value": "0.125" },
+        "digits": { "type": "int64", "value": "2" },
+        "style": { "type": "string", "value": "percent" }
+      },
+      "expected": { "kind": "text", "value": "12,50\u00a0%", "contentLocale": "de" }
+    },
+    {
+      "id": "direct-regional-chain",
+      "locale": "fr-FR",
+      "key": "core_direct",
+      "arguments": {},
+      "expected": { "kind": "text", "value": "Français", "contentLocale": "fr" }
+    },
+    {
+      "id": "numeric-exact-before-category",
+      "locale": "en",
+      "key": "core_rank",
+      "arguments": {
+        "count": { "type": "decimal", "value": "1.0" },
+        "kind": { "type": "string", "value": "primary" }
+      },
+      "expected": { "kind": "text", "value": "exact-primary", "contentLocale": "en" }
+    },
+    {
+      "id": "category-before-wildcard",
+      "locale": "en",
+      "key": "core_rank",
+      "arguments": {
+        "count": { "type": "decimal", "value": "1" },
+        "kind": { "type": "string", "value": "secondary" }
+      },
+      "expected": { "kind": "text", "value": "category-any", "contentLocale": "en" }
+    },
+    {
+      "id": "quoted-star-before-wildcard",
+      "locale": "en",
+      "key": "core_rank",
+      "arguments": {
+        "count": { "type": "decimal", "value": "2" },
+        "kind": { "type": "string", "value": "*" }
+      },
+      "expected": { "kind": "text", "value": "literal-star", "contentLocale": "en" }
+    },
+    {
+      "id": "structured-markup-defaults-aliases-slots",
+      "locale": "de",
+      "key": "core_rich",
+      "arguments": {},
+      "slots": { "terms": { "kind": "rax:link", "href": "/terms" } },
+      "expected": {
+        "kind": "structured",
+        "plainText": "Lesen Bedingungen\nFertig",
+        "contentLocale": "de",
+        "markup": ["rax:strong", "app:badge", "rax:link", "rax:br"]
+      }
+    },
+    {
+      "id": "hostile-nfc-and-unicode",
+      "locale": "en",
+      "key": "core_hostile",
+      "arguments": {
+        "__proto__": { "type": "string", "value": "proto" },
+        "constructor": { "type": "string", "value": "ctor" },
+        "user-name": { "type": "string", "value": "punct" },
+        "café": { "type": "string", "value": "nfc" },
+        "用户": { "type": "string", "value": "雪" }
+      },
+      "expected": { "kind": "text", "value": "שלום 🌍 proto|ctor|punct|nfc|雪", "contentLocale": "en" }
+    },
+    {
+      "id": "locale-extra-runtime-only",
+      "locale": "de",
+      "key": "locale_extra",
+      "dynamicOnly": true,
+      "arguments": { "n": { "type": "int64", "value": "7" } },
+      "expected": { "kind": "text", "value": "Extra 7", "contentLocale": "de" }
+    }
+  ],
+  "layouts": [
+    { "id": "flat", "source": "layouts/flat/en.ramf2", "logicalPath": "translations/en.ramf2", "newline": "crlf" },
+    { "id": "split", "source": "layouts/split/en.ramf2", "logicalPath": "translations/checkout/cart/en.ramf2" },
+    { "id": "mounted", "source": "layouts/mounted/en.ramf2", "logicalPath": "src/shop/i18n/cart/en.ramf2", "mountPath": "../src/shop/i18n", "namespace": ["checkout"] }
+  ],
+  "packBase": "../compiled/ramf2-v1/de.json",
+  "invalidPacks": [
+    { "id": "artifact-version", "patch": [{ "op": "replace", "path": "/artifactVersion", "value": 4 }], "rejection": "RAXTR0023/artifact-version-mismatch" },
+    { "id": "grammar-version", "patch": [{ "op": "replace", "path": "/messageGrammarVersion", "value": 4 }], "rejection": "RAXTR0023/message-grammar-version-mismatch" },
+    { "id": "profile", "patch": [{ "op": "replace", "path": "/profile", "value": "ramf2-execution-v1" }], "rejection": "RAXTR0023/message-grammar-version-mismatch" },
+    { "id": "catalog", "patch": [{ "op": "replace", "path": "/catalog", "value": "other" }], "rejection": "RAXTR0023/catalog-mismatch" },
+    { "id": "locale", "patch": [{ "op": "replace", "path": "/locale", "value": "xx" }], "rejection": "RAXTR0023/locale-mismatch" },
+    { "id": "fingerprint", "patch": [{ "op": "replace", "path": "/contractFingerprint", "value": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" }], "rejection": "RAXTR0023/contract-fingerprint-mismatch" },
+    { "id": "unknown-root-member", "patch": [{ "op": "add", "path": "/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-key", "patch": [{ "op": "copy", "from": "/messages/core_direct", "path": "/messages/future" }], "rejection": "RAXTR0023/unknown-key" },
+    { "id": "content-locale", "patch": [{ "op": "replace", "path": "/messages/core_total/contentLocale", "value": "en" }], "rejection": "RAXTR0023/argument-contract-mismatch" },
+    { "id": "markup-contract", "patch": [{ "op": "replace", "path": "/markupContract", "value": { "version": 2, "contracts": {}, "messages": {} } }], "rejection": "RAXTR0023/argument-contract-mismatch" },
+    { "id": "markup-contract-v1", "patch": [{ "op": "replace", "path": "/markupContract", "value": { "version": 1, "contracts": {}, "messages": {} } }], "rejection": "RAXTR0023/markup-contract-version-mismatch" },
+    { "id": "markup-contract-unversioned", "patch": [{ "op": "replace", "path": "/markupContract", "value": {} }], "rejection": "RAXTR0023/markup-contract-version-mismatch" },
+    { "id": "unknown-ast-member", "patch": [{ "op": "add", "path": "/messages/core_total/ast/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "ast-version", "patch": [{ "op": "replace", "path": "/messages/core_total/ast/astVersion", "value": 4 }], "rejection": "RAXTR0023/artifact-version-mismatch" },
+    { "id": "unknown-wrapper-member", "patch": [{ "op": "add", "path": "/messages/core_total/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-input-member", "patch": [{ "op": "add", "path": "/messages/core_total/ast/inputs/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-declaration-member", "patch": [{ "op": "add", "path": "/messages/core_total/ast/declarations/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-selector-member", "patch": [{ "op": "add", "path": "/messages/core_rank/ast/selectors/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-variant-member", "patch": [{ "op": "add", "path": "/messages/core_rank/ast/variants/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-wildcard-key-member", "patch": [{ "op": "test", "path": "/messages/core_rank/ast/variants/1/keys/1/kind", "value": "wildcard" }, { "op": "add", "path": "/messages/core_rank/ast/variants/1/keys/1/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-literal-key-member", "patch": [{ "op": "test", "path": "/messages/core_rank/ast/variants/0/keys/0/kind", "value": "literal" }, { "op": "add", "path": "/messages/core_rank/ast/variants/0/keys/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-text-node-member", "patch": [{ "op": "test", "path": "/messages/core_direct/ast/variants/0/nodes/0/kind", "value": "text" }, { "op": "add", "path": "/messages/core_direct/ast/variants/0/nodes/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-expression-node-member", "patch": [{ "op": "test", "path": "/messages/core_total/ast/variants/0/nodes/0/kind", "value": "expression" }, { "op": "add", "path": "/messages/core_total/ast/variants/0/nodes/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-markup-node-member", "patch": [{ "op": "test", "path": "/messages/core_rich/ast/variants/0/nodes/0/kind", "value": "markup" }, { "op": "add", "path": "/messages/core_rich/ast/variants/0/nodes/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-expression-member", "patch": [{ "op": "add", "path": "/messages/core_total/ast/declarations/0/expression/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-expression-option-member", "patch": [{ "op": "test", "path": "/messages/core_total/ast/declarations/3/expression/options/0/name", "value": "style" }, { "op": "add", "path": "/messages/core_total/ast/declarations/3/expression/options/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-markup-option-member", "patch": [{ "op": "test", "path": "/messages/core_rich/ast/variants/0/nodes/1/options/0/name", "value": "amount" }, { "op": "add", "path": "/messages/core_rich/ast/variants/0/nodes/1/options/0/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-expression-annotation-member", "patch": [{ "op": "add", "path": "/messages/core_total/ast/declarations/0/expression/annotations/-", "value": { "name": "future", "future": true } }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-markup-annotation-member", "patch": [{ "op": "test", "path": "/messages/core_rich/ast/variants/0/nodes/0/kind", "value": "markup" }, { "op": "add", "path": "/messages/core_rich/ast/variants/0/nodes/0/annotations/-", "value": { "name": "future", "future": true } }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-value-member", "patch": [{ "op": "add", "path": "/messages/core_total/ast/declarations/0/expression/operand/future", "value": true }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "unknown-numeric-value-member", "patch": [{ "op": "replace", "path": "/messages/core_total/ast/declarations/0/expression/operand", "value": { "kind": "number-literal", "value": "1", "canonical": "1", "future": true } }], "rejection": "RAXTR0023/unknown-member" },
+    { "id": "missing-expression-option-value-kind-with-unknown", "patch": [{ "op": "test", "path": "/messages/core_total/ast/declarations/3/expression/options/0/name", "value": "style" }, { "op": "remove", "path": "/messages/core_total/ast/declarations/3/expression/options/0/value/kind" }, { "op": "add", "path": "/messages/core_total/ast/declarations/3/expression/options/0/value/future", "value": true }], "rejection": "RAXTR0023/malformed" },
+    { "id": "non-string-expression-option-value-kind-with-unknown", "patch": [{ "op": "test", "path": "/messages/core_total/ast/declarations/3/expression/options/0/name", "value": "style" }, { "op": "replace", "path": "/messages/core_total/ast/declarations/3/expression/options/0/value/kind", "value": 1 }, { "op": "add", "path": "/messages/core_total/ast/declarations/3/expression/options/0/value/future", "value": true }], "rejection": "RAXTR0023/malformed" },
+    { "id": "missing-expression-annotation-value-kind-with-unknown", "patch": [{ "op": "add", "path": "/messages/core_total/ast/declarations/0/expression/annotations/-", "value": { "name": "future", "value": { "value": "x", "future": true } } }], "rejection": "RAXTR0023/malformed" },
+    { "id": "missing-markup-value-kind-with-unknown", "patch": [{ "op": "test", "path": "/messages/core_rich/ast/variants/0/nodes/1/options/0/name", "value": "amount" }, { "op": "remove", "path": "/messages/core_rich/ast/variants/0/nodes/1/options/0/value/kind" }, { "op": "add", "path": "/messages/core_rich/ast/variants/0/nodes/1/options/0/value/future", "value": true }], "rejection": "RAXTR0023/malformed" },
+    { "id": "non-string-markup-value-kind-with-unknown", "patch": [{ "op": "test", "path": "/messages/core_rich/ast/variants/0/nodes/1/options/0/name", "value": "amount" }, { "op": "replace", "path": "/messages/core_rich/ast/variants/0/nodes/1/options/0/value/kind", "value": 1 }, { "op": "add", "path": "/messages/core_rich/ast/variants/0/nodes/1/options/0/value/future", "value": true }], "rejection": "RAXTR0023/malformed" },
+    { "id": "non-string-markup-annotation-value-kind-with-unknown", "patch": [{ "op": "test", "path": "/messages/core_rich/ast/variants/0/nodes/0/kind", "value": "markup" }, { "op": "add", "path": "/messages/core_rich/ast/variants/0/nodes/0/annotations/-", "value": { "name": "future", "value": { "kind": 1, "value": "x", "future": true } } }], "rejection": "RAXTR0023/malformed" },
+    { "id": "unbound-local", "patch": [{ "op": "replace", "path": "/messages/core_total/ast/declarations/0/expression/operand", "value": { "kind": "local", "value": "missing" } }], "rejection": "RAXTR0023/argument-contract-mismatch" },
+    { "id": "implicit-dynamic-dependency", "patch": [{ "op": "test", "path": "/messages/core_total/ast/declarations/1/name", "value": "digits" }, { "op": "remove", "path": "/messages/core_total/ast/declarations/1" }], "rejection": "RAXTR0023/argument-contract-mismatch" },
+    { "id": "selector-contract", "patch": [{ "op": "replace", "path": "/messages/core_rank/ast/selectors/0/function", "value": "ordinal" }], "rejection": "RAXTR0023/argument-contract-mismatch" },
+    { "id": "duplicate-selector", "patch": [{ "op": "remove", "path": "/messages/core_rank/ast/selectors/1" }, { "op": "copy", "from": "/messages/core_rank/ast/selectors/0", "path": "/messages/core_rank/ast/selectors/1" }], "rejection": "RAXTR0023/malformed-pattern" },
+    { "id": "slot-identity", "patch": [{ "op": "test", "path": "/messages/core_rich/ast/variants/0/nodes/6/name", "value": "rax:link" }, { "op": "test", "path": "/messages/core_rich/ast/variants/0/nodes/6/options/0/name", "value": "ref" }, { "op": "replace", "path": "/messages/core_rich/ast/variants/0/nodes/6/options/0/value/value", "value": "other" }], "rejection": "RAXTR0023/argument-contract-mismatch" },
+    { "id": "node-limit", "patch": [{ "op": "replace", "path": "/messages/core_direct/ast/variants/0/nodes", "value": { "$items": { "kind": "text", "value": "" }, "count": 4098 } }], "rejection": "RAXTR0023/limit-exceeded" },
+    { "id": "duplicate-root-member", "textEdit": { "find": "{\"artifactVersion\":5", "replace": "{\"artifactVersion\":5,\"artifactVersion\":5" }, "rejection": "RAXTR0023/malformed" }
+  ],
+  "esmObjectCases": ["single-read-getter", "null-prototype-inputs", "own-undefined-optionals", "nonadditive-rejection-taxonomy"],
+  "referencedEvidence": {
+    "semanticAst": "../semantic-v5/message.mf2",
+    "semanticGolden": "../semantic-v5/locale-artifact.json",
+    "linkedProject": "../v5-project/expected-contract.json",
+    "recoveryAndSourceMaps": [
+      "../../../../tests/dotnet/RunicArtifex.Translations.Compiler.Tests/Ramf2SemanticV5Tests.cs"
+    ]
+  }
+}

@@ -1,19 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.eu/schemas/translations/web-module-manifest-v3.schema.json",
-  "title": "Runic.Translations RMF2 web module manifest v3",
+  "title": "RunicArtifex.Translations RAMF2 web module manifest v3",
   "type": "object",
   "required": [
-    "webModuleManifestVersion", "esmAbiVersion", "rmf2RuntimeAbiVersion",
+    "webModuleManifestVersion", "esmAbiVersion", "ramf2RuntimeAbiVersion",
     "messageGrammarVersion", "profile", "generatedNameVersion", "catalog",
     "contractFingerprint", "sourceHash", "entrypoints", "assets"
   ],
   "properties": {
     "webModuleManifestVersion": { "const": 3 },
     "esmAbiVersion": { "const": 4 },
-    "rmf2RuntimeAbiVersion": { "const": 3 },
+    "ramf2RuntimeAbiVersion": { "const": 3 },
     "messageGrammarVersion": { "const": 5 },
-    "profile": { "const": "rmf2-execution-v2" },
+    "profile": { "const": "ramf2-execution-v2" },
     "generatedNameVersion": { "const": 1 },
     "catalog": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$" },
     "contractFingerprint": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },

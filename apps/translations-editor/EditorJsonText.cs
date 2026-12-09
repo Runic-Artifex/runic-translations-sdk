@@ -2,7 +2,7 @@ using System.Buffers;
 using System.Text;
 using System.Text.Json;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>Small JSON documents written with <see cref="Utf8JsonWriter"/>: the editor's packages are NativeAOT
 /// executables, where reflection-based serialization of anonymous types is disabled.</summary>

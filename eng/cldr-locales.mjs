@@ -1,6 +1,6 @@
 // Locale identity over the pinned CLDR data: likely subtags, the data ID of a tag and its
 // parent chains. eng/extract-cldr.mjs and eng/generate-cldr.mjs use it; the ESM runtime
-// (Rmf2EsmRuntimeV5.js) and the .NET runtime (LocaleData.cs) implement the same algorithm.
+// (Ramf2EsmRuntimeV5.js) and the .NET runtime (LocaleData.cs) implement the same algorithm.
 
 /** Splits a canonical tag into language, script, region and variants; extensions are dropped. */
 export function parseTag(tag) {

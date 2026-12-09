@@ -11,7 +11,7 @@ import type { StateMarkKind } from "./state-mark";
 export const workspaceLayouts = ["workbench", "list"] as const;
 export type WorkspaceLayout = typeof workspaceLayouts[number];
 /** The view the editor shows, kept in the native editor state with the other preferences. */
-export const workspaceLayoutKey = "runic-translations.workspace-layout";
+export const workspaceLayoutKey = "rax-translations.workspace-layout";
 
 /** The stored view; the workbench unless the list was chosen. */
 export function readWorkspaceLayout(value: string | null): WorkspaceLayout {

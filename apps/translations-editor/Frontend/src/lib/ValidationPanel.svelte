@@ -25,7 +25,7 @@
     validLabel: string;
     invalidLabel: string;
     diagnosticsLabel: string;
-    /** The project's `runic.json` schema version: named only when it is an older file format (D086.1). */
+    /** The project's `rax.json` schema version: named only when it is an older file format (D086.1). */
     schemaVersion: number;
     /** The current project schema version; a test sets it to show the older-format notice. */
     currentSchemaVersion?: number;

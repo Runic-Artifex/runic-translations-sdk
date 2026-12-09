@@ -1,12 +1,12 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Runic.Translations.Internal;
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
-using static Runic.Translations.Editor.WorkspaceFiles;
-using static Runic.Translations.Editor.WorkspaceStateReader;
+using RunicArtifex.Translations.Internal;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
+using static RunicArtifex.Translations.Editor.WorkspaceFiles;
+using static RunicArtifex.Translations.Editor.WorkspaceStateReader;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>The rendered preview of one message of a draft, also in a generated pseudo-locale, and its primary diagnostic.</summary>
 internal sealed class PreviewService
@@ -46,27 +46,27 @@ internal sealed class PreviewService
             if (!state.Compilation.Success)
                 return Result(new EditorMessagePreview(false, null, null, null, diagnostics));
 
-            Rmf2ProjectV5 rmf2 = state.Compilation.Project!;
+            Ramf2ProjectV5 ramf2 = state.Compilation.Project!;
             // en-XA and ar-XB are generated from the base locale by the SDK's pseudo-locale generator, exactly as a
-            // --pseudo-locales build does, also when runic.json does not configure them (the simulation toggle).
-            if (!rmf2.Locales.Any(item => item.Tag == locale) && Rmf2PseudoLocalesV5.Supported.Contains(locale, StringComparer.Ordinal))
+            // --pseudo-locales build does, also when rax.json does not configure them (the simulation toggle).
+            if (!ramf2.Locales.Any(item => item.Tag == locale) && Ramf2PseudoLocalesV5.Supported.Contains(locale, StringComparer.Ordinal))
             {
-                Rmf2ProjectCompilation pseudo = _reader.PseudoLocaleCompilation(state, Rmf2PseudoLocalesV5.Supported.First(tag => tag == locale), cancellationToken);
+                Ramf2ProjectCompilation pseudo = _reader.PseudoLocaleCompilation(state, Ramf2PseudoLocalesV5.Supported.First(tag => tag == locale), cancellationToken);
                 if (!pseudo.Success || pseudo.Project is null)
                     return Result(new EditorMessagePreview(false, null, null, null, [.. diagnostics, .. pseudo.Diagnostics
                         .Where(static item => item.Severity == TranslationDiagnosticSeverity.Error)
                         .Select(static item => new EditorDiagnostic(item.Id, "error", item.Message, item.Location.Path, item.Location.Line, item.Location.Column, item.Location.EndLine, item.Location.EndColumn))]));
-                rmf2 = pseudo.Project;
+                ramf2 = pseudo.Project;
             }
-            Rmf2LocaleV5? selectedLocale = rmf2.Locales.SingleOrDefault(item => item.Tag == locale);
-            Rmf2TranslationV5? resource = selectedLocale?.ResolvedResources.SingleOrDefault(item => item.Key == key);
+            Ramf2LocaleV5? selectedLocale = ramf2.Locales.SingleOrDefault(item => item.Tag == locale);
+            Ramf2TranslationV5? resource = selectedLocale?.ResolvedResources.SingleOrDefault(item => item.Key == key);
             if (resource is null)
                 return Result(MissingPreviewKey(path, locale, key));
-            string ast = Rmf2MessageJsonV5.Serialize(resource.Message);
+            string ast = Ramf2MessageJsonV5.Serialize(resource.Message);
             JsonObject samples = samplesJson is null ? new JsonObject() : JsonNode.Parse(samplesJson)?.AsObject()
                 ?? throw new JsonException("Preview samples must be a JSON object.");
             string? rendered = resource.Message.Inputs.All(input => samples.ContainsKey(input.Name))
-                ? Rmf2Preview.Render(rmf2, key, locale, samples, requestedLocale, timeZone).ToJsonString()
+                ? Ramf2Preview.Render(ramf2, key, locale, samples, requestedLocale, timeZone).ToJsonString()
                 : null;
             return Result(new EditorMessagePreview(true, locale, ast, rendered, diagnostics));
         }
@@ -89,10 +89,10 @@ internal sealed class PreviewService
     {
         (int Start, int End)? extent = null;
         if (path.EndsWith(".mf2", StringComparison.OrdinalIgnoreCase)) extent = (0, StrictUtf8.GetByteCount(content));
-        else if (path.EndsWith(".rmf2", StringComparison.OrdinalIgnoreCase))
+        else if (path.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase))
         {
-            Rmf2Workspace workspace = _files.Rmf2Catalog();
-            if (Rmf2ResourceReader.Read(Source(path, content)).Nodes.FirstOrDefault(node => !node.IsGroup && Rmf2MessageKeys.Canonical(workspace.LogicalPath(path, node)) == key) is { } node)
+            Ramf2Workspace workspace = _files.Ramf2Catalog();
+            if (Ramf2ResourceReader.Read(Source(path, content)).Nodes.FirstOrDefault(node => !node.IsGroup && Ramf2MessageKeys.Canonical(workspace.LogicalPath(path, node)) == key) is { } node)
                 extent = (node.NameLocation.StartByte, Math.Max(node.Location.StartByte + node.Location.LengthBytes, node.MessageByteMap.Count == 0 ? 0 : node.MessageByteMap[^1]));
         }
         bool Located(EditorDiagnostic diagnostic) => extent is { } range && diagnostic.Path == path && diagnostic.Span is { } span &&

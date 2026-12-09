@@ -9,11 +9,11 @@ public static partial class SnapshotTextKeys
 {
     /// <summary>Key for <c>greeting</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_6772656574696e67 { get; } = new global::Runic.Translations.TranslationKey("snapshot", 0, "greeting");
+    public static global::RunicArtifex.Translations.TranslationKey r_6772656574696e67 { get; } = new global::RunicArtifex.Translations.TranslationKey("snapshot", 0, "greeting");
     /// <summary>Key for <c>help</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_68656c70 { get; } = new global::Runic.Translations.TranslationKey("snapshot", 1, "help");
+    public static global::RunicArtifex.Translations.TranslationKey r_68656c70 { get; } = new global::RunicArtifex.Translations.TranslationKey("snapshot", 1, "help");
     /// <summary>Key for <c>items</c>.</summary>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public static global::Runic.Translations.TranslationKey r_6974656d73 { get; } = new global::Runic.Translations.TranslationKey("snapshot", 2, "items");
+    public static global::RunicArtifex.Translations.TranslationKey r_6974656d73 { get; } = new global::RunicArtifex.Translations.TranslationKey("snapshot", 2, "items");
 }

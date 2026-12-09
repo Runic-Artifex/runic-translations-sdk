@@ -4,7 +4,7 @@
 		synchronizeLocaleWithNavigation
 	} from '@runic-artifex/translations-sveltekit/navigation';
 	import { useMessageLocale } from '@runic-artifex/translations-svelte';
-	import { createLocaleSource } from 'virtual:runic-translations/app/runtime';
+	import { createLocaleSource } from 'virtual:rax-translations/app/runtime';
 	import { routing } from '#lib/i18n.ts';
 	import { localeContext } from '#lib/locale.ts';
 	import type { LayoutProps } from './$types';

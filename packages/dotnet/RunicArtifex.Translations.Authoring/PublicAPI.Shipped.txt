@@ -1,0 +1,38 @@
+#nullable enable
+RunicArtifex.Translations.Authoring.TranslationAuthoringException
+RunicArtifex.Translations.Authoring.TranslationAuthoringException.TranslationAuthoringException(string! message) -> void
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest.AdditionalLocales.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Authoring.TranslationProjectLocale!>!
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest.CatalogId.get -> string!
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest.ClassName.get -> string!
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest.CodeNamespace.get -> string!
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest.DefaultLocale.get -> string!
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest.Directory.get -> string!
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest.IncludeStarterMessage.get -> bool
+RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest.TranslationProjectCreationRequest(string! directory, string! catalogId, string! defaultLocale, string! codeNamespace, string! className, System.Collections.Generic.IEnumerable<RunicArtifex.Translations.Authoring.TranslationProjectLocale!>? additionalLocales = null, bool includeStarterMessage = true) -> void
+RunicArtifex.Translations.Authoring.TranslationProjectFile
+RunicArtifex.Translations.Authoring.TranslationProjectFile.GetUtf8Bytes() -> byte[]!
+RunicArtifex.Translations.Authoring.TranslationProjectFile.RelativePath.get -> string!
+RunicArtifex.Translations.Authoring.TranslationProjectLocale
+RunicArtifex.Translations.Authoring.TranslationProjectLocale.<Clone>$() -> RunicArtifex.Translations.Authoring.TranslationProjectLocale!
+RunicArtifex.Translations.Authoring.TranslationProjectLocale.Deconstruct(out string! Tag, out string? Fallback) -> void
+RunicArtifex.Translations.Authoring.TranslationProjectLocale.Equals(RunicArtifex.Translations.Authoring.TranslationProjectLocale? other) -> bool
+RunicArtifex.Translations.Authoring.TranslationProjectLocale.Fallback.get -> string?
+RunicArtifex.Translations.Authoring.TranslationProjectLocale.Fallback.init -> void
+RunicArtifex.Translations.Authoring.TranslationProjectLocale.Tag.get -> string!
+RunicArtifex.Translations.Authoring.TranslationProjectLocale.Tag.init -> void
+RunicArtifex.Translations.Authoring.TranslationProjectLocale.TranslationProjectLocale(string! Tag, string? Fallback = null) -> void
+RunicArtifex.Translations.Authoring.TranslationProjectPlan
+RunicArtifex.Translations.Authoring.TranslationProjectPlan.Files.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Authoring.TranslationProjectFile!>!
+RunicArtifex.Translations.Authoring.TranslationProjectPlan.IsValid.get -> bool
+RunicArtifex.Translations.Authoring.TranslationProjectPlan.Locales.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Authoring.TranslationProjectLocale!>!
+RunicArtifex.Translations.Authoring.TranslationProjectPlan.Request.get -> RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest!
+RunicArtifex.Translations.Authoring.TranslationProjectScaffolder
+RunicArtifex.Translations.Authoring.TranslationProjectWriter
+override RunicArtifex.Translations.Authoring.TranslationProjectLocale.Equals(object? obj) -> bool
+override RunicArtifex.Translations.Authoring.TranslationProjectLocale.GetHashCode() -> int
+override RunicArtifex.Translations.Authoring.TranslationProjectLocale.ToString() -> string!
+static RunicArtifex.Translations.Authoring.TranslationProjectLocale.operator !=(RunicArtifex.Translations.Authoring.TranslationProjectLocale? left, RunicArtifex.Translations.Authoring.TranslationProjectLocale? right) -> bool
+static RunicArtifex.Translations.Authoring.TranslationProjectLocale.operator ==(RunicArtifex.Translations.Authoring.TranslationProjectLocale? left, RunicArtifex.Translations.Authoring.TranslationProjectLocale? right) -> bool
+static RunicArtifex.Translations.Authoring.TranslationProjectScaffolder.Render(RunicArtifex.Translations.Authoring.TranslationProjectCreationRequest! request) -> RunicArtifex.Translations.Authoring.TranslationProjectPlan!
+static RunicArtifex.Translations.Authoring.TranslationProjectWriter.CreateAsync(RunicArtifex.Translations.Authoring.TranslationProjectPlan! plan, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!

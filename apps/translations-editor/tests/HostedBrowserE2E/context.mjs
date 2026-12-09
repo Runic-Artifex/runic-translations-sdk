@@ -2,7 +2,7 @@
 // reported, the shared helpers, and the values one stage hands to a later one.
 import { join } from "node:path";
 
-export const fixtureMarker = "runic-hosted-rmf2-ui-v1";
+export const fixtureMarker = "rax-hosted-ramf2-ui-v1";
 export const preservedComment = "# Runic hosted browser fixture: preserve this comment exactly.\n";
 
 /**
@@ -46,7 +46,7 @@ export function createObservations() {
         const request = JSON.parse(text.slice(text.indexOf('{"kind":'), text.lastIndexOf("}") + 1));
         const entries = JSON.parse(request.input).argument;
         sentLocalState.push(entries);
-        const value = entries.find(entry => entry.key === "runic-translations.ui-locale")?.value ?? null;
+        const value = entries.find(entry => entry.key === "rax-translations.ui-locale")?.value ?? null;
         sentUiLocales.push(value);
         onUiLocaleSent(value);
       } catch (error) {
@@ -95,23 +95,23 @@ export function createContext({ page, workspace, reportDirectory, observations }
   const focusedRow = () => page.evaluate(() => document.activeElement?.getAttribute("data-row-id") ?? null);
   const select = async key => {
     await page.evaluate(() => {
-      const bridge = window.__runicBridge;
+      const bridge = window.__raxBridge;
       if (bridge.__authoringObserved) return;
       bridge.__authoringObserved = true;
       // Views protocol 4 (Runic SDK 0.16) sends each request as one JSON message through `request`, such as
       // {"kind":"start","route":…,"member":"save"} for an operation and {"kind":"open","route":…} for a routed View.
       const request = bridge.request.bind(bridge);
-      window.__runicEditorDocumentCalls = [];
+      window.__raxEditorDocumentCalls = [];
       bridge.request = async (text, ...rest) => {
         let message;
         try { message = JSON.parse(text); } catch { message = {}; }
         const call = { kind: message.kind, route: message.route, member: message.member };
         try {
           const response = await request(text, ...rest);
-          window.__runicEditorDocumentCalls.push(call);
+          window.__raxEditorDocumentCalls.push(call);
           return response;
         } catch (error) {
-          window.__runicEditorDocumentCalls.push({ ...call, error: String(error) });
+          window.__raxEditorDocumentCalls.push({ ...call, error: String(error) });
           throw error;
         }
       };
@@ -123,7 +123,7 @@ export function createContext({ page, workspace, reportDirectory, observations }
   // The toolbar's one save state: "Saved", or "Unsaved changes: …" naming what is unsaved.
   const saveState = async () => (await page.getByTestId("save-state").textContent())?.trim();
   const reloadFiles = async () => {
-    await page.getByRole("button", { name: "Project runic-hosted-e2e", exact: true }).click();
+    await page.getByRole("button", { name: "Project rax-hosted-e2e", exact: true }).click();
     await page.getByRole("menuitem", { name: "Reload", exact: true }).click();
   };
   return {
@@ -131,10 +131,10 @@ export function createContext({ page, workspace, reportDirectory, observations }
     workspace,
     reportDirectory,
     paths: {
-      diskPath: join(workspace, "de.rmf2"),
-      enPath: join(workspace, "en.rmf2"),
-      frPath: join(workspace, "fr.rmf2"),
-      reviewPath: join(workspace, "runic-hosted-e2e.review.json"),
+      diskPath: join(workspace, "de.ramf2"),
+      enPath: join(workspace, "en.ramf2"),
+      frPath: join(workspace, "fr.ramf2"),
+      reviewPath: join(workspace, "rax-hosted-e2e.review.json"),
     },
     fixture: { preservedComment, staleFingerprint: "sha256:" + "0".repeat(64) },
     ...observations,

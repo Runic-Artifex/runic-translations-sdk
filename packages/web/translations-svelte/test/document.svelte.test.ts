@@ -50,7 +50,7 @@ describe("Svelte LocalizedDocument", () => {
   test("heading levels are relative to headingBase and stay valid past h6", () => {
     const host = document.createElement("div");
     host.innerHTML = ssr({ nodes: corpusNodes("headings-integer-literals"), headingBase: 6 });
-    expect(canonicalHtml(host)).toContain('<h6 class="runic-leaf" data-runic-occurrence="h[1]" lang="en">Title</h6><h6 aria-level="7" class="runic-leaf" data-runic-occurrence="h[2]" lang="en" role="heading">Section</h6>');
+    expect(canonicalHtml(host)).toContain('<h6 class="rax-leaf" data-rax-occurrence="h[1]" lang="en">Title</h6><h6 aria-level="7" class="rax-leaf" data-rax-occurrence="h[2]" lang="en" role="heading">Section</h6>');
     // Validated eagerly: content without headings rejects an invalid base too.
     for (const headingBase of [0, 10, 1.5]) {
       expect(() => ssr({ nodes: corpusNodes("headings-integer-literals"), headingBase })).toThrow(/headingBase/);
@@ -61,18 +61,18 @@ describe("Svelte LocalizedDocument", () => {
 
   test("top-level blocks state their content direction beside lang when it differs from the page's", () => {
     const paragraph = (locale: string, text: string, occurrence = "p[1]") =>
-      documentFactory.block("runic:p", {}, [documentFactory.text(text)], { occurrence, locale });
+      documentFactory.block("rax:p", {}, [documentFactory.text(text)], { occurrence, locale });
     const html = (nodes: DocumentNode[], pageDirection?: "ltr" | "rtl") => {
       const host = document.createElement("div");
       host.innerHTML = ssr(pageDirection === undefined ? { nodes } : { nodes, pageDirection });
       return canonicalHtml(host);
     };
-    expect(html([paragraph("ar", "مرحبا")])).toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" dir="rtl" lang="ar">مرحبا</p>');
-    expect(html([paragraph("en", "Hello")])).toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" lang="en">Hello</p>');
+    expect(html([paragraph("ar", "مرحبا")])).toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" dir="rtl" lang="ar">مرحبا</p>');
+    expect(html([paragraph("en", "Hello")])).toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" lang="en">Hello</p>');
     // English fallback text in an Arabic page.
-    expect(html([paragraph("en", "Hello")], "rtl")).toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" dir="ltr" lang="en">Hello</p>');
-    expect(html([paragraph("he", "שלום")], "rtl")).toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" lang="he">שלום</p>');
-    // Without pageDirection, the page has the provided locale's direction, as %runic.dir% gives it: English fallback text
+    expect(html([paragraph("en", "Hello")], "rtl")).toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" dir="ltr" lang="en">Hello</p>');
+    expect(html([paragraph("he", "שלום")], "rtl")).toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" lang="he">שלום</p>');
+    // Without pageDirection, the page has the provided locale's direction, as %rax.dir% gives it: English fallback text
     // on an Arabic page states dir="ltr", and Arabic text there needs none.
     const arabic = { getLocale: () => "ar", subscribe: () => () => {} };
     const viaRuntime = { ...arabic, getLocale: () => "en", localeDirection: (tag: string) => (tag === "en" ? "rtl" : "ltr") as "ltr" | "rtl" };
@@ -82,24 +82,24 @@ describe("Svelte LocalizedDocument", () => {
       return canonicalHtml(host);
     };
     expect(withLocale([paragraph("en", "Hello"), paragraph("ar", "مرحبا", "p[2]")], arabic))
-      .toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" dir="ltr" lang="en">Hello</p><p class="runic-leaf" data-runic-occurrence="p[2]" lang="ar">مرحبا</p>');
+      .toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" dir="ltr" lang="en">Hello</p><p class="rax-leaf" data-rax-occurrence="p[2]" lang="ar">مرحبا</p>');
     // The locale source's localeDirection (the generated runtime's) decides the page direction when it has one.
-    expect(withLocale([paragraph("en", "Hello")], viaRuntime)).toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" dir="ltr" lang="en">Hello</p>');
-    expect(html([paragraph("en", "Hello")], "ltr")).toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" lang="en">Hello</p>');
+    expect(withLocale([paragraph("en", "Hello")], viaRuntime)).toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" dir="ltr" lang="en">Hello</p>');
+    expect(html([paragraph("en", "Hello")], "ltr")).toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" lang="en">Hello</p>');
     const explicit = document.createElement("div");
     explicit.innerHTML = ssr({ nodes: [paragraph("en", "Hello")], localeSource: arabic, pageDirection: "ltr" });
-    expect(canonicalHtml(explicit), "an explicit pageDirection wins").toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" lang="en">Hello</p>');
+    expect(canonicalHtml(explicit), "an explicit pageDirection wins").toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" lang="en">Hello</p>');
     // The client renders the same attributes.
     const target = document.createElement("div");
     const component = mount(DocumentFixture, { target, props: { nodes: [paragraph("ar", "مرحبا"), paragraph("en", "Hello", "p[2]")] } });
     flushSync();
-    expect(canonicalHtml(target)).toBe('<p class="runic-leaf" data-runic-occurrence="p[1]" dir="rtl" lang="ar">مرحبا</p><p class="runic-leaf" data-runic-occurrence="p[2]" lang="en">Hello</p>');
+    expect(canonicalHtml(target)).toBe('<p class="rax-leaf" data-rax-occurrence="p[1]" dir="rtl" lang="ar">مرحبا</p><p class="rax-leaf" data-rax-occurrence="p[2]" lang="en">Hello</p>');
     unmount(component);
   });
 
   test("textDirection follows CLDR's right-to-left scripts", async () => {
     const { textDirection } = await import("../src/translations/index.js");
-    const subset = (await import("../../../../specs/translations/cldr/runic-subset-48.2.json", { with: { type: "json" } })).default as { rightToLeftScripts: string[] };
+    const subset = (await import("../../../../specs/translations/cldr/rax-subset-48.2.json", { with: { type: "json" } })).default as { rightToLeftScripts: string[] };
     const source = (await import("node:fs")).readFileSync(resolve("src/translations/direction.ts"), "utf8");
     for (const script of subset.rightToLeftScripts) {
       expect(source).toContain(`"${script}"`);
@@ -112,28 +112,28 @@ describe("Svelte LocalizedDocument", () => {
   });
 
   test("rejects blocks outside the document profile and blocks in inline content", () => {
-    const table = documentFactory.block("runic:table", {}, [], { occurrence: "table[1]", locale: "en" });
-    expect(() => ssr({ nodes: [table] })).toThrow(/runic:table/);
-    const nested = documentFactory.block("runic:p", {}, [documentFactory.block("runic:p", {}, [], { occurrence: "p[1]/p[1]", locale: "en" })], { occurrence: "p[1]", locale: "en" });
+    const table = documentFactory.block("rax:table", {}, [], { occurrence: "table[1]", locale: "en" });
+    expect(() => ssr({ nodes: [table] })).toThrow(/rax:table/);
+    const nested = documentFactory.block("rax:p", {}, [documentFactory.block("rax:p", {}, [], { occurrence: "p[1]/p[1]", locale: "en" })], { occurrence: "p[1]", locale: "en" });
     expect(() => ssr({ nodes: [nested] })).toThrow(/inline content/);
   });
 
   test("documents mark bold and italic with b and i while standalone LocalizedInline keeps span.bold and span.italic", () => {
     const host = document.createElement("div");
     host.innerHTML = ssr({ nodes: corpusNodes("inline-formatting-in-document") });
-    expect(canonicalHtml(host)).toContain('<b data-runic-occurrence="p[1]/0">Bold</b>, <i data-runic-occurrence="p[1]/2">italic</i>');
+    expect(canonicalHtml(host)).toContain('<b data-rax-occurrence="p[1]/0">Bold</b>, <i data-rax-occurrence="p[1]/2">italic</i>');
     const block = corpusNodes("inline-formatting-in-document")[0]! as { children: readonly import("../src/inline/index.js").InlineNode[] };
     const target = document.createElement("div");
     const component = mount(LocalizedInline, { target, props: { nodes: block.children } });
     flushSync();
-    expect(canonicalHtml(target)).toContain('<span class="bold" data-runic-occurrence="p[1]/0">Bold</span>, <span class="italic" data-runic-occurrence="p[1]/2">italic</span>');
+    expect(canonicalHtml(target)).toContain('<span class="bold" data-rax-occurrence="p[1]/0">Bold</span>, <span class="italic" data-rax-occurrence="p[1]/2">italic</span>');
     unmount(component);
   });
 
   test("a different slot at the same occurrence gets a new control and retires the previous one", () => {
     const calls: string[] = [];
-    const action = (ref: string) => documentFactory.block("runic:p", {}, [documentFactory.element({ name: "runic:action", options: { ref }, occurrence: "p[1]/0", locale: "en",
-      children: [documentFactory.text("Run")], binding: { kind: "runic:action", onActivate: () => calls.push(ref) } })], { occurrence: "p[1]", locale: "en" });
+    const action = (ref: string) => documentFactory.block("rax:p", {}, [documentFactory.element({ name: "rax:action", options: { ref }, occurrence: "p[1]/0", locale: "en",
+      children: [documentFactory.text("Run")], binding: { kind: "rax:action", onActivate: () => calls.push(ref) } })], { occurrence: "p[1]", locale: "en" });
     const target = document.createElement("div");
     document.body.append(target);
     const props = documentProps([action("first")]);

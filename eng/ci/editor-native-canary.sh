@@ -14,7 +14,7 @@ set -euo pipefail
 publish=$1 backend=$2 logs=$3 version=${4:-}
 
 mkdir -p "$logs"
-editor="${EDITOR_EXECUTABLE:-$publish/Runic.Translations.Editor}"
+editor="${EDITOR_EXECUTABLE:-$publish/RunicArtifex.Translations.Editor}"
 [[ -f "$editor.exe" ]] && editor="$editor.exe"
 # The physical path: a macOS bundle's Contents/MacOS/ExampleWorkspace is a symbolic link to Contents/Resources, and the
 # editor refuses a workspace path that crosses a link.
@@ -46,7 +46,7 @@ fi
 EVIDENCE="$(tail -n 1 "$logs/canary.stdout.txt")" BACKEND="$backend" bun -e '
   const evidence = JSON.parse(process.env.EVIDENCE);
   const expected = {
-    schema: "runic.translations.editor-native-shell/4", host: "desktop", presentation: "Embedded",
+    schema: "rax.translations.editor-native-shell/4", host: "desktop", presentation: "Embedded",
     backend: process.env.BACKEND, packagedUiPresent: true, bridgeConnected: true, cleanup: "closed-disposed",
   };
   const wrong = Object.entries(expected).filter(([key, value]) => evidence[key] !== value);

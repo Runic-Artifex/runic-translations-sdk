@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { releaseLinks } from './readme-links.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const repository = 'Runic-Artifex/runic-translations-sdk';
+const repository = 'Runic-Artifex/translations';
 const version = '0.2.0-preview.1';
 const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 
@@ -15,9 +15,9 @@ const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 // shell continuation at the end of a line, with LF and CRLF line ends.
 const hostile = [
   '# Package', '', '```sh',
-  'dotnet new runic-translations-project \\', '  --name Example.Translations \\', '  --catalog app', '```', '',
+  'dotnet new rax-translations-project \\', '  --name Example.Translations \\', '  --catalog app', '```', '',
   'Paths C:\\temp\\x and \\\\server\\share, an escape "\\u00FC\\n", a; b ; c, 100% %3B %5C, $(Property) @(Items) *.cs',
-  '[guide](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guide.md#setup)',
+  '[guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guide.md#setup)',
   'a last line that ends in a backslash \\',
 ];
 
@@ -25,7 +25,7 @@ const hostile = [
 // and returns the README in the package with its folder relative to the repository
 // root, which the packed relative links name.
 function packedReadme(source) {
-  const directory = mkdtempSync(join(tmpdir(), 'runic-readme-pack-'));
+  const directory = mkdtempSync(join(tmpdir(), 'rax-readme-pack-'));
   try {
     mkdirSync(join(directory, 'Package'));
     writeFileSync(join(directory, 'Directory.Build.props'),
@@ -68,7 +68,7 @@ test('a packed README keeps CRLF line ends and the missing final newline', { tim
 });
 
 test('the tool and template READMEs pack as their source with stamped links', { timeout: 120000 }, () => {
-  for (const readme of ['tools/dotnet-runic-translations/README.md', 'tools/Runic.Translations.Templates/README.md']) {
+  for (const readme of ['tools/RunicArtifex.Translations.Tool/README.md', 'tools/RunicArtifex.Translations.Templates/README.md']) {
     const source = readFileSync(join(root, readme), 'utf8');
     expect(source, readme).toMatch(/ \\\r?\n/);
     expectStamped(source);

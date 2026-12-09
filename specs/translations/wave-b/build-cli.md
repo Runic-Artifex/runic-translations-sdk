@@ -1,17 +1,17 @@
 # Build and CLI contract
 
-The build integration and `runic-translations` tool are adapters over the same
-MF2 project compiler and renderers. They MUST report the same `RTR` diagnostic
+The build integration and `rax-translations` tool are adapters over the same
+MF2 project compiler and renderers. They MUST report the same `RAXTR` diagnostic
 ID, severity, invariant message arguments, normalized source path, and source
 span for equivalent input.
 
 ## Project convention
 
-Every operation starts from one project directory containing `runic.json`.
+Every operation starts from one project directory containing `rax.json`.
 Messages are either direct `{locale}/{message-id}.mf2` files or grouped
-`{locale}.rmf2` resources. Explicit `sourceRoots` may mount either representation.
+`{locale}.ramf2` resources. Explicit `sourceRoots` may mount either representation.
 The representation is inferred from discovered sources, and mixing `.mf2` with
-`.rmf2` is an error. Catalog manifests, resource JSON documents, retired behavior
+`.ramf2` is an error. Catalog manifests, resource JSON documents, retired behavior
 selectors, document globs, and implicit package-management operations are not
 part of the current command contract.
 
@@ -40,7 +40,7 @@ in deterministic order; generated artifact bytes never share that stream.
 Standalone TypeScript, template-manifest, and C++ emitters are not part of v5.
 The retired `--emit-typescript`, `--emit-template-manifest`, and `--emit-cpp`
 options were removed: the tool rejects them as unknown options, and MSBuild
-rejects the former emit properties with `RTR0086`.
+rejects the former emit properties with `RAXTR0086`.
 
 ## Generate and verify
 
@@ -62,7 +62,7 @@ rejected. Containment is rechecked immediately before each replacement.
 
 ## Build integration
 
-The build package discovers exactly one configured or conventional `runic.json`
+The build package discovers exactly one configured or conventional `rax.json`
 project and its direct or grouped MF2 sources. Generated C# belongs to the
 incremental source generator. Optional build-owned output is locale-v5 JSON plus
 its asset manifest and/or the ESM-v5 package. Outputs live beneath the

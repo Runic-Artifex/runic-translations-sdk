@@ -58,6 +58,6 @@ active snapshot, and never raise a locale-changed notification.
 
 Diagnostics and logs may include catalog, locale, key, version, limit name, and
 correlation details. They redact resource patterns and argument values by
-default. Pack incompatibility uses `RTR0023` on build/tool surfaces; runtime
+default. Pack incompatibility uses `RAXTR0023` on build/tool surfaces; runtime
 exceptions carry the same stable reason category without pretending untrusted
 runtime bytes have a source-file span.

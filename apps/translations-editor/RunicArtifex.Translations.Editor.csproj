@@ -1,0 +1,195 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- RaxEditorUsePackedTranslations=true builds against locally packed Translations
+       packages instead of source projects. Only bun eng/run.mjs verify-editor-packed sets it,
+       because it also supplies the packaged tool as RaxTranslationsToolCommand. -->
+  <Import Project="../../packages/dotnet/RunicArtifex.Translations.Build/build/RunicArtifex.Translations.Build.props"
+          Condition="'$(RaxEditorUsePackedTranslations)' != 'true'" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RunicApplicationFrontendBuildCommand>bun run --bun build</RunicApplicationFrontendBuildCommand>
+    <!-- The SvelteKit adapter writes the static client to build/; the Views targets copy it to www/. -->
+    <RunicApplicationFrontendOutputDirectory>build</RunicApplicationFrontendOutputDirectory>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.Editor</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.Editor</RootNamespace>
+    <Product>Runic Translations Editor</Product>
+    <Title>Runic Translations Editor</Title>
+    <Description>A focused desktop editor for Runic Translations workspaces.</Description>
+    <!-- The application ID, in one place: the GTK application ID and desktop entry name on Linux, the bundle identifier
+         on macOS and the package name on Windows. Program.cs reads it from the assembly. -->
+    <ApplicationId>eu.runicartifex.TranslationsEditor</ApplicationId>
+    <ApplicationTitle>Runic Translations Editor</ApplicationTitle>
+    <!-- The identity of the editor's packages, which rax-sdk's dotnet runic package reads (docs/packaging.md there;
+         .github/workflows/release-editor.yml, docs/editor-distribution.md). The Linux desktop entry and AppStream
+         metadata, with the categories and licence, are the overrides in packaging/linux. #270's
+         RaxTranslationsFillApplicationLocales declares the languages of EditorResources/rax.json. -->
+    <RunicPackageName>rax-translations-editor</RunicPackageName>
+    <RunicPackageIcon>Frontend/static/brand/icon.png</RunicPackageIcon>
+    <RunicApplicationPublisher>CN=Runic Artifex</RunicApplicationPublisher>
+    <RunicMacApplicationCategory>public.app-category.developer-tools</RunicMacApplicationCategory>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>$(RepositoryUrl)/tree/main/apps/translations-editor</PackageProjectUrl>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RaxTranslationsEmitEsm>true</RaxTranslationsEmitEsm>
+    <RaxTranslationsToolCommand>dotnet tool run rax-translations --</RaxTranslationsToolCommand>
+    <RaxTranslationsToolCommand Condition="'$(RaxEditorUsePackedTranslations)' != 'true'">dotnet run --project &quot;$(RaxTranslationsRoot)tools/RunicArtifex.Translations.Tool/RunicArtifex.Translations.Tool.csproj&quot; --configuration Release --</RaxTranslationsToolCommand>
+    <TranslationsRuntimePath Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)/</TranslationsRuntimePath>
+    <RaxTranslationsOutputPath Condition="'$(RunicApplicationFrontendBootstrap)' != 'true'">$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/$(TranslationsRuntimePath)translations</RaxTranslationsOutputPath>
+    <RaxTranslationsOutputPath Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">obj/rax-bridge/bootstrap/obj/$(Configuration)/$(TargetFramework)/translations</RaxTranslationsOutputPath>
+    <RaxEditorUpdateChannel Condition="'$(RaxEditorUpdateChannel)' == ''">preview</RaxEditorUpdateChannel>
+  </PropertyGroup>
+
+  <!-- The native provider follows the RID, then the build machine's OS. The Views bootstrap build evaluates the
+       project again with RuntimeIdentifier= but compiles against the outer build's restore, which holds only the RID's
+       provider package; guessing the build machine's provider there broke cross-publishing (-r win-x64 or -r osx-arm64
+       from Linux). The bootstrap assembly only feeds the Bridge code generator, so it compiles without a provider. -->
+  <PropertyGroup Condition="'$(RunicApplicationFrontendBootstrap)' != 'true'">
+    <RaxNativeProvider Condition="'$(RaxNativeProvider)' == '' and $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win-'))">Windows</RaxNativeProvider>
+    <RaxNativeProvider Condition="'$(RaxNativeProvider)' == '' and $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('osx-'))">MacOS</RaxNativeProvider>
+    <RaxNativeProvider Condition="'$(RaxNativeProvider)' == '' and $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('linux-'))">Linux</RaxNativeProvider>
+    <RaxNativeProvider Condition="'$(RaxNativeProvider)' == '' and $([MSBuild]::IsOSPlatform('Linux'))">Linux</RaxNativeProvider>
+    <RaxNativeProvider Condition="'$(RaxNativeProvider)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">Windows</RaxNativeProvider>
+    <RaxNativeProvider Condition="'$(RaxNativeProvider)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">MacOS</RaxNativeProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RaxNativeProvider)' != ''">
+    <DefineConstants>$(DefineConstants);RAX_PLATFORM_$(RaxNativeProvider)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../eng/translations/Ramf2Preview.cs" Link="Shared/Ramf2Preview.cs" />
+    <Compile Include="../../eng/translations/TranslationManifestReader.cs" Link="Shared/TranslationManifestReader.cs" />
+  </ItemGroup>
+  <!-- Runic.Application.Views.Desktop brings the Runic.Platform providers; a build for a runtime keeps its own. On Linux the
+       editor's windows are GTK 4 with WebKitGTK 6 (Runic.Desktop.Gtk4, through GirCore); Windows uses WebView2 and macOS
+       WKWebView, which Runic.Desktop itself hosts. -->
+  <ItemGroup Condition="'$(RaxNativeProvider)' == 'Linux'">
+    <PackageReference Include="Runic.Desktop.Gtk4" />
+    <!-- serve, whose window has no native owner, picks the workspace folder with the portal's unparented FileChooser
+         (EditorWorkspacePicker). -->
+    <PackageReference Include="Runic.Platform.Linux.Portal" />
+  </ItemGroup>
+
+  <!-- The editor smoke test (the smoke-test option of edit) drives the editor's window through the SDK's window test host,
+       Runic.Application.Testing. Only verification builds compile it (eng/run.mjs sets RaxEditorSmokeTest=true), so
+       a publish carries neither the test nor the test host. -->
+  <PropertyGroup Condition="'$(RaxEditorSmokeTest)' == 'true'">
+    <DefineConstants>$(DefineConstants);RAX_EDITOR_SMOKE_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RaxEditorSmokeTest)' == 'true'">
+    <PackageReference Include="Runic.Application.Testing" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RaxEditorSmokeTest)' != 'true'">
+    <Compile Remove="EditorSmokeTest*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="ApplicationId" Value="$(ApplicationId)" />
+    <AssemblyMetadata Include="RaxUpdateChannel" Value="$(RaxEditorUpdateChannel)" />
+    <AssemblyMetadata Include="RepositoryCommit" Value="$(SourceRevisionId)" Condition="'$(SourceRevisionId)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Runic.Application.Views.Desktop" />
+    <!-- The server each window's page is served from: Runic's native server, without ASP.NET Core. -->
+    <PackageReference Include="Runic.Desktop.NativeServer" />
+    <PackageReference Include="Runic.Application.Views.ReactiveUI" />
+    <PackageReference Include="RunicArtifex.CommandLine" />
+    <!-- Hunspell spell checking with the bundled English dictionaries (copied into the build and publish output). -->
+    <PackageReference Include="Runic.Spelling" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RaxEditorUsePackedTranslations)' != 'true'">
+    <ProjectReference Include="../../packages/dotnet/RunicArtifex.Translations/RunicArtifex.Translations.csproj" />
+    <ProjectReference Include="../../tools/RunicArtifex.Translations.Compiler/RunicArtifex.Translations.Compiler.csproj" />
+    <ProjectReference Include="../../packages/dotnet/RunicArtifex.Translations.Authoring/RunicArtifex.Translations.Authoring.csproj" />
+    <ProjectReference Include="../../packages/dotnet/RunicArtifex.Translations.Tooling/RunicArtifex.Translations.Tooling.csproj" />
+    <!-- Source-tree builds import the build props before their packaged analyzers
+         exist. Register the compiler first so Roslyn resolves the generator's
+         dependency from this same source-tree closure. -->
+    <Analyzer Include="../../packages/dotnet/RunicArtifex.Translations.Generator/bin/$(Configuration)/net10.0/RunicArtifex.Translations.Compiler.dll" />
+    <ProjectReference Include="../../packages/dotnet/RunicArtifex.Translations.Generator/RunicArtifex.Translations.Generator.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- The source-built tool runs through dotnet run, which no tool manifest describes. Its sources are
+       generation inputs, so a compiler change (such as the generated ESM runtime) regenerates the
+       editor's catalog instead of leaving stale output under obj/. -->
+  <ItemGroup Condition="'$(RaxEditorUsePackedTranslations)' != 'true'">
+    <RaxTranslationsToolInput Include="$(RaxTranslationsRoot)tools/RunicArtifex.Translations.Tool/**/*" Exclude="$(RaxTranslationsRoot)tools/RunicArtifex.Translations.Tool/bin/**;$(RaxTranslationsRoot)tools/RunicArtifex.Translations.Tool/obj/**" />
+    <RaxTranslationsToolInput Include="$(RaxTranslationsRoot)tools/RunicArtifex.Translations.Compiler/**/*" Exclude="$(RaxTranslationsRoot)tools/RunicArtifex.Translations.Compiler/bin/**;$(RaxTranslationsRoot)tools/RunicArtifex.Translations.Compiler/obj/**" />
+    <RaxTranslationsToolInput Include="$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations.Tooling/**/*" Exclude="$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations.Tooling/bin/**;$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations.Tooling/obj/**" />
+    <RaxTranslationsToolInput Include="$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations.Authoring/**/*" Exclude="$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations.Authoring/bin/**;$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations.Authoring/obj/**" />
+    <RaxTranslationsToolInput Include="$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations/**/*" Exclude="$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations/bin/**;$(RaxTranslationsRoot)packages/dotnet/RunicArtifex.Translations/obj/**" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(RaxEditorUsePackedTranslations)' == 'true'">
+    <RaxEditorTranslationsPackageVersion Condition="'$(RaxEditorTranslationsPackageVersion)' == ''">$(RaxTranslationsVersion)</RaxEditorTranslationsPackageVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RaxEditorUsePackedTranslations)' == 'true'">
+    <!-- RunicArtifex.Translations.Tooling bundles the Authoring and Compiler assemblies;
+         RunicArtifex.Translations.Build brings the build props, targets and analyzers. -->
+    <PackageReference Include="RunicArtifex.Translations" VersionOverride="$(RaxEditorTranslationsPackageVersion)" />
+    <PackageReference Include="RunicArtifex.Translations.Tooling" VersionOverride="$(RaxEditorTranslationsPackageVersion)" />
+    <PackageReference Include="RunicArtifex.Translations.Build" VersionOverride="$(RaxEditorTranslationsPackageVersion)" PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">
+    <Compile Remove="Program.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <RaxTranslationProject Include="EditorResources/rax.json" />
+    <RaxTranslationMf2 Include="EditorResources/*.ramf2" />
+    <None Update="ExampleWorkspace/**/*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Include="LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="PREVIEW-NOTICE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="launchers/rax-translations-editor" Link="rax-translations-editor" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="launchers/rax-translations-editor.cmd" Link="rax-translations-editor.cmd" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Generated ESM artifacts persist across builds, but the generator target only
+       registers them in @(FileWrites) when it actually runs. On an up-to-date rebuild
+       IncrementalClean would otherwise classify them as orphaned obj/ writes and delete
+       them, breaking the frontend build that consumes the manifest. -->
+  <Target Name="KeepGeneratedTranslationsOutOfIncrementalClean"
+          BeforeTargets="_CleanGetCurrentAndPriorFileWrites"
+          Condition="'$(RaxTranslationsOutputPath)' != '' and Exists('$(RaxTranslationsOutputPath)/editor.esm-v5/web-module-manifest-v3.json')">
+    <ItemGroup>
+      <_ExistingTranslationsArtifacts Include="$(RaxTranslationsOutputPath)/editor.esm-v5/**/*" />
+      <FileWrites Include="@(_ExistingTranslationsArtifacts)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="PrepareTranslationsEditorViewsFrontend"
+          BeforeTargets="RunicViewsGenerateBridge"
+          DependsOnTargets="RaxTranslationsGenerateTranslationArtifacts">
+    <WriteLinesToFile File="Frontend/.rax-translations-manifest-path"
+                      Lines="$(MSBuildProjectDirectory)/$(RaxTranslationsOutputPath)/editor.esm-v5/web-module-manifest-v3.json"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <!-- The frontend build also consumes generated translations and built
+         workspace packages, which live outside Frontend. -->
+    <ItemGroup>
+      <RunicApplicationFrontendInput Include="$(RaxTranslationsOutputPath)/editor.esm-v5/**/*" />
+      <RunicApplicationFrontendInput Include="../../packages/web/translations-svelte/dist/**/*;../../packages/web/translations-sveltekit/dist/**/*" />
+      <RunicApplicationFrontendInput Include="../../packages/web/vite-plugin-rax-translations/package.json;../../packages/web/vite-plugin-rax-translations/dist/**/*" />
+    </ItemGroup>
+  </Target>
+
+  <Import Project="../../packages/dotnet/RunicArtifex.Translations.Build/build/RunicArtifex.Translations.Build.targets"
+          Condition="'$(RaxEditorUsePackedTranslations)' != 'true'" />
+  <ItemGroup>
+    <PackageReference Include="RunicArtifex.CommandLine.Spectre" />
+  </ItemGroup>
+</Project>

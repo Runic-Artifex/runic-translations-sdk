@@ -61,11 +61,11 @@ const documentOf = (path, locale, rows) => ({
 const snapshot = {
   root: "/work",
   catalog,
-  catalogs: [{ id: "app", manifestPaths: ["/work/runic.json"] }],
+  catalogs: [{ id: "app", manifestPaths: ["/work/rax.json"] }],
   documents: [
-    documentOf("en.rmf2", "en", [["common_save", "Save"], ["common_cancel", "Cancel"], ["notes_title", "Notes"]]),
-    documentOf("de.rmf2", "de", [["common_save", "Speichern"], ["common_cancel", "Abbrechen"]]),
-    documentOf("fr.rmf2", "fr", [["common_save", "Enregistrer"]]),
+    documentOf("en.ramf2", "en", [["common_save", "Save"], ["common_cancel", "Cancel"], ["notes_title", "Notes"]]),
+    documentOf("de.ramf2", "de", [["common_save", "Speichern"], ["common_cancel", "Abbrechen"]]),
+    documentOf("fr.ramf2", "fr", [["common_save", "Enregistrer"]]),
   ],
   review: {
     path: "app.review.json", revision: "review-1", fingerprints: {}, terminology: [],

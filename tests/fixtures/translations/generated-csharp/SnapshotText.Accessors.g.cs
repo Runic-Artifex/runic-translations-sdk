@@ -4,112 +4,112 @@
 
 namespace Snapshot;
 
-/// <summary>Strongly typed RMF2 accessors for the snapshot translation catalog.</summary>
+/// <summary>Strongly typed RAMF2 accessors for the snapshot translation catalog.</summary>
 public sealed partial class SnapshotText
 {
-    private readonly global::Runic.Translations.ITranslationManager __translationManager;
+    private readonly global::RunicArtifex.Translations.ITranslationManager __translationManager;
 
     /// <summary>Creates accessors over a locale manager.</summary>
     [global::System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
-    public SnapshotText(global::Runic.Translations.ITranslationManager manager)
+    public SnapshotText(global::RunicArtifex.Translations.ITranslationManager manager)
     {
         __translationManager = manager ?? throw new global::System.ArgumentNullException(nameof(manager));
     }
 
     /// <summary>Creates accessors over this catalog's manager in a translation context that registers it.</summary>
     /// <exception cref="global::System.Collections.Generic.KeyNotFoundException">The context does not register the catalog.</exception>
-    public SnapshotText(global::Runic.Translations.ITranslationContext context)
+    public SnapshotText(global::RunicArtifex.Translations.ITranslationContext context)
     {
         __translationManager = (context ?? throw new global::System.ArgumentNullException(nameof(context))).GetManager(SnapshotTextCatalog.CatalogId);
     }
 
     // Formats message <id> of the current snapshot: the shared body of the plain-text accessors below.
     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private string __Format(int id, global::System.ReadOnlySpan<global::Runic.Translations.TextArgument> arguments) =>
+    private string __Format(int id, global::System.ReadOnlySpan<global::RunicArtifex.Translations.TextArgument> arguments) =>
         __translationManager.Current.Format(SnapshotTextKeys.__Key(id), arguments);
 
     // Formats message <id> of the current snapshot as content: the shared body of the markup and document accessors below.
     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private global::Runic.Translations.LocalizedTextContent __FormatContent(int id, global::System.ReadOnlySpan<global::Runic.Translations.TextArgument> arguments) =>
+    private global::RunicArtifex.Translations.LocalizedTextContent __FormatContent(int id, global::System.ReadOnlySpan<global::RunicArtifex.Translations.TextArgument> arguments) =>
         __translationManager.Current.FormatContent(SnapshotTextKeys.__Key(id), arguments);
 
     // Formats message <id> with one int64 input: the shared body of the accessors below with that input.
     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private string __Format_int64(int id, string name, long value) =>
-        __Format(id, [global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateArgument(name, value)]);
+        __Format(id, [global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(name, value)]);
 
     // Formats message <id> with one string input: the shared body of the accessors below with that input.
     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private string __Format_string(int id, string name, string value) =>
-        __Format(id, [global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateArgument(name, value)]);
+        __Format(id, [global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(name, value)]);
 
     /// <summary>Hello {$name}</summary>
     /// <remarks>Formats <c>greeting</c>.</remarks>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
     public string r_6772656574696e67(string r_6e616d65) => __Format_string(0, "name", r_6e616d65);
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public string r_args_r_6772656574696e67(global::System.ReadOnlySpan<global::Runic.Translations.TextArgument> arguments) => __Format(0, arguments);
+    public string r_args_r_6772656574696e67(global::System.ReadOnlySpan<global::RunicArtifex.Translations.TextArgument> arguments) => __Format(0, arguments);
 
     /// <summary>Read the {#link}guide{/link}.</summary>
     /// <remarks>Formats <c>help</c>.</remarks>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public global::Runic.Translations.LocalizedTextContent r_68656c70 => __FormatContent(1, default);
+    public global::RunicArtifex.Translations.LocalizedTextContent r_68656c70 => __FormatContent(1, default);
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public global::Runic.Translations.LocalizedTextContent r_args_r_68656c70(global::System.ReadOnlySpan<global::Runic.Translations.TextArgument> arguments) => __FormatContent(1, arguments);
+    public global::RunicArtifex.Translations.LocalizedTextContent r_args_r_68656c70(global::System.ReadOnlySpan<global::RunicArtifex.Translations.TextArgument> arguments) => __FormatContent(1, arguments);
 
     /// <summary>{$count} items</summary>
     /// <remarks>Formats <c>items</c>.</remarks>
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
     public string r_6974656d73(long r_636f756e74) => __Format_int64(2, "count", r_636f756e74);
     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    public string r_args_r_6974656d73(global::System.ReadOnlySpan<global::Runic.Translations.TextArgument> arguments) => __Format(2, arguments);
+    public string r_args_r_6974656d73(global::System.ReadOnlySpan<global::RunicArtifex.Translations.TextArgument> arguments) => __Format(2, arguments);
 
-    private static global::Runic.Translations.ITranslationSnapshot? __referenceSnapshot;
+    private static global::RunicArtifex.Translations.ITranslationSnapshot? __referenceSnapshot;
 
     // A reference with the base locale's text as its fallback text, from one snapshot of the embedded catalog created on
     // first use. The fallback text repeats the arguments' text, so for long arguments it can break a transport limit that
     // the arguments alone keep; the reference then has no fallback text.
-    private static global::Runic.Translations.TranslationReference __Reference(string key, global::System.Collections.Generic.IReadOnlyDictionary<string, global::Runic.Translations.TranslationReferenceArgument>? arguments,
-        global::Runic.Translations.TranslationKey message, global::System.ReadOnlySpan<global::Runic.Translations.TextArgument> fallbackArguments)
+    private static global::RunicArtifex.Translations.TranslationReference __Reference(string key, global::System.Collections.Generic.IReadOnlyDictionary<string, global::RunicArtifex.Translations.TranslationReferenceArgument>? arguments,
+        global::RunicArtifex.Translations.TranslationKey message, global::System.ReadOnlySpan<global::RunicArtifex.Translations.TextArgument> fallbackArguments)
     {
         string fallbackText = global::System.Threading.LazyInitializer.EnsureInitialized(ref __referenceSnapshot, static () => global::@Snapshot.@SnapshotTextCatalog.CreateProvider()
             .GetSnapshotAsync("en").AsTask().GetAwaiter().GetResult()).Format(message, fallbackArguments);
-        if (fallbackText.Length <= global::Runic.Translations.TranslationTransport.MaximumFallbackLength)
+        if (fallbackText.Length <= global::RunicArtifex.Translations.TranslationTransport.MaximumFallbackLength)
         {
-            try { return new global::Runic.Translations.TranslationReference("snapshot", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", key, arguments, fallbackText); }
+            try { return new global::RunicArtifex.Translations.TranslationReference("snapshot", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", key, arguments, fallbackText); }
             catch (global::System.ArgumentOutOfRangeException) { }
         }
-        return new global::Runic.Translations.TranslationReference("snapshot", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", key, arguments, null);
+        return new global::RunicArtifex.Translations.TranslationReference("snapshot", "sha256:a687dec2a95d67bc25c81e59a6874d63eed871ee966b9f9f5376e01fc9f70904", key, arguments, null);
     }
 
-    /// <summary>Typed <see cref="global::Runic.Translations.TranslationReference"/> factories for the plain-text messages of the snapshot translation catalog.</summary>
+    /// <summary>Typed <see cref="global::RunicArtifex.Translations.TranslationReference"/> factories for the plain-text messages of the snapshot translation catalog.</summary>
     /// <remarks>A reference names a message and its arguments; a reader shows it in its own locale with <c>TranslationReferenceResolver</c> or the ESM <c>resolveTextReference</c>. Each reference carries the base locale's text as its fallback text.</remarks>
     public static class References
     {
         /// <summary>Hello {$name}</summary>
         /// <remarks>Formats <c>greeting</c>.</remarks>
         /// <param name="name">Input <c>name</c>.</param>
-        public static global::Runic.Translations.TranslationReference @greeting(string @name) =>
+        public static global::RunicArtifex.Translations.TranslationReference @greeting(string @name) =>
             global::@Snapshot.@SnapshotText.__Reference("greeting",
-            new global::System.Collections.Generic.Dictionary<string, global::Runic.Translations.TranslationReferenceArgument>(global::System.StringComparer.Ordinal)
+            new global::System.Collections.Generic.Dictionary<string, global::RunicArtifex.Translations.TranslationReferenceArgument>(global::System.StringComparer.Ordinal)
             {
-                ["name"] = new global::Runic.Translations.TranslationReferenceArgument(global::Runic.Translations.TextArgumentType.String, @name),
+                ["name"] = new global::RunicArtifex.Translations.TranslationReferenceArgument(global::RunicArtifex.Translations.TextArgumentType.String, @name),
             },
             global::@Snapshot.@SnapshotTextKeys.r_6772656574696e67, [
-                global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateArgument("name", @name),
+                global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument("name", @name),
             ]);
 
         /// <summary>{$count} items</summary>
         /// <remarks>Formats <c>items</c>.</remarks>
         /// <param name="count">Input <c>count</c>.</param>
-        public static global::Runic.Translations.TranslationReference @items(long @count) =>
+        public static global::RunicArtifex.Translations.TranslationReference @items(long @count) =>
             global::@Snapshot.@SnapshotText.__Reference("items",
-            new global::System.Collections.Generic.Dictionary<string, global::Runic.Translations.TranslationReferenceArgument>(global::System.StringComparer.Ordinal)
+            new global::System.Collections.Generic.Dictionary<string, global::RunicArtifex.Translations.TranslationReferenceArgument>(global::System.StringComparer.Ordinal)
             {
-                ["count"] = new global::Runic.Translations.TranslationReferenceArgument(global::Runic.Translations.TextArgumentType.Int, @count.ToString(global::System.Globalization.CultureInfo.InvariantCulture)),
+                ["count"] = new global::RunicArtifex.Translations.TranslationReferenceArgument(global::RunicArtifex.Translations.TextArgumentType.Int, @count.ToString(global::System.Globalization.CultureInfo.InvariantCulture)),
             },
             global::@Snapshot.@SnapshotTextKeys.r_6974656d73, [
-                global::Runic.Translations.Generated.GeneratedCatalogSupport.CreateArgument("count", @count),
+                global::RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument("count", @count),
             ]);
     }
 }

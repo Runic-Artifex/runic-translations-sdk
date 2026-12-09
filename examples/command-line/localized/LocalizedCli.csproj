@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Builds against this repository's sources. An application uses the Runic.Translations,
-       Runic.Translations.Build and Runic.Translations.CommandLine packages instead. -->
+  <!-- Builds against this repository's sources. An application uses the RunicArtifex.Translations,
+       RunicArtifex.Translations.Build and RunicArtifex.Translations.CommandLine packages instead. -->
   <Import Project="../../../eng/build/translations.props" />
-  <Import Project="../../../packages/dotnet/Runic.Translations.Build/build/Runic.Translations.Build.props" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Translations.Build/build/RunicArtifex.Translations.Build.props" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -13,14 +13,14 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Runic.CommandLine" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Translations.CommandLine/Runic.Translations.CommandLine.csproj" />
-    <Analyzer Include="../../../packages/dotnet/Runic.Translations.Generator/bin/$(Configuration)/net10.0/Runic.Translations.Compiler.dll" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Translations.Generator/Runic.Translations.Generator.csproj"
+    <PackageReference Include="RunicArtifex.CommandLine" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Translations.CommandLine/RunicArtifex.Translations.CommandLine.csproj" />
+    <Analyzer Include="../../../packages/dotnet/RunicArtifex.Translations.Generator/bin/$(Configuration)/net10.0/RunicArtifex.Translations.Compiler.dll" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Translations.Generator/RunicArtifex.Translations.Generator.csproj"
                       OutputItemType="Analyzer"
                       ReferenceOutputAssembly="false"
                       GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishAot;IlcTreatWarningsAsErrors" />
   </ItemGroup>
-  <Import Project="../../../packages/dotnet/Runic.Translations.Build/build/Runic.Translations.Build.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Translations.Build/build/RunicArtifex.Translations.Build.targets" />
   <Import Project="../../../eng/build/translations.targets" />
 </Project>

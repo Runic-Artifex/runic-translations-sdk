@@ -7,7 +7,7 @@ import { settle } from "./svelte-modules.mjs";
 const { EditorFeedback } = await import("../src/lib/state/feedback.svelte.ts");
 const { MessageEditingController } = await import("../src/lib/state/message-editing.svelte.ts");
 
-const document = { path: "de.rmf2", locale: "de", content: "greeting = Hallo\n", revision: "rev-1", isMalformed: false };
+const document = { path: "de.ramf2", locale: "de", content: "greeting = Hallo\n", revision: "rev-1", isMalformed: false };
 const sha256 = async (text) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))),
   (byte) => byte.toString(16).padStart(2, "0")).join("");
 
@@ -19,10 +19,10 @@ function createEditing(options = {}) {
     editorText: "",
     selectedKey: "greeting",
     selectedLocale: "de",
-    selectedDocumentPath: "de.rmf2",
+    selectedDocumentPath: "de.ramf2",
     selectedDocumentViewState: undefined,
     currentDocument: document,
-    currentStarterTarget: options.starter ? { path: "de.rmf2", saved: document.content, key: "greeting", locale: "de" } : undefined,
+    currentStarterTarget: options.starter ? { path: "de.ramf2", saved: document.content, key: "greeting", locale: "de" } : undefined,
     currentStarter: options.starter ? { text: "" } : undefined,
     sourceAuthoring: { supported: true, variants: [] },
     rows: [{ key: "greeting" }, { key: "farewell" }],
@@ -57,7 +57,7 @@ function createEditing(options = {}) {
   const feedback = new EditorFeedback();
   const editing = new MessageEditingController({
     bridge: { transformDocument: options.transformDocument ?? (async () => { throw new Error("not expected"); }) },
-    snapshot: () => ({ documents: [document, { ...document, path: "en.rmf2", locale: "en", content: "{ bad" , isMalformed: true }] }),
+    snapshot: () => ({ documents: [document, { ...document, path: "en.ramf2", locale: "en", content: "{ bad" , isMalformed: true }] }),
     selection,
     drafts,
     messageDrafts,
@@ -81,7 +81,7 @@ function createEditing(options = {}) {
   editing.edit("greeting = Hi\n");
   assert.equal(selection.editorText, "greeting = Hi\n");
   assert.deepEqual(calls, [
-    "capture de.rmf2", 'set de.rmf2 "greeting = Hi\\n"', "persist", "starters.retain", "step de.rmf2 file-edit", "validate de.rmf2", "record validation de.rmf2",
+    "capture de.ramf2", 'set de.ramf2 "greeting = Hi\\n"', "persist", "starters.retain", "step de.ramf2 file-edit", "validate de.ramf2", "record validation de.ramf2",
   ]);
 
   // Formatting the file view (line endings, one final newline) is a step of its own.
@@ -110,7 +110,7 @@ function createEditing(options = {}) {
   const { editing, calls, selection } = createEditing();
   editing.editResourceValue("Hi");
   await settle();
-  assert.deepEqual(calls, ["transform de.rmf2 greeting Hi", "record transform de.rmf2", "preview de.rmf2 greeting de"]);
+  assert.deepEqual(calls, ["transform de.ramf2 greeting Hi", "record transform de.ramf2", "preview de.ramf2 greeting de"]);
   editing.applySuggestion("Servus");
   assert.equal(selection.mode, "translation");
   assert.equal(selection.editorText, "Servus");
@@ -121,7 +121,7 @@ function createEditing(options = {}) {
   const { editing, calls } = createEditing({ beforeDone: (selection) => { selection.selectedKey = "farewell"; } });
   editing.editResourceValue("Hi");
   await settle();
-  assert.deepEqual(calls, ["transform de.rmf2 greeting Hi", "record transform de.rmf2"]);
+  assert.deepEqual(calls, ["transform de.ramf2 greeting Hi", "record transform de.ramf2"]);
 }
 {
   const rejected = { kind: "rejected", result: { diagnostics: [{ message: "invalid MF2" }] } };
@@ -134,15 +134,15 @@ function createEditing(options = {}) {
 // A quick fix changes the draft and the shown text; for a file in repair it changes the repair text.
 {
   const { editing, calls, selection } = createEditing();
-  await editing.applyDiagnosticFix({ path: "de.rmf2", key: "greeting" }, { title: "Fix" });
-  assert.deepEqual(calls, ["fix de.rmf2 draft", "record quick-fix de.rmf2", "preview de.rmf2 greeting de"]);
+  await editing.applyDiagnosticFix({ path: "de.ramf2", key: "greeting" }, { title: "Fix" });
+  assert.deepEqual(calls, ["fix de.ramf2 draft", "record quick-fix de.ramf2", "preview de.ramf2 greeting de"]);
   assert.equal(selection.editorText, "Fixed");
 }
 {
   const { editing, calls, repair } = createEditing();
   repair.document = document;
-  await editing.applyDiagnosticFix({ path: "de.rmf2" }, { title: "Fix" });
-  assert.deepEqual(calls, ["fix de.rmf2 repair"]);
+  await editing.applyDiagnosticFix({ path: "de.ramf2" }, { title: "Fix" });
+  assert.deepEqual(calls, ["fix de.ramf2 repair"]);
   assert.equal(repair.text, "fixed");
 }
 
@@ -151,7 +151,7 @@ function createEditing(options = {}) {
   const { editing, calls, selection } = createEditing();
   selection.selectedLocale = "en";
   const revision = await sha256(document.content);
-  await editing.selectDiagnostic({ path: "de.rmf2", id: "RTR0001", message: "x", key: "greeting", locale: "de", sourceRevision: revision, span: { startUtf16: 11, lengthUtf16: 5 } });
+  await editing.selectDiagnostic({ path: "de.ramf2", id: "RAXTR0001", message: "x", key: "greeting", locale: "de", sourceRevision: revision, span: { startUtf16: 11, lengthUtf16: 5 } });
   assert.equal(selection.selectedLocale, "de");
   assert.equal(selection.mode, "raw");
   assert.equal(selection.editorText, document.content);
@@ -162,7 +162,7 @@ function createEditing(options = {}) {
   const { editing, calls, selection } = createEditing({
     transformDocument: async () => ({ diagnostics: [], content: document.content, entries: [] }),
   });
-  await editing.selectDiagnostic({ path: "de.rmf2", id: "RTR0001", message: "x", sourceRevision: "old", span: { startUtf16: 0, lengthUtf16: 1 } });
+  await editing.selectDiagnostic({ path: "de.ramf2", id: "RAXTR0001", message: "x", sourceRevision: "old", span: { startUtf16: 0, lengthUtf16: 1 } });
   assert.deepEqual(calls, []);
   assert.equal(selection.mode, "translation");
 }

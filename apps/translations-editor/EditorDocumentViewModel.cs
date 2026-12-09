@@ -5,7 +5,7 @@ using Runic.Application.Views;
 using Runic.Application.Views.ReactiveUI;
 using Runic.Navigation;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>Typed browser input for compiler-backed validation of one document draft.</summary>
 public sealed record EditorDocumentValidationRequest(string Content);
@@ -27,15 +27,15 @@ public sealed record EditorDocumentValidationDiagnostic(
 public sealed record EditorDiagnosticSpan(int StartByte, int LengthBytes, int StartUtf16, int LengthUtf16,
     int StartLine, int StartCharacter, int EndLine, int EndCharacter)
 {
-    internal static EditorDiagnosticSpan? From(Runic.Translations.Compiler.Rmf2DiagnosticSpan? span) => span is null ? null :
+    internal static EditorDiagnosticSpan? From(RunicArtifex.Translations.Compiler.Ramf2DiagnosticSpan? span) => span is null ? null :
         new(span.StartByte, span.LengthBytes, span.StartUtf16, span.LengthUtf16, span.StartLine, span.StartCharacter, span.EndLine, span.EndCharacter);
 }
 
 /// <summary>A compiler-authorized source edit offered for a validation diagnostic, tied to the complete source revision.</summary>
 public sealed record EditorDiagnosticQuickFix(string Id, string Title, string DiagnosticId,
-    Runic.Translations.Compiler.TextSourceLocation Location, string ExpectedRevision, int StartByte, int LengthBytes, string NewText)
+    RunicArtifex.Translations.Compiler.TextSourceLocation Location, string ExpectedRevision, int StartByte, int LengthBytes, string NewText)
 {
-    internal static IReadOnlyList<EditorDiagnosticQuickFix>? From(IReadOnlyList<Runic.Translations.Compiler.Rmf2DiagnosticQuickFix>? fixes) =>
+    internal static IReadOnlyList<EditorDiagnosticQuickFix>? From(IReadOnlyList<RunicArtifex.Translations.Compiler.Ramf2DiagnosticQuickFix>? fixes) =>
         fixes?.Select(static fix => new EditorDiagnosticQuickFix(fix.Id, fix.Title, fix.DiagnosticId, fix.Location, fix.ExpectedRevision,
             fix.StartByte, fix.LengthBytes, fix.NewText)).ToArray();
 }

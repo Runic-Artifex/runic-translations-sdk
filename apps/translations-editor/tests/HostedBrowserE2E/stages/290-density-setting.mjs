@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 /** @param {import("../context.mjs").HostedContext} context */
 export default async function densitySetting(context) {
   const { page, workspace, reportDirectory, pageErrors, waitFor, sentLocalState } = context;
-  const stateDirectory = join(dirname(workspace), "state", "RunicArtifex", "Runic.Translations.Editor");
+  const stateDirectory = join(dirname(workspace), "state", "RunicArtifex", "RunicArtifex.Translations.Editor");
   const statePath = join(stateDirectory, "editor-state-v1.json");
   const storedEntries = async () => JSON.parse(await readFile(statePath, "utf8")).entries;
   const root = () => page.evaluate(() => ({ ...document.documentElement.dataset }));
@@ -16,9 +16,9 @@ export default async function densitySetting(context) {
   assert.deepEqual((await readdir(stateDirectory)).filter(name => name.includes(".corrupt-")), [],
     "The record with an earlier version's palette was quarantined instead of migrated.");
   assert.ok(sentLocalState.length > 0, "The page never saved its local state.");
-  assert.ok(sentLocalState.every(entries => entries.every(entry => entry.key !== "runic-translations.theme-palette")),
+  assert.ok(sentLocalState.every(entries => entries.every(entry => entry.key !== "rax-translations.theme-palette")),
     "A save carried the retired palette.");
-  assert.equal((await storedEntries()).some(entry => entry.key === "runic-translations.theme-palette"), false,
+  assert.equal((await storedEntries()).some(entry => entry.key === "rax-translations.theme-palette"), false,
     "The native record still holds the retired palette after a save.");
 
   const initial = await root();
@@ -46,7 +46,7 @@ export default async function densitySetting(context) {
   await menu.getByRole("menuitemradio", { name: /^(Compact|Kompakt)$/ }).click();
   await waitFor(async () => (await root()).density === "compact", "compact density on the root");
   await waitFor(async () => (await row.boundingBox())?.height === 28, "compact tree rows");
-  await waitFor(async () => (await storedEntries().catch(() => [])).some(entry => entry.key === "runic-translations.density" && entry.value === "compact"),
+  await waitFor(async () => (await storedEntries().catch(() => [])).some(entry => entry.key === "rax-translations.density" && entry.value === "compact"),
     "native save of the compact density");
   if (reportDirectory) await page.screenshot({ path: join(reportDirectory, "density-compact.png") });
 
@@ -57,7 +57,7 @@ export default async function densitySetting(context) {
   await openSettings();
   await page.getByRole("menu").getByRole("menuitemradio", { name: /^(Comfortable|Komfortabel)$/ }).click();
   await waitFor(async () => (await root()).density === "comfortable", "comfortable density on the root");
-  await waitFor(async () => (await storedEntries().catch(() => [])).some(entry => entry.key === "runic-translations.density" && entry.value === "comfortable"),
+  await waitFor(async () => (await storedEntries().catch(() => [])).some(entry => entry.key === "rax-translations.density" && entry.value === "comfortable"),
     "native save of the comfortable density");
   assert.deepEqual(pageErrors, [], "The production editor reported uncaught browser errors.");
 }

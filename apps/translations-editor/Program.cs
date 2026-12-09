@@ -10,16 +10,16 @@ using ReactiveUI.Primitives.Concurrency;
 using Runic.Application.Views;
 using Runic.Application.Views.Desktop;
 using Runic.Application.Views.ReactiveUI;
-using Runic.CommandLine;
+using RunicArtifex.CommandLine;
 using Runic.Desktop;
-#if RUNIC_PLATFORM_Linux
+#if RAX_PLATFORM_Linux
 using Runic.Desktop.Gtk4;
 #endif
 using Runic.Navigation;
 using Runic.Platform;
 using Splat;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 internal static class Program
 {
@@ -30,23 +30,23 @@ internal static class Program
         Runic Translations Editor
 
         Usage:
-          runic-translations-editor [edit] [<workspace>] [--workspace <path>] [--browser] [--smoke-test] [--native-shell-canary]
-          runic-translations-editor validate [<workspace>] [--workspace <path>]
-          runic-translations-editor diagnostics [<workspace>] [--workspace <path>]
-          runic-translations-editor export [<workspace>] --interchange xliff --output <directory> [--workspace <path>]
-          runic-translations-editor export [<workspace>] --interchange review --output <path> [--workspace <path>]
-          runic-translations-editor report [<workspace>] --interchange xliff|review --source <path> [--workspace <path>]
-          runic-translations-editor import [<workspace>] --interchange xliff|review --source <path> --apply [--workspace <path>]
-          runic-translations-editor serve [<workspace>] [--workspace <path>]
-          runic-translations-editor desktop-entry install | uninstall
-          runic-translations-editor help | --help | -h
-          runic-translations-editor --version
+          rax-translations-editor [edit] [<workspace>] [--workspace <path>] [--browser] [--smoke-test] [--native-shell-canary]
+          rax-translations-editor validate [<workspace>] [--workspace <path>]
+          rax-translations-editor diagnostics [<workspace>] [--workspace <path>]
+          rax-translations-editor export [<workspace>] --interchange xliff --output <directory> [--workspace <path>]
+          rax-translations-editor export [<workspace>] --interchange review --output <path> [--workspace <path>]
+          rax-translations-editor report [<workspace>] --interchange xliff|review --source <path> [--workspace <path>]
+          rax-translations-editor import [<workspace>] --interchange xliff|review --source <path> --apply [--workspace <path>]
+          rax-translations-editor serve [<workspace>] [--workspace <path>]
+          rax-translations-editor desktop-entry install | uninstall
+          rax-translations-editor help | --help | -h
+          rax-translations-editor --version
 
         The packaged launcher opens the current directory when no workspace is given.
         `edit` opens a native window (GTK 4 with WebKitGTK 6 on Linux, WebView2 on Windows,
         WKWebView on macOS) and falls back to an installed browser when the WebView cannot
         start; `--browser` opens an installed browser instead. `serve` opens no window: it
-        prints RUNIC_APPLICATION_URL=<url>, which one browser can open, and serves until a
+        prints RAX_APPLICATION_URL=<url>, which one browser can open, and serves until a
         line is read from standard input or the process is stopped.
         `desktop-entry install` writes the Linux desktop entry and icon for the current user
         below $XDG_DATA_HOME (~/.local/share), so the desktop shows the editor's icon;
@@ -74,9 +74,9 @@ internal static class Program
         CommandCatalog catalog = EditorCommandModule.CreateCatalog();
         return new CommandApp(catalog)
         {
-            Name = "runic-translations-editor",
+            Name = "rax-translations-editor",
             Version = VersionText(),
-            Console = new Runic.CommandLine.Spectre.SpectreCommandConsole(),
+            Console = new RunicArtifex.CommandLine.Spectre.SpectreCommandConsole(),
             CreateScopeFactory = invocation => new EditorExecutionScopeFactory(new EditorCommandLineOperations(
                 opensPackagedExample: bareInvocation || (!catalog.TryGetCommand(args[0], out _) && invocation.Arguments.Count == 0))),
             PresentFrameworkRequest = async (parse, console, cancellationToken) =>
@@ -87,10 +87,10 @@ internal static class Program
                     return UsageFailureExitCode;
                 }
                 string text = parse.Kind == ParseOutcomeKind.Version ? VersionText() :
-                    parse.HelpRequest!.Path.Count == 0 ? HelpText : CommandHelpFormatter.Format(catalog, "runic-translations-editor", parse.HelpRequest.Path);
+                    parse.HelpRequest!.Path.Count == 0 ? HelpText : CommandHelpFormatter.Format(catalog, "rax-translations-editor", parse.HelpRequest.Path);
                 if (parse.OutputClassification?.Mode == CommandOutputMode.Json)
                     await CommandOutputDispatcher.DispatchAsync(CommandOutputMode.Json, console, CultureInfo.InvariantCulture,
-                        CommandResponse.Success("runic-translations-editor", parse.Kind == ParseOutcomeKind.Version ? "version" : "help", CommandResultCodecs.String.PayloadType, text),
+                        CommandResponse.Success("rax-translations-editor", parse.Kind == ParseOutcomeKind.Version ? "version" : "help", CommandResultCodecs.String.PayloadType, text),
                         CommandResultCodecs.String, cancellationToken: cancellationToken).ConfigureAwait(false);
                 else await console.WriteOutAsync(text.AsMemory(), cancellationToken).ConfigureAwait(false);
                 return SuccessExitCode;
@@ -112,7 +112,7 @@ internal static class Program
         CommandDiagnostic diagnostic = parse.Diagnostics.Count > 0
             ? parse.Diagnostics[0]
             : new CommandDiagnostic(
-                "RCLI1002",
+                "RAXCLI1002",
                 "unknown-command",
                 "The command line is invalid.",
                 CommandDiagnosticPhase.Parse,
@@ -178,7 +178,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
         if (request.Command != "edit")
             return CommandOutcome.Failure<EditorCommandResult>(
                 CommandExitCategory.Usage,
-                new CommandFault("REDIT0005", "The requested editor command is not part of this catalog."));
+                new CommandFault("RAXEDIT0005", "The requested editor command is not part of this catalog."));
         if (request.SmokeTest)
             return await RunSmokeTestAsync(workspacePath).ConfigureAwait(false);
         if (request.NativeShellCanary)
@@ -228,7 +228,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
         return EditorCommandLineOperations.PackagedExampleWorkspace();
     }
 
-#if RUNIC_EDITOR_SMOKE_TEST
+#if RAX_EDITOR_SMOKE_TEST
     private static async Task<CommandOutcome<EditorCommandResult>> RunSmokeTestAsync(string workspacePath)
     {
         int exitCode = await EditorSmokeTest.RunAsync(workspacePath, new EditorCommandLineOperations(opensPackagedExample: false)).ConfigureAwait(false);
@@ -236,22 +236,22 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
             ? CommandOutcome.Success(new EditorCommandResult(string.Empty))
             : CommandOutcome.Failure<EditorCommandResult>(
                 CommandExitCategory.Validation,
-                new CommandFault("REDIT0001", $"The editor smoke test failed for '{workspacePath}'."));
+                new CommandFault("RAXEDIT0001", $"The editor smoke test failed for '{workspacePath}'."));
     }
 #else
     // A published editor carries neither the smoke test nor the SDK's window test host it drives (FD6). Verification
-    // builds compile both with -p:RunicEditorSmokeTest=true (eng/run.mjs).
+    // builds compile both with -p:RaxEditorSmokeTest=true (eng/run.mjs).
     private static Task<CommandOutcome<EditorCommandResult>> RunSmokeTestAsync(string workspacePath) =>
         Task.FromResult(CommandOutcome.Failure<EditorCommandResult>(
             CommandExitCategory.Unavailable,
-            new CommandFault("REDIT0001",
-                $"This editor build does not include the smoke test, so '{workspacePath}' was not tested. Build the editor with -p:RunicEditorSmokeTest=true.")));
+            new CommandFault("RAXEDIT0001",
+                $"This editor build does not include the smoke test, so '{workspacePath}' was not tested. Build the editor with -p:RaxEditorSmokeTest=true.")));
 #endif
 
     // Opens the editor's window natively, closes it as soon as its page has connected, and reports what opened. It never
     // falls back to a browser, so it fails where the embedded WebView (GTK 4 and WebKitGTK 6 on Linux) cannot open.
     private static Task<CommandOutcome<EditorCommandResult>> RunNativeShellCanaryAsync(string workspacePath, Action<Func<int>>? continueOnMainThread) =>
-        StartDesktopHost(continueOnMainThread, "REDIT0008", "Native shell capability unavailable", () => RunDesktopHost(
+        StartDesktopHost(continueOnMainThread, "RAXEDIT0008", "Native shell capability unavailable", () => RunDesktopHost(
             workspacePath,
             new RunicDesktopHostOptions
             {
@@ -261,7 +261,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                     PresentationPolicy = DesktopPresentationPolicy.RequestedOnly,
                 }),
             },
-            "REDIT0008",
+            "RAXEDIT0008",
             "Native shell capability unavailable",
             async host =>
             {
@@ -279,7 +279,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 Console.WriteLine(EditorJsonText.Write(writer =>
                 {
                     writer.WriteStartObject();
-                    writer.WriteString("schema", "runic.translations.editor-native-shell/4");
+                    writer.WriteString("schema", "rax.translations.editor-native-shell/4");
                     writer.WriteString("host", "desktop");
                     writer.WriteString("presentation", presentation);
                     writer.WriteString("backend", NativeBackend());
@@ -320,7 +320,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
         string workspacePath,
         bool browser,
         Action<Func<int>>? continueOnMainThread) =>
-        StartDesktopHost(continueOnMainThread, "REDIT0009", "The editor window could not be shown", () => RunDesktopHost(
+        StartDesktopHost(continueOnMainThread, "RAXEDIT0009", "The editor window could not be shown", () => RunDesktopHost(
             workspacePath,
             new RunicDesktopHostOptions
             {
@@ -336,7 +336,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 // (#225 P24). Without a stored placement it opens at 1440×900.
                 Placement = window => window is EditorWindow ? EditorWindowPlacements.Read() : null,
             },
-            "REDIT0009",
+            "RAXEDIT0009",
             "The editor window could not be shown",
             async host =>
             {
@@ -350,18 +350,18 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 return 0;
             }));
 
-    // Serve-only mode of the Runic Desktop host: no window and no toolkit. The host writes RUNIC_APPLICATION_URL=<url>, the
+    // Serve-only mode of the Runic Desktop host: no window and no toolkit. The host writes RAX_APPLICATION_URL=<url>, the
     // window's capability URL, which admits one browser, and serves until a line is read from standard input or a
     // termination signal arrives; the end of standard input does not stop it.
     private static Task<CommandOutcome<EditorCommandResult>> ServeHostedWebAsync(string workspacePath, Action<Func<int>>? continueOnMainThread) =>
-        StartDesktopHost(continueOnMainThread, "REDIT0009", "The editor could not be served", () => RunDesktopHost(
+        StartDesktopHost(continueOnMainThread, "RAXEDIT0009", "The editor could not be served", () => RunDesktopHost(
             workspacePath,
             new RunicDesktopHostOptions { ServeOnly = true },
-            "REDIT0009",
+            "RAXEDIT0009",
             "The editor could not be served",
             async host =>
             {
-                Console.WriteLine($"Runic Translations Editor is serving '{Path.GetFullPath(workspacePath)}'. Open the full RUNIC_APPLICATION_URL in one browser; write a line to standard input or press Ctrl+C to stop.");
+                Console.WriteLine($"Runic Translations Editor is serving '{Path.GetFullPath(workspacePath)}'. Open the full RAX_APPLICATION_URL in one browser; write a line to standard input or press Ctrl+C to stop.");
                 Console.Out.Flush();
                 await using var window = await host.OpenWindowAsync<EditorWindow>(EditorWindowOptions()).ConfigureAwait(false);
                 await window.WaitForCloseAsync().ConfigureAwait(false);
@@ -378,7 +378,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
     {
         if (!EditorUiAvailable())
             return Task.FromResult(CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.Unavailable,
-                new CommandFault("REDIT0004", "The packaged web UI is unavailable.")));
+                new CommandFault("RAXEDIT0004", "The packaged web UI is unavailable.")));
         if (continueOnMainThread is null)
             return Task.FromResult(CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.Unavailable,
                 new CommandFault(code, $"{message}: the Runic Desktop host needs the process main thread, which only CommandApp.Run hands back.")));
@@ -401,7 +401,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
             {
                 DesktopHostOptions options = new() { DiagnosticSink = ReportDiagnostic };
                 if (waitForConnection) options = options with { WaitForConnection = true };
-#if RUNIC_PLATFORM_Linux
+#if RAX_PLATFORM_Linux
                 // GTK 4 with WebKitGTK 6, under the editor's application ID. Windows uses WebView2 and macOS WKWebView.
                 options = options.WithGtk4(ApplicationId);
 #endif
@@ -450,10 +450,10 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
     private static CommandOutcome<EditorCommandResult> DesktopEntry(bool install)
     {
         if (!OperatingSystem.IsLinux())
-            return CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.Unavailable, new CommandFault("REDIT0010",
+            return CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.Unavailable, new CommandFault("RAXEDIT0010",
                 "The desktop entry is for Linux desktops; on Windows and macOS the editor's window carries its icon."));
         if (EditorDesktopEntry.UserDataHome() is not { } dataHome)
-            return CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.Unavailable, new CommandFault("REDIT0010",
+            return CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.Unavailable, new CommandFault("RAXEDIT0010",
                 "Neither XDG_DATA_HOME nor the home directory names a fully qualified directory."));
         var entry = new EditorDesktopEntry(ApplicationId, dataHome);
         try
@@ -471,12 +471,12 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
         }
         catch (EditorDesktopEntryException exception)
         {
-            return CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.CommandFailure, new CommandFault("REDIT0010", exception.Message));
+            return CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.CommandFailure, new CommandFault("RAXEDIT0010", exception.Message));
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             return CommandOutcome.Failure<EditorCommandResult>(CommandExitCategory.CommandFailure,
-                new CommandFault("REDIT0010", $"The desktop entry could not be {(install ? "installed" : "removed")}: {exception.Message}"));
+                new CommandFault("RAXEDIT0010", $"The desktop entry could not be {(install ? "installed" : "removed")}: {exception.Message}"));
         }
     }
 
@@ -497,7 +497,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 if (machineOutput)
                 {
                     if (commandDiagnostics.Count < 32) commandDiagnostics.Add(new CommandDiagnostic(
-                        "RCLI8050",
+                        "RAXCLI8050",
                         "workspace-diagnostic",
                         line,
                         CommandDiagnosticPhase.Execution,
@@ -536,7 +536,7 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
             Console.Error.WriteLine($"Validation could not start: {reason}");
             return CommandOutcome.Failure<EditorCommandResult>(
                 CommandExitCategory.Usage,
-                new CommandFault("REDIT0003", "The workspace could not be opened for validation."),
+                new CommandFault("RAXEDIT0003", "The workspace could not be opened for validation."),
                 []);
         }
     }
@@ -551,20 +551,20 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 ? CommandOutcome.Success(new EditorCommandResult($"Diagnostic bundle created: {bundle.Path}", Diagnostics: bundle))
                 : CommandOutcome.Failure<EditorCommandResult>(
                     CommandExitCategory.CommandFailure,
-                    new CommandFault("REDIT0007", "The diagnostic bundle could not be created."));
+                    new CommandFault("RAXEDIT0007", "The diagnostic bundle could not be created."));
         }
         catch (Exception exception) when (exception is ArgumentException or DirectoryNotFoundException or IOException or UnauthorizedAccessException)
         {
             return CommandOutcome.Failure<EditorCommandResult>(
                 CommandExitCategory.Usage,
-                new CommandFault("REDIT0003", "The workspace could not be opened for diagnostics."));
+                new CommandFault("RAXEDIT0003", "The workspace could not be opened for diagnostics."));
         }
     }
 
     private static CommandOutcome<EditorCommandResult> ValidationFailed(IReadOnlyList<CommandDiagnostic> diagnostics) =>
         CommandOutcome.Failure<EditorCommandResult>(
             CommandExitCategory.Validation,
-            new CommandFault("REDIT0002", "The workspace did not validate."),
+            new CommandFault("RAXEDIT0002", "The workspace did not validate."),
             diagnostics);
 
     private static async Task<CommandOutcome<EditorCommandResult>> ExportInterchangeAsync(
@@ -572,9 +572,9 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
         EditorCommandRequest request)
     {
         if (!TryInterchangeFormat(request.Format, out string format))
-            return Usage("REDIT0006", "Use --interchange xliff or --interchange review for interchange commands.");
+            return Usage("RAXEDIT0006", "Use --interchange xliff or --interchange review for interchange commands.");
         if (string.IsNullOrWhiteSpace(request.Output))
-            return Usage("REDIT0006", "Export requires --output <directory-or-path>.");
+            return Usage("RAXEDIT0006", "Export requires --output <directory-or-path>.");
 
         try
         {
@@ -585,18 +585,18 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 string summary = XliffExportSummary(export);
                 return export.Ok
                     ? CommandOutcome.Success(new EditorCommandResult(summary, XliffExport: export))
-                    : ValidationFailure("REDIT0006", "The XLIFF export could not be completed.", summary);
+                    : ValidationFailure("RAXEDIT0006", "The XLIFF export could not be completed.", summary);
             }
 
             EditorReviewFileResult reviewExport = await session.ExportReviewJsonAsync(request.Output, allowRootedOutput: true).ConfigureAwait(false);
             string reviewSummary = ReviewExportSummary(reviewExport);
             return reviewExport.Ok
                 ? CommandOutcome.Success(new EditorCommandResult(reviewSummary, ReviewExport: reviewExport))
-                : ValidationFailure("REDIT0006", "The review export could not be completed.", reviewSummary);
+                : ValidationFailure("RAXEDIT0006", "The review export could not be completed.", reviewSummary);
         }
         catch (Exception exception) when (exception is ArgumentException or DirectoryNotFoundException or IOException or UnauthorizedAccessException)
         {
-            return ValidationFailure("REDIT0003", "The workspace could not be opened for interchange.", "The interchange export could not start.");
+            return ValidationFailure("RAXEDIT0003", "The workspace could not be opened for interchange.", "The interchange export could not start.");
         }
     }
 
@@ -605,9 +605,9 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
         EditorCommandRequest request)
     {
         if (!TryInterchangeFormat(request.Format, out string format))
-            return Usage("REDIT0006", "Use --interchange xliff or --interchange review for interchange commands.");
+            return Usage("RAXEDIT0006", "Use --interchange xliff or --interchange review for interchange commands.");
         if (string.IsNullOrWhiteSpace(request.Source))
-            return Usage("REDIT0006", "Report requires --source <path>.");
+            return Usage("RAXEDIT0006", "Report requires --source <path>.");
 
         try
         {
@@ -618,18 +618,18 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 string summary = XliffReportSummary(report);
                 return report.Ok
                     ? CommandOutcome.Success(new EditorCommandResult(summary, XliffImport: report with { ConfirmationToken = null }))
-                    : ValidationFailure("REDIT0006", "The XLIFF report contains refusals.", summary, RefusalDetails(report.Refusals));
+                    : ValidationFailure("RAXEDIT0006", "The XLIFF report contains refusals.", summary, RefusalDetails(report.Refusals));
             }
 
             EditorReviewImportPlan reviewReport = await session.PreviewReviewJsonImportAsync(request.Source).ConfigureAwait(false);
             string reviewSummary = ReviewReportSummary(reviewReport);
             return reviewReport.Ok
                 ? CommandOutcome.Success(new EditorCommandResult(reviewSummary, ReviewImport: reviewReport with { ConfirmationToken = null }))
-                : ValidationFailure("REDIT0006", "The review report contains refusals.", reviewSummary, RefusalDetails(reviewReport.Refusals));
+                : ValidationFailure("RAXEDIT0006", "The review report contains refusals.", reviewSummary, RefusalDetails(reviewReport.Refusals));
         }
         catch (Exception exception) when (exception is ArgumentException or DirectoryNotFoundException or IOException or UnauthorizedAccessException)
         {
-            return ValidationFailure("REDIT0003", "The workspace could not be opened for interchange.", "The interchange report could not start.");
+            return ValidationFailure("RAXEDIT0003", "The workspace could not be opened for interchange.", "The interchange report could not start.");
         }
     }
 
@@ -638,11 +638,11 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
         EditorCommandRequest request)
     {
         if (!request.Apply)
-            return Usage("REDIT0006", "Import is irreversible. Run report first, then pass --apply to import the reviewed source.");
+            return Usage("RAXEDIT0006", "Import is irreversible. Run report first, then pass --apply to import the reviewed source.");
         if (!TryInterchangeFormat(request.Format, out string format))
-            return Usage("REDIT0006", "Use --interchange xliff or --interchange review for interchange commands.");
+            return Usage("RAXEDIT0006", "Use --interchange xliff or --interchange review for interchange commands.");
         if (string.IsNullOrWhiteSpace(request.Source))
-            return Usage("REDIT0006", "Import requires --source <path>.");
+            return Usage("RAXEDIT0006", "Import requires --source <path>.");
 
         try
         {
@@ -652,27 +652,27 @@ internal sealed class EditorCommandLineOperations(bool opensPackagedExample) : I
                 EditorXliffImportPlan report = await session.PreviewXliffImportAsync(request.Source).ConfigureAwait(false);
                 string summary = XliffReportSummary(report);
                 if (!report.Ok || report.ConfirmationToken is null)
-                    return ValidationFailure("REDIT0006", "The XLIFF import contains refusals.", summary, RefusalDetails(report.Refusals));
+                    return ValidationFailure("RAXEDIT0006", "The XLIFF import contains refusals.", summary, RefusalDetails(report.Refusals));
                 EditorOperationResult applied = await session.ApplyXliffImportAsync(report.ConfirmationToken).ConfigureAwait(false);
                 string appliedSummary = applied.Ok ? summary + " Applied." : summary + " Apply failed.";
                 return applied.Ok
                     ? CommandOutcome.Success(new EditorCommandResult(appliedSummary, XliffImport: report with { ConfirmationToken = null }, Applied: true))
-                    : ValidationFailure("REDIT0006", "The XLIFF import could not be applied.", appliedSummary);
+                    : ValidationFailure("RAXEDIT0006", "The XLIFF import could not be applied.", appliedSummary);
             }
 
             EditorReviewImportPlan reviewReport = await session.PreviewReviewJsonImportAsync(request.Source).ConfigureAwait(false);
             string reviewSummary = ReviewReportSummary(reviewReport);
             if (!reviewReport.Ok || reviewReport.ConfirmationToken is null)
-                return ValidationFailure("REDIT0006", "The review import contains refusals.", reviewSummary, RefusalDetails(reviewReport.Refusals));
+                return ValidationFailure("RAXEDIT0006", "The review import contains refusals.", reviewSummary, RefusalDetails(reviewReport.Refusals));
             EditorReviewOperationResult reviewApplied = await session.ApplyReviewJsonImportAsync(reviewReport.ConfirmationToken).ConfigureAwait(false);
             string reviewAppliedSummary = reviewApplied.Ok ? reviewSummary + " Applied." : reviewSummary + " Apply failed.";
             return reviewApplied.Ok
                 ? CommandOutcome.Success(new EditorCommandResult(reviewAppliedSummary, ReviewImport: reviewReport with { ConfirmationToken = null }, Applied: true))
-                : ValidationFailure("REDIT0006", "The review import could not be applied.", reviewAppliedSummary);
+                : ValidationFailure("RAXEDIT0006", "The review import could not be applied.", reviewAppliedSummary);
         }
         catch (Exception exception) when (exception is ArgumentException or DirectoryNotFoundException or IOException or UnauthorizedAccessException)
         {
-            return ValidationFailure("REDIT0003", "The workspace could not be opened for interchange.", "The interchange import could not start.");
+            return ValidationFailure("RAXEDIT0003", "The workspace could not be opened for interchange.", "The interchange import could not start.");
         }
     }
 

@@ -89,7 +89,7 @@ export function buildRows(
   }
 
   const sourceEntries = entriesByLocale.get(snapshot.catalog.defaultLocale) ?? new Map();
-  const mf2Manifest = snapshot.documents.find((document) => document.isManifest && document.path.endsWith("runic.json"));
+  const mf2Manifest = snapshot.documents.find((document) => document.isManifest && document.path.endsWith("rax.json"));
   return [...keys].sort().map((key) => {
     const source = sourceEntries.get(key);
     const sourceDocument = documentsByLocale.get(snapshot.catalog!.defaultLocale)?.get(key);
@@ -142,7 +142,7 @@ export function unsavedMessageKeys(
     if (content === undefined || document.isManifest || document.locale !== locale) continue;
     const parsed = parsedDrafts[document.path];
     // Until the compiler has parsed the draft, its entries are the saved ones (as `buildRows` shows them).
-    if (parsed?.content !== content && document.path.toLowerCase().endsWith(".rmf2")) continue;
+    if (parsed?.content !== content && document.path.toLowerCase().endsWith(".ramf2")) continue;
     const saved = new Map(flattenDocument(document.content, document.path, document.entries).map((entry) => [entry.key, fingerprint(entry)]));
     const current = flattenDocument(content, document.path, parsed?.content === content ? parsed.entries : document.entries);
     for (const entry of current) {
@@ -178,19 +178,19 @@ function missingMessageDocument(
   const separator = manifest.path.lastIndexOf("/");
   const directory = separator < 0 ? "" : manifest.path.slice(0, separator + 1);
   const template = source ?? existing;
-  const templateIsRmf2 = template?.path.toLowerCase().endsWith(".rmf2") === true;
-  const rmf2 = templateIsRmf2 || localeDocuments.some(document => document.path.toLowerCase().endsWith(".rmf2"));
-  const rmf2Path = templateIsRmf2 ? `${template.path.slice(0, template.path.lastIndexOf("/") + 1)}${locale}.rmf2` : `${directory}${locale}.rmf2`;
-  if (rmf2) {
-    const normalizedRmf2Path = rmf2Path.toLowerCase();
-    const target = localeDocuments.find(document => document.path.toLowerCase() === normalizedRmf2Path);
+  const templateIsRamf2 = template?.path.toLowerCase().endsWith(".ramf2") === true;
+  const ramf2 = templateIsRamf2 || localeDocuments.some(document => document.path.toLowerCase().endsWith(".ramf2"));
+  const ramf2Path = templateIsRamf2 ? `${template.path.slice(0, template.path.lastIndexOf("/") + 1)}${locale}.ramf2` : `${directory}${locale}.ramf2`;
+  if (ramf2) {
+    const normalizedRamf2Path = ramf2Path.toLowerCase();
+    const target = localeDocuments.find(document => document.path.toLowerCase() === normalizedRamf2Path);
     if (target !== undefined) return target;
   }
   const directPath = template?.path.toLowerCase().endsWith(".mf2") === true
     ? directLocalePath(template.path, locale)
     : undefined;
   return {
-    path: rmf2 ? rmf2Path : directPath ?? `${directory}${locale}/${key}.mf2`,
+    path: ramf2 ? ramf2Path : directPath ?? `${directory}${locale}/${key}.mf2`,
     content: "",
     revision: newMf2DocumentRevision,
     isManifest: false,
@@ -229,7 +229,7 @@ export function coverage(rows: TranslationRow[], locale: string): { translated: 
 }
 
 /**
- * A locale's coverage as `runic-translations status` reports it (`status`), the same numbers as the command line, or
+ * A locale's coverage as `rax-translations status` reports it (`status`), the same numbers as the command line, or
  * counted from the rows while the catalog has errors that stop the report.
  */
 export function localeCoverage(status: EditorStatusProject | undefined, rows: TranslationRow[], locale: string):
@@ -249,7 +249,7 @@ export function localeCoverage(status: EditorStatusProject | undefined, rows: Tr
 }
 
 function flattenDocument(content: string, path: string, entries?: EditorMessageEntry[]): ResourceEntry[] {
-  if (path.toLowerCase().endsWith(".rmf2")) return (entries ?? []).map(entry => resourceEntry(entry.key, entry.content, entry));
+  if (path.toLowerCase().endsWith(".ramf2")) return (entries ?? []).map(entry => resourceEntry(entry.key, entry.content, entry));
   if (!path.toLowerCase().endsWith(".mf2")) return [];
   const compilerEntry = entries?.length === 1 ? entries[0] : undefined;
   const key = compilerEntry?.key ?? path.slice(path.lastIndexOf("/") + 1, -".mf2".length);

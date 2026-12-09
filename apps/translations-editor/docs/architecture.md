@@ -6,34 +6,34 @@ language, schema, or validation path.
 
 ## Source and semantic authority
 
-Each workspace has one `runic.json` declaration. The editor infers direct `.mf2`
-or grouped `.rmf2` sources and loads, validates, previews, and saves through the
+Each workspace has one `rax.json` declaration. The editor infers direct `.mf2`
+or grouped `.ramf2` sources and loads, validates, previews, and saves through the
 compiler-backed authoring model. A normal text editor remains a valid way to edit
 those sources.
 
 ```text
 translations/                 # direct MF2 messages
-  runic.json
+  rax.json
   en/
     application_title.mf2
   de/
     application_title.mf2
 
-translations/                 # grouped RMF2 resources
-  runic.json
-  en.rmf2
-  de.rmf2
+translations/                 # grouped RAMF2 resources
+  rax.json
+  en.ramf2
+  de.ramf2
 
-translations/                 # grouped RMF2 resources
-  runic.json
-  en.rmf2
+translations/                 # grouped RAMF2 resources
+  rax.json
+  en.ramf2
   checkout/
-    de.rmf2
+    de.ramf2
 ```
 
-RMF2 files are recursively discovered as `{locale}.rmf2`; directory segments and
+RAMF2 files are recursively discovered as `{locale}.ramf2`; directory segments and
 explicit groups form their logical namespace. Explicit `sourceRoots` can mount
-feature-local resources. The editor uses the compiler's RMF2 source model and
+feature-local resources. The editor uses the compiler's RAMF2 source model and
 diagnostics, including the resource/markup contracts that apply to that layout.
 The editor uses the compiler's v5 project carrier. Its internal interchange
 projection normalizes the typed result only for closed text interchange. It
@@ -122,7 +122,7 @@ The stores own the unsaved work and the host's answers:
   `saveAll()`, which validates every unsaved document, writes them, reloads the
   workspace once and then saves the review changes. After a save of review
   data it validates a saved document again, because a stale review state
-  (RTR0090) is computed from the review file, which the loaded snapshot's
+  (RAXTR0090) is computed from the review file, which the loaded snapshot's
   diagnostics predate.
 - `CloseGuard` answers the host's question before the window closes (#225 P19)
   and runs the Save, Discard and Cancel dialog (`dialogs/CloseDialog.svelte`);
@@ -227,7 +227,7 @@ owns the workspace gate and composes the services in `Workspace/`:
   others (for example the interchange commit reloads through
   `WorkspaceLoader.LoadCoreAsync`), never another gated operation.
 - `WorkspaceFiles` holds the root and the path rules: containment and link
-  checks, the selected `runic.json` and project discovery, source enumeration,
+  checks, the selected `rax.json` and project discovery, source enumeration,
   atomic writes, and the byte, revision and path helpers the others share.
 - `WorkspaceChangeTracker` owns the file system watcher and the external-change
   baseline (the revision of each source the editor last read or wrote) and
@@ -253,7 +253,7 @@ owns the workspace gate and composes the services in `Workspace/`:
   locale's entries).
 - `InterchangeService` exports and imports XLIFF and review JSON; an import is a
   preview the session confirms and a commit that checks nothing changed since.
-- `MutationPlanner` plans structural changes as workspace transactions: RMF2
+- `MutationPlanner` plans structural changes as workspace transactions: RAMF2
   key creation, rename, duplicate and delete, locale and fallback changes, and
   `.resx`/i18next catalog imports.
 
@@ -271,7 +271,7 @@ import. A review approval uses the closed-text-profile fingerprint, separately
 from source freshness, so a compatible review state cannot hide a stale catalog.
 Imports and structural transactions write only declared translation resources
 and editor review state. They never edit application call sites or convert an
-RMF2 project into direct `.mf2` files.
+RAMF2 project into direct `.mf2` files.
 
 For rich preview, the editor host renders typed v5 requests through the
 verified .NET artifact/pack path. The Views command returns validated semantic runs;
@@ -300,7 +300,7 @@ save (an invalid document), a refused or failed save, or work the save leaves
 discard does, and closes the same way. Cancel closes the dialog. New work typed
 before the second question shows the dialog again.
 
-A bridged question has a lifetime (runic-sdk#1146): two minutes for a ReactiveUI
+A bridged question has a lifetime (sdk#1146): two minutes for a ReactiveUI
 `Interaction`, at most ten for a `ViewQuestion`. Because the page answers at
 once, the lifetime only bounds a page that does not respond: `ConfirmClose`
 allows 30 seconds, and a timeout, a cancelled question or an unreadable answer
@@ -312,7 +312,7 @@ the work, and only the Close window command asks.
 
 `edit` passes `RunicDesktopHostOptions.Placement`, which reads the editor
 window's last placement from the native editor state
-(`EditorWindowPlacements`, key `runic-translations:window-placement:1:editor`),
+(`EditorWindowPlacements`, key `rax-translations:window-placement:1:editor`),
 and after `WaitForCloseAsync` stores `DesktopWindowState.Placement`. The host
 writes it with `EditorLocalStateStore.Set`, which keeps the page's entries and
 leaves an unreadable record for the page to quarantine; the page keeps the
@@ -323,15 +323,15 @@ restored.
 
 ## Formats and language tooling
 
-Grouped RMF2 resources implement a bounded execution profile; that is not a
-claim of full Unicode MF2 conformance. The [RMF2 implementation guide](../../../docs/guides/translations/rmf2.md)
+Grouped RAMF2 resources implement a bounded execution profile; that is not a
+claim of full Unicode MF2 conformance. The [RAMF2 implementation guide](../../../docs/guides/translations/ramf2.md)
 documents its grammar, resource discovery, inline-markup contracts, and current
 limits. Direct MF2 sources remain supported as the alternate source
 representation.
 
 The editor does not maintain a separate translation language or semantic model.
-Its RMF2 behavior follows the shared [compiler](../../../tools/Runic.Translations.Compiler/README.md)
-and [authoring tools](../../../packages/dotnet/Runic.Translations.Authoring/README.md),
+Its RAMF2 behavior follows the shared [compiler](../../../tools/RunicArtifex.Translations.Compiler/README.md)
+and [authoring tools](../../../packages/dotnet/RunicArtifex.Translations.Authoring/README.md),
 which also serve the CLI and IDE integrations.
 
 General IDE language tooling likewise belongs on that shared semantic authority;

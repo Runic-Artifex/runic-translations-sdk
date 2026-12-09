@@ -7,7 +7,7 @@ using Runic.Application.Views;
 using Runic.Navigation;
 using Runic.Platform;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>Shared request correlation and lifetime handling for routed editor features.</summary>
 public abstract class EditorFeatureViewModel : ReactiveObject, IDisposable
@@ -171,7 +171,7 @@ public sealed class EditorDocumentToolsViewModel : EditorFeatureViewModel
     internal EditorDocumentToolsViewModel(EditorSession session, EditorViewModel owner, ISequencer scheduler) : base(session, owner, scheduler)
     {
         ApplyAuthoringOperationCommand = CreateCommand(async argument => await Session.ApplyAuthoringOperationAsync(Required(argument, "path"), Required(argument, "content"), Required(argument, "key"), Required(argument, "expectedRevision"), Parse<EditorMessageOperation>(argument.GetProperty("operation"))), (_, value) => ApplyAuthoringOperationResultJson = value);
-        ApplyDiagnosticFixCommand = CreateCommand(async argument => await Session.ApplyDiagnosticFixAsync(Required(argument, "path"), Required(argument, "content"), Parse<Runic.Translations.Compiler.Rmf2DiagnosticQuickFix>(argument.GetProperty("fix"))), (_, value) => ApplyDiagnosticFixResultJson = value);
+        ApplyDiagnosticFixCommand = CreateCommand(async argument => await Session.ApplyDiagnosticFixAsync(Required(argument, "path"), Required(argument, "content"), Parse<RunicArtifex.Translations.Compiler.Ramf2DiagnosticQuickFix>(argument.GetProperty("fix"))), (_, value) => ApplyDiagnosticFixResultJson = value);
         TransformDocumentCommand = CreateCommand(async argument => await Session.TransformDocumentAsync(Required(argument, "path"), Required(argument, "content"), Optional(argument, "key"), Optional(argument, "value")), (result, value) => { LastTransformDocument = result; TransformDocumentResultJson = value; });
         PreviewMessageCommand = CreateCommand(async argument => await Session.PreviewMessageAsync(Required(argument, "path"), Required(argument, "content"), Required(argument, "locale"), Required(argument, "key"), Optional(argument, "samplesJson"), Optional(argument, "requestedLocale"), Optional(argument, "timeZone")), (result, value) => { LastPreviewMessage = result; PreviewMessageResultJson = value; });
         CreateMessageDraftCommand = CreateCommand(async argument => await Session.CreateMessageDraftAsync(Required(argument, "key"), Required(argument, "locale")), (_, value) => CreateMessageDraftResultJson = value);
@@ -247,7 +247,7 @@ public sealed class EditorInterchangeViewModel : EditorFeatureViewModel
 
     public string PreviewCatalogImportResultJson { get => _previewCatalogImportResultJson; private set => this.RaiseAndSetIfChanged(ref _previewCatalogImportResultJson, value); }
     public string ApplyCatalogImportResultJson { get => _applyCatalogImportResultJson; private set => this.RaiseAndSetIfChanged(ref _applyCatalogImportResultJson, value); }
-    /// <summary>The dry run of importing a .resx or i18next catalog (runic-translations import).</summary>
+    /// <summary>The dry run of importing a .resx or i18next catalog (rax-translations import).</summary>
     public ReactiveCommand<string, RxVoid> PreviewCatalogImportCommand { get; }
     /// <summary>Applies the previewed catalog import once, by its confirmation token.</summary>
     public ReactiveCommand<string, RxVoid> ApplyCatalogImportCommand { get; }

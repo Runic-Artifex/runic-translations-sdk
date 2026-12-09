@@ -10,19 +10,19 @@ register and override them, lists what stays English on purpose, and ends with t
 
 | Text of | Catalog id | Ships in (NuGet / npm) | Register | Override `from` | Key list |
 | --- | --- | --- | --- | --- | --- |
-| `Runic.CommandLine`, `.Processes`, `.Spectre`: help, usage errors and their hints, help links, prompts, faults (including the process faults `RCLI6001`–`RCLI6011`), redaction notes | `runic-command-line` | `Runic.Translations.CommandLine` / none | `.AddCatalog(TranslationCommandTextResolver.CatalogRegistration)` and `new TranslationCommandTextResolver(context, AppTextCatalog.CatalogId)`; or `AddRunicCommandLineTranslations()` | `"Runic.Translations.CommandLine"` | runic-cli-sdk [`text-keys.md`](https://github.com/Runic-Artifex/runic-cli-sdk/blob/main/docs/guides/command-line/text-keys.md); `translations/text-keys.json` in the `Runic.CommandLine` package |
-| `Runic.Platform`, `Runic.Desktop`, `Runic.Application.Views`, `@runic-artifex/views`: validation, field errors, dialog titles, "Untitled", shortcut key names, browser-window error pages, standard macOS menus | `runic-views` | `Runic.Application.Views.Translations` / `@runic-artifex/views-translations` | `AddRunicViewsTranslations()`; or `.AddCatalog(RunicViewsTranslations.CatalogRegistration)` with `FollowPlatformTexts` and `MenuTitles`; page: `configureRunicViewsText()` | `["Runic.Application.Views.Translations", "@runic-artifex/views-translations"]` | [Keys](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views.Translations/README.md#keys) in the package README |
+| `RunicArtifex.CommandLine`, `.Processes`, `.Spectre`: help, usage errors and their hints, help links, prompts, faults (including the process faults `RAXCLI6001`–`RAXCLI6011`), redaction notes | `rax-command-line` | `RunicArtifex.Translations.CommandLine` / none | `.AddCatalog(TranslationCommandTextResolver.CatalogRegistration)` and `new TranslationCommandTextResolver(context, AppTextCatalog.CatalogId)`; or `AddRaxCommandLineTranslations()` | `"RunicArtifex.Translations.CommandLine"` | rax-cli-sdk [`text-keys.md`](https://github.com/Runic-Artifex/command-line/blob/main/docs/guides/command-line/text-keys.md); `translations/text-keys.json` in the `RunicArtifex.CommandLine` package |
+| `Runic.Platform`, `Runic.Desktop`, `Runic.Application.Views`, `@runic-artifex/views`: validation, field errors, dialog titles, "Untitled", shortcut key names, browser-window error pages, standard macOS menus | `rax-views` | `Runic.Application.Views.Translations` / `@runic-artifex/views-translations` | `AddRunicViewsTranslations()`; or `.AddCatalog(RunicViewsTranslations.CatalogRegistration)` with `FollowPlatformTexts` and `MenuTitles`; page: `configureRunicViewsText()` | `["Runic.Application.Views.Translations", "@runic-artifex/views-translations"]` | [Keys](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views.Translations/README.md#keys) in the package README |
 
 Keys and their inputs are API: an override names them, and the build checks it. A message whose meaning
 changes gets a new key, and keys are added only in minor releases.
 
-**Versions.** `runic-views` has the Runic SDK's version and depends on the `Runic.Application.Views` of the
-same release, so it always matches. The `runic-command-line` sources (`runic.json`, `en.rmf2`, `de.rmf2`,
-`text-keys.json`) ship under `translations/` in the `Runic.CommandLine` package, and
-`Runic.Translations.CommandLine` compiles them from the exact Command Line release it references. The two
+**Versions.** `rax-views` has the Runic SDK's version and depends on the `Runic.Application.Views` of the
+same release, so it always matches. The `rax-command-line` sources (`rax.json`, `en.ramf2`, `de.ramf2`,
+`text-keys.json`) ship under `translations/` in the `RunicArtifex.CommandLine` package, and
+`RunicArtifex.Translations.CommandLine` compiles them from the exact Command Line release it references. The two
 move in lockstep: one Translations minor supports exactly one Command Line minor.
 
-| Runic.CommandLine | Runic.Translations.CommandLine |
+| RunicArtifex.CommandLine | RunicArtifex.Translations.CommandLine |
 | --- | --- |
 | 0.15.x | 0.16.x |
 | 0.14.x | 0.15.x |
@@ -31,7 +31,7 @@ move in lockstep: one Translations minor supports exactly one Command Line minor
 | 0.9.x (from 0.9.1) | 0.9.1 |
 
 Command Line 0.10 and 0.11 have no adapter release. For the resolver itself, see
-[Translate a Runic.CommandLine app](command-line.md).
+[Translate a RunicArtifex.CommandLine app](command-line.md).
 
 ## Register both catalogs in one context
 
@@ -41,8 +41,8 @@ them. Without dependency injection, for a command-line app or a GUI app with a c
 ```csharp
 TranslationContext translations = TranslationContext.CreateBuilder()
     .AddCatalog(AppTextCatalog.Registration)
-    .AddCatalog(TranslationCommandTextResolver.CatalogRegistration)   // runic-command-line
-    .AddCatalog(RunicViewsTranslations.CatalogRegistration)           // runic-views (desktop apps)
+    .AddCatalog(TranslationCommandTextResolver.CatalogRegistration)   // rax-command-line
+    .AddCatalog(RunicViewsTranslations.CatalogRegistration)           // rax-views (desktop apps)
     .AddOverlays(AppTextCatalog.Overlays)                      // your build-time overrides of all three
     .Build("de");
 
@@ -55,23 +55,23 @@ using var platformTexts = RunicViewsTranslations.FollowPlatformTexts(translation
 await translations.SetLocaleAsync("de");   // application, command-line and Views text together
 ```
 
-With `Runic.Translations.Hosting`:
+With `RunicArtifex.Translations.Hosting`:
 
 ```csharp
-services.AddRunicTranslations(options => options.InitialLocale = settings.Language)
+services.AddRaxTranslations(options => options.InitialLocale = settings.Language)
     .AddCatalog(AppTextCatalog.Registration, context => new AppText(context))
     .AddOverlays(AppTextCatalog.Overlays);
-services.AddRunicCommandLineTranslations(AppTextCatalog.CatalogId);   // runic-command-line + ICommandTextResolver
-services.AddRunicViewsTranslations();                                 // runic-views
+services.AddRaxCommandLineTranslations(AppTextCatalog.CatalogId);   // rax-command-line + ICommandTextResolver
+services.AddRunicViewsTranslations();                                 // rax-views
 ```
 
-`AddRunicCommandLineTranslations(applicationCatalogId)` adds `runic-command-line` to the shared context and
+`AddRaxCommandLineTranslations(applicationCatalogId)` adds `rax-command-line` to the shared context and
 registers an `ICommandTextResolver` over that context; set it as `CommandApp.TextResolver`. The application
 catalog you name must be registered with the context. For what `AddRunicViewsTranslations()` sets up, see the
-[Runic.Application.Views.Translations README](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views.Translations/README.md#use-it).
+[Runic.Application.Views.Translations README](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views.Translations/README.md#use-it).
 
 **Use the context or builder constructor.** The snapshot and manager constructors of
-`TranslationCommandTextResolver` use the adapter's built-in `runic-command-line` snapshot, without the
+`TranslationCommandTextResolver` use the adapter's built-in `rax-command-line` snapshot, without the
 context's overlays, so a build-time override or a run-time overlay of the command-line text is ignored there.
 Use `new TranslationCommandTextResolver(context, applicationCatalogId)`, or the `TranslationContextBuilder`
 constructor to resolve in the invocation culture.
@@ -80,27 +80,27 @@ constructor to resolve in the invocation culture.
 
 ### Build time
 
-List the framework catalogs in your `runic.json` and write override files beside your sources:
+List the framework catalogs in your `rax.json` and write override files beside your sources:
 
 ```json
 "overrides": [
-  { "catalog": "runic-command-line", "from": "Runic.Translations.CommandLine" },
-  { "catalog": "runic-views", "from": ["Runic.Application.Views.Translations", "@runic-artifex/views-translations"] }
+  { "catalog": "rax-command-line", "from": "RunicArtifex.Translations.CommandLine" },
+  { "catalog": "rax-views", "from": ["Runic.Application.Views.Translations", "@runic-artifex/views-translations"] }
 ]
 ```
 
 ```text
 translations/
-  runic.json
-  overrides/runic-command-line/de.rmf2
-  overrides/runic-views/en.rmf2
+  rax.json
+  overrides/rax-command-line/de.ramf2
+  overrides/rax-views/en.ramf2
 ```
 
 An override file uses the catalog's message names and keeps each message's inputs. To reword the hint line
 after a usage error (`hints.usage`):
 
-```rmf2
-# translations/overrides/runic-command-line/de.rmf2
+```ramf2
+# translations/overrides/rax-command-line/de.ramf2
 hints {
   usage =
     .input {$command :string}
@@ -109,9 +109,9 @@ hints {
 ```
 
 The build validates each override against the packed catalog and compiles it into `AppTextCatalog.Overlays`;
-register those with `.AddOverlays(...)` as above. A file for a locale the catalog lacks, such as `fr.rmf2`,
+register those with `.AddOverlays(...)` as above. A file for a locale the catalog lacks, such as `fr.ramf2`,
 adds that locale. Precedence is locale-first: a German user sees the built-in German where you override only
-the English text. `runic-translations overrides add <catalog> --locale <tag> --key <key>` scaffolds an
+the English text. `rax-translations overrides add <catalog> --locale <tag> --key <key>` scaffolds an
 override. Details: [Build-time overrides](composition.md#build-time-overrides).
 
 ### Run time
@@ -123,12 +123,12 @@ Attach an overlay to a framework catalog, for example packs that ship outside th
 ```
 
 Overlays are checked key by key; see [Overriding library text](composition.md#overriding-library-text). On the
-page, `installLocalePack` from `virtual:runic-translations/runic-views/dynamic` does the same for `runic-views`.
+page, `installLocalePack` from `virtual:rax-translations/rax-views/dynamic` does the same for `rax-views`.
 
 ### Removed keys
 
-When a framework release removes a key you override, your build fails with `RTR0103` until you delete the
-override. The same error catches a typo: "Catalog 'runic-command-line' has no message 'hints.usgae' to
+When a framework release removes a key you override, your build fails with `RAXTR0103` until you delete the
+override. The same error catches a typo: "Catalog 'rax-command-line' has no message 'hints.usgae' to
 override. Did you mean 'hints.usage'?". At run time, an overlay or pack message whose key the running catalog
 lacks is skipped and listed in `TranslationCatalogStatus.OverlayDiagnostics` with the reason
 `TranslationOverlayDiagnosticReason.UnknownKey`, and the framework's text is used. Removed keys are named in
@@ -139,36 +139,36 @@ the release notes and in the key list.
 A message in your own catalog named after a framework key, such as `diagnostics.unknownOption`, has no
 effect: `TranslationCommandTextResolver` asks your catalog only for keys that are not framework keys, such as
 your `DescriptionKey` text (see [How keys are resolved](command-line.md#how-keys-are-resolved)). When the
-project references `Runic.Translations.CommandLine`, the build reports each such message as a warning,
-[`RTR0107`](diagnostics.md#rtr0107), which names the key.
+project references `RunicArtifex.Translations.CommandLine`, the build reports each such message as a warning,
+[`RAXTR0107`](diagnostics.md#raxtr0107), which names the key.
 
 Up to 0.14 such a message overrode the command-line text, a second override path that 0.14 deprecated and
-0.15 removed. To keep the text, move each message to `overrides/runic-command-line/<locale>.rmf2` with the
-same name and inputs, add the `runic-command-line` entry to `overrides` as above, and use a context-based
+0.15 removed. To keep the text, move each message to `overrides/rax-command-line/<locale>.ramf2` with the
+same name and inputs, add the `rax-command-line` entry to `overrides` as above, and use a context-based
 resolver with `.AddOverlays(AppTextCatalog.Overlays)` (see
 [Register both catalogs in one context](#register-both-catalogs-in-one-context)). The snapshot and manager
 constructors ignore overlays, so an application that overrides framework text switches to
 `new TranslationCommandTextResolver(context, AppTextCatalog.CatalogId)`, the `TranslationContextBuilder`
-constructor, or `AddRunicCommandLineTranslations()`. The build then checks every override against the
-framework catalog (`RTR0103`).
+constructor, or `AddRaxCommandLineTranslations()`. The build then checks every override against the
+framework catalog (`RAXTR0103`).
 
 ## What has no text, and what stays English
 
-**No end-user text**, so nothing to translate: `Runic.Translations`, `.Hosting`, `.Wpf`, `.Build`,
+**No end-user text**, so nothing to translate: `RunicArtifex.Translations`, `.Hosting`, `.Wpf`, `.Build`,
 `.Generator`, `.Authoring` and `.Tooling`; the npm packages `translations-svelte`, `translations-sveltekit`
-and `vite-plugin-runic-translations`; `Runic.CommandLine.Testing`; the Runic SDK's asset,
+and `vite-plugin-rax-translations`; `RunicArtifex.CommandLine.Testing`; the Runic SDK's asset,
 server, test and analyzer packages, and its platform packages beyond the dialog titles above.
 
 **Stays English on purpose:**
 
-- exception messages, logs, traces and events, and build diagnostics (`RTRxxxx`, `RCLI9xxx`, `RUNIC*`);
+- exception messages, logs, traces and events, and build diagnostics (`RAXTRxxxx`, `RAXCLI9xxx`, `RUNIC*`);
 - the `message` fields of the Bridge and the host protocol, which are diagnostics;
 - development-only UI, such as the missing-view placeholders of the page outlets and the Vite dev overlay;
-- developer and translator tools: `dotnet runic`, `runic-translations`, the Translations Editor and the IDE
+- developer and translator tools: `dotnet runic`, `rax-translations`, the Translations Editor and the IDE
   extensions;
-- the `[key]` missing-message marker of `Runic.Translations.Wpf`, a deliberate developer signal;
+- the `[key]` missing-message marker of `RunicArtifex.Translations.Wpf`, a deliberate developer signal;
 - CS-WebUI's own pages, which live in the CS-WebUI repository; see
-  [Runic's own text](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views.CsWebUi/README.md#runics-own-text).
+  [Runic's own text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views.CsWebUi/README.md#raxs-own-text).
 
 Text your application supplies is yours to translate: menu items, notifications, `[Command]` descriptions,
 hosted-region fallbacks, and polkit and macOS authorization messages.
@@ -184,8 +184,8 @@ Assert.Contains("de", translations.SupportedLocales);   // every catalog, framew
 `SupportedLocales` lists the locales in which every catalog shows its own text, so a locale you add only to
 your catalog is missing from it. Both framework catalogs also report such a locale once at run time:
 
-- `runic-views` logs event 1261 (`LocalesWithoutRunicViewsText`) when the first window opens;
-- `runic-command-line`: when your catalog has text in the requested language and the framework catalog does
+- `rax-views` logs event 1261 (`LocalesWithoutRaxViewsText`) when the first window opens;
+- `rax-command-line`: when your catalog has text in the requested language and the framework catalog does
   not, the resolver writes a trace warning (`Trace.TraceWarning`), once per resolver; it never writes to standard
   error.
 

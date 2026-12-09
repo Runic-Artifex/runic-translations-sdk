@@ -134,20 +134,20 @@
   }
 
   function startVariableDrag(event: DragEvent, name: string, sourceSlot: number): void {
-    event.dataTransfer?.setData("application/x-runic-variable", JSON.stringify({ name, sourceSlot }));
+    event.dataTransfer?.setData("application/x-rax-variable", JSON.stringify({ name, sourceSlot }));
     event.dataTransfer?.setData("text/plain", mf2VariableSyntax(name));
     if (event.dataTransfer !== null) event.dataTransfer.effectAllowed = "move";
   }
 
   function allowVariableDrop(event: DragEvent, targetSlot: number): void {
-    if (!event.dataTransfer?.types.includes("application/x-runic-variable")) return;
+    if (!event.dataTransfer?.types.includes("application/x-rax-variable")) return;
     event.preventDefault();
     event.dataTransfer.dropEffect = "move";
     dropSlot = targetSlot;
   }
 
   function dropVariable(event: DragEvent, targetSlot: number, target: HTMLTextAreaElement): void {
-    const payload = event.dataTransfer?.getData("application/x-runic-variable");
+    const payload = event.dataTransfer?.getData("application/x-rax-variable");
     dropSlot = undefined;
     if (payload === undefined || payload === "") return;
     event.preventDefault();
@@ -161,14 +161,14 @@
   }
 
   function allowBoundaryDrop(event: DragEvent, boundary: string): void {
-    if (!event.dataTransfer?.types.includes("application/x-runic-variable")) return;
+    if (!event.dataTransfer?.types.includes("application/x-rax-variable")) return;
     event.preventDefault();
     event.dataTransfer.dropEffect = "move";
     dropBoundary = boundary;
   }
 
   function dropVariableAtBoundary(event: DragEvent, targetSlot: number, targetCaret: number): void {
-    const payload = event.dataTransfer?.getData("application/x-runic-variable");
+    const payload = event.dataTransfer?.getData("application/x-rax-variable");
     dropBoundary = undefined;
     if (payload === undefined || payload === "") return;
     event.preventDefault();

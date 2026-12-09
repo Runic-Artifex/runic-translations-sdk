@@ -15,7 +15,7 @@ if (process.argv.length > (check ? 3 : 2))
 const args = [
   "run",
   "--project",
-  "tests/dotnet/Runic.Translations.Compiler.Tests",
+  "tests/dotnet/RunicArtifex.Translations.Compiler.Tests",
   "--configuration",
   "Release",
   "--",

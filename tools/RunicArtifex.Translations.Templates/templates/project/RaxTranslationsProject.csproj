@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+<!--#if (emitEsm) -->
+    <!-- The ESM package and web-module manifest for a web front end; C# comes from the source generator. -->
+    <RaxTranslationsEmitEsm>true</RaxTranslationsEmitEsm>
+<!--#endif -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="RunicArtifex.Translations" Version="__PACKAGE_VERSION__" />
+    <PackageReference Include="RunicArtifex.Translations.Build" Version="__PACKAGE_VERSION__" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

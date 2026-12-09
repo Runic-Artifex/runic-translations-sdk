@@ -14,23 +14,23 @@ import {
 
 const selectedArtifact = parseMessageArtifact(JSON.stringify({
   astVersion: 5,
-  profile: "rmf2-execution-v2",
+  profile: "ramf2-execution-v2",
   inputs: [{ name: "__proto__", type: "string" }, { name: "count", type: "int64" }],
   declarations: [], selectors: [], variants: [],
 }));
 assert.deepEqual(selectedArtifact.inputs.map((input) => input.name), ["__proto__", "count"]);
 assert.throws(
-  () => parseMessageArtifact('{"astVersion":999,"profile":"rmf2-execution-v2","inputs":[]}'),
+  () => parseMessageArtifact('{"astVersion":999,"profile":"ramf2-execution-v2","inputs":[]}'),
   /unsupported message preview contract/,
   "An unknown AST contract was accepted.",
 );
 assert.throws(
-  () => parseMessageArtifact('{"astVersion":5,"profile":"rmf2-execution-v2","inputs":[{"name":"count","type":"int64","callback":"alert(1)"}]}'),
+  () => parseMessageArtifact('{"astVersion":5,"profile":"ramf2-execution-v2","inputs":[{"name":"count","type":"int64","callback":"alert(1)"}]}'),
   /invalid message preview input contract/,
   "An active field escaped the bounded input contract.",
 );
 assert.throws(
-  () => parseMessageArtifact('{"astVersion":5,"profile":"rmf2-execution-v2","inputs":[{"name":"count","type":"int64"},{"name":"count","type":"int64"}]}'),
+  () => parseMessageArtifact('{"astVersion":5,"profile":"ramf2-execution-v2","inputs":[{"name":"count","type":"int64"},{"name":"count","type":"int64"}]}'),
   /invalid message preview input contract/,
   "Duplicate input identities were accepted.",
 );
@@ -59,28 +59,28 @@ assert.throws(
   /invalid rendered message preview/,
   "An unknown resolution was accepted.",
 );
-const formattedRequest = createMessagePreviewRequest("de.rmf2", "price = x", "price", "de", { requestedLocale: " de-CH ", timeZone: "" });
+const formattedRequest = createMessagePreviewRequest("de.ramf2", "price = x", "price", "de", { requestedLocale: " de-CH ", timeZone: "" });
 assert.equal(formattedRequest.requestedLocale, "de-CH");
 assert.equal(formattedRequest.timeZone, undefined, "An empty time zone must mean the host's zone.");
 const formattingCalls = [];
 await routeMessagePreview(async (...call) => {
   formattingCalls.push(call);
   return call[4] === undefined
-    ? { success: true, locale: "de", astJson: JSON.stringify({ astVersion: 5, profile: "rmf2-execution-v2", inputs: [] }), diagnostics: [] }
+    ? { success: true, locale: "de", astJson: JSON.stringify({ astVersion: 5, profile: "ramf2-execution-v2", inputs: [] }), diagnostics: [] }
     : { success: true, locale: "de", renderedJson: "{}", diagnostics: [] };
-}, createMessagePreviewRequest("de.rmf2", "price = x", "price", "de", { requestedLocale: "de-CH", timeZone: "utc" }), {}, () => "");
+}, createMessagePreviewRequest("de.ramf2", "price = x", "price", "de", { requestedLocale: "de-CH", timeZone: "utc" }), {}, () => "");
 assert.deepEqual(formattingCalls[1].slice(5), ["de-CH", "utc"], "The requested locale and time zone did not reach the rendering request.");
 
 const serverContent = parseRenderedMessagePreview(JSON.stringify({
   key: "rich",
   locale: "en",
   runs: [{
-    name: "runic:link",
+    name: "rax:link",
     text: null,
     options: { ref: "account", hostile: "<img src=x onerror=alert(1)>" },
     children: [{ name: "text", text: "Account", options: {}, children: [] }],
   }, {
-    name: "runic:action",
+    name: "rax:action",
     text: null,
     options: { ref: "save" },
     children: [{ name: "text", text: "Save", options: {}, children: [] }],
@@ -93,18 +93,18 @@ const serverContent = parseRenderedMessagePreview(JSON.stringify({
 }));
 assert.equal(serverContent.kind, "content");
 assert.deepEqual(serverContent.nodes.map((node) => node.kind === "element" ? node.name : node.kind), [
-  "runic:link", "runic:action", "app:badge",
+  "rax:link", "rax:action", "app:badge",
 ]);
 assert.equal(serverContent.nodes[0].attributes.hostile, "<img src=x onerror=alert(1)>");
 assert.equal(flattenPreview(serverContent.nodes), "AccountSave");
 assert.equal("outerHTML" in serverContent.nodes[0], false, "Server semantic runs became active HTML nodes.");
 assert.throws(
-  () => parseRenderedMessagePreview('{"key":"bad","locale":"en","runs":[{"name":"runic:link","text":null,"options":{"ref":1},"children":[]}]}'),
+  () => parseRenderedMessagePreview('{"key":"bad","locale":"en","runs":[{"name":"rax:link","text":null,"options":{"ref":1},"children":[]}]}'),
   /invalid rendered message run/,
   "Malformed server semantic options were accepted.",
 );
 assert.throws(
-  () => parseRenderedMessagePreview('{"key":"bad","locale":"en","runs":[{"name":"runic:action","text":null,"options":{},"children":[],"callback":"alert(1)"}]}'),
+  () => parseRenderedMessagePreview('{"key":"bad","locale":"en","runs":[{"name":"rax:action","text":null,"options":{},"children":[],"callback":"alert(1)"}]}'),
   /invalid rendered message run/,
   "An active callback field escaped the bounded inert run shape.",
 );
@@ -114,11 +114,11 @@ const serverDocument = parseRenderedMessagePreview(JSON.stringify({
   locale: "en",
   runs: [{ text: "Read this.\n\n- One" }],
   blocks: [
-    { name: "runic:p", occurrence: "p[1]", options: {}, blocks: [], runs: [{ text: "Read this." }] },
+    { name: "rax:p", occurrence: "p[1]", options: {}, blocks: [], runs: [{ text: "Read this." }] },
     {
-      name: "runic:ul", occurrence: "ul[1]", options: {}, runs: [],
-      blocks: [{ name: "runic:li", occurrence: "ul[1]/li[1]", options: {}, blocks: [], runs: [{
-        name: "runic:link", text: null, options: { ref: "guide" },
+      name: "rax:ul", occurrence: "ul[1]", options: {}, runs: [],
+      blocks: [{ name: "rax:li", occurrence: "ul[1]/li[1]", options: {}, blocks: [], runs: [{
+        name: "rax:link", text: null, options: { ref: "guide" },
         children: [{ name: "text", text: "One", options: {}, children: [] }],
       }] }],
     },
@@ -127,50 +127,50 @@ const serverDocument = parseRenderedMessagePreview(JSON.stringify({
 assert.deepEqual(serverDocument, {
   kind: "document",
   blocks: [
-    { name: "runic:p", occurrence: "p[1]", options: {}, blocks: [], nodes: [{ kind: "text", value: "Read this." }] },
+    { name: "rax:p", occurrence: "p[1]", options: {}, blocks: [], nodes: [{ kind: "text", value: "Read this." }] },
     {
-      name: "runic:ul", occurrence: "ul[1]", options: {}, nodes: [],
-      blocks: [{ name: "runic:li", occurrence: "ul[1]/li[1]", options: {}, blocks: [], nodes: [{
-        kind: "element", name: "runic:link", attributes: { ref: "guide" }, children: [{ kind: "text", value: "One" }],
+      name: "rax:ul", occurrence: "ul[1]", options: {}, nodes: [],
+      blocks: [{ name: "rax:li", occurrence: "ul[1]/li[1]", options: {}, blocks: [], nodes: [{
+        kind: "element", name: "rax:link", attributes: { ref: "guide" }, children: [{ kind: "text", value: "One" }],
       }] }],
     },
   ],
 }, "Document previews must keep the block tree, occurrences and inert inline runs.");
 assert.throws(
-  () => parseRenderedMessagePreview('{"key":"bad","locale":"en","runs":[],"blocks":[{"name":"runic:p","occurrence":"p[1]","options":{},"blocks":[],"runs":[],"html":"<b>x</b>"}]}'),
+  () => parseRenderedMessagePreview('{"key":"bad","locale":"en","runs":[],"blocks":[{"name":"rax:p","occurrence":"p[1]","options":{},"blocks":[],"runs":[],"html":"<b>x</b>"}]}'),
   /invalid rendered document block/,
   "An extra block member escaped the bounded inert block shape.",
 );
 assert.throws(
-  () => parseRenderedMessagePreview('{"key":"bad","locale":"en","runs":[],"blocks":[{"name":"runic:ul","occurrence":"ul[1]","options":{},"blocks":[{"name":"runic:li","occurrence":"ul[1]/li[1]","options":{},"blocks":[],"runs":[]}],"runs":[{"text":"x"}]}]}'),
+  () => parseRenderedMessagePreview('{"key":"bad","locale":"en","runs":[],"blocks":[{"name":"rax:ul","occurrence":"ul[1]","options":{},"blocks":[{"name":"rax:li","occurrence":"ul[1]/li[1]","options":{},"blocks":[],"runs":[]}],"runs":[{"text":"x"}]}]}'),
   /invalid rendered document block/,
   "A block with both child blocks and inline runs was accepted.",
 );
 
 const selection = { key: "account_title", locale: "en" };
 const rowRequest = createMessagePreviewRequest(
-  "de.rmf2",
+  "de.ramf2",
   "account_title = Konto\npayment_title = Zahlung\n",
   "payment_title",
   selection.locale,
 );
 selection.key = "payment_title";
 assert.deepEqual(rowRequest, {
-  path: "de.rmf2",
+  path: "de.ramf2",
   content: "account_title = Konto\npayment_title = Zahlung\n",
   key: "payment_title",
   locale: "en",
 }, "A message-row switch scheduled the new document with the previous key.");
 
 const localeRequest = createMessagePreviewRequest(
-  "fr.rmf2",
+  "fr.ramf2",
   "payment_title = Paiement\n",
   selection.key,
   "fr",
 );
 selection.locale = "fr";
 assert.deepEqual(localeRequest, {
-  path: "fr.rmf2",
+  path: "fr.ramf2",
   content: "payment_title = Paiement\n",
   key: "payment_title",
   locale: "fr",
@@ -198,7 +198,7 @@ function fakeScheduler() {
 
 const rowDebounce = fakeScheduler();
 let acceptedRequest;
-rowDebounce.scheduler.schedule(450, () => { acceptedRequest = createMessagePreviewRequest("de.rmf2", "old", "account_title", "en"); });
+rowDebounce.scheduler.schedule(450, () => { acceptedRequest = createMessagePreviewRequest("de.ramf2", "old", "account_title", "en"); });
 rowDebounce.scheduler.schedule(450, () => { acceptedRequest = rowRequest; });
 assert.equal(rowDebounce.size, 1, "A message-row switch left the previous preview debounce active.");
 rowDebounce.flush();
@@ -213,8 +213,8 @@ assert.equal(acceptedRequest.locale, "fr", "The debounced locale preview retaine
 
 const draftDebounce = fakeScheduler();
 const draftOwnership = createMessagePreviewOwnership();
-const changedDraft = createMessagePreviewRequest("fr.rmf2", "payment_title = changed", "payment_title", "fr");
-let activeAst = { astVersion: 5, profile: "rmf2-execution-v2", inputs: [{ name: "oldInput", type: "string" }] };
+const changedDraft = createMessagePreviewRequest("fr.ramf2", "payment_title = changed", "payment_title", "fr");
+let activeAst = { astVersion: 5, profile: "ramf2-execution-v2", inputs: [{ name: "oldInput", type: "string" }] };
 let activeResult = { kind: "text", value: "old render" };
 let activeError = "old error";
 let draftSamples = withPreviewSample(createPreviewSamples(), "oldInput", "old");
@@ -237,7 +237,7 @@ draftDebounce.scheduler.schedule(450, (epoch) => {
           locale,
           astJson: JSON.stringify({
             astVersion: 5,
-            profile: "rmf2-execution-v2",
+            profile: "ramf2-execution-v2",
             inputs: [{ name: "newInput", type: "string" }],
           }),
           diagnostics: [],
@@ -284,7 +284,7 @@ const routed = await routeMessagePreview(async (path, content, locale, key, samp
         locale,
         astJson: JSON.stringify({
           astVersion: 5,
-          profile: "rmf2-execution-v2",
+          profile: "ramf2-execution-v2",
           inputs: hostileNames.map((name) => ({ name, type: "string" })),
         }),
         diagnostics: [],

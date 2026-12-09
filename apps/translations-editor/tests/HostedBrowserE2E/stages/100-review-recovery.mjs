@@ -8,7 +8,7 @@ export default async function reviewRecovery(context) {
   const { page, reportDirectory, waitFor, select, saveState, sentLocalState } = context;
   const { reviewPath } = context.paths;
   const reviewDraftSent = () => sentLocalState.some(entries => entries.some(entry =>
-    entry.key.startsWith("runic-translations:review-drafts:1:") && entry.value.includes("Recovered after reload")));
+    entry.key.startsWith("rax-translations:review-drafts:1:") && entry.value.includes("Recovered after reload")));
   await page.locator("#review-note").fill("Recovered after reload");
   await waitFor(async () => reviewDraftSent(), "native save of the unsaved review change");
   await page.reload({ waitUntil: "domcontentloaded" });

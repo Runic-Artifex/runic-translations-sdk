@@ -1,11 +1,11 @@
 Frontend/.svelte-kit/
 Frontend/build/
 Frontend/node_modules/
-Frontend/src/generated/runic-translations.d.ts
-Frontend/src/generated/runic-translations.d.ts.map
+Frontend/src/generated/rax-translations.d.ts
+Frontend/src/generated/rax-translations.d.ts.map
 artifacts/
 bin/
 obj/
 .packages/
 .direnv/
-Frontend/.runic-translations-manifest-path
+Frontend/.rax-translations-manifest-path

@@ -25,7 +25,7 @@ export default async function closeQuestion(context) {
   await closeWindow();
   await question.waitFor();
   const summary = (await question.locator("[data-close-summary]").textContent())?.replace(/\s+/g, " ").trim();
-  assert.equal(summary, "Unsaved text in one document: en.rmf2", "The question did not name the unsaved document.");
+  assert.equal(summary, "Unsaved text in one document: en.ramf2", "The question did not name the unsaved document.");
   for (const name of ["Cancel", "Discard and close", "Save and close"])
     assert.equal(await question.getByRole("button", { name, exact: true }).isEnabled(), true, `${name} is not offered.`);
   if (reportDirectory) await page.screenshot({ path: join(reportDirectory, "close-question.png") });

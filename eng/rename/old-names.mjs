@@ -8,7 +8,7 @@
 // The guards report, as build errors, an old package ID in the package graph, an old public MSBuild property or item
 // that the project still sets, and an old environment variable that is set. The rename minor fills the input's lists
 // (from the rename plan's rax-map.json names) and regenerates; the guards ship through 1.0.x and are removed in 2.0.
-// The same script is in runic-sdk, runic-translations-sdk and runic-cli-sdk; each repository's input holds its family
+// The same script is in rax-sdk, rax-translations-sdk and rax-cli-sdk; each repository's input holds its family
 // settings, so the copies stay identical. README.md beside the input describes its format.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";

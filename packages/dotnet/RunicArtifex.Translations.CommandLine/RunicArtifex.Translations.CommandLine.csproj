@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/translations.props" />
+  <!-- The built-in en/de catalogs are compiled by this repository's generator, as in the readable-consumer fixture. -->
+  <Import Project="../RunicArtifex.Translations.Build/build/RunicArtifex.Translations.Build.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxTranslationsCompatibilityTargetFramework)</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.CommandLine</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.CommandLine</RootNamespace>
+    <PackageId>RunicArtifex.Translations.CommandLine</PackageId>
+    <RaxTranslationsShippingProject>true</RaxTranslationsShippingProject>
+    <!-- Packed under lib/; its public API is tracked in PublicAPI.*.txt. -->
+    <RaxTrackPublicApi>true</RaxTrackPublicApi>
+    <Description>Translates RunicArtifex.CommandLine help, errors and faults with Runic Translations, with built-in English and German text.</Description>
+    <PackageTags>runic-artifex;i18n;localization;command-line;cli;dotnet;nativeaot</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Packs runic/rax-command-line/, so an application overrides the built-in text in its rax.json
+         ("overrides": [{ "catalog": "rax-command-line", "from": "RunicArtifex.Translations.CommandLine" }]). -->
+    <RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog>
+    <!-- The packed ranges come from RunicArtifex.Translations.Build's stamp after NuGet generated the .nuspec, as 0.9.1's
+         RunicArtifex.Translations range did: [N, next minor-0.0). Hosting is released with this package, so it is bounded to the
+         Translations minor too (D061.16), and RunicArtifex.CommandLine to its tested minor (lockstep, D061.13). A -0.0 bound in
+         the PackageReference itself would be NuGet's NU5104 (a stable package with a prerelease dependency). -->
+    <_RaxTranslationsStampedPackageIds>RunicArtifex.Translations;RunicArtifex.Translations.Hosting;RunicArtifex.CommandLine</_RaxTranslationsStampedPackageIds>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RunicArtifex.Translations.CommandLine.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Lockstep (D061.1): the rax-command-line catalog sources (rax.json, en.ramf2, de.ramf2) and the key list
+         text-keys.json ship in the RunicArtifex.CommandLine package under translations/, so this adapter compiles exactly the
+         text of the Command Line release it references, and that release's CI already checked every key has en and de. -->
+    <PackageReference Include="RunicArtifex.CommandLine" GeneratePathProperty="true" />
+    <ProjectReference Include="../RunicArtifex.Translations/RunicArtifex.Translations.csproj" />
+    <ProjectReference Include="../RunicArtifex.Translations.Hosting/RunicArtifex.Translations.Hosting.csproj" />
+    <!-- Register the compiler first so Roslyn resolves the generator's dependency from this source tree.
+         The generator always builds for the SDK, also when an app publishes for a runtime with NativeAOT. -->
+    <Analyzer Include="../RunicArtifex.Translations.Generator/bin/$(Configuration)/net10.0/RunicArtifex.Translations.Compiler.dll" />
+    <ProjectReference Include="../RunicArtifex.Translations.Generator/RunicArtifex.Translations.Generator.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishAot;IlcTreatWarningsAsErrors"
+                      PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <!-- PkgRunicArtifex_CommandLine comes from the restore output, so it is empty while restore itself evaluates the project.
+       A Command Line release built after the Runic Artifex rename ships the catalog in the new format (translations/rax.json
+       with .ramf2 sources), which is preferred; today's releases ship translations/rax.json with .ramf2 sources
+       (rename plan §6.4, P6). -->
+  <PropertyGroup Condition="'$(PkgRunicArtifex_CommandLine)' != ''">
+    <_RaxCommandLineCatalogProject>$(PkgRunicArtifex_CommandLine)/translations/rax.json</_RaxCommandLineCatalogProject>
+    <_RaxCommandLineCatalogProject Condition="Exists('$(PkgRunicArtifex_CommandLine)/translations/rax.json')">$(PkgRunicArtifex_CommandLine)/translations/rax.json</_RaxCommandLineCatalogProject>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PkgRunicArtifex_CommandLine)' != ''">
+    <RaxTranslationProject Include="$(_RaxCommandLineCatalogProject)" />
+  </ItemGroup>
+  <Target Name="_RaxCommandLineCatalogSources" BeforeTargets="CoreCompile" Condition="'$(PkgRunicArtifex_CommandLine)' != ''">
+    <Error Condition="!Exists('$(_RaxCommandLineCatalogProject)')"
+           Text="RunicArtifex.CommandLine $(RaxCommandLineVersion) has no translations/rax.json or translations/rax.json. RunicArtifex.Translations.CommandLine compiles the rax-command-line catalog from the RunicArtifex.CommandLine package, which carries it from 0.12.0." />
+  </Target>
+  <Import Project="../RunicArtifex.Translations.Build/build/RunicArtifex.Translations.Build.targets" />
+  <Import Project="../../../eng/build/translations.targets" />
+</Project>

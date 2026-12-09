@@ -50,7 +50,7 @@ assert.ok(verifyJob.steps.some(step => step.run === "bun eng/run.mjs test"),
   "CI must invoke the standalone repository verification runner.");
 assert.match(runner, /run\("bun", \["run", "--bun", "verify:built"\]/,
   "The repository runner bypasses complete frontend verification.");
-assert.match(runner, /RUNIC_TRANSLATIONS_MANIFEST:.*resolve\(editorDirectory,[^\n]*web-module-manifest-v3\.json/,
+assert.match(runner, /RAX_TRANSLATIONS_MANIFEST:.*resolve\(editorDirectory,[^\n]*web-module-manifest-v3\.json/,
   "The repository runner must supply the generated translation manifest.");
 assert.match(runner, /build\(\);\s*verifyEditorFrontend\(\);/,
   "Frontend verification must consume the current build outputs.");

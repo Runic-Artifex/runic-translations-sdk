@@ -1,25 +1,25 @@
 # Work with translators and translation tools
 
-The `.rmf2` sources in your repository are the catalog. Translators work on them
+The `.ramf2` sources in your repository are the catalog. Translators work on them
 in one of three ways:
 
 - in the **Translations Editor**, which edits the sources and the review file
   directly;
-- in the sources with an IDE and the **VS Code or Visual Studio extension** ([runic-editors](https://github.com/Runic-Artifex/runic-editors)),
+- in the sources with an IDE and the **VS Code or Visual Studio extension** ([rax-editors](https://github.com/Runic-Artifex/editors)),
   which check every edit as `validate` does;
 - in a **translation management system** (TMS) or CAT tool, through XLIFF 2.1
-  files that `runic-translations xliff export` writes and `xliff import` reads
+  files that `rax-translations xliff export` writes and `xliff import` reads
   back.
 
 This guide follows one translation round through the XLIFF path, then shows how
 review state, stale translations, plurals and coverage gates work in all three.
 The command reference, with every outcome and code, is in
-[the tool's README](../../../tools/dotnet-runic-translations/README.md#exchange-xliff-with-translators-and-tms-tools).
+[the tool's README](../../../tools/RunicArtifex.Translations.Tool/README.md#exchange-xliff-with-translators-and-tms-tools).
 
 ## Before a round
 
-**Add the locale.** `runic-translations locale add fr` declares it in
-`runic.json` and creates an empty `fr.rmf2` beside each base file. A regional
+**Add the locale.** `rax-translations locale add fr` declares it in
+`rax.json` and creates an empty `fr.ramf2` beside each base file. A regional
 variant that only changes a few messages falls back to its language:
 `locale add de-CH --fallback de`.
 
@@ -27,7 +27,7 @@ variant that only changes a few messages falls back to its language:
 `@maxLength` travel with it into the generated code, the editor and the XLIFF
 file:
 
-```rmf2
+```ramf2
 # The button that saves the current note. Keep it short: it sits in a toolbar.
 # @maxLength 12
 save = Save
@@ -40,16 +40,16 @@ deleted =
   *   {{{$count} notes deleted}}
 ```
 
-**Check the layout first.** A [pseudo-locale](rmf2.md#pseudo-locales) such as
+**Check the layout first.** A [pseudo-locale](ramf2.md#pseudo-locales) such as
 `en-XA` shows longer, accented text, and `ar-XB` right-to-left text, in a
 development build, so truncated labels and concatenated strings show up before anyone
 translates them.
 
-**See what is missing.** `runic-translations status` lists, per locale, the
+**See what is missing.** `rax-translations status` lists, per locale, the
 messages that are translated, served by a fallback, missing or stale:
 
 ```text
-shop (translations/runic.json): 10 message(s), base locale en
+shop (translations/rax.json): 10 message(s), base locale en
   locale      translated  fallback  missing  stale  coverage
   en                  10         0        0      -      100%
   fr                   0         0       10      -        0%
@@ -58,7 +58,7 @@ shop (translations/runic.json): 10 message(s), base locale en
 ## Export
 
 ```sh
-dotnet tool run runic-translations -- xliff export --project translations --output xliff --locale fr
+dotnet tool run rax-translations -- xliff export --project translations --output xliff --locale fr
 ```
 
 This writes `xliff/shop.fr.xliff`, one XLIFF 2.1 unit per message, with the
@@ -102,9 +102,9 @@ Import accepts what TMS tools typically change: nested groups, split segments,
 ## Import
 
 ```sh
-dotnet tool run runic-translations -- xliff import --project translations --input xliff/shop.fr.xliff --dry-run
-dotnet tool run runic-translations -- xliff import --project translations --input xliff/shop.fr.xliff
-dotnet tool run runic-translations -- validate --project translations
+dotnet tool run rax-translations -- xliff import --project translations --input xliff/shop.fr.xliff --dry-run
+dotnet tool run rax-translations -- xliff import --project translations --input xliff/shop.fr.xliff
+dotnet tool run rax-translations -- validate --project translations
 ```
 
 Import checks every unit against the current sources and applies it on its own:
@@ -114,31 +114,31 @@ protected code, or changed a plural message's `.match` header; translators may
 add or remove variants, such as an exact `0 {{No notes}}`. A unit whose source
 changed since the export is applied as needs-review. The complete list of
 outcomes is in
-[the tool's README](../../../tools/dotnet-runic-translations/README.md#exchange-xliff-with-translators-and-tms-tools).
+[the tool's README](../../../tools/RunicArtifex.Translations.Tool/README.md#exchange-xliff-with-translators-and-tms-tools).
 
 For a bot or CI job that imports TMS output, make any problem fail the job and
 write nothing:
 
 ```sh
-dotnet tool run runic-translations -- xliff import --project translations --input xliff/shop.fr.xliff \
+dotnet tool run rax-translations -- xliff import --project translations --input xliff/shop.fr.xliff \
   --source-changed refuse --fail-on refused
 ```
 
-Translations land in the `.rmf2` sources as the editor writes them: an existing
+Translations land in the `.ramf2` sources as the editor writes them: an existing
 translation keeps its file, comments and formatting, and a new one goes into
 the target locale's file beside the base file. Commit the result like any other
 change.
 
 ## Review state
 
-The optional review file `<catalog>.review.json` beside `runic.json` records,
+The optional review file `<catalog>.review.json` beside `rax.json` records,
 per message and locale, one of `draft`, `translated`, `needs-review` and
 `approved`, together with a fingerprint of the source the translation was made
 for. Commit it with the sources. The editor, the language server and the CLI
 read and write the same file:
 
 ```sh
-dotnet tool run runic-translations -- review mark --key common.save --key notes.deleted --locale fr --state approved
+dotnet tool run rax-translations -- review mark --key common.save --key notes.deleted --locale fr --state approved
 ```
 
 A message is named by its logical key, the dotted path of its groups and name
@@ -148,16 +148,16 @@ generated code and the review file use (`common_save`); both name the same
 message, and a key that names none is reported with the closest logical key.
 
 - `xliff export` writes `approved` as the XLIFF state `final`, and
-  `needs-review` as `translated` with `subState="runic:needs-review"`;
+  `needs-review` as `translated` with `subState="rax:needs-review"`;
   `xliff import` maps the TMS's states back and updates the file (or creates it
   with `--review`).
 - The editor manages review state on the same file. In VS Code, hover shows
-  it, and for a **stale** entry (`RTR0090`, below) the quick fix
+  it, and for a **stale** entry (`RAXTR0090`, below) the quick fix
   **Mark … reviewed** records its state again for the current source; to mark
   a message reviewed otherwise, use `review mark` or the editor.
 
 Beside the review file, `<catalog>.review-sources.json`
-(`runic.translations.review-sources/1`) keeps the source text each state was
+(`rax.translations.review-sources/1`) keeps the source text each state was
 recorded for: one text per message and fingerprint, shared by all locales with
 that fingerprint. `review mark`, `xliff import`, the editor and the language
 server add the text of every entry they record and drop texts that no entry
@@ -169,7 +169,7 @@ time, and a merge conflict in it can be resolved by keeping either side.
 ## Stale translations
 
 When a source message changes after its translation was made or approved, the
-translation is **stale**: `validate` and the language server report `RTR0090`
+translation is **stale**: `validate` and the language server report `RAXTR0090`
 at the translation, `status` counts it in its `stale` column, and the next
 `xliff export` exports an approved translation as needs-review. Review the
 translation, then mark it again. Only real changes count: spacing, quoting or
@@ -188,8 +188,8 @@ their types changed, the panel says that the text reads the same.
 
 Each locale selects plural variants by its own CLDR categories, so a
 translation may have more or fewer variants than the source. `validate` checks
-them: a variant the locale never selects is `RTR0094`, and a missing category
-that the locale needs is `RTR0095`. `xliff import` applies such a translation
+them: a variant the locale never selects is `RAXTR0094`, and a missing category
+that the locale needs is `RAXTR0095`. `xliff import` applies such a translation
 with the notice `XLIFF21-PLURAL-CATEGORIES`, or refuses it when the locale's
 `validation.pluralCategories` is `error`. When the editor adds a language, its
 starter copies of plural messages get the categories that language needs.
@@ -199,15 +199,15 @@ starter copies of plural messages get the categories that language needs.
 Two ways to keep translations from falling behind:
 
 - **Require them at build time.** By default every locale must translate every
-  message (`RTR0010`). Let a locale lag with its own policy in `runic.json`:
+  message (`RAXTR0010`). Let a locale lag with its own policy in `rax.json`:
   `{ "tag": "fr", "fallback": "en", "validation": { "translationCompleteness": "warning" } }`.
 - **Set a minimum.** `status --min-coverage de=100,fr=80` fails (exit code 1,
-  `RTR0099`) when a locale is below its threshold; `--format json` gives the
+  `RAXTR0099`) when a locale is below its threshold; `--format json` gives the
   numbers to a dashboard.
 
 ## Coming from another format
 
-`runic-translations import` brings in an existing `.resx` or i18next catalog
+`rax-translations import` brings in an existing `.resx` or i18next catalog
 ([Migrate from .resx](migrate-resx.md), [Migrate from i18next](migrate-i18next.md)).
 PO files are not imported: keep their translations in your TMS's translation
 memory and pre-translate the XLIFF export with it.
@@ -215,7 +215,7 @@ memory and pre-translate the XLIFF export with it.
 ## Translating a library's text
 
 An application that overrides a library's messages keeps those overrides in
-`translations/overrides/<catalog>/<locale>.rmf2`
+`translations/overrides/<catalog>/<locale>.ramf2`
 ([Build-time overrides](composition.md#build-time-overrides)). They are
-ordinary `.rmf2` files, checked against the library's catalog when the
+ordinary `.ramf2` files, checked against the library's catalog when the
 application builds; translate them in the sources or the editor.

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/translations.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxTranslationsCompatibilityTargetFramework)</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations.Hosting</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations.Hosting</RootNamespace>
+    <PackageId>RunicArtifex.Translations.Hosting</PackageId>
+    <RaxTranslationsShippingProject>true</RaxTranslationsShippingProject>
+    <!-- Packed under lib/; its public API is tracked in PublicAPI.*.txt. -->
+    <RaxTrackPublicApi>true</RaxTrackPublicApi>
+    <Description>Registers a shared Runic Translations context, its catalogs and overlays with Microsoft.Extensions.DependencyInjection.</Description>
+    <PackageTags>runic-artifex;i18n;localization;dependency-injection;dotnet;nativeaot</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <ProjectReference Include="../RunicArtifex.Translations/RunicArtifex.Translations.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <!-- Bounds the RunicArtifex.Translations dependency to this release's minor, [N, next minor-0.0), as for the adapter and every
+       packed library (D061.16): a mismatched Translations runtime is then NU1608 at restore instead of a runtime break. -->
+  <Import Project="../RunicArtifex.Translations.Build/build/RunicArtifex.Translations.Build.Pack.targets" />
+  <Import Project="../../../eng/build/translations.targets" />
+</Project>

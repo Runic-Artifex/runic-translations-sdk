@@ -1,15 +1,15 @@
 using System.Security.Cryptography;
 using System.Text;
-using Runic.Translations.Internal;
-using Runic.Translations.Tooling;
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
-using static Runic.Translations.Editor.WorkspaceFiles;
+using RunicArtifex.Translations.Internal;
+using RunicArtifex.Translations.Tooling;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
+using static RunicArtifex.Translations.Editor.WorkspaceFiles;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
-/// Reads the selected project's state (runic.json and its message sources, optionally with one unsaved document) and
+/// Reads the selected project's state (rax.json and its message sources, optionally with one unsaved document) and
 /// compiles it, reusing the last compilation and its pseudo-locale compilations while the sources are unchanged. Owns the
 /// open catalog's ID, the review compilation of a state, and the summaries of the workspace's other projects.
 /// </summary>
@@ -21,10 +21,10 @@ internal sealed class WorkspaceStateReader
     private string? _catalogId;
     // The last compilation by the revision of its sources, so requests on unchanged sources (the preview and the
     // pseudo-locale preview of one edit, a samples change) reuse it instead of compiling again.
-    private (string Revision, Rmf2ProjectCompilation Compilation)? _lastCompilation;
+    private (string Revision, Ramf2ProjectCompilation Compilation)? _lastCompilation;
     // The pseudo-locale compilations of _lastCompilation's sources, by pseudo-locale.
-    private readonly Dictionary<string, (string Revision, Rmf2ProjectCompilation Compilation)> _pseudoCompilations = new(StringComparer.Ordinal);
-    // Guards the two caches: PlanRmf2Mutation reads the state outside _gate.
+    private readonly Dictionary<string, (string Revision, Ramf2ProjectCompilation Compilation)> _pseudoCompilations = new(StringComparer.Ordinal);
+    // Guards the two caches: PlanRamf2Mutation reads the state outside _gate.
     private readonly Lock _compilationCache = new();
 
     internal WorkspaceStateReader(WorkspaceFiles files, WorkspaceChangeTracker changes)
@@ -37,15 +37,15 @@ internal sealed class WorkspaceStateReader
     internal string? CatalogId => _catalogId;
 
     // The state's sources compiled with the pseudo-locale generated, as --pseudo-locales builds compile them, also when
-    // runic.json does not configure it. runic.json is read by the compiler as in every other compile (a BOM is skipped,
+    // rax.json does not configure it. rax.json is read by the compiler as in every other compile (a BOM is skipped,
     // a duplicate member is its diagnostic), never re-serialized. One compilation per sources revision and pseudo-locale.
-    internal Rmf2ProjectCompilation PseudoLocaleCompilation(WorkspaceState state, string locale, CancellationToken cancellationToken)
+    internal Ramf2ProjectCompilation PseudoLocaleCompilation(WorkspaceState state, string locale, CancellationToken cancellationToken)
     {
         lock (_compilationCache)
             if (_pseudoCompilations.TryGetValue(locale, out var cached) && string.Equals(cached.Revision, state.SourcesRevision, StringComparison.Ordinal))
                 return cached.Compilation;
         WorkspaceFile manifest = state.Files.Single(static file => file.Kind == DocumentKind.Manifest);
-        Rmf2ProjectCompilation compilation = TranslationCompiler.CompileRmf2ProjectV5(Source(manifest.Path, manifest.Content),
+        Ramf2ProjectCompilation compilation = TranslationCompiler.CompileRamf2ProjectV5(Source(manifest.Path, manifest.Content),
             state.Files.Where(static file => file.Kind == DocumentKind.Resource).Select(static file => Source(file.Path, file.Content)).ToArray(),
             null, [locale], cancellationToken);
         lock (_compilationCache)
@@ -57,11 +57,11 @@ internal sealed class WorkspaceStateReader
 
     // The compilation review data is computed from: the state's own when it succeeded, else the same sources compiled
     // without validation policies, else the base locale alone (TranslationReviewFile.ForReview). Cached per state.
-    internal static Rmf2ProjectCompilation ReviewCompilation(WorkspaceState state, CancellationToken cancellationToken = default)
+    internal static Ramf2ProjectCompilation ReviewCompilation(WorkspaceState state, CancellationToken cancellationToken = default)
     {
         if (state.ReviewCompilation is { } cached) return cached;
         WorkspaceFile? manifest = state.Files.Find(static file => file.Kind == DocumentKind.Manifest);
-        Rmf2ProjectCompilation review = manifest is null ? state.Compilation : TranslationReviewFile.ForReview(state.Compilation, Source(manifest.Path, manifest.Content),
+        Ramf2ProjectCompilation review = manifest is null ? state.Compilation : TranslationReviewFile.ForReview(state.Compilation, Source(manifest.Path, manifest.Content),
             state.Files.Where(static file => file.Kind == DocumentKind.Resource).Select(static file => Source(file.Path, file.Content)).ToArray(), null, cancellationToken);
         state.ReviewCompilation = review;
         return review;
@@ -102,9 +102,9 @@ internal sealed class WorkspaceStateReader
         IReadOnlyList<string> sourceRoots = _files.UsableSourceRoots(layout.SourceRoots, discoveryErrors);
         foreach (string sourceRoot in sourceRoots)
         {
-            // runic.json "overrides": translations/overrides holds overrides of library catalogs, not this catalog's sources.
+            // rax.json "overrides": translations/overrides holds overrides of library catalogs, not this catalog's sources.
             paths.AddRange(EnumerateSourceFiles(sourceRoot, ".mf2").Where(path => !layout.IsOverrideSource(path)).Order(StringComparer.Ordinal));
-            paths.AddRange(EnumerateSourceFiles(sourceRoot, ".rmf2").Where(path => !layout.IsOverrideSource(path)).Order(StringComparer.Ordinal));
+            paths.AddRange(EnumerateSourceFiles(sourceRoot, ".ramf2").Where(path => !layout.IsOverrideSource(path)).Order(StringComparer.Ordinal));
         }
         var files = new List<WorkspaceFile>(paths.Count);
         TranslationSource? projectSource = null;
@@ -147,21 +147,21 @@ internal sealed class WorkspaceStateReader
         }
 
         string sourcesRevision = SourcesRevision(projectSource, messageSources);
-        Rmf2ProjectCompilation? compiled = null;
+        Ramf2ProjectCompilation? compiled = null;
         lock (_compilationCache)
             if (_lastCompilation is { } last && string.Equals(last.Revision, sourcesRevision, StringComparison.Ordinal)) compiled = last.Compilation;
         if (compiled is null)
         {
-            compiled = TranslationCompiler.CompileRmf2ProjectV5(projectSource, messageSources, null, cancellationToken);
+            compiled = TranslationCompiler.CompileRamf2ProjectV5(projectSource, messageSources, null, cancellationToken);
             lock (_compilationCache)
             {
                 _lastCompilation = (sourcesRevision, compiled);
                 _pseudoCompilations.Clear();
             }
         }
-        Rmf2ProjectCompilation compilation = TranslationManifestReader.WithManifestErrors(compiled, projectSource.Path, layout.Error, discoveryErrors);
-        Rmf2ProjectV5? rmf2 = compilation.Project;
-        (string Tag, string? Fallback)[] compiledLocales = rmf2?.Locales.Select(static locale => (locale.Tag, locale.FallbackTag)).ToArray() ?? [];
+        Ramf2ProjectCompilation compilation = TranslationManifestReader.WithManifestErrors(compiled, projectSource.Path, layout.Error, discoveryErrors);
+        Ramf2ProjectV5? ramf2 = compilation.Project;
+        (string Tag, string? Fallback)[] compiledLocales = ramf2?.Locales.Select(static locale => (locale.Tag, locale.FallbackTag)).ToArray() ?? [];
         if (compiledLocales.Length != 0)
         {
             for (int index = 0; index < files.Count; index++)
@@ -172,7 +172,7 @@ internal sealed class WorkspaceStateReader
                 if (canonicalLocale is not null) files[index] = file with { Locale = canonicalLocale };
             }
         }
-        _catalogId = rmf2?.Id ?? catalogId;
+        _catalogId = ramf2?.Id ?? catalogId;
         if (replacementPath is null && resetBaseline)
         {
             _changes.ResetBaseline(files);
@@ -185,7 +185,7 @@ internal sealed class WorkspaceStateReader
                 new[] { configRelativePath },
                 messageSources.Count,
                 compiledLocales.Length,
-                rmf2?.CanonicalMessages.Count ?? 0,
+                ramf2?.CanonicalMessages.Count ?? 0,
                 errors,
                 compilation.Diagnostics.Count - errors,
                 compilation.Success),
@@ -197,7 +197,7 @@ internal sealed class WorkspaceStateReader
         return Task.FromResult(new WorkspaceState(files, compilation, summaries) { SourcesRevision = sourcesRevision });
     }
 
-    // The revision of everything a compile reads: runic.json and every message source, by path and content.
+    // The revision of everything a compile reads: rax.json and every message source, by path and content.
     private static string SourcesRevision(TranslationSource project, IEnumerable<TranslationSource> messages)
     {
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -223,16 +223,16 @@ internal sealed class WorkspaceStateReader
             TranslationManifestLayout layout = TranslationManifestReader.Read(bytes, Path.GetDirectoryName(configPath)!);
             var sources = new List<TranslationSource>();
             foreach (string sourceRoot in _files.UsableSourceRoots(layout.SourceRoots, null))
-                foreach (string path in EnumerateSourceFiles(sourceRoot, ".mf2").Concat(EnumerateSourceFiles(sourceRoot, ".rmf2")).Where(path => !layout.IsOverrideSource(path)).Order(StringComparer.Ordinal))
+                foreach (string path in EnumerateSourceFiles(sourceRoot, ".mf2").Concat(EnumerateSourceFiles(sourceRoot, ".ramf2")).Where(path => !layout.IsOverrideSource(path)).Order(StringComparer.Ordinal))
                     sources.Add(new TranslationSource(NormalizeRelativePath(Path.GetRelativePath(_root, path)), ReadSourceBytes(path)));
-            // Full loads summarize every other project; one is compiled again only when its runic.json or a source changed.
+            // Full loads summarize every other project; one is compiled again only when its rax.json or a source changed.
             var hash = new SummaryHash();
             hash.Append(bytes);
             foreach (TranslationSource source in sources) { hash.Append(Encoding.UTF8.GetBytes("\0" + source.Path + "\0")); hash.Append(source.GetUtf8Bytes()); }
             string revision = hash.Finish();
             lock (_summaries)
                 if (_summaries.TryGetValue(relative, out var cached) && cached.Revision == revision) return cached.Summary;
-            Rmf2ProjectCompilation compilation = TranslationCompiler.CompileRmf2ProjectV5(new TranslationSource(relative, bytes), sources, null, cancellationToken);
+            Ramf2ProjectCompilation compilation = TranslationCompiler.CompileRamf2ProjectV5(new TranslationSource(relative, bytes), sources, null, cancellationToken);
             int errors = compilation.Diagnostics.Count(item => item.Severity == TranslationDiagnosticSeverity.Error);
             var summary = new EditorCatalogSummary(compilation.Project?.Id ?? id ?? relative, [relative], sources.Count, compilation.Project?.Locales.Count ?? 0,
                 compilation.Project?.CanonicalMessages.Count ?? 0, errors, compilation.Diagnostics.Count - errors, compilation.Success);
@@ -256,11 +256,11 @@ internal sealed class WorkspaceStateReader
 
     // The base locale's messages by canonical key, from the compiled catalog, else from the review compilation, which
     // compiles while translations are incomplete; empty when neither compiles.
-    internal static Dictionary<string, Rmf2TranslationV5> BaseResources(WorkspaceState state, CancellationToken cancellationToken = default)
+    internal static Dictionary<string, Ramf2TranslationV5> BaseResources(WorkspaceState state, CancellationToken cancellationToken = default)
     {
-        Rmf2ProjectV5? project = state.Compilation.Project ?? ReviewCompilation(state, cancellationToken).Project;
-        var resources = new Dictionary<string, Rmf2TranslationV5>(StringComparer.Ordinal);
-        foreach (Rmf2TranslationV5 resource in project?.Locales.FirstOrDefault(locale => locale.Tag == project.DefaultLocale)?.DirectResources ?? [])
+        Ramf2ProjectV5? project = state.Compilation.Project ?? ReviewCompilation(state, cancellationToken).Project;
+        var resources = new Dictionary<string, Ramf2TranslationV5>(StringComparer.Ordinal);
+        foreach (Ramf2TranslationV5 resource in project?.Locales.FirstOrDefault(locale => locale.Tag == project.DefaultLocale)?.DirectResources ?? [])
             resources.TryAdd(resource.Key, resource);
         return resources;
     }
@@ -282,11 +282,11 @@ internal sealed class WorkspaceStateReader
 
     internal sealed record WorkspaceState(
         List<WorkspaceFile> Files,
-        Rmf2ProjectCompilation Compilation,
+        Ramf2ProjectCompilation Compilation,
         IReadOnlyList<EditorCatalogSummary> Catalogs)
     {
-        internal Rmf2ProjectCompilation? ReviewCompilation { get; set; }
-        /// <summary>The revision of the compiled sources (runic.json and the message sources), which keys cached compilations.</summary>
+        internal Ramf2ProjectCompilation? ReviewCompilation { get; set; }
+        /// <summary>The revision of the compiled sources (rax.json and the message sources), which keys cached compilations.</summary>
         internal string? SourcesRevision { get; init; }
     }
 }

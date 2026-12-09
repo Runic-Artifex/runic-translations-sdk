@@ -6,15 +6,15 @@ import { plugin } from "bun";
 import { compile, compileModule } from "svelte/compiler";
 import ts from "typescript";
 
-globalThis.__runicTestUiText = {
+globalThis.__raxTestUiText = {
   text: (key, values) => values === undefined ? `[${key}]` : `[${key} ${Object.entries(values).map(([name, value]) => `${name}=${value}`).join(" ")}]`,
 };
 plugin({
   name: "svelte-server-components",
   setup(build) {
-    build.module("virtual:runic-translations/editor", () => ({ exports: { m: {} }, loader: "object" }));
+    build.module("virtual:rax-translations/editor", () => ({ exports: { m: {} }, loader: "object" }));
     build.onLoad({ filter: /\/src\/lib\/ui-text\.ts$/ }, async ({ path }) => ({
-      contents: (await readFile(path, "utf8")).replace("return useUiText();", "return globalThis.__runicTestUiText;"),
+      contents: (await readFile(path, "utf8")).replace("return useUiText();", "return globalThis.__raxTestUiText;"),
       loader: "ts",
     }));
     // Rune modules of the editor and of its component libraries.

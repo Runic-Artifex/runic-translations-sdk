@@ -14,10 +14,10 @@ test("the local-only editor-packed version is SemVer for plain and prerelease ve
 });
 
 // R5 of the train (COMPATIBILITY.md): the editor's tool manifest names this release, like the other literal pins.
-test("the editor's tool manifest pins this release of dotnet-runic-translations", () => {
+test("the editor's tool manifest pins this release of RunicArtifex.Translations.Tool", () => {
   const manifest = JSON.parse(readFileSync(new URL("../../apps/translations-editor/.config/dotnet-tools.json", import.meta.url), "utf8"));
   const { version } = JSON.parse(readFileSync(new URL("../workspace.json", import.meta.url), "utf8"));
-  expect(manifest.tools["dotnet-runic-translations"].version).toBe(version);
+  expect(manifest.tools["RunicArtifex.Translations.Tool"].version).toBe(version);
 });
 
 // D078.3: the editor has its own version line, independent of the Translations version of eng/workspace.json.

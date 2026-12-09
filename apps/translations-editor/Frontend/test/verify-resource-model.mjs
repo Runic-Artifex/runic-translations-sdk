@@ -22,7 +22,7 @@ const snapshot = {
   catalogs: [],
   documents: [
     {
-      path: "translations/runic.json",
+      path: "translations/rax.json",
       content: "{}\n",
       revision: "manifest",
       isManifest: true,
@@ -48,23 +48,23 @@ assert.equal(rows.length, 1);
 assert.equal(rows[0].key, "shop_greeting", "The frontend discarded the compiler's mounted direct key.");
 assert.equal(rows[0].cells.en.document.path, "feature/en/greeting.mf2");
 assert.equal(rows[0].cells.de.document.path, "feature/de/greeting.mf2",
-  "A missing direct locale must be synthesized beside the canonical sourceRoot, not beside runic.json.");
+  "A missing direct locale must be synthesized beside the canonical sourceRoot, not beside rax.json.");
 assert.equal(rows[0].cells.de.document.revision, "new-mf2-document");
 
 const uppercaseGrouped = structuredClone(snapshot);
 uppercaseGrouped.documents[1] = {
   ...uppercaseGrouped.documents[1],
-  path: "feature/en.RMF2",
+  path: "feature/en.RAMF2",
   content: "greeting = Hello\n",
   entries: [{ key: "shop_greeting", content: "Hello", valueStartByte: 11, valueLengthBytes: 5 }],
 };
 const groupedRows = model.buildRows(uppercaseGrouped, {});
 assert.equal(groupedRows.length, 1);
-assert.equal(groupedRows[0].cells.de.document.path, "feature/de.rmf2",
-  "Uppercase grouped RMF2 sources must synthesize another grouped locale, not a direct MF2 file.");
+assert.equal(groupedRows[0].cells.de.document.path, "feature/de.ramf2",
+  "Uppercase grouped RAMF2 sources must synthesize another grouped locale, not a direct MF2 file.");
 
 uppercaseGrouped.documents.push({
-  path: "feature/de.RMF2",
+  path: "feature/de.RAMF2",
   content: "other = Andere\n",
   revision: "target",
   isManifest: false,
@@ -75,7 +75,7 @@ uppercaseGrouped.documents.push({
 });
 const existingGroupedRows = model.buildRows(uppercaseGrouped, {});
 const greetingRow = existingGroupedRows.find((row) => row.key === "shop_greeting");
-assert.equal(greetingRow.cells.de.document.path, "feature/de.RMF2",
+assert.equal(greetingRow.cells.de.document.path, "feature/de.RAMF2",
   "A grouped locale missing the key must reuse its existing document with the original path casing.");
 
 const mountedExtra = structuredClone(snapshot);
@@ -103,7 +103,7 @@ assert.deepEqual(model.buildRows(withPaths, {}).map((row) => [row.key, row.path]
   [["shop_greeting", ["shop", "greeting"]], ["shop_other", ["shop", "other"]]],
   "Messages of different files under one prefix keep their compiler paths.");
 
-console.log("PASS: mounted direct, extra-key, and uppercase grouped RMF2 rows synthesize or reuse canonical locale documents.");
+console.log("PASS: mounted direct, extra-key, and uppercase grouped RAMF2 rows synthesize or reuse canonical locale documents.");
 
 const compilerMetadata = {
   authoring: { revision: "projection", supported: true, inputs: [], selectors: [], selectorFunctions: [], selectorPluralCategories: [], variants: [{ id: "0", keys: [], pattern: "Hello", startByte: 0, lengthBytes: 5 }], pluralCategories: ["one", "other"], cldrVersion: "48.2" },
@@ -131,16 +131,16 @@ const groupedMetadata = structuredClone(uppercaseGrouped);
 Object.assign(groupedMetadata.documents[1].entries[0], compilerMetadata);
 assert.deepEqual(model.buildRows(groupedMetadata, {})[0].cells.en.entry.context, compilerMetadata.context);
 
-// Locale coverage comes from runic-translations status when the snapshot has it (L5-22), else from the rows.
+// Locale coverage comes from rax-translations status when the snapshot has it (L5-22), else from the rows.
 const statusRows = [{ key: "a", cells: { en: { entry: {} }, de: { entry: {} } } }, { key: "b", cells: { en: { entry: {} } } }, { key: "c", cells: { en: { entry: {} } } }];
-const reported = model.localeCoverage({ project: "runic.json", catalog: "app", baseLocale: "en", messages: 3, locales: [
+const reported = model.localeCoverage({ project: "rax.json", catalog: "app", baseLocale: "en", messages: 3, locales: [
   { locale: "en", translated: 3, fallback: 0, missing: 0, coverage: 100, belowThreshold: false },
   { locale: "de", fallbackLocale: "en", translated: 1, fallback: 1, missing: 1, coverage: 66.66, stale: 1, belowThreshold: false, completeness: "warning" },
 ] }, statusRows, "de");
 assert.deepEqual(reported, { translated: 1, fallback: 1, missing: 1, total: 3, percent: 66.66, stale: 1, completeness: "warning", fromStatus: true });
 assert.deepEqual(model.localeCoverage(undefined, statusRows, "de"), { translated: 1, fallback: 0, missing: 2, total: 3, percent: 33.33, fromStatus: false },
   "Without a status report the rows are counted, rounded down like status.");
-console.log("PASS: compiler authoring, semantic and translator context survive direct/grouped rows and reject stale drafts; locale coverage follows runic-translations status.");
+console.log("PASS: compiler authoring, semantic and translator context survive direct/grouped rows and reject stale drafts; locale coverage follows rax-translations status.");
 
 // The header names a resource layer only when it overrides a lower one (#225 P8), never the base layer.
 const layered = (layers) => ({ catalog: { layers } });
@@ -166,11 +166,11 @@ assert.ok(pluralRows.every((row) => (row.structure !== undefined) === row.struct
 // The list view's unsaved marks: the messages of a locale whose text in an unsaved draft differs from the saved
 // document, by message; an edit back to the saved text is no change, and the compiler's parse of the draft counts.
 {
-  const rmf2 = (content, entries) => ({
-    path: "translations/de.rmf2", content, revision: "de", isManifest: false, isMalformed: false, locale: "de", layer: "base", entries,
+  const ramf2 = (content, entries) => ({
+    path: "translations/de.ramf2", content, revision: "de", isManifest: false, isMalformed: false, locale: "de", layer: "base", entries,
   });
   const entry = (key, content) => ({ key, content, valueStartByte: 0, valueLengthBytes: content.length, path: key.split("_") });
-  const saved = rmf2("common {\n  cancel = Abbrechen\n  save = Sichern\n}\n", [entry("common_cancel", "Abbrechen"), entry("common_save", "Sichern")]);
+  const saved = ramf2("common {\n  cancel = Abbrechen\n  save = Sichern\n}\n", [entry("common_cancel", "Abbrechen"), entry("common_save", "Sichern")]);
   const workspace = { ...snapshot, documents: [snapshot.documents[0], snapshot.documents[1], saved] };
   const draft = "common {\n  cancel = Abbrechen\n  save = Speichern\n  close = Zu\n}\n";
   const parsed = { [saved.path]: { content: draft, entries: [entry("common_cancel", "Abbrechen"), entry("common_save", "Speichern"), entry("common_close", "Zu")] } };

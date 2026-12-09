@@ -22,7 +22,7 @@ const members: BridgeMemberDecoders<EditorLibrariesState> = {
   isKeepOverrideExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isAddLocaleExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "Runic.Translations.Editor.EditorLibrariesViewModel:C7845B59D0FFC5594BEBFBF674C0B431AD4E2E0EBE0F6514717038CF830C8977";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorLibrariesViewModel:C7845B59D0FFC5594BEBFBF674C0B431AD4E2E0EBE0F6514717038CF830C8977";
 const loadLibraryOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const overrideMessageOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const saveOverrideOperation: BridgeOperationCodec<void> = { decode: value => undefined };

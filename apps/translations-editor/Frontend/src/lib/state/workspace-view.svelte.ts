@@ -79,7 +79,7 @@ export class WorkspaceView {
     parsed: this.#options.drafts.parsed,
   }));
   messageSearch = $derived(createMessageSearchIndex(this.#rows()));
-  /** Coverage from runic-translations status (Tooling), the numbers of the command line, for the saved files. */
+  /** Coverage from rax-translations status (Tooling), the numbers of the command line, for the saved files. */
   localeSummaries = $derived.by(() => {
     const snapshot = this.#options.snapshot();
     return (snapshot?.catalog?.locales ?? []).map((locale) => {
@@ -99,7 +99,7 @@ export class WorkspaceView {
       };
     });
   });
-  /** The SDK's diagnostics for each row (RTR0010, RTR0090, RTR0094–RTR0098) beside the editor-only checks. */
+  /** The SDK's diagnostics for each row (RAXTR0010, RAXTR0090, RAXTR0094–RAXTR0098) beside the editor-only checks. */
   localeQuality = $derived.by(() => qualityIssues(
     this.#rows(),
     this.#defaultLocale(),

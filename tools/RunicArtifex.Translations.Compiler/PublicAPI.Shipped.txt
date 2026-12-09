@@ -1,0 +1,53 @@
+#nullable enable
+RunicArtifex.Translations.Compiler.TextSourceLocation
+RunicArtifex.Translations.Compiler.TextSourceLocation.Column.get -> int
+RunicArtifex.Translations.Compiler.TextSourceLocation.EndColumn.get -> int
+RunicArtifex.Translations.Compiler.TextSourceLocation.EndLine.get -> int
+RunicArtifex.Translations.Compiler.TextSourceLocation.LengthBytes.get -> int
+RunicArtifex.Translations.Compiler.TextSourceLocation.Line.get -> int
+RunicArtifex.Translations.Compiler.TextSourceLocation.Path.get -> string!
+RunicArtifex.Translations.Compiler.TextSourceLocation.StartByte.get -> int
+RunicArtifex.Translations.Compiler.TextSourceLocation.TextSourceLocation(string! path, int startByte, int lengthBytes, int line, int column, int endLine, int endColumn) -> void
+RunicArtifex.Translations.Compiler.TranslationCompiler
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumDepth.get -> int
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumDocumentBytes.get -> int
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumKeysPerCatalog.get -> int
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumLocalesPerCatalog.get -> int
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumPlaceholdersPerValue.get -> int
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumValueBytes.get -> int
+RunicArtifex.Translations.Compiler.TranslationDiagnostic
+RunicArtifex.Translations.Compiler.TranslationDiagnostic.Id.get -> string!
+RunicArtifex.Translations.Compiler.TranslationDiagnostic.Location.get -> RunicArtifex.Translations.Compiler.TextSourceLocation!
+RunicArtifex.Translations.Compiler.TranslationDiagnostic.Message.get -> string!
+RunicArtifex.Translations.Compiler.TranslationDiagnostic.Severity.get -> RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity
+RunicArtifex.Translations.Compiler.TranslationDiagnostic.TranslationDiagnostic(string! id, RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity severity, string! message, RunicArtifex.Translations.Compiler.TextSourceLocation! location) -> void
+RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity
+RunicArtifex.Translations.Compiler.TranslationSource
+RunicArtifex.Translations.Compiler.TranslationSource.GetUtf8Bytes() -> byte[]!
+RunicArtifex.Translations.Compiler.TranslationSource.Path.get -> string!
+RunicArtifex.Translations.Compiler.TranslationSource.TranslationSource(string! path, byte[]! utf8Bytes) -> void
+override RunicArtifex.Translations.Compiler.TextSourceLocation.ToString() -> string!
+RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity.Error = 2 -> RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity
+RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity.Information = 0 -> RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity
+RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity.Warning = 1 -> RunicArtifex.Translations.Compiler.TranslationDiagnosticSeverity
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.CallerFingerprint.get -> string?
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.CatalogId.get -> string?
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.DefaultLocale.get -> string?
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Compiler.TranslationDiagnostic!>!
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.ExecutionProfile.get -> string!
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.Locales.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.MessageGrammarVersion.get -> int
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.RuntimeAbiVersion.get -> int
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.SourceHash.get -> string?
+RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation.Success.get -> bool
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumDepth.init -> void
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumDocumentBytes.init -> void
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumKeysPerCatalog.init -> void
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumLocalesPerCatalog.init -> void
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumPlaceholdersPerValue.init -> void
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.MaximumValueBytes.init -> void
+RunicArtifex.Translations.Compiler.TranslationCompilerOptions.TranslationCompilerOptions() -> void
+static RunicArtifex.Translations.Compiler.TranslationCompiler.CompileMf2Project(RunicArtifex.Translations.Compiler.TranslationSource! project, System.Collections.Generic.IEnumerable<RunicArtifex.Translations.Compiler.TranslationSource!>! messages, RunicArtifex.Translations.Compiler.TranslationCompilerOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation!
+static RunicArtifex.Translations.Compiler.TranslationCompiler.CompileProject(RunicArtifex.Translations.Compiler.TranslationSource! project, System.Collections.Generic.IEnumerable<RunicArtifex.Translations.Compiler.TranslationSource!>! messages, RunicArtifex.Translations.Compiler.TranslationCompilerOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> RunicArtifex.Translations.Compiler.Ramf2ProjectCompilation!

@@ -1,0 +1,873 @@
+#nullable enable
+RunicArtifex.Translations.BidiText
+RunicArtifex.Translations.BoundLocalizedDocumentContent
+RunicArtifex.Translations.BoundLocalizedDocumentContent.Content.get -> RunicArtifex.Translations.LocalizedDocumentContent!
+RunicArtifex.Translations.BoundLocalizedDocumentContent.Key.get -> string!
+RunicArtifex.Translations.BoundLocalizedDocumentContent.Slots.get -> System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.MarkupBinding!>!
+RunicArtifex.Translations.BoundLocalizedTextContent
+RunicArtifex.Translations.BoundLocalizedTextContent.Content.get -> RunicArtifex.Translations.LocalizedTextContent!
+RunicArtifex.Translations.BoundLocalizedTextContent.Key.get -> string!
+RunicArtifex.Translations.BoundLocalizedTextContent.Slots.get -> System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.MarkupBinding!>!
+RunicArtifex.Translations.CompiledTextMarkupProperty
+RunicArtifex.Translations.CompiledTextMarkupProperty.CompiledTextMarkupProperty() -> void
+RunicArtifex.Translations.CompiledTextMarkupProperty.CompiledTextMarkupProperty(string! Name, string! Value) -> void
+RunicArtifex.Translations.CompiledTextMarkupProperty.Deconstruct(out string! Name, out string! Value) -> void
+RunicArtifex.Translations.CompiledTextMarkupProperty.Equals(RunicArtifex.Translations.CompiledTextMarkupProperty other) -> bool
+RunicArtifex.Translations.CompiledTextMarkupProperty.IsAnnotation.get -> bool
+RunicArtifex.Translations.CompiledTextMarkupProperty.IsAnnotation.init -> void
+RunicArtifex.Translations.CompiledTextMarkupProperty.IsVariable.get -> bool
+RunicArtifex.Translations.CompiledTextMarkupProperty.IsVariable.init -> void
+RunicArtifex.Translations.CompiledTextMarkupProperty.Name.get -> string!
+RunicArtifex.Translations.CompiledTextMarkupProperty.Name.init -> void
+RunicArtifex.Translations.CompiledTextMarkupProperty.Value.get -> string!
+RunicArtifex.Translations.CompiledTextMarkupProperty.Value.init -> void
+RunicArtifex.Translations.CompiledTextMessage
+RunicArtifex.Translations.CompiledTextMessage.Nodes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTextMessageNode!>
+RunicArtifex.Translations.CompiledTextMessage.Ramf2V5.get -> RunicArtifex.Translations.Generated.CompiledRamf2Message?
+RunicArtifex.Translations.CompiledTextMessage.Selectors.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTextMessageSelector>
+RunicArtifex.Translations.CompiledTextMessage.Variants.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTextMessageVariant!>
+RunicArtifex.Translations.CompiledTextMessageNode
+RunicArtifex.Translations.CompiledTextMessageNode.Attributes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTextMarkupProperty>
+RunicArtifex.Translations.CompiledTextMessageNode.Format.get -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.CompiledTextMessageNode.Kind.get -> RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageNode.Numeric.get -> string?
+RunicArtifex.Translations.CompiledTextMessageNode.Unit.get -> string?
+RunicArtifex.Translations.CompiledTextMessageNode.Value.get -> string!
+RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageNodeKind.Format = 2 -> RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageNodeKind.Input = 1 -> RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageNodeKind.MarkupEnd = 5 -> RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageNodeKind.MarkupStandalone = 6 -> RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageNodeKind.MarkupStart = 4 -> RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageNodeKind.RelativeTime = 3 -> RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageNodeKind.Text = 0 -> RunicArtifex.Translations.CompiledTextMessageNodeKind
+RunicArtifex.Translations.CompiledTextMessageSelector
+RunicArtifex.Translations.CompiledTextMessageSelector.CompiledTextMessageSelector() -> void
+RunicArtifex.Translations.CompiledTextMessageSelector.CompiledTextMessageSelector(string! Name, string! Input, RunicArtifex.Translations.CompiledTextMessageSelectorKind Kind) -> void
+RunicArtifex.Translations.CompiledTextMessageSelector.Deconstruct(out string! Name, out string! Input, out RunicArtifex.Translations.CompiledTextMessageSelectorKind Kind) -> void
+RunicArtifex.Translations.CompiledTextMessageSelector.Equals(RunicArtifex.Translations.CompiledTextMessageSelector other) -> bool
+RunicArtifex.Translations.CompiledTextMessageSelector.Input.get -> string!
+RunicArtifex.Translations.CompiledTextMessageSelector.Input.init -> void
+RunicArtifex.Translations.CompiledTextMessageSelector.Kind.get -> RunicArtifex.Translations.CompiledTextMessageSelectorKind
+RunicArtifex.Translations.CompiledTextMessageSelector.Kind.init -> void
+RunicArtifex.Translations.CompiledTextMessageSelector.Name.get -> string!
+RunicArtifex.Translations.CompiledTextMessageSelector.Name.init -> void
+RunicArtifex.Translations.CompiledTextMessageSelectorKind
+RunicArtifex.Translations.CompiledTextMessageSelectorKind.CardinalPlural = 1 -> RunicArtifex.Translations.CompiledTextMessageSelectorKind
+RunicArtifex.Translations.CompiledTextMessageSelectorKind.Literal = 0 -> RunicArtifex.Translations.CompiledTextMessageSelectorKind
+RunicArtifex.Translations.CompiledTextMessageSelectorKind.OrdinalPlural = 2 -> RunicArtifex.Translations.CompiledTextMessageSelectorKind
+RunicArtifex.Translations.CompiledTextMessageVariant
+RunicArtifex.Translations.CompiledTextMessageVariant.Matches.get -> System.ReadOnlyMemory<string!>
+RunicArtifex.Translations.CompiledTextMessageVariant.Nodes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTextMessageNode!>
+RunicArtifex.Translations.CompiledTranslationCatalog
+RunicArtifex.Translations.CompiledTranslationCatalog.BidiIsolation.get -> bool?
+RunicArtifex.Translations.CompiledTranslationCatalog.Catalog.get -> string!
+RunicArtifex.Translations.CompiledTranslationCatalog.CompiledTranslationCatalog(string! catalog, string! defaultLocale, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationDefinition!>! definitions, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationLocale!>! locales, RunicArtifex.Translations.UnsupportedLocalePolicy unsupportedLocale = RunicArtifex.Translations.UnsupportedLocalePolicy.ParentsThenDefault, RunicArtifex.Translations.MissingTranslationPolicy missingKey = RunicArtifex.Translations.MissingTranslationPolicy.Throw) -> void
+RunicArtifex.Translations.CompiledTranslationCatalog.DefaultLocale.get -> string!
+RunicArtifex.Translations.CompiledTranslationCatalog.Definitions.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTranslationDefinition!>
+RunicArtifex.Translations.CompiledTranslationCatalog.Locales.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTranslationLocale!>
+RunicArtifex.Translations.CompiledTranslationCatalog.MissingKey.get -> RunicArtifex.Translations.MissingTranslationPolicy
+RunicArtifex.Translations.CompiledTranslationCatalog.NegotiateLocale(System.Collections.Generic.IEnumerable<string!>! preferredLocales) -> string!
+RunicArtifex.Translations.CompiledTranslationCatalog.TryGetKey(string! name, out RunicArtifex.Translations.TranslationKey key) -> bool
+RunicArtifex.Translations.CompiledTranslationCatalog.UnsupportedLocale.get -> RunicArtifex.Translations.UnsupportedLocalePolicy
+RunicArtifex.Translations.CompiledTranslationCatalog.WithBidiIsolation(bool? enabled = true) -> RunicArtifex.Translations.CompiledTranslationCatalog!
+RunicArtifex.Translations.CompiledTranslationCatalog.WithOptions(RunicArtifex.Translations.TranslationOptions? options) -> RunicArtifex.Translations.CompiledTranslationCatalog!
+RunicArtifex.Translations.CompiledTranslationDefinition
+RunicArtifex.Translations.CompiledTranslationDefinition.CompiledTranslationDefinition(string! name, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationPlaceholderDescriptor>! placeholders, bool isCanonical = true) -> void
+RunicArtifex.Translations.CompiledTranslationDefinition.IsCanonical.get -> bool
+RunicArtifex.Translations.CompiledTranslationDefinition.Name.get -> string!
+RunicArtifex.Translations.CompiledTranslationDefinition.Placeholders.get -> System.ReadOnlyMemory<RunicArtifex.Translations.TranslationPlaceholderDescriptor>
+RunicArtifex.Translations.CompiledTranslationLocale
+RunicArtifex.Translations.CompiledTranslationLocale.CompiledTranslationLocale(string! locale, string? fallbackLocale, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>! values) -> void
+RunicArtifex.Translations.CompiledTranslationLocale.FallbackLocale.get -> string?
+RunicArtifex.Translations.CompiledTranslationLocale.Locale.get -> string!
+RunicArtifex.Translations.CompiledTranslationLocale.Values.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTranslationValue>
+RunicArtifex.Translations.CompiledTranslationProvider
+RunicArtifex.Translations.CompiledTranslationProvider.CompiledTranslationProvider(RunicArtifex.Translations.CompiledTranslationCatalog! catalog, RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null, RunicArtifex.Translations.ITranslationSnapshotFactory? snapshotFactory = null) -> void
+RunicArtifex.Translations.CompiledTranslationProvider.GetSnapshotAsync(string! requestedLocale, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.ITranslationSnapshot!>
+RunicArtifex.Translations.CompiledTranslationProvider.NegotiateLocale(System.Collections.Generic.IEnumerable<string!>! preferredLocales) -> string!
+RunicArtifex.Translations.CompiledTranslationSnapshot
+RunicArtifex.Translations.CompiledTranslationSnapshot.Catalog.get -> string!
+RunicArtifex.Translations.CompiledTranslationSnapshot.CompiledTranslationSnapshot(RunicArtifex.Translations.CompiledTranslationCatalog! catalog, string! canonicalLocale, RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null) -> void
+RunicArtifex.Translations.CompiledTranslationSnapshot.CompiledTranslationSnapshot(RunicArtifex.Translations.CompiledTranslationCatalog! catalog, string! canonicalLocale, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>! replacementValues, RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null) -> void
+RunicArtifex.Translations.CompiledTranslationSnapshot.Format(RunicArtifex.Translations.TranslationKey key, System.ReadOnlySpan<RunicArtifex.Translations.TextArgument> arguments) -> string!
+RunicArtifex.Translations.CompiledTranslationSnapshot.FormatContent(RunicArtifex.Translations.TranslationKey key, System.ReadOnlySpan<RunicArtifex.Translations.TextArgument> arguments) -> RunicArtifex.Translations.LocalizedTextContent!
+RunicArtifex.Translations.CompiledTranslationSnapshot.Get(RunicArtifex.Translations.TranslationKey key) -> string!
+RunicArtifex.Translations.CompiledTranslationSnapshot.Locale.get -> string!
+RunicArtifex.Translations.CompiledTranslationSnapshot.LocaleResolution.get -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.CompiledTranslationSnapshot.RequestedLocale.get -> string!
+RunicArtifex.Translations.CompiledTranslationSnapshot.TryGet(RunicArtifex.Translations.TranslationKey key, out string! pattern) -> bool
+RunicArtifex.Translations.CompiledTranslationSnapshot.TryGetContentLocale(RunicArtifex.Translations.TranslationKey key, out string! contentLocale) -> bool
+RunicArtifex.Translations.CompiledTranslationSnapshot.TryGetKey(string! name, out RunicArtifex.Translations.TranslationKey key) -> bool
+RunicArtifex.Translations.CompiledTranslationSnapshot.TryGetPlaceholders(RunicArtifex.Translations.TranslationKey key, out System.ReadOnlyMemory<RunicArtifex.Translations.TranslationPlaceholderDescriptor> placeholders) -> bool
+RunicArtifex.Translations.CompiledTranslationValue
+RunicArtifex.Translations.CompiledTranslationValue.CompiledTranslationValue() -> void
+RunicArtifex.Translations.CompiledTranslationValue.CompiledTranslationValue(int Id, string! Pattern) -> void
+RunicArtifex.Translations.CompiledTranslationValue.CompiledTranslationValue(int id, string! pattern, RunicArtifex.Translations.CompiledTextMessage! message) -> void
+RunicArtifex.Translations.CompiledTranslationValue.Deconstruct(out int Id, out string! Pattern) -> void
+RunicArtifex.Translations.CompiledTranslationValue.Equals(RunicArtifex.Translations.CompiledTranslationValue other) -> bool
+RunicArtifex.Translations.CompiledTranslationValue.Id.get -> int
+RunicArtifex.Translations.CompiledTranslationValue.Id.init -> void
+RunicArtifex.Translations.CompiledTranslationValue.Message.get -> RunicArtifex.Translations.CompiledTextMessage?
+RunicArtifex.Translations.CompiledTranslationValue.Message.init -> void
+RunicArtifex.Translations.CompiledTranslationValue.Pattern.get -> string!
+RunicArtifex.Translations.CompiledTranslationValue.Pattern.init -> void
+RunicArtifex.Translations.DefaultTextValueFormatter
+RunicArtifex.Translations.DefaultTextValueFormatter.DefaultTextValueFormatter() -> void
+RunicArtifex.Translations.DefaultTextValueFormatter.Format(in RunicArtifex.Translations.TextArgument value, string! resourceLocale) -> string!
+RunicArtifex.Translations.DocumentBlock
+RunicArtifex.Translations.DocumentBlock.<Clone>$() -> RunicArtifex.Translations.DocumentBlock!
+RunicArtifex.Translations.DocumentBlock.Binding.get -> RunicArtifex.Translations.MarkupBinding?
+RunicArtifex.Translations.DocumentBlock.Binding.init -> void
+RunicArtifex.Translations.DocumentBlock.Blocks.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.DocumentBlock!>!
+RunicArtifex.Translations.DocumentBlock.Blocks.init -> void
+RunicArtifex.Translations.DocumentBlock.Deconstruct(out string! Name, out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Options, out System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.DocumentBlock!>! Blocks, out System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.InlineMarkupRun!>! Inlines, out RunicArtifex.Translations.MarkupBinding? Binding, out string! Occurrence, out bool Implicit) -> void
+RunicArtifex.Translations.DocumentBlock.DocumentBlock(string! Name, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Options, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.DocumentBlock!>! Blocks, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.InlineMarkupRun!>! Inlines, RunicArtifex.Translations.MarkupBinding? Binding, string! Occurrence, bool Implicit) -> void
+RunicArtifex.Translations.DocumentBlock.Equals(RunicArtifex.Translations.DocumentBlock? other) -> bool
+RunicArtifex.Translations.DocumentBlock.Implicit.get -> bool
+RunicArtifex.Translations.DocumentBlock.Implicit.init -> void
+RunicArtifex.Translations.DocumentBlock.Inlines.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.InlineMarkupRun!>!
+RunicArtifex.Translations.DocumentBlock.Inlines.init -> void
+RunicArtifex.Translations.DocumentBlock.Name.get -> string!
+RunicArtifex.Translations.DocumentBlock.Name.init -> void
+RunicArtifex.Translations.DocumentBlock.Occurrence.get -> string!
+RunicArtifex.Translations.DocumentBlock.Occurrence.init -> void
+RunicArtifex.Translations.DocumentBlock.Options.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RunicArtifex.Translations.DocumentBlock.Options.init -> void
+RunicArtifex.Translations.ExternalTranslationPack
+RunicArtifex.Translations.ExternalTranslationPack.Content.get -> System.ReadOnlyMemory<byte>
+RunicArtifex.Translations.ExternalTranslationPack.ExternalTranslationPack(System.ReadOnlyMemory<byte> content) -> void
+RunicArtifex.Translations.ExternalTranslationSnapshotFactory
+RunicArtifex.Translations.ExternalTranslationSnapshotFactory.CreateSnapshotAsync(RunicArtifex.Translations.CompiledTranslationCatalog! catalog, string! canonicalLocale, RunicArtifex.Translations.ITextValueFormatter! valueFormatter, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.ITranslationSnapshot!>
+RunicArtifex.Translations.ExternalTranslationSnapshotFactory.ExternalTranslationSnapshotFactory(RunicArtifex.Translations.IExternalTranslationSource! source, string! catalog, string! contractFingerprint, System.Func<string!, RunicArtifex.Translations.TranslationPackContract!>! contractFactory, RunicArtifex.Translations.TranslationPackLimits? limits = null, RunicArtifex.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Annotation
+RunicArtifex.Translations.Generated.CompiledRamf2Annotation.CompiledRamf2Annotation(string! name, RunicArtifex.Translations.Generated.CompiledRamf2Value? value = null) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Annotation.Name.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Annotation.Value.get -> RunicArtifex.Translations.Generated.CompiledRamf2Value?
+RunicArtifex.Translations.Generated.CompiledRamf2Declaration
+RunicArtifex.Translations.Generated.CompiledRamf2Declaration.CompiledRamf2Declaration(string! kind, string! name, RunicArtifex.Translations.Generated.CompiledRamf2Expression! expression) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Declaration.Expression.get -> RunicArtifex.Translations.Generated.CompiledRamf2Expression!
+RunicArtifex.Translations.Generated.CompiledRamf2Declaration.Kind.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Declaration.Name.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Expression
+RunicArtifex.Translations.Generated.CompiledRamf2Expression.Annotations.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Annotation!>
+RunicArtifex.Translations.Generated.CompiledRamf2Expression.CompiledRamf2Expression(RunicArtifex.Translations.Generated.CompiledRamf2Value! operand, RunicArtifex.Translations.TextArgumentType valueType, string? function = null, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Option!>? options = null, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Annotation!>? annotations = null) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Expression.Function.get -> string?
+RunicArtifex.Translations.Generated.CompiledRamf2Expression.Operand.get -> RunicArtifex.Translations.Generated.CompiledRamf2Value!
+RunicArtifex.Translations.Generated.CompiledRamf2Expression.Options.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Option!>
+RunicArtifex.Translations.Generated.CompiledRamf2Expression.ValueType.get -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.Generated.CompiledRamf2Input
+RunicArtifex.Translations.Generated.CompiledRamf2Input.CompiledRamf2Input(string! name, RunicArtifex.Translations.TextArgumentType type) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Input.Name.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Input.Type.get -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.Generated.CompiledRamf2Key
+RunicArtifex.Translations.Generated.CompiledRamf2Key.Canonical.get -> string?
+RunicArtifex.Translations.Generated.CompiledRamf2Key.CompiledRamf2Key(string? value = null, string? canonical = null) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Key.Value.get -> string?
+RunicArtifex.Translations.Generated.CompiledRamf2Message
+RunicArtifex.Translations.Generated.CompiledRamf2Message.CompiledRamf2Message(System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Input!>! inputs, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Declaration!>! declarations, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Selector!>! selectors, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Variant!>! variants, string? contentLocale = null) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Message.ContentLocale.get -> string?
+RunicArtifex.Translations.Generated.CompiledRamf2Message.Declarations.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Declaration!>
+RunicArtifex.Translations.Generated.CompiledRamf2Message.Format(System.ReadOnlySpan<RunicArtifex.Translations.TextArgument> arguments, string! locale, int maximumOutputLength = 1048576) -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Message.FormatContent(System.ReadOnlySpan<RunicArtifex.Translations.TextArgument> arguments, string! locale, int maximumOutputLength = 1048576) -> RunicArtifex.Translations.LocalizedTextContent!
+RunicArtifex.Translations.Generated.CompiledRamf2Message.Inputs.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Input!>
+RunicArtifex.Translations.Generated.CompiledRamf2Message.Selectors.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Selector!>
+RunicArtifex.Translations.Generated.CompiledRamf2Message.Variants.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Variant!>
+RunicArtifex.Translations.Generated.CompiledRamf2Node
+RunicArtifex.Translations.Generated.CompiledRamf2Node.Annotations.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Annotation!>
+RunicArtifex.Translations.Generated.CompiledRamf2Node.CompiledRamf2Node(RunicArtifex.Translations.Generated.CompiledRamf2Expression! expression) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Node.CompiledRamf2Node(string! name, string! markupKind, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Option!>? options = null, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Annotation!>? annotations = null) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Node.CompiledRamf2Node(string! text) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Node.Expression.get -> RunicArtifex.Translations.Generated.CompiledRamf2Expression?
+RunicArtifex.Translations.Generated.CompiledRamf2Node.Kind.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Node.MarkupKind.get -> string?
+RunicArtifex.Translations.Generated.CompiledRamf2Node.Options.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Option!>
+RunicArtifex.Translations.Generated.CompiledRamf2Node.Value.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Option
+RunicArtifex.Translations.Generated.CompiledRamf2Option.CompiledRamf2Option(string! name, RunicArtifex.Translations.Generated.CompiledRamf2Value! value) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Option.Name.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Option.Value.get -> RunicArtifex.Translations.Generated.CompiledRamf2Value!
+RunicArtifex.Translations.Generated.CompiledRamf2Selector
+RunicArtifex.Translations.Generated.CompiledRamf2Selector.CompiledRamf2Selector(RunicArtifex.Translations.Generated.CompiledRamf2Value! value, RunicArtifex.Translations.TextArgumentType type, string! function) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Selector.Function.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Selector.Type.get -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.Generated.CompiledRamf2Selector.Value.get -> RunicArtifex.Translations.Generated.CompiledRamf2Value!
+RunicArtifex.Translations.Generated.CompiledRamf2Value
+RunicArtifex.Translations.Generated.CompiledRamf2Value.Canonical.get -> string?
+RunicArtifex.Translations.Generated.CompiledRamf2Value.CompiledRamf2Value(string! kind, string! value, string? canonical = null) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Value.Kind.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Value.Value.get -> string!
+RunicArtifex.Translations.Generated.CompiledRamf2Variant
+RunicArtifex.Translations.Generated.CompiledRamf2Variant.CompiledRamf2Variant(System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Key!>! keys, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Node!>! nodes) -> void
+RunicArtifex.Translations.Generated.CompiledRamf2Variant.Keys.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Key!>
+RunicArtifex.Translations.Generated.CompiledRamf2Variant.Nodes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Node!>
+RunicArtifex.Translations.Generated.GeneratedCatalogSupport
+RunicArtifex.Translations.Generated.TranslationsCompatibility
+RunicArtifex.Translations.IExternalTranslationSource
+RunicArtifex.Translations.IExternalTranslationSource.LoadAsync(string! catalog, string! locale, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.ExternalTranslationPack?>
+RunicArtifex.Translations.IReadableMessages
+RunicArtifex.Translations.IReadableMessages.ReadableNameVersion.get -> int
+RunicArtifex.Translations.IRamf2SlotBindings<TSelf>
+RunicArtifex.Translations.IRamf2SlotBindings<TSelf>.CopyTo(System.Collections.Generic.IDictionary<string!, RunicArtifex.Translations.MarkupBinding!>! destination) -> void
+RunicArtifex.Translations.IRamf2SlotBindings<TSelf>.MessageKey.get -> string!
+RunicArtifex.Translations.ITextValueFormatter
+RunicArtifex.Translations.ITextValueFormatter.Format(in RunicArtifex.Translations.TextArgument value, string! resourceLocale) -> string!
+RunicArtifex.Translations.ITranslationContext
+RunicArtifex.Translations.ITranslationContext.Catalogs.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationCatalogStatus!>!
+RunicArtifex.Translations.ITranslationContext.GetManager(string! catalogId) -> RunicArtifex.Translations.ITranslationManager!
+RunicArtifex.Translations.ITranslationContext.LocaleChanged -> System.EventHandler<RunicArtifex.Translations.TranslationContextLocaleChangedEventArgs!>?
+RunicArtifex.Translations.ITranslationContext.RefreshAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.ITranslationContext.RequestedLocale.get -> string!
+RunicArtifex.Translations.ITranslationContext.Resolve(RunicArtifex.Translations.TranslationReference! reference) -> RunicArtifex.Translations.TranslationReferenceResolution!
+RunicArtifex.Translations.ITranslationContext.SetLocaleAsync(string! locale, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.ITranslationContext.SetLocaleFromPreferencesAsync(System.Collections.Generic.IEnumerable<string!>! preferredLocales, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.ITranslationContext.SupportedLocales.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Translations.ITranslationContext.TryGetManager(string! catalogId, out RunicArtifex.Translations.ITranslationManager? manager) -> bool
+RunicArtifex.Translations.ITranslationContext.TryGetRegistration(string! catalogId, out RunicArtifex.Translations.TranslationCatalogRegistration? registration) -> bool
+RunicArtifex.Translations.ITranslationManager
+RunicArtifex.Translations.ITranslationManager.Current.get -> RunicArtifex.Translations.ITranslationSnapshot!
+RunicArtifex.Translations.ITranslationManager.CurrentLocale.get -> string!
+RunicArtifex.Translations.ITranslationManager.LocaleChanged -> System.EventHandler<RunicArtifex.Translations.TranslationLocaleChangedEventArgs!>?
+RunicArtifex.Translations.ITranslationManager.RefreshAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.ITranslationManager.SetLocaleAsync(string! locale, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.ITranslationManager.SetLocaleFromPreferencesAsync(System.Collections.Generic.IEnumerable<string!>! preferredLocales, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.ITranslationManager.SnapshotPublished -> System.EventHandler<RunicArtifex.Translations.TranslationSnapshotPublishedEventArgs!>?
+RunicArtifex.Translations.ITranslationProvider
+RunicArtifex.Translations.ITranslationProvider.GetSnapshotAsync(string! requestedLocale, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.ITranslationSnapshot!>
+RunicArtifex.Translations.ITranslationProvider.NegotiateLocale(System.Collections.Generic.IEnumerable<string!>! preferredLocales) -> string!
+RunicArtifex.Translations.ITranslationSnapshot
+RunicArtifex.Translations.ITranslationSnapshot.Catalog.get -> string!
+RunicArtifex.Translations.ITranslationSnapshot.Format(RunicArtifex.Translations.TranslationKey key, System.ReadOnlySpan<RunicArtifex.Translations.TextArgument> arguments) -> string!
+RunicArtifex.Translations.ITranslationSnapshot.FormatContent(RunicArtifex.Translations.TranslationKey key, System.ReadOnlySpan<RunicArtifex.Translations.TextArgument> arguments) -> RunicArtifex.Translations.LocalizedTextContent!
+RunicArtifex.Translations.ITranslationSnapshot.Get(RunicArtifex.Translations.TranslationKey key) -> string!
+RunicArtifex.Translations.ITranslationSnapshot.Locale.get -> string!
+RunicArtifex.Translations.ITranslationSnapshot.LocaleResolution.get -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.ITranslationSnapshot.RequestedLocale.get -> string!
+RunicArtifex.Translations.ITranslationSnapshot.TryGet(RunicArtifex.Translations.TranslationKey key, out string! pattern) -> bool
+RunicArtifex.Translations.ITranslationSnapshot.TryGetContentLocale(RunicArtifex.Translations.TranslationKey key, out string! contentLocale) -> bool
+RunicArtifex.Translations.ITranslationSnapshot.TryGetKey(string! name, out RunicArtifex.Translations.TranslationKey key) -> bool
+RunicArtifex.Translations.ITranslationSnapshot.TryGetPlaceholders(RunicArtifex.Translations.TranslationKey key, out System.ReadOnlyMemory<RunicArtifex.Translations.TranslationPlaceholderDescriptor> placeholders) -> bool
+RunicArtifex.Translations.ITranslationSnapshotFactory
+RunicArtifex.Translations.ITranslationSnapshotFactory.CreateSnapshotAsync(RunicArtifex.Translations.CompiledTranslationCatalog! catalog, string! canonicalLocale, RunicArtifex.Translations.ITextValueFormatter! valueFormatter, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.ITranslationSnapshot!>
+RunicArtifex.Translations.InlineActionBinding
+RunicArtifex.Translations.InlineActionBinding.Activate.get -> System.Action!
+RunicArtifex.Translations.InlineActionBinding.Activate.init -> void
+RunicArtifex.Translations.InlineActionBinding.Deconstruct(out System.Action! Activate) -> void
+RunicArtifex.Translations.InlineActionBinding.Equals(RunicArtifex.Translations.InlineActionBinding? other) -> bool
+RunicArtifex.Translations.InlineActionBinding.InlineActionBinding(System.Action! Activate) -> void
+RunicArtifex.Translations.InlineIconBinding
+RunicArtifex.Translations.InlineIconBinding.AccessibleName.get -> System.Func<string!, string!>?
+RunicArtifex.Translations.InlineIconBinding.AccessibleName.init -> void
+RunicArtifex.Translations.InlineIconBinding.Asset.get -> object!
+RunicArtifex.Translations.InlineIconBinding.Asset.init -> void
+RunicArtifex.Translations.InlineIconBinding.Deconstruct(out object! Asset, out bool Decorative, out System.Func<string!, string!>? AccessibleName) -> void
+RunicArtifex.Translations.InlineIconBinding.Decorative.get -> bool
+RunicArtifex.Translations.InlineIconBinding.Decorative.init -> void
+RunicArtifex.Translations.InlineIconBinding.Equals(RunicArtifex.Translations.InlineIconBinding? other) -> bool
+RunicArtifex.Translations.InlineIconBinding.InlineIconBinding(object! Asset, bool Decorative, System.Func<string!, string!>? AccessibleName = null) -> void
+RunicArtifex.Translations.InlineLinkBinding
+RunicArtifex.Translations.InlineLinkBinding.Deconstruct(out System.Uri! Destination) -> void
+RunicArtifex.Translations.InlineLinkBinding.Destination.get -> System.Uri!
+RunicArtifex.Translations.InlineLinkBinding.Destination.init -> void
+RunicArtifex.Translations.InlineLinkBinding.Equals(RunicArtifex.Translations.InlineLinkBinding? other) -> bool
+RunicArtifex.Translations.InlineLinkBinding.InlineLinkBinding(System.Uri! Destination) -> void
+RunicArtifex.Translations.InlineMarkupBinding
+RunicArtifex.Translations.InlineMarkupBinding.InlineMarkupBinding(RunicArtifex.Translations.InlineMarkupBinding! original) -> void
+RunicArtifex.Translations.InlineMarkupRun
+RunicArtifex.Translations.InlineMarkupRun.<Clone>$() -> RunicArtifex.Translations.InlineMarkupRun!
+RunicArtifex.Translations.InlineMarkupRun.Binding.get -> RunicArtifex.Translations.InlineMarkupBinding?
+RunicArtifex.Translations.InlineMarkupRun.Binding.init -> void
+RunicArtifex.Translations.InlineMarkupRun.Children.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.InlineMarkupRun!>!
+RunicArtifex.Translations.InlineMarkupRun.Children.init -> void
+RunicArtifex.Translations.InlineMarkupRun.Deconstruct(out string! Name, out string? Text, out System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.InlineMarkupRun!>! Children, out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Options, out RunicArtifex.Translations.InlineMarkupBinding? Binding, out bool Standalone) -> void
+RunicArtifex.Translations.InlineMarkupRun.Equals(RunicArtifex.Translations.InlineMarkupRun? other) -> bool
+RunicArtifex.Translations.InlineMarkupRun.InlineMarkupRun(string! Name, string? Text, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.InlineMarkupRun!>! Children, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Options, RunicArtifex.Translations.InlineMarkupBinding? Binding, bool Standalone) -> void
+RunicArtifex.Translations.InlineMarkupRun.Name.get -> string!
+RunicArtifex.Translations.InlineMarkupRun.Name.init -> void
+RunicArtifex.Translations.InlineMarkupRun.Occurrence.get -> string?
+RunicArtifex.Translations.InlineMarkupRun.Occurrence.init -> void
+RunicArtifex.Translations.InlineMarkupRun.Options.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RunicArtifex.Translations.InlineMarkupRun.Options.init -> void
+RunicArtifex.Translations.InlineMarkupRun.Standalone.get -> bool
+RunicArtifex.Translations.InlineMarkupRun.Standalone.init -> void
+RunicArtifex.Translations.InlineMarkupRun.Text.get -> string?
+RunicArtifex.Translations.InlineMarkupRun.Text.init -> void
+RunicArtifex.Translations.LocaleDirection
+RunicArtifex.Translations.LocaleNegotiation
+RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.LocaleResolution.Default = 2 -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.LocaleResolution.Exact = 0 -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.LocaleResolution.Parent = 1 -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.LocaleResolution.Related = 3 -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.LocalizedDocumentContent
+RunicArtifex.Translations.LocalizedDocumentContent.Locale.get -> string!
+RunicArtifex.Translations.LocalizedDocumentContent.LocalizedDocumentContent(RunicArtifex.Translations.LocalizedTextContent! content) -> void
+RunicArtifex.Translations.LocalizedDocumentContent.Nodes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.LocalizedTextContentNode!>
+RunicArtifex.Translations.LocalizedDocumentContent<TSlots>
+RunicArtifex.Translations.LocalizedDocumentContent<TSlots>.Bind(TSlots! slots) -> RunicArtifex.Translations.BoundLocalizedDocumentContent!
+RunicArtifex.Translations.LocalizedDocumentContent<TSlots>.Content.get -> RunicArtifex.Translations.LocalizedDocumentContent!
+RunicArtifex.Translations.LocalizedDocumentContent<TSlots>.Locale.get -> string!
+RunicArtifex.Translations.LocalizedDocumentContent<TSlots>.LocalizedDocumentContent(RunicArtifex.Translations.LocalizedDocumentContent! content) -> void
+RunicArtifex.Translations.LocalizedDocumentContent<TSlots>.Nodes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.LocalizedTextContentNode!>
+RunicArtifex.Translations.LocalizedTextContent
+RunicArtifex.Translations.LocalizedTextContent.FormattingLocale.get -> string!
+RunicArtifex.Translations.LocalizedTextContent.Locale.get -> string!
+RunicArtifex.Translations.LocalizedTextContent.Nodes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.LocalizedTextContentNode!>
+RunicArtifex.Translations.LocalizedTextContent<TSlots>
+RunicArtifex.Translations.LocalizedTextContent<TSlots>.Bind(TSlots! slots) -> RunicArtifex.Translations.BoundLocalizedTextContent!
+RunicArtifex.Translations.LocalizedTextContent<TSlots>.Content.get -> RunicArtifex.Translations.LocalizedTextContent!
+RunicArtifex.Translations.LocalizedTextContent<TSlots>.Locale.get -> string!
+RunicArtifex.Translations.LocalizedTextContent<TSlots>.LocalizedTextContent(RunicArtifex.Translations.LocalizedTextContent! content) -> void
+RunicArtifex.Translations.LocalizedTextContent<TSlots>.Nodes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.LocalizedTextContentNode!>
+RunicArtifex.Translations.LocalizedTextContentNode
+RunicArtifex.Translations.LocalizedTextContentNode.Annotations.get -> System.ReadOnlyMemory<RunicArtifex.Translations.Generated.CompiledRamf2Annotation!>
+RunicArtifex.Translations.LocalizedTextContentNode.Attributes.get -> System.ReadOnlyMemory<RunicArtifex.Translations.CompiledTextMarkupProperty>
+RunicArtifex.Translations.LocalizedTextContentNode.Kind.get -> RunicArtifex.Translations.LocalizedTextContentNodeKind
+RunicArtifex.Translations.LocalizedTextContentNode.Value.get -> string!
+RunicArtifex.Translations.LocalizedTextContentNodeKind
+RunicArtifex.Translations.LocalizedTextContentNodeKind.ElementEnd = 2 -> RunicArtifex.Translations.LocalizedTextContentNodeKind
+RunicArtifex.Translations.LocalizedTextContentNodeKind.ElementStandalone = 3 -> RunicArtifex.Translations.LocalizedTextContentNodeKind
+RunicArtifex.Translations.LocalizedTextContentNodeKind.ElementStart = 1 -> RunicArtifex.Translations.LocalizedTextContentNodeKind
+RunicArtifex.Translations.LocalizedTextContentNodeKind.Text = 0 -> RunicArtifex.Translations.LocalizedTextContentNodeKind
+RunicArtifex.Translations.MarkupBinding
+RunicArtifex.Translations.MarkupBinding.MarkupBinding(RunicArtifex.Translations.MarkupBinding! original) -> void
+RunicArtifex.Translations.MissingTranslationPolicy
+RunicArtifex.Translations.MissingTranslationPolicy.ReturnKey = 1 -> RunicArtifex.Translations.MissingTranslationPolicy
+RunicArtifex.Translations.MissingTranslationPolicy.ReturnMarker = 2 -> RunicArtifex.Translations.MissingTranslationPolicy
+RunicArtifex.Translations.MissingTranslationPolicy.Throw = 0 -> RunicArtifex.Translations.MissingTranslationPolicy
+RunicArtifex.Translations.Ramf2DocumentRenderer
+RunicArtifex.Translations.Ramf2DocumentRenderer.Render(RunicArtifex.Translations.BoundLocalizedDocumentContent! content) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.DocumentBlock!>!
+RunicArtifex.Translations.Ramf2DocumentRenderer.Render(string! key, RunicArtifex.Translations.LocalizedDocumentContent! content, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.MarkupBinding!>? slots = null) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.DocumentBlock!>!
+RunicArtifex.Translations.Ramf2DocumentRenderer.Ramf2DocumentRenderer(RunicArtifex.Translations.Ramf2MarkupContract! contract) -> void
+RunicArtifex.Translations.Ramf2DocumentRenderer.ToPlainText(RunicArtifex.Translations.BoundLocalizedDocumentContent! content, RunicArtifex.Translations.Ramf2PlainTextOptions? options = null) -> string!
+RunicArtifex.Translations.Ramf2DocumentRenderer.ToPlainText(string! key, RunicArtifex.Translations.LocalizedDocumentContent! content, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.MarkupBinding!>? slots = null, RunicArtifex.Translations.Ramf2PlainTextOptions? options = null) -> string!
+RunicArtifex.Translations.Ramf2InlineRenderer
+RunicArtifex.Translations.Ramf2InlineRenderer.Render(RunicArtifex.Translations.BoundLocalizedTextContent! content) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.InlineMarkupRun!>!
+RunicArtifex.Translations.Ramf2InlineRenderer.Render(string! key, RunicArtifex.Translations.LocalizedTextContent! content, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.InlineMarkupBinding!>? slots = null) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.InlineMarkupRun!>!
+RunicArtifex.Translations.Ramf2InlineRenderer.Ramf2InlineRenderer(RunicArtifex.Translations.Ramf2MarkupContract! contract) -> void
+RunicArtifex.Translations.Ramf2InlineRenderer.Ramf2InlineRenderer(string! contractJson) -> void
+RunicArtifex.Translations.Ramf2InlineRenderer.ToPlainText(RunicArtifex.Translations.BoundLocalizedTextContent! content, RunicArtifex.Translations.Ramf2PlainTextOptions? options = null) -> string!
+RunicArtifex.Translations.Ramf2InlineRenderer.ToPlainText(string! key, RunicArtifex.Translations.LocalizedTextContent! content, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.InlineMarkupBinding!>? slots = null, RunicArtifex.Translations.Ramf2PlainTextOptions? options = null) -> string!
+RunicArtifex.Translations.Ramf2MarkupContract
+RunicArtifex.Translations.Ramf2MarkupContract.DeclaresMarkup(string! name) -> bool
+RunicArtifex.Translations.Ramf2PlainTextElement
+RunicArtifex.Translations.Ramf2PlainTextElement.<Clone>$() -> RunicArtifex.Translations.Ramf2PlainTextElement!
+RunicArtifex.Translations.Ramf2PlainTextElement.Deconstruct(out string! Name, out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Options, out string! Locale, out string! Text) -> void
+RunicArtifex.Translations.Ramf2PlainTextElement.Equals(RunicArtifex.Translations.Ramf2PlainTextElement? other) -> bool
+RunicArtifex.Translations.Ramf2PlainTextElement.Locale.get -> string!
+RunicArtifex.Translations.Ramf2PlainTextElement.Locale.init -> void
+RunicArtifex.Translations.Ramf2PlainTextElement.Name.get -> string!
+RunicArtifex.Translations.Ramf2PlainTextElement.Name.init -> void
+RunicArtifex.Translations.Ramf2PlainTextElement.Options.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RunicArtifex.Translations.Ramf2PlainTextElement.Options.init -> void
+RunicArtifex.Translations.Ramf2PlainTextElement.Ramf2PlainTextElement(string! Name, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Options, string! Locale, string! Text) -> void
+RunicArtifex.Translations.Ramf2PlainTextElement.Text.get -> string!
+RunicArtifex.Translations.Ramf2PlainTextElement.Text.init -> void
+RunicArtifex.Translations.Ramf2PlainTextOptions
+RunicArtifex.Translations.Ramf2PlainTextOptions.AllowActionLabels.get -> bool
+RunicArtifex.Translations.Ramf2PlainTextOptions.AllowActionLabels.init -> void
+RunicArtifex.Translations.Ramf2PlainTextOptions.AnnotateLinkDestinations.get -> bool
+RunicArtifex.Translations.Ramf2PlainTextOptions.AnnotateLinkDestinations.init -> void
+RunicArtifex.Translations.Ramf2PlainTextOptions.Custom.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Func<RunicArtifex.Translations.Ramf2PlainTextElement!, string!>!>?
+RunicArtifex.Translations.Ramf2PlainTextOptions.Custom.init -> void
+RunicArtifex.Translations.Ramf2PlainTextOptions.ListMarker.get -> string!
+RunicArtifex.Translations.Ramf2PlainTextOptions.ListMarker.init -> void
+RunicArtifex.Translations.Ramf2PlainTextOptions.Ramf2PlainTextOptions() -> void
+RunicArtifex.Translations.TextArgument
+RunicArtifex.Translations.TextArgument.Format.get -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgument.Name.get -> string!
+RunicArtifex.Translations.TextArgument.TextArgument() -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, System.Collections.Generic.IReadOnlyList<string!>! value) -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, System.DateOnly value, RunicArtifex.Translations.TextArgumentFormat format = RunicArtifex.Translations.TextArgumentFormat.Medium) -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, System.DateTimeOffset value, RunicArtifex.Translations.TextArgumentFormat format = RunicArtifex.Translations.TextArgumentFormat.Medium) -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, System.Guid value, RunicArtifex.Translations.TextArgumentFormat format = RunicArtifex.Translations.TextArgumentFormat.D) -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, System.TimeOnly value, RunicArtifex.Translations.TextArgumentFormat format = RunicArtifex.Translations.TextArgumentFormat.Short) -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, bool value, RunicArtifex.Translations.TextArgumentFormat format = RunicArtifex.Translations.TextArgumentFormat.Lower) -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, decimal value, RunicArtifex.Translations.TextArgumentFormat format = RunicArtifex.Translations.TextArgumentFormat.Plain) -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, long value, RunicArtifex.Translations.TextArgumentFormat format = RunicArtifex.Translations.TextArgumentFormat.Plain) -> void
+RunicArtifex.Translations.TextArgument.TextArgument(string! name, string! value) -> void
+RunicArtifex.Translations.TextArgument.TryGetValue<T>(out T value) -> bool
+RunicArtifex.Translations.TextArgument.Type.get -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.D = 20 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Fixed0 = 3 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Fixed1 = 4 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Fixed2 = 5 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Fixed3 = 6 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Fixed4 = 7 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Fixed5 = 8 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Fixed6 = 9 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Grouped = 2 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Iso = 16 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Long = 19 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Lower = 15 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Medium = 18 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.N = 21 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.None = 0 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Percent0 = 10 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Percent1 = 11 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Percent2 = 12 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Percent3 = 13 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Percent4 = 14 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Plain = 1 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentFormat.Short = 17 -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.Bool = 3 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.Date = 4 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.DateTime = 6 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.Guid = 7 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.Int = 1 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.List = 8 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.Number = 2 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.String = 0 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextArgumentType.Time = 5 -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TextDirection
+RunicArtifex.Translations.TextDirection.LeftToRight = 0 -> RunicArtifex.Translations.TextDirection
+RunicArtifex.Translations.TextDirection.RightToLeft = 1 -> RunicArtifex.Translations.TextDirection
+RunicArtifex.Translations.TranslationCatalogRegistration
+RunicArtifex.Translations.TranslationCatalogRegistration.CatalogId.get -> string!
+RunicArtifex.Translations.TranslationCatalogRegistration.ContractFingerprint.get -> string!
+RunicArtifex.Translations.TranslationCatalogRegistration.CreateProvider(RunicArtifex.Translations.ITextValueFormatter? valueFormatter = null, RunicArtifex.Translations.ITranslationSnapshotFactory? snapshotFactory = null, RunicArtifex.Translations.TranslationOptions? options = null) -> RunicArtifex.Translations.ITranslationProvider!
+RunicArtifex.Translations.TranslationCatalogRegistration.CreateReadableMessages(RunicArtifex.Translations.ITranslationManager! manager) -> RunicArtifex.Translations.IReadableMessages?
+RunicArtifex.Translations.TranslationCatalogRegistration.DefaultLocale.get -> string!
+RunicArtifex.Translations.TranslationCatalogRegistration.HasReadableMessages.get -> bool
+RunicArtifex.Translations.TranslationCatalogRegistration.Ramf2MarkupContract.get -> string!
+RunicArtifex.Translations.TranslationCatalogRegistration.TranslationCatalogRegistration(string! catalogId, string! defaultLocale, string! contractFingerprint, System.Func<string!>! ramf2MarkupContract, RunicArtifex.Translations.TranslationProviderFactory! providerFactory) -> void
+RunicArtifex.Translations.TranslationCatalogRegistration.TranslationCatalogRegistration(string! catalogId, string! defaultLocale, string! contractFingerprint, System.Func<string!>! ramf2MarkupContract, RunicArtifex.Translations.TranslationProviderFactory! providerFactory, System.Func<RunicArtifex.Translations.ITranslationManager!, RunicArtifex.Translations.IReadableMessages!>? readableMessagesFactory) -> void
+RunicArtifex.Translations.TranslationCatalogRegistration.TranslationCatalogRegistration(string! catalogId, string! defaultLocale, string! contractFingerprint, string! ramf2MarkupContract, RunicArtifex.Translations.TranslationProviderFactory! providerFactory) -> void
+RunicArtifex.Translations.TranslationCatalogRegistration.TranslationCatalogRegistration(string! catalogId, string! defaultLocale, string! contractFingerprint, string! ramf2MarkupContract, RunicArtifex.Translations.TranslationProviderFactory! providerFactory, System.Func<RunicArtifex.Translations.ITranslationManager!, RunicArtifex.Translations.IReadableMessages!>? readableMessagesFactory) -> void
+RunicArtifex.Translations.TranslationCatalogStatus
+RunicArtifex.Translations.TranslationCatalogStatus.CatalogId.get -> string!
+RunicArtifex.Translations.TranslationCatalogStatus.Locale.get -> string!
+RunicArtifex.Translations.TranslationCatalogStatus.LocaleResolution.get -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.TranslationCatalogStatus.OverlayDiagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationOverlayDiagnostic>!
+RunicArtifex.Translations.TranslationCatalogStatus.RequestedLocale.get -> string!
+RunicArtifex.Translations.TranslationCatalogStatus.Snapshot.get -> RunicArtifex.Translations.ITranslationSnapshot!
+RunicArtifex.Translations.TranslationCatalogStatus.SupportedLocales.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Translations.TranslationCatalogStatus.TranslationCatalogStatus(RunicArtifex.Translations.ITranslationSnapshot! snapshot, System.Collections.Generic.IReadOnlyList<string!>? supportedLocales = null, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationOverlayDiagnostic>? overlayDiagnostics = null) -> void
+RunicArtifex.Translations.TranslationContext
+RunicArtifex.Translations.TranslationContext.Catalogs.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationCatalogStatus!>!
+RunicArtifex.Translations.TranslationContext.GetManager(string! catalogId) -> RunicArtifex.Translations.ITranslationManager!
+RunicArtifex.Translations.TranslationContext.LocaleChanged -> System.EventHandler<RunicArtifex.Translations.TranslationContextLocaleChangedEventArgs!>?
+RunicArtifex.Translations.TranslationContext.RefreshAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.TranslationContext.RequestedLocale.get -> string!
+RunicArtifex.Translations.TranslationContext.Resolve(RunicArtifex.Translations.TranslationReference! reference) -> RunicArtifex.Translations.TranslationReferenceResolution!
+RunicArtifex.Translations.TranslationContext.SetLocaleAsync(string! locale, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.TranslationContext.SetLocaleFromPreferencesAsync(System.Collections.Generic.IEnumerable<string!>! preferredLocales, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.TranslationContext.SupportedLocales.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Translations.TranslationContext.TryGetManager(string! catalogId, out RunicArtifex.Translations.ITranslationManager? manager) -> bool
+RunicArtifex.Translations.TranslationContext.TryGetRegistration(string! catalogId, out RunicArtifex.Translations.TranslationCatalogRegistration? registration) -> bool
+RunicArtifex.Translations.TranslationContextBuilder
+RunicArtifex.Translations.TranslationContextBuilder.AddCatalog(RunicArtifex.Translations.TranslationCatalogRegistration! registration, RunicArtifex.Translations.TranslationOptions? options = null) -> RunicArtifex.Translations.TranslationContextBuilder!
+RunicArtifex.Translations.TranslationContextBuilder.AddOverlay(RunicArtifex.Translations.TranslationOverlay! overlay) -> RunicArtifex.Translations.TranslationContextBuilder!
+RunicArtifex.Translations.TranslationContextBuilder.AddOverlays(System.Collections.Generic.IEnumerable<RunicArtifex.Translations.TranslationOverlay!>! overlays) -> RunicArtifex.Translations.TranslationContextBuilder!
+RunicArtifex.Translations.TranslationContextBuilder.Build(string? initialLocale = null) -> RunicArtifex.Translations.TranslationContext!
+RunicArtifex.Translations.TranslationContextBuilder.BuildAsync(string? initialLocale = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.TranslationContext!>
+RunicArtifex.Translations.TranslationContextBuilder.UseValueFormatter(RunicArtifex.Translations.ITextValueFormatter! valueFormatter) -> RunicArtifex.Translations.TranslationContextBuilder!
+RunicArtifex.Translations.TranslationContextLocaleChangedEventArgs
+RunicArtifex.Translations.TranslationContextLocaleChangedEventArgs.Catalogs.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationCatalogStatus!>!
+RunicArtifex.Translations.TranslationContextLocaleChangedEventArgs.OldRequestedLocale.get -> string!
+RunicArtifex.Translations.TranslationContextLocaleChangedEventArgs.RequestedLocale.get -> string!
+RunicArtifex.Translations.TranslationContextLocaleChangedEventArgs.TranslationContextLocaleChangedEventArgs(string! oldRequestedLocale, string! requestedLocale, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationCatalogStatus!>! catalogs) -> void
+RunicArtifex.Translations.TranslationContractException
+RunicArtifex.Translations.TranslationContractException.TranslationContractException(string! message) -> void
+RunicArtifex.Translations.TranslationContractException.TranslationContractException(string! message, System.Exception! innerException) -> void
+RunicArtifex.Translations.TranslationEvents
+RunicArtifex.Translations.TranslationFallbackEventArgs
+RunicArtifex.Translations.TranslationFallbackEventArgs.Catalog.get -> string!
+RunicArtifex.Translations.TranslationFallbackEventArgs.ContentLocale.get -> string!
+RunicArtifex.Translations.TranslationFallbackEventArgs.Key.get -> string!
+RunicArtifex.Translations.TranslationFallbackEventArgs.Locale.get -> string!
+RunicArtifex.Translations.TranslationFallbackEventArgs.RequestedLocale.get -> string!
+RunicArtifex.Translations.TranslationFallbackEventArgs.TranslationFallbackEventArgs(string! catalog, string! key, string! locale, string! contentLocale, string! requestedLocale) -> void
+RunicArtifex.Translations.TranslationFormatException
+RunicArtifex.Translations.TranslationFormatException.TranslationFormatException(string! message) -> void
+RunicArtifex.Translations.TranslationFormatException.TranslationFormatException(string! message, System.Exception! innerException) -> void
+RunicArtifex.Translations.TranslationKey
+RunicArtifex.Translations.TranslationKey.Catalog.get -> string!
+RunicArtifex.Translations.TranslationKey.Catalog.init -> void
+RunicArtifex.Translations.TranslationKey.Deconstruct(out string! Catalog, out int Id, out string! Name) -> void
+RunicArtifex.Translations.TranslationKey.Equals(RunicArtifex.Translations.TranslationKey other) -> bool
+RunicArtifex.Translations.TranslationKey.Id.get -> int
+RunicArtifex.Translations.TranslationKey.Id.init -> void
+RunicArtifex.Translations.TranslationKey.Name.get -> string!
+RunicArtifex.Translations.TranslationKey.Name.init -> void
+RunicArtifex.Translations.TranslationKey.TranslationKey() -> void
+RunicArtifex.Translations.TranslationKey.TranslationKey(string! Catalog, int Id, string! Name) -> void
+RunicArtifex.Translations.TranslationLocaleChangedEventArgs
+RunicArtifex.Translations.TranslationLocaleChangedEventArgs.LocaleResolution.get -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.TranslationLocaleChangedEventArgs.NewLocale.get -> string!
+RunicArtifex.Translations.TranslationLocaleChangedEventArgs.NewSnapshot.get -> RunicArtifex.Translations.ITranslationSnapshot!
+RunicArtifex.Translations.TranslationLocaleChangedEventArgs.OldLocale.get -> string!
+RunicArtifex.Translations.TranslationLocaleChangedEventArgs.OldSnapshot.get -> RunicArtifex.Translations.ITranslationSnapshot!
+RunicArtifex.Translations.TranslationLocaleChangedEventArgs.RequestedLocale.get -> string!
+RunicArtifex.Translations.TranslationLocaleChangedEventArgs.TranslationLocaleChangedEventArgs(RunicArtifex.Translations.ITranslationSnapshot! oldSnapshot, RunicArtifex.Translations.ITranslationSnapshot! newSnapshot) -> void
+RunicArtifex.Translations.TranslationManager
+RunicArtifex.Translations.TranslationManager.Current.get -> RunicArtifex.Translations.ITranslationSnapshot!
+RunicArtifex.Translations.TranslationManager.CurrentLocale.get -> string!
+RunicArtifex.Translations.TranslationManager.LocaleChanged -> System.EventHandler<RunicArtifex.Translations.TranslationLocaleChangedEventArgs!>?
+RunicArtifex.Translations.TranslationManager.RefreshAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.TranslationManager.SetLocaleAsync(string! locale, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.TranslationManager.SetLocaleFromPreferencesAsync(System.Collections.Generic.IEnumerable<string!>! preferredLocales, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Translations.TranslationManager.SnapshotPublished -> System.EventHandler<RunicArtifex.Translations.TranslationSnapshotPublishedEventArgs!>?
+RunicArtifex.Translations.TranslationManager.TranslationManager(RunicArtifex.Translations.ITranslationProvider! provider, RunicArtifex.Translations.ITranslationSnapshot! initialSnapshot) -> void
+RunicArtifex.Translations.TranslationNotFoundException
+RunicArtifex.Translations.TranslationNotFoundException.TranslationNotFoundException(string! message) -> void
+RunicArtifex.Translations.TranslationNotFoundException.TranslationNotFoundException(string! message, System.Exception! innerException) -> void
+RunicArtifex.Translations.TranslationOptions
+RunicArtifex.Translations.TranslationOptions.MissingKey.get -> RunicArtifex.Translations.MissingTranslationPolicy
+RunicArtifex.Translations.TranslationOptions.MissingKey.init -> void
+RunicArtifex.Translations.TranslationOptions.TranslationOptions() -> void
+RunicArtifex.Translations.TranslationOptions.UnsupportedLocale.get -> RunicArtifex.Translations.UnsupportedLocalePolicy
+RunicArtifex.Translations.TranslationOptions.UnsupportedLocale.init -> void
+RunicArtifex.Translations.TranslationOverlay
+RunicArtifex.Translations.TranslationOverlay.AddedLocales.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationOverlayLocale!>!
+RunicArtifex.Translations.TranslationOverlay.Catalog.get -> string!
+RunicArtifex.Translations.TranslationOverlay.IsCompiled.get -> bool
+RunicArtifex.Translations.TranslationOverlayData
+RunicArtifex.Translations.TranslationOverlayDiagnostic
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Catalog.get -> string!
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Catalog.init -> void
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Deconstruct(out string! Catalog, out string! Locale, out string! Key, out RunicArtifex.Translations.TranslationOverlayDiagnosticReason Reason) -> void
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Equals(RunicArtifex.Translations.TranslationOverlayDiagnostic other) -> bool
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Key.get -> string!
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Key.init -> void
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Locale.get -> string!
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Locale.init -> void
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Reason.get -> RunicArtifex.Translations.TranslationOverlayDiagnosticReason
+RunicArtifex.Translations.TranslationOverlayDiagnostic.Reason.init -> void
+RunicArtifex.Translations.TranslationOverlayDiagnostic.TranslationOverlayDiagnostic() -> void
+RunicArtifex.Translations.TranslationOverlayDiagnostic.TranslationOverlayDiagnostic(string! Catalog, string! Locale, string! Key, RunicArtifex.Translations.TranslationOverlayDiagnosticReason Reason) -> void
+RunicArtifex.Translations.TranslationOverlayDiagnosticReason
+RunicArtifex.Translations.TranslationOverlayDiagnosticReason.ContentKindChanged = 3 -> RunicArtifex.Translations.TranslationOverlayDiagnosticReason
+RunicArtifex.Translations.TranslationOverlayDiagnosticReason.IncompatibleInputs = 2 -> RunicArtifex.Translations.TranslationOverlayDiagnosticReason
+RunicArtifex.Translations.TranslationOverlayDiagnosticReason.IncompatibleMarkup = 4 -> RunicArtifex.Translations.TranslationOverlayDiagnosticReason
+RunicArtifex.Translations.TranslationOverlayDiagnosticReason.Unknown = 0 -> RunicArtifex.Translations.TranslationOverlayDiagnosticReason
+RunicArtifex.Translations.TranslationOverlayDiagnosticReason.UnknownKey = 1 -> RunicArtifex.Translations.TranslationOverlayDiagnosticReason
+RunicArtifex.Translations.TranslationOverlayLocale
+RunicArtifex.Translations.TranslationOverlayLocale.FallbackLocale.get -> string?
+RunicArtifex.Translations.TranslationOverlayLocale.Locale.get -> string!
+RunicArtifex.Translations.TranslationOverlayLocale.TranslationOverlayLocale(string! locale, string? fallbackLocale = null) -> void
+RunicArtifex.Translations.TranslationPackArgumentContract
+RunicArtifex.Translations.TranslationPackArgumentContract.Deconstruct(out string! Name, out RunicArtifex.Translations.TextArgumentType Type, out RunicArtifex.Translations.TextArgumentFormat Format) -> void
+RunicArtifex.Translations.TranslationPackArgumentContract.Equals(RunicArtifex.Translations.TranslationPackArgumentContract other) -> bool
+RunicArtifex.Translations.TranslationPackArgumentContract.Format.get -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TranslationPackArgumentContract.Format.init -> void
+RunicArtifex.Translations.TranslationPackArgumentContract.Name.get -> string!
+RunicArtifex.Translations.TranslationPackArgumentContract.Name.init -> void
+RunicArtifex.Translations.TranslationPackArgumentContract.TranslationPackArgumentContract() -> void
+RunicArtifex.Translations.TranslationPackArgumentContract.TranslationPackArgumentContract(string! Name, RunicArtifex.Translations.TextArgumentType Type, RunicArtifex.Translations.TextArgumentFormat Format) -> void
+RunicArtifex.Translations.TranslationPackArgumentContract.Type.get -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TranslationPackArgumentContract.Type.init -> void
+RunicArtifex.Translations.TranslationPackContract
+RunicArtifex.Translations.TranslationPackContract.Catalog.get -> string!
+RunicArtifex.Translations.TranslationPackContract.ContractFingerprint.get -> string!
+RunicArtifex.Translations.TranslationPackContract.Locale.get -> string!
+RunicArtifex.Translations.TranslationPackContract.MessageGrammarVersion.get -> int
+RunicArtifex.Translations.TranslationPackContract.Messages.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationPackMessageContract!>!
+RunicArtifex.Translations.TranslationPackContract.Profile.get -> string?
+RunicArtifex.Translations.TranslationPackContract.Ramf2MarkupContract.get -> string?
+RunicArtifex.Translations.TranslationPackException
+RunicArtifex.Translations.TranslationPackException.Reason.get -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackException.RejectionId.get -> string!
+RunicArtifex.Translations.TranslationPackException.TranslationPackException(string! message) -> void
+RunicArtifex.Translations.TranslationPackException.TranslationPackException(string! message, RunicArtifex.Translations.TranslationPackFailureReason reason, System.Exception? innerException = null) -> void
+RunicArtifex.Translations.TranslationPackException.TranslationPackException(string! message, System.Exception! innerException) -> void
+RunicArtifex.Translations.TranslationPackFailure
+RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.ArgumentContractMismatch = 8 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.ArtifactVersionMismatch = 1 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.Cancelled = 13 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.CatalogMismatch = 3 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.ContractFingerprintMismatch = 5 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.DocumentStructureMismatch = 16 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.IntegrityRejected = 11 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.LimitExceeded = 6 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.LocaleMismatch = 4 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.Malformed = 14 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.MalformedPattern = 9 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.MarkupContractVersionMismatch = 15 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.MessageGrammarVersionMismatch = 2 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.SourceFailure = 12 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.Unknown = 0 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.UnknownKey = 7 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackFailureReason.UnknownMember = 10 -> RunicArtifex.Translations.TranslationPackFailureReason
+RunicArtifex.Translations.TranslationPackIntegrityVerifier
+RunicArtifex.Translations.TranslationPackLimits
+RunicArtifex.Translations.TranslationPackLimits.MaximumArgumentsPerMessage.get -> int
+RunicArtifex.Translations.TranslationPackLimits.MaximumDepth.get -> int
+RunicArtifex.Translations.TranslationPackLimits.MaximumDocumentBytes.get -> int
+RunicArtifex.Translations.TranslationPackLimits.MaximumMessages.get -> int
+RunicArtifex.Translations.TranslationPackLimits.MaximumPatternBytes.get -> int
+RunicArtifex.Translations.TranslationPackLimits.TranslationPackLimits() -> void
+RunicArtifex.Translations.TranslationPackLimits.TranslationPackLimits(int maximumDocumentBytes, int maximumDepth, int maximumMessages, int maximumPatternBytes, int maximumArgumentsPerMessage) -> void
+RunicArtifex.Translations.TranslationPackLoader
+RunicArtifex.Translations.TranslationPackMessageContract
+RunicArtifex.Translations.TranslationPackMessageContract.Arguments.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationPackArgumentContract>!
+RunicArtifex.Translations.TranslationPackMessageContract.Key.get -> RunicArtifex.Translations.TranslationKey
+RunicArtifex.Translations.TranslationPackMessageContract.TranslationPackMessageContract(RunicArtifex.Translations.TranslationKey key, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationPackArgumentContract>? arguments = null) -> void
+RunicArtifex.Translations.TranslationPlaceholderDescriptor
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.Deconstruct(out string! Name, out RunicArtifex.Translations.TextArgumentType Type, out RunicArtifex.Translations.TextArgumentFormat Format) -> void
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.Equals(RunicArtifex.Translations.TranslationPlaceholderDescriptor other) -> bool
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.Format.get -> RunicArtifex.Translations.TextArgumentFormat
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.Format.init -> void
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.Name.get -> string!
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.Name.init -> void
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.TranslationPlaceholderDescriptor() -> void
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.TranslationPlaceholderDescriptor(string! Name, RunicArtifex.Translations.TextArgumentType Type, RunicArtifex.Translations.TextArgumentFormat Format) -> void
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.Type.get -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TranslationPlaceholderDescriptor.Type.init -> void
+RunicArtifex.Translations.TranslationProviderFactory
+RunicArtifex.Translations.TranslationReference
+RunicArtifex.Translations.TranslationReference.Arguments.get -> System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.TranslationReferenceArgument>!
+RunicArtifex.Translations.TranslationReference.Catalog.get -> string!
+RunicArtifex.Translations.TranslationReference.ContractFingerprint.get -> string!
+RunicArtifex.Translations.TranslationReference.FallbackText.get -> string?
+RunicArtifex.Translations.TranslationReference.Key.get -> string!
+RunicArtifex.Translations.TranslationReference.TranslationReference(string! catalog, string! contractFingerprint, string! key, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Translations.TranslationReferenceArgument>? arguments = null, string? fallbackText = null) -> void
+RunicArtifex.Translations.TranslationReference.ValidateCatalog(string! expectedCatalog, string! expectedContractFingerprint) -> void
+RunicArtifex.Translations.TranslationReference.Version.get -> int
+RunicArtifex.Translations.TranslationReferenceArgument
+RunicArtifex.Translations.TranslationReferenceArgument.Equals(RunicArtifex.Translations.TranslationReferenceArgument other) -> bool
+RunicArtifex.Translations.TranslationReferenceArgument.Items.get -> System.Collections.Generic.IReadOnlyList<string!>?
+RunicArtifex.Translations.TranslationReferenceArgument.Message.get -> RunicArtifex.Translations.TranslationReference?
+RunicArtifex.Translations.TranslationReferenceArgument.TranslationReferenceArgument() -> void
+RunicArtifex.Translations.TranslationReferenceArgument.TranslationReferenceArgument(RunicArtifex.Translations.TextArgumentType type, string! value) -> void
+RunicArtifex.Translations.TranslationReferenceArgument.TranslationReferenceArgument(RunicArtifex.Translations.TranslationReference! message) -> void
+RunicArtifex.Translations.TranslationReferenceArgument.TranslationReferenceArgument(System.Collections.Generic.IReadOnlyList<string!>! items) -> void
+RunicArtifex.Translations.TranslationReferenceArgument.Type.get -> RunicArtifex.Translations.TextArgumentType
+RunicArtifex.Translations.TranslationReferenceArgument.Value.get -> string!
+RunicArtifex.Translations.TranslationReferenceDiagnostic
+RunicArtifex.Translations.TranslationReferenceDiagnostic.Deconstruct(out string! Path, out RunicArtifex.Translations.TranslationReferenceDiagnosticReason Reason) -> void
+RunicArtifex.Translations.TranslationReferenceDiagnostic.Equals(RunicArtifex.Translations.TranslationReferenceDiagnostic other) -> bool
+RunicArtifex.Translations.TranslationReferenceDiagnostic.Path.get -> string!
+RunicArtifex.Translations.TranslationReferenceDiagnostic.Path.init -> void
+RunicArtifex.Translations.TranslationReferenceDiagnostic.Reason.get -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnostic.Reason.init -> void
+RunicArtifex.Translations.TranslationReferenceDiagnostic.TranslationReferenceDiagnostic() -> void
+RunicArtifex.Translations.TranslationReferenceDiagnostic.TranslationReferenceDiagnostic(string! Path, RunicArtifex.Translations.TranslationReferenceDiagnosticReason Reason) -> void
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason.CatalogMismatch = 2 -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason.ContractChanged = 1 -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason.FingerprintMismatch = 3 -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason.FormatFailed = 7 -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason.IncompatibleArguments = 5 -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason.StructuredContent = 6 -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason.Unknown = 0 -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceDiagnosticReason.UnknownKey = 4 -> RunicArtifex.Translations.TranslationReferenceDiagnosticReason
+RunicArtifex.Translations.TranslationReferenceJsonContext
+RunicArtifex.Translations.TranslationReferenceJsonContext.TranslationReferenceJsonContext() -> void
+RunicArtifex.Translations.TranslationReferenceJsonContext.TranslationReferenceJsonContext(System.Text.Json.JsonSerializerOptions! options) -> void
+RunicArtifex.Translations.TranslationReferenceOutcome
+RunicArtifex.Translations.TranslationReferenceOutcome.Failed = 2 -> RunicArtifex.Translations.TranslationReferenceOutcome
+RunicArtifex.Translations.TranslationReferenceOutcome.Fallback = 1 -> RunicArtifex.Translations.TranslationReferenceOutcome
+RunicArtifex.Translations.TranslationReferenceOutcome.Translated = 0 -> RunicArtifex.Translations.TranslationReferenceOutcome
+RunicArtifex.Translations.TranslationReferenceResolution
+RunicArtifex.Translations.TranslationReferenceResolution.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationReferenceDiagnostic>!
+RunicArtifex.Translations.TranslationReferenceResolution.Outcome.get -> RunicArtifex.Translations.TranslationReferenceOutcome
+RunicArtifex.Translations.TranslationReferenceResolution.Text.get -> string?
+RunicArtifex.Translations.TranslationReferenceResolver
+RunicArtifex.Translations.TranslationSnapshotPublishReason
+RunicArtifex.Translations.TranslationSnapshotPublishReason.LocaleChanged = 0 -> RunicArtifex.Translations.TranslationSnapshotPublishReason
+RunicArtifex.Translations.TranslationSnapshotPublishReason.Refresh = 1 -> RunicArtifex.Translations.TranslationSnapshotPublishReason
+RunicArtifex.Translations.TranslationSnapshotPublishedEventArgs
+RunicArtifex.Translations.TranslationSnapshotPublishedEventArgs.LocaleResolution.get -> RunicArtifex.Translations.LocaleResolution
+RunicArtifex.Translations.TranslationSnapshotPublishedEventArgs.Reason.get -> RunicArtifex.Translations.TranslationSnapshotPublishReason
+RunicArtifex.Translations.TranslationSnapshotPublishedEventArgs.RequestedLocale.get -> string!
+RunicArtifex.Translations.TranslationSnapshotPublishedEventArgs.Snapshot.get -> RunicArtifex.Translations.ITranslationSnapshot!
+RunicArtifex.Translations.TranslationSnapshotPublishedEventArgs.TranslationSnapshotPublishedEventArgs(RunicArtifex.Translations.ITranslationSnapshot! snapshot, RunicArtifex.Translations.TranslationSnapshotPublishReason reason) -> void
+RunicArtifex.Translations.TranslationTransport
+RunicArtifex.Translations.UnsupportedLocalePolicy
+RunicArtifex.Translations.UnsupportedLocalePolicy.Default = 2 -> RunicArtifex.Translations.UnsupportedLocalePolicy
+RunicArtifex.Translations.UnsupportedLocalePolicy.Exact = 0 -> RunicArtifex.Translations.UnsupportedLocalePolicy
+RunicArtifex.Translations.UnsupportedLocalePolicy.ParentsThenDefault = 1 -> RunicArtifex.Translations.UnsupportedLocalePolicy
+RunicArtifex.Translations.VerifiedExternalTranslationPack
+RunicArtifex.Translations.VerifiedExternalTranslationPack.Catalog.get -> string!
+RunicArtifex.Translations.VerifiedExternalTranslationPack.ContractFingerprint.get -> string!
+RunicArtifex.Translations.VerifiedExternalTranslationPack.Locale.get -> string!
+RunicArtifex.Translations.VerifiedExternalTranslationPack.Messages.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.VerifiedTranslationPackMessage!>!
+RunicArtifex.Translations.VerifiedTranslationPackMessage
+RunicArtifex.Translations.VerifiedTranslationPackMessage.Key.get -> RunicArtifex.Translations.TranslationKey
+RunicArtifex.Translations.VerifiedTranslationPackMessage.Message.get -> RunicArtifex.Translations.CompiledTextMessage!
+abstract RunicArtifex.Translations.MarkupBinding.<Clone>$() -> RunicArtifex.Translations.MarkupBinding!
+const RunicArtifex.Translations.CompiledTranslationCatalog.DynamicKeyId = -1 -> int
+const RunicArtifex.Translations.Generated.TranslationsCompatibility.CompositionVersion = 2 -> int
+const RunicArtifex.Translations.Generated.TranslationsCompatibility.MinimumRamf2RuntimeAbiVersion = 3 -> int
+const RunicArtifex.Translations.Generated.TranslationsCompatibility.MinimumRuntimeAbiVersion = 1 -> int
+const RunicArtifex.Translations.Generated.TranslationsCompatibility.Ramf2RuntimeAbiVersion = 5 -> int
+const RunicArtifex.Translations.Generated.TranslationsCompatibility.RuntimeAbiVersion = 1 -> int
+const RunicArtifex.Translations.Generated.TranslationsCompatibility.TypedSlotBindingsVersion = 1 -> int
+const RunicArtifex.Translations.TranslationPackException.DiagnosticId = "RAXTR0023" -> string!
+const RunicArtifex.Translations.TranslationPackLimits.DefaultMaximumArgumentsPerMessage = 32 -> int
+const RunicArtifex.Translations.TranslationPackLimits.DefaultMaximumDepth = 64 -> int
+const RunicArtifex.Translations.TranslationPackLimits.DefaultMaximumDocumentBytes = 8388608 -> int
+const RunicArtifex.Translations.TranslationPackLimits.DefaultMaximumMessages = 50000 -> int
+const RunicArtifex.Translations.TranslationPackLimits.DefaultMaximumPatternBytes = 65536 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumArgumentLength = 16384 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumArguments = 32 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumDepth = 8 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumEncodedLength = 262144 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumFallbackLength = 65536 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumKeyLength = 512 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumListItems = 256 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumReferences = 32 -> int
+const RunicArtifex.Translations.TranslationTransport.MaximumTotalTextLength = 65536 -> int
+const RunicArtifex.Translations.TranslationTransport.MinimumReadVersion = 1 -> int
+override RunicArtifex.Translations.CompiledTextMarkupProperty.GetHashCode() -> int
+override RunicArtifex.Translations.CompiledTextMessageSelector.GetHashCode() -> int
+override RunicArtifex.Translations.CompiledTranslationValue.GetHashCode() -> int
+override RunicArtifex.Translations.DocumentBlock.Equals(object? obj) -> bool
+override RunicArtifex.Translations.DocumentBlock.GetHashCode() -> int
+override RunicArtifex.Translations.DocumentBlock.ToString() -> string!
+override RunicArtifex.Translations.InlineActionBinding.<Clone>$() -> RunicArtifex.Translations.InlineActionBinding!
+override RunicArtifex.Translations.InlineActionBinding.Equals(object? obj) -> bool
+override RunicArtifex.Translations.InlineActionBinding.GetHashCode() -> int
+override RunicArtifex.Translations.InlineActionBinding.ToString() -> string!
+override RunicArtifex.Translations.InlineIconBinding.<Clone>$() -> RunicArtifex.Translations.InlineIconBinding!
+override RunicArtifex.Translations.InlineIconBinding.Equals(object? obj) -> bool
+override RunicArtifex.Translations.InlineIconBinding.GetHashCode() -> int
+override RunicArtifex.Translations.InlineIconBinding.ToString() -> string!
+override RunicArtifex.Translations.InlineLinkBinding.<Clone>$() -> RunicArtifex.Translations.InlineLinkBinding!
+override RunicArtifex.Translations.InlineLinkBinding.Equals(object? obj) -> bool
+override RunicArtifex.Translations.InlineLinkBinding.GetHashCode() -> int
+override RunicArtifex.Translations.InlineLinkBinding.ToString() -> string!
+override RunicArtifex.Translations.InlineMarkupBinding.EqualityContract.get -> System.Type!
+override RunicArtifex.Translations.InlineMarkupBinding.Equals(object? obj) -> bool
+override RunicArtifex.Translations.InlineMarkupBinding.GetHashCode() -> int
+override RunicArtifex.Translations.InlineMarkupBinding.PrintMembers(System.Text.StringBuilder! builder) -> bool
+override RunicArtifex.Translations.InlineMarkupBinding.ToString() -> string!
+override RunicArtifex.Translations.InlineMarkupRun.Equals(object? obj) -> bool
+override RunicArtifex.Translations.InlineMarkupRun.GetHashCode() -> int
+override RunicArtifex.Translations.InlineMarkupRun.ToString() -> string!
+override RunicArtifex.Translations.MarkupBinding.Equals(object? obj) -> bool
+override RunicArtifex.Translations.MarkupBinding.GetHashCode() -> int
+override RunicArtifex.Translations.MarkupBinding.ToString() -> string!
+override RunicArtifex.Translations.Ramf2PlainTextElement.Equals(object? obj) -> bool
+override RunicArtifex.Translations.Ramf2PlainTextElement.GetHashCode() -> int
+override RunicArtifex.Translations.Ramf2PlainTextElement.ToString() -> string!
+override RunicArtifex.Translations.TranslationKey.GetHashCode() -> int
+override RunicArtifex.Translations.TranslationOverlayDiagnostic.GetHashCode() -> int
+override RunicArtifex.Translations.TranslationPackArgumentContract.GetHashCode() -> int
+override RunicArtifex.Translations.TranslationPlaceholderDescriptor.GetHashCode() -> int
+override RunicArtifex.Translations.TranslationReferenceArgument.GetHashCode() -> int
+override RunicArtifex.Translations.TranslationReferenceDiagnostic.GetHashCode() -> int
+override RunicArtifex.Translations.TranslationReferenceJsonContext.GeneratedSerializerOptions.get -> System.Text.Json.JsonSerializerOptions?
+override RunicArtifex.Translations.TranslationReferenceJsonContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override abstract RunicArtifex.Translations.InlineMarkupBinding.<Clone>$() -> RunicArtifex.Translations.InlineMarkupBinding!
+override sealed RunicArtifex.Translations.InlineActionBinding.Equals(RunicArtifex.Translations.InlineMarkupBinding? other) -> bool
+override sealed RunicArtifex.Translations.InlineIconBinding.Equals(RunicArtifex.Translations.InlineMarkupBinding? other) -> bool
+override sealed RunicArtifex.Translations.InlineLinkBinding.Equals(RunicArtifex.Translations.InlineMarkupBinding? other) -> bool
+override sealed RunicArtifex.Translations.InlineMarkupBinding.Equals(RunicArtifex.Translations.MarkupBinding? other) -> bool
+static RunicArtifex.Translations.BidiText.RemoveIsolates(string! text) -> string!
+static RunicArtifex.Translations.CompiledTextMarkupProperty.operator !=(RunicArtifex.Translations.CompiledTextMarkupProperty left, RunicArtifex.Translations.CompiledTextMarkupProperty right) -> bool
+static RunicArtifex.Translations.CompiledTextMarkupProperty.operator ==(RunicArtifex.Translations.CompiledTextMarkupProperty left, RunicArtifex.Translations.CompiledTextMarkupProperty right) -> bool
+static RunicArtifex.Translations.CompiledTextMessage.FromRamf2(RunicArtifex.Translations.Generated.CompiledRamf2Message! message) -> RunicArtifex.Translations.CompiledTextMessage!
+static RunicArtifex.Translations.CompiledTextMessageSelector.operator !=(RunicArtifex.Translations.CompiledTextMessageSelector left, RunicArtifex.Translations.CompiledTextMessageSelector right) -> bool
+static RunicArtifex.Translations.CompiledTextMessageSelector.operator ==(RunicArtifex.Translations.CompiledTextMessageSelector left, RunicArtifex.Translations.CompiledTextMessageSelector right) -> bool
+static RunicArtifex.Translations.CompiledTranslationValue.operator !=(RunicArtifex.Translations.CompiledTranslationValue left, RunicArtifex.Translations.CompiledTranslationValue right) -> bool
+static RunicArtifex.Translations.CompiledTranslationValue.operator ==(RunicArtifex.Translations.CompiledTranslationValue left, RunicArtifex.Translations.CompiledTranslationValue right) -> bool
+static RunicArtifex.Translations.DefaultTextValueFormatter.Shared.get -> RunicArtifex.Translations.DefaultTextValueFormatter!
+static RunicArtifex.Translations.DocumentBlock.operator !=(RunicArtifex.Translations.DocumentBlock? left, RunicArtifex.Translations.DocumentBlock? right) -> bool
+static RunicArtifex.Translations.DocumentBlock.operator ==(RunicArtifex.Translations.DocumentBlock? left, RunicArtifex.Translations.DocumentBlock? right) -> bool
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, RunicArtifex.Translations.TextArgument value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, System.Collections.Generic.IReadOnlyList<string!>! value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, System.DateOnly value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, System.DateTimeOffset value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, System.Guid value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, System.TimeOnly value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, bool value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, decimal value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, long value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateArgument(string! name, string! value) -> RunicArtifex.Translations.TextArgument
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDeferredLocale(string! locale, string? fallbackLocale, System.Func<System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>!>! valueFactory) -> RunicArtifex.Translations.CompiledTranslationLocale!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateDefinition(string! name, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Input!>! inputs, bool isCanonical = true) -> RunicArtifex.Translations.CompiledTranslationDefinition!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreateKeys(string! catalog, System.ReadOnlySpan<byte> messageTable, int canonicalCount) -> RunicArtifex.Translations.TranslationKey[]!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract(string! catalog, string! locale, string! contractFingerprint, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.TranslationPackMessageContract!>! messages, string! ramf2MarkupContract) -> RunicArtifex.Translations.TranslationPackContract!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackContract(string! catalog, string! locale, string! contractFingerprint, System.ReadOnlySpan<byte> messageTable, int canonicalCount, System.ReadOnlySpan<int> extraIds, string! ramf2MarkupContract) -> RunicArtifex.Translations.TranslationPackContract!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.CreatePackMessageContract(RunicArtifex.Translations.TranslationKey key, System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.Generated.CompiledRamf2Input!>! inputs) -> RunicArtifex.Translations.TranslationPackMessageContract!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.InflateData(System.ReadOnlySpan<byte> deflatedData, int length) -> byte[]!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDefinitions(System.ReadOnlySpan<byte> messageTable, int canonicalCount) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationDefinition!>!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedBinaryValues(System.ReadOnlySpan<byte> deflatedData, int length) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedBinaryValues(System.ReadOnlySpan<byte> deflatedData, int length, System.ReadOnlySpan<byte> formatData) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedText(System.ReadOnlySpan<byte> deflatedUtf8, int length) -> string!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedValues(System.ReadOnlySpan<byte> deflatedUtf8Json, int length) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadDeflatedValues(System.ReadOnlySpan<byte> deflatedUtf8Json, int length, System.ReadOnlySpan<byte> formatData) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadValues(System.ReadOnlySpan<byte> utf8Json) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>!
+static RunicArtifex.Translations.Generated.GeneratedCatalogSupport.ReadValues(System.ReadOnlySpan<byte> utf8Json, System.ReadOnlySpan<byte> formatData) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Translations.CompiledTranslationValue>!
+static RunicArtifex.Translations.Generated.TranslationsCompatibility.EnsureRamf2RuntimeAbi(int requiredVersion) -> void
+static RunicArtifex.Translations.Generated.TranslationsCompatibility.EnsureRuntimeAbi(int requiredVersion) -> void
+static RunicArtifex.Translations.Generated.TranslationsCompatibility.SupportsRamf2RuntimeAbi(int requiredVersion) -> bool
+static RunicArtifex.Translations.Generated.TranslationsCompatibility.SupportsRuntimeAbi(int requiredVersion) -> bool
+static RunicArtifex.Translations.InlineActionBinding.operator !=(RunicArtifex.Translations.InlineActionBinding? left, RunicArtifex.Translations.InlineActionBinding? right) -> bool
+static RunicArtifex.Translations.InlineActionBinding.operator ==(RunicArtifex.Translations.InlineActionBinding? left, RunicArtifex.Translations.InlineActionBinding? right) -> bool
+static RunicArtifex.Translations.InlineIconBinding.operator !=(RunicArtifex.Translations.InlineIconBinding? left, RunicArtifex.Translations.InlineIconBinding? right) -> bool
+static RunicArtifex.Translations.InlineIconBinding.operator ==(RunicArtifex.Translations.InlineIconBinding? left, RunicArtifex.Translations.InlineIconBinding? right) -> bool
+static RunicArtifex.Translations.InlineLinkBinding.operator !=(RunicArtifex.Translations.InlineLinkBinding? left, RunicArtifex.Translations.InlineLinkBinding? right) -> bool
+static RunicArtifex.Translations.InlineLinkBinding.operator ==(RunicArtifex.Translations.InlineLinkBinding? left, RunicArtifex.Translations.InlineLinkBinding? right) -> bool
+static RunicArtifex.Translations.InlineMarkupBinding.operator !=(RunicArtifex.Translations.InlineMarkupBinding? left, RunicArtifex.Translations.InlineMarkupBinding? right) -> bool
+static RunicArtifex.Translations.InlineMarkupBinding.operator ==(RunicArtifex.Translations.InlineMarkupBinding? left, RunicArtifex.Translations.InlineMarkupBinding? right) -> bool
+static RunicArtifex.Translations.InlineMarkupRun.operator !=(RunicArtifex.Translations.InlineMarkupRun? left, RunicArtifex.Translations.InlineMarkupRun? right) -> bool
+static RunicArtifex.Translations.InlineMarkupRun.operator ==(RunicArtifex.Translations.InlineMarkupRun? left, RunicArtifex.Translations.InlineMarkupRun? right) -> bool
+static RunicArtifex.Translations.LocaleDirection.Get(string! locale) -> RunicArtifex.Translations.TextDirection
+static RunicArtifex.Translations.LocaleDirection.IsRightToLeft(string! locale) -> bool
+static RunicArtifex.Translations.LocaleDirection.ToHtml(RunicArtifex.Translations.TextDirection direction) -> string!
+static RunicArtifex.Translations.LocaleNegotiation.Match(string! requestedLocale, System.Collections.Generic.IEnumerable<string!>! availableLocales) -> string?
+static RunicArtifex.Translations.LocaleNegotiation.Negotiate(System.Collections.Generic.IEnumerable<string!>! preferredLocales, System.Collections.Generic.IEnumerable<string!>! availableLocales, string! defaultLocale) -> string!
+static RunicArtifex.Translations.LocalizedDocumentContent<TSlots>.implicit operator RunicArtifex.Translations.LocalizedDocumentContent!(RunicArtifex.Translations.LocalizedDocumentContent<TSlots!>! content) -> RunicArtifex.Translations.LocalizedDocumentContent!
+static RunicArtifex.Translations.LocalizedTextContent<TSlots>.implicit operator RunicArtifex.Translations.LocalizedTextContent!(RunicArtifex.Translations.LocalizedTextContent<TSlots!>! content) -> RunicArtifex.Translations.LocalizedTextContent!
+static RunicArtifex.Translations.MarkupBinding.operator !=(RunicArtifex.Translations.MarkupBinding? left, RunicArtifex.Translations.MarkupBinding? right) -> bool
+static RunicArtifex.Translations.MarkupBinding.operator ==(RunicArtifex.Translations.MarkupBinding? left, RunicArtifex.Translations.MarkupBinding? right) -> bool
+static RunicArtifex.Translations.Ramf2MarkupContract.Link(System.Func<string!>! contractJson) -> RunicArtifex.Translations.Ramf2MarkupContract!
+static RunicArtifex.Translations.Ramf2MarkupContract.Link(string! contractJson) -> RunicArtifex.Translations.Ramf2MarkupContract!
+static RunicArtifex.Translations.Ramf2PlainTextElement.operator !=(RunicArtifex.Translations.Ramf2PlainTextElement? left, RunicArtifex.Translations.Ramf2PlainTextElement? right) -> bool
+static RunicArtifex.Translations.Ramf2PlainTextElement.operator ==(RunicArtifex.Translations.Ramf2PlainTextElement? left, RunicArtifex.Translations.Ramf2PlainTextElement? right) -> bool
+static RunicArtifex.Translations.TranslationContext.CreateBuilder() -> RunicArtifex.Translations.TranslationContextBuilder!
+static RunicArtifex.Translations.TranslationEvents.TranslationFallback -> System.EventHandler<RunicArtifex.Translations.TranslationFallbackEventArgs!>?
+static RunicArtifex.Translations.TranslationKey.operator !=(RunicArtifex.Translations.TranslationKey left, RunicArtifex.Translations.TranslationKey right) -> bool
+static RunicArtifex.Translations.TranslationKey.operator ==(RunicArtifex.Translations.TranslationKey left, RunicArtifex.Translations.TranslationKey right) -> bool
+static RunicArtifex.Translations.TranslationOverlay.FromCompiled(string! catalog, System.Collections.Generic.IEnumerable<RunicArtifex.Translations.TranslationOverlayLocale!>? addedLocales, RunicArtifex.Translations.TranslationOverlayData! data) -> RunicArtifex.Translations.TranslationOverlay!
+static RunicArtifex.Translations.TranslationOverlay.FromPacks(string! catalog, RunicArtifex.Translations.IExternalTranslationSource! source, System.Collections.Generic.IEnumerable<RunicArtifex.Translations.TranslationOverlayLocale!>? addedLocales = null, RunicArtifex.Translations.TranslationPackLimits? limits = null, RunicArtifex.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null) -> RunicArtifex.Translations.TranslationOverlay!
+static RunicArtifex.Translations.TranslationOverlayDiagnostic.operator !=(RunicArtifex.Translations.TranslationOverlayDiagnostic left, RunicArtifex.Translations.TranslationOverlayDiagnostic right) -> bool
+static RunicArtifex.Translations.TranslationOverlayDiagnostic.operator ==(RunicArtifex.Translations.TranslationOverlayDiagnostic left, RunicArtifex.Translations.TranslationOverlayDiagnostic right) -> bool
+static RunicArtifex.Translations.TranslationPackArgumentContract.operator !=(RunicArtifex.Translations.TranslationPackArgumentContract left, RunicArtifex.Translations.TranslationPackArgumentContract right) -> bool
+static RunicArtifex.Translations.TranslationPackArgumentContract.operator ==(RunicArtifex.Translations.TranslationPackArgumentContract left, RunicArtifex.Translations.TranslationPackArgumentContract right) -> bool
+static RunicArtifex.Translations.TranslationPackFailure.GetReason(System.Exception! exception) -> RunicArtifex.Translations.TranslationPackFailureReason
+static RunicArtifex.Translations.TranslationPackLoader.LoadAsync(RunicArtifex.Translations.IExternalTranslationSource! source, RunicArtifex.Translations.TranslationPackContract! contract, RunicArtifex.Translations.TranslationPackLimits? limits = null, RunicArtifex.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.VerifiedExternalTranslationPack?>
+static RunicArtifex.Translations.TranslationPackLoader.VerifyAsync(RunicArtifex.Translations.ExternalTranslationPack! pack, RunicArtifex.Translations.TranslationPackContract! contract, RunicArtifex.Translations.TranslationPackLimits? limits = null, RunicArtifex.Translations.TranslationPackIntegrityVerifier? integrityVerifier = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Translations.VerifiedExternalTranslationPack!>
+static RunicArtifex.Translations.TranslationPlaceholderDescriptor.operator !=(RunicArtifex.Translations.TranslationPlaceholderDescriptor left, RunicArtifex.Translations.TranslationPlaceholderDescriptor right) -> bool
+static RunicArtifex.Translations.TranslationPlaceholderDescriptor.operator ==(RunicArtifex.Translations.TranslationPlaceholderDescriptor left, RunicArtifex.Translations.TranslationPlaceholderDescriptor right) -> bool
+static RunicArtifex.Translations.TranslationReference.Parse(System.ReadOnlySpan<byte> utf8Json) -> RunicArtifex.Translations.TranslationReference!
+static RunicArtifex.Translations.TranslationReference.Parse(string! json) -> RunicArtifex.Translations.TranslationReference!
+static RunicArtifex.Translations.TranslationReferenceArgument.operator !=(RunicArtifex.Translations.TranslationReferenceArgument left, RunicArtifex.Translations.TranslationReferenceArgument right) -> bool
+static RunicArtifex.Translations.TranslationReferenceArgument.operator ==(RunicArtifex.Translations.TranslationReferenceArgument left, RunicArtifex.Translations.TranslationReferenceArgument right) -> bool
+static RunicArtifex.Translations.TranslationReferenceDiagnostic.operator !=(RunicArtifex.Translations.TranslationReferenceDiagnostic left, RunicArtifex.Translations.TranslationReferenceDiagnostic right) -> bool
+static RunicArtifex.Translations.TranslationReferenceDiagnostic.operator ==(RunicArtifex.Translations.TranslationReferenceDiagnostic left, RunicArtifex.Translations.TranslationReferenceDiagnostic right) -> bool
+static RunicArtifex.Translations.TranslationReferenceJsonContext.Default.get -> RunicArtifex.Translations.TranslationReferenceJsonContext!
+static RunicArtifex.Translations.TranslationReferenceResolver.Resolve(RunicArtifex.Translations.ITranslationSnapshot! snapshot, string! contractFingerprint, RunicArtifex.Translations.TranslationReference! reference) -> RunicArtifex.Translations.TranslationReferenceResolution!
+static RunicArtifex.Translations.TranslationTransport.Version.get -> int
+virtual RunicArtifex.Translations.InlineMarkupBinding.Equals(RunicArtifex.Translations.InlineMarkupBinding? other) -> bool
+virtual RunicArtifex.Translations.MarkupBinding.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Translations.MarkupBinding.Equals(RunicArtifex.Translations.MarkupBinding? other) -> bool
+virtual RunicArtifex.Translations.MarkupBinding.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual RunicArtifex.Translations.TranslationOverlayData.Invoke(string! locale) -> System.ReadOnlySpan<byte>
+virtual RunicArtifex.Translations.TranslationPackIntegrityVerifier.Invoke(System.ReadOnlyMemory<byte> content, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<bool>
+virtual RunicArtifex.Translations.TranslationProviderFactory.Invoke(RunicArtifex.Translations.ITextValueFormatter? valueFormatter, RunicArtifex.Translations.ITranslationSnapshotFactory? snapshotFactory, RunicArtifex.Translations.TranslationOptions? options) -> RunicArtifex.Translations.ITranslationProvider!
+~RunicArtifex.Translations.TranslationReferenceJsonContext.TranslationReference.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<RunicArtifex.Translations.TranslationReference>
+~override RunicArtifex.Translations.CompiledTextMarkupProperty.Equals(object obj) -> bool
+~override RunicArtifex.Translations.CompiledTextMarkupProperty.ToString() -> string
+~override RunicArtifex.Translations.CompiledTextMessageSelector.Equals(object obj) -> bool
+~override RunicArtifex.Translations.CompiledTextMessageSelector.ToString() -> string
+~override RunicArtifex.Translations.CompiledTranslationValue.Equals(object obj) -> bool
+~override RunicArtifex.Translations.CompiledTranslationValue.ToString() -> string
+~override RunicArtifex.Translations.TranslationKey.Equals(object obj) -> bool
+~override RunicArtifex.Translations.TranslationKey.ToString() -> string
+~override RunicArtifex.Translations.TranslationOverlayDiagnostic.Equals(object obj) -> bool
+~override RunicArtifex.Translations.TranslationOverlayDiagnostic.ToString() -> string
+~override RunicArtifex.Translations.TranslationPackArgumentContract.Equals(object obj) -> bool
+~override RunicArtifex.Translations.TranslationPackArgumentContract.ToString() -> string
+~override RunicArtifex.Translations.TranslationPlaceholderDescriptor.Equals(object obj) -> bool
+~override RunicArtifex.Translations.TranslationPlaceholderDescriptor.ToString() -> string
+~override RunicArtifex.Translations.TranslationReferenceArgument.Equals(object obj) -> bool
+~override RunicArtifex.Translations.TranslationReferenceArgument.ToString() -> string
+~override RunicArtifex.Translations.TranslationReferenceDiagnostic.Equals(object obj) -> bool
+~override RunicArtifex.Translations.TranslationReferenceDiagnostic.ToString() -> string

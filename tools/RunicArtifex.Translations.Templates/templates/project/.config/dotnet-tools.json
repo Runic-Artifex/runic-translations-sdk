@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "RunicArtifex.Translations.Tool": {
+      "version": "__PACKAGE_VERSION__",
+      "commands": [
+        "rax-translations"
+      ]
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.eu/schemas/translations/translations-status-v1.schema.json",
-  "title": "runic.translations.status/1",
-  "description": "The payload of runic-translations status inside the runic.commandline/1 envelope of --format json; also fault.data when a locale is below its --min-coverage (exit 1). Later releases may add properties; readers ignore properties they do not know.",
+  "title": "rax.translations.status/1",
+  "description": "The payload of rax-translations status inside the rax.commandline/1 envelope of --format json; also fault.data when a locale is below its --min-coverage (exit 1). Later releases may add properties; readers ignore properties they do not know.",
   "type": "object",
   "required": [
     "projects",
@@ -34,7 +34,7 @@
       "properties": {
         "project": {
           "type": "string",
-          "description": "The project's runic.json, relative to the working directory where possible."
+          "description": "The project's rax.json, relative to the working directory where possible."
         },
         "catalog": {
           "type": "string"

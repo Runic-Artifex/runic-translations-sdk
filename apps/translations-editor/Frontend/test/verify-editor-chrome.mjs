@@ -73,13 +73,13 @@ const switcher = await readFile(new URL("../src/lib/LocaleSwitcher.svelte", impo
 assert.doesNotMatch(switcher, /\{locale\.percent\}%/, "The sidebar formats coverage through formatCoverage.");
 
 // The real generated UI catalog through the editor's locale-reactive adapter.
-const manifestPath = process.env.RUNIC_TRANSLATIONS_MANIFEST;
-assert.ok(manifestPath, "Generate the editor ESM module and provide RUNIC_TRANSLATIONS_MANIFEST.");
+const manifestPath = process.env.RAX_TRANSLATIONS_MANIFEST;
+assert.ok(manifestPath, "Generate the editor ESM module and provide RAX_TRANSLATIONS_MANIFEST.");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 const messageUrl = pathToFileURL(resolve(dirname(manifestPath), manifest.entrypoints.messages)).href;
 const adapterSource = (await readFile(new URL("../src/lib/ui-text.ts", import.meta.url), "utf8"))
   .replace('import { createContext } from "svelte";', 'const createContext = () => [() => undefined, () => undefined];')
-  .replace('"virtual:runic-translations/editor"', JSON.stringify(messageUrl));
+  .replace('"virtual:rax-translations/editor"', JSON.stringify(messageUrl));
 const adapterJs = ts.transpileModule(adapterSource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const { createUiText } = await import(`data:text/javascript;base64,${Buffer.from(adapterJs).toString("base64")}`);
 let uiLocale = "en";
@@ -104,13 +104,13 @@ const workflow = await readFile(new URL("../src/lib/ReviewWorkflow.svelte", impo
 assert.match(workflow, /const states: [^\n]*= \$derived\(\[/, "The workflow's state labels are derived, so they follow the interface language.");
 
 // P20: the editor's hint for a stale state instead of the command-line instruction; the diagnostic stays as it is.
-const staleDiagnostic = { id: "RTR0090", severity: "warning", message: "… record it with runic-translations review mark --key common_save --locale de --state <state>.", key: "common_save", locale: "de" };
+const staleDiagnostic = { id: "RAXTR0090", severity: "warning", message: "… record it with rax-translations review mark --key common_save --locale de --state <state>.", key: "common_save", locale: "de" };
 const rows = [{ key: "common_save", cells: { en: { entry: { value: "Save" } }, de: { entry: { value: "Sichern" } } } }];
 for (uiLocale of ["en", "de"]) {
   const [issue] = qualityIssues(rows, "en", "de", [staleDiagnostic], [], ui);
-  assert.equal(issue.code, "RTR0090");
+  assert.equal(issue.code, "RAXTR0090");
   assert.equal(issue.message, ui.text("ui_quality_stale"));
-  assert.doesNotMatch(issue.message, /runic-translations|review mark/, `${uiLocale}: the hint names the editor's actions, not the CLI.`);
+  assert.doesNotMatch(issue.message, /rax-translations|review mark/, `${uiLocale}: the hint names the editor's actions, not the CLI.`);
   assert.equal(issue.diagnostic, staleDiagnostic, "The diagnostic itself is unchanged.");
   assert.match(ui.text("ui_workflow_stale_explanation", { state: ui.text("ui_workflow_approved") }), uiLocale === "en" ? /“Approved”/ : /„Freigegeben“/);
 }
@@ -120,20 +120,20 @@ assert.equal(ui.text("ui_workflow_confirm_translation"), "Confirm translation");
 assert.equal(ui.text("ui_workflow_mark_needs_review"), "Mark needs review");
 
 // P24: one bounded local-state entry holds the last selection of the most recent catalogs.
-assert.equal(catalogSelectionStateKey, "runic-translations:catalog-selection:1");
-let record = writeCatalogSelection(null, "/w\nrunic.json", { locale: "de", key: "common_save" });
-assert.deepEqual(readCatalogSelection(record, "/w\nrunic.json"), { locale: "de", key: "common_save" });
-assert.equal(readCatalogSelection(record, "/other\nrunic.json"), undefined);
-record = writeCatalogSelection(record, "/other\nrunic.json", { locale: "fr", key: "dashboard_welcome" });
-record = writeCatalogSelection(record, "/w\nrunic.json", { locale: "en", key: "common_cancel" });
-assert.deepEqual(JSON.parse(record).catalogs.map((entry) => entry.catalog), ["/w\nrunic.json", "/other\nrunic.json"], "The latest catalog comes first, once.");
-assert.deepEqual(readCatalogSelection(record, "/w\nrunic.json"), { locale: "en", key: "common_cancel" });
-for (let index = 0; index < 40; index++) record = writeCatalogSelection(record, `/w${index}\nrunic.json`, { locale: "en", key: "k" });
+assert.equal(catalogSelectionStateKey, "rax-translations:catalog-selection:1");
+let record = writeCatalogSelection(null, "/w\nrax.json", { locale: "de", key: "common_save" });
+assert.deepEqual(readCatalogSelection(record, "/w\nrax.json"), { locale: "de", key: "common_save" });
+assert.equal(readCatalogSelection(record, "/other\nrax.json"), undefined);
+record = writeCatalogSelection(record, "/other\nrax.json", { locale: "fr", key: "dashboard_welcome" });
+record = writeCatalogSelection(record, "/w\nrax.json", { locale: "en", key: "common_cancel" });
+assert.deepEqual(JSON.parse(record).catalogs.map((entry) => entry.catalog), ["/w\nrax.json", "/other\nrax.json"], "The latest catalog comes first, once.");
+assert.deepEqual(readCatalogSelection(record, "/w\nrax.json"), { locale: "en", key: "common_cancel" });
+for (let index = 0; index < 40; index++) record = writeCatalogSelection(record, `/w${index}\nrax.json`, { locale: "en", key: "k" });
 assert.equal(JSON.parse(record).catalogs.length, catalogSelectionLimits.catalogs, "Only the most recent catalogs are kept.");
-assert.equal(readCatalogSelection(record, "/w39\nrunic.json")?.key, "k");
-assert.equal(readCatalogSelection(record, "/w0\nrunic.json"), undefined);
-assert.equal(readCatalogSelection("{not json", "/w\nrunic.json"), undefined, "An unreadable record restores nothing.");
-assert.equal(readCatalogSelection('{"version":2,"catalogs":[]}', "/w\nrunic.json"), undefined);
+assert.equal(readCatalogSelection(record, "/w39\nrax.json")?.key, "k");
+assert.equal(readCatalogSelection(record, "/w0\nrax.json"), undefined);
+assert.equal(readCatalogSelection("{not json", "/w\nrax.json"), undefined, "An unreadable record restores nothing.");
+assert.equal(readCatalogSelection('{"version":2,"catalogs":[]}', "/w\nrax.json"), undefined);
 assert.equal(readCatalogSelection(JSON.stringify({ version: 1, catalogs: [{ catalog: "/w", locale: 1, key: "x" }] }), "/w"), undefined, "Invalid entries are skipped.");
 const oversized = writeCatalogSelection(null, "/w", { locale: "en", key: "x".repeat(catalogSelectionLimits.valueLength + 1) });
 assert.equal(readCatalogSelection(oversized, "/w"), undefined, "An oversized selection is not stored.");

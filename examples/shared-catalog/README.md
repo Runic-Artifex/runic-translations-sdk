@@ -4,15 +4,15 @@ One Runic Translations catalog serves a web frontend and a C# process. The
 catalog lives with the frontend in `Frontend/translations`, where the Vite
 plugin compiles it for the page (`m.page_title()`). `Tray` is a small C#
 program standing in for the code outside the Views, such as a tray menu or
-notifications: its project names the same `runic.json`, and the build generates
+notifications: its project names the same `rax.json`, and the build generates
 `DashboardText` for every message in it.
 
 ```xml
-<RunicTranslationProject Include="../Frontend/translations/runic.json" />
+<RaxTranslationProject Include="../Frontend/translations/rax.json" />
 ```
 
 The project builds against this repository's sources. An application uses the
-`Runic.Translations` and `Runic.Translations.Build` packages instead. From the
+`RunicArtifex.Translations` and `RunicArtifex.Translations.Build` packages instead. From the
 repository's development shell:
 
 ```sh
@@ -37,13 +37,13 @@ project, and [`main.js`](Frontend/main.js) shows `m.page_title()` and
 German:
 
 ```js
-runicTranslations({ project: 'translations' })
+raxTranslations({ project: 'translations' })
 ```
 
 ```sh
 cd examples/shared-catalog/Frontend
 dotnet new tool-manifest --output .config
-dotnet tool install dotnet-runic-translations --version <VERSION>
+dotnet tool install RunicArtifex.Translations.Tool --version <VERSION>
 npm install
 npm run dev
 ```
@@ -55,4 +55,4 @@ page calls, not the tray's.
 
 `bun eng/run.mjs native-aot` publishes `Tray` with NativeAOT, with trim and AOT
 warnings treated as errors, and checks this output. See
-[Strings outside the Views](../../docs/guides/translations/runic-desktop.md#strings-outside-the-views).
+[Strings outside the Views](../../docs/guides/translations/rax-desktop.md#strings-outside-the-views).

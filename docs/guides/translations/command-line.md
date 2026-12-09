@@ -1,17 +1,17 @@
-# Translate a Runic.CommandLine app
+# Translate a RunicArtifex.CommandLine app
 
-`Runic.Translations.CommandLine` connects a
-[Runic.CommandLine](https://github.com/Runic-Artifex/runic-cli-sdk) app to
+`RunicArtifex.Translations.CommandLine` connects a
+[RunicArtifex.CommandLine](https://github.com/Runic-Artifex/command-line) app to
 Runic Translations. Its `TranslationCommandTextResolver` translates help
 labels, parse and value errors, `CommandPrompts` hints and errors, faults and
 your `DescriptionKey` and `LongDescriptionKey` values. It ships English and German text for every
 framework key, so you translate only your own text and write no key mapping.
 
 ```sh
-dotnet add package Runic.CommandLine
-dotnet add package Runic.Translations
-dotnet add package Runic.Translations.Build
-dotnet add package Runic.Translations.CommandLine
+dotnet add package RunicArtifex.CommandLine
+dotnet add package RunicArtifex.Translations
+dotnet add package RunicArtifex.Translations.Build
+dotnet add package RunicArtifex.Translations.CommandLine
 ```
 
 ```csharp
@@ -29,10 +29,10 @@ return await new CommandApp(GeneratedCommandCatalog.Create())
 ```
 
 Lead with a context: the framework text then follows the context's locale and
-its overlays, including your build-time overrides of `runic-command-line`. The
+its overlays, including your build-time overrides of `rax-command-line`. The
 constructors over a snapshot or a manager use the built-in framework text
-without those overlays. With `Runic.Translations.Hosting`,
-`services.AddRunicCommandLineTranslations(CliTextCatalog.CatalogId)` registers
+without those overlays. With `RunicArtifex.Translations.Hosting`,
+`services.AddRaxCommandLineTranslations(CliTextCatalog.CatalogId)` registers
 the catalog and an `ICommandTextResolver` over the shared context.
 [Framework text](framework-text.md) lists both framework catalogs, their
 overrides and the German style guide.
@@ -41,7 +41,7 @@ Your catalog holds the text behind your `DescriptionKey` values, and behind
 the `LongDescriptionKey` of a `[Command]` or `[CommandGroup]`, whose extended
 help keeps the message's paragraphs and indented lines:
 
-```rmf2
+```ramf2
 commands {
   greet = Grüßt eine Person
 }
@@ -53,7 +53,7 @@ arguments {
 With `de`, `greet --help` prints `Aufruf: localized greet <name> [Optionen]`
 an unknown option prints `Die Option '--unknown' ist unbekannt.`, the usage
 line and `Weitere Informationen erhalten Sie mit "localized greet --help".`, and
-a missing argument prints `Das Argument <name> fehlt.`. Since Runic.CommandLine
+a missing argument prints `Das Argument <name> fehlt.`. Since RunicArtifex.CommandLine
 0.13 the framework names an argument by its placeholder (`<name>`, or its
 `ValueName` such as `<Container-Pfad>`) and the options in a `[requires: …]` or
 `[conflicts: …]` note by their spelling in the app's syntax (`[erfordert: /factor]`,
@@ -82,44 +82,44 @@ capitalizing the letter after it (`TranslationCommandTextResolver.GetMessageName
 | `help.show-help` | `help.showHelp` |
 | `help.path-kind.file` | `help.pathKind.file` |
 | `diagnostics.unknown-option` | `diagnostics.unknownOption` |
-| `faults.RCLI4000` | `faults.RCLI4000` |
-| `hints.RCLI5000` | `hints.RCLI5000` |
+| `faults.RAXCLI4000` | `faults.RAXCLI4000` |
+| `hints.RAXCLI5000` | `hints.RAXCLI5000` |
 | `commands.greet` (a `DescriptionKey`) | `commands.greet` |
 | `commands.greet-details` (a `LongDescriptionKey`) | `commands.greetDetails` |
 
-Framework text comes from the adapter's `runic-command-line` catalog, which
+Framework text comes from the adapter's `rax-command-line` catalog, which
 ships English and German, with your build-time overrides
-(`translations/overrides/runic-command-line/<locale>.rmf2`) when you use a
+(`translations/overrides/rax-command-line/<locale>.ramf2`) when you use a
 context; see [Framework text](framework-text.md#overrides).
 
 Your catalog translates only your own keys, such as your `DescriptionKey`
 values. The resolver never asks it for a framework key, so a message in your
 catalog named after one, such as `help { usage = Synopsis }`, has no effect: the
-build reports it as [`RTR0107`](diagnostics.md#rtr0107), which names the key.
+build reports it as [`RAXTR0107`](diagnostics.md#raxtr0107), which names the key.
 Up to 0.14 such a message overrode the framework text, a second override path
 that 0.14 deprecated and 0.15 removed; move it to an override file as described
 in [Framework text](framework-text.md#overrides). For each key, framework text
 follows the framework catalog's fallback chain (`de-CH`, then `de`, then the
 default locale) with your overrides and overlays applied, and your own text
 follows your catalog's. A key without text returns nothing, and
-Runic.CommandLine writes its English text.
+RunicArtifex.CommandLine writes its English text.
 
 Every framework key has a message in the built-in catalogs. Since
-Runic.CommandLine 0.14, the `RCLI4001` fault (a prompt that cannot be asked)
+RunicArtifex.CommandLine 0.14, the `RAXCLI4001` fault (a prompt that cannot be asked)
 always shows the more specific `diagnostics.prompt-*` text, and the
-`faults.RCLI4001` key is retired; to change that text, override the
+`faults.RAXCLI4001` key is retired; to change that text, override the
 `diagnostics.prompt*` messages.
 
 A message receives the framework's arguments through inputs named after them,
 as listed in the
-[framework text key table](https://github.com/Runic-Artifex/runic-cli-sdk/blob/main/docs/guides/command-line/text-keys.md),
+[framework text key table](https://github.com/Runic-Artifex/command-line/blob/main/docs/guides/command-line/text-keys.md),
 or after their position, `{$arg0}`, `{$arg1}` and so on. A message may use only
 some arguments. The resolver skips a message that declares an input the
-framework does not supply or that fails to format, and Runic.CommandLine then
+framework does not supply or that fails to format, and RunicArtifex.CommandLine then
 writes its English text. In an override file
-(`translations/overrides/runic-command-line/de.rmf2`):
+(`translations/overrides/rax-command-line/de.ramf2`):
 
-```rmf2
+```ramf2
 diagnostics {
   unknownOption =
     .input {$option :string}
@@ -137,7 +137,7 @@ diagnostics {
 | `new TranslationCommandTextResolver(context, CliTextCatalog.CatalogId)` | The `ITranslationContext`'s requested locale; follows switches. |
 | `new TranslationCommandTextResolver(builder, CliTextCatalog.CatalogId)` | The invocation culture: one context per culture is built from the `TranslationContextBuilder`. |
 
-Runic.CommandLine formats values in `CommandApp.Culture`. With a snapshot,
+RunicArtifex.CommandLine formats values in `CommandApp.Culture`. With a snapshot,
 manager or context, the text uses that object's locale instead.
 
 ### The culture-mismatch report
@@ -150,7 +150,7 @@ in one language, and reports it once for that resolver with
 `Trace.TraceWarning`:
 
 ```text
-Runic.Translations.CommandLine: the invocation culture 'de' differs from the translation locale 'en'; command-line text uses the translation locale. ...
+RunicArtifex.Translations.CommandLine: the invocation culture 'de' differs from the translation locale 'en'; command-line text uses the translation locale. ...
 ```
 
 The report goes to the trace only: a debugger shows it, and so does a trace
@@ -172,7 +172,7 @@ TextResolver = new TranslationCommandTextResolver(translations, CliTextCatalog.C
 },
 ```
 
-With `AddRunicCommandLineTranslations`, register your own `ICommandTextResolver`
+With `AddRaxCommandLineTranslations`, register your own `ICommandTextResolver`
 with the option set; a resolver the application registers wins.
 
 If the text should follow the culture instead, create the manager from the
@@ -200,24 +200,24 @@ TranslationContextBuilder catalogs = TranslationContext.CreateBuilder()
 TextResolver = new TranslationCommandTextResolver(catalogs, CliTextCatalog.CatalogId),
 ```
 
-The packs are the `runic-command-line.fr.locale-v5.json` artifacts that
-`runic-translations generate --emit-json` writes for a project whose catalog is
-`runic-command-line`; their messages use the framework message names
+The packs are the `rax-command-line.fr.locale-v5.json` artifacts that
+`rax-translations generate --emit-json` writes for a project whose catalog is
+`rax-command-line`; their messages use the framework message names
 (`help.usage`, `diagnostics.unknownOption`) and the inputs of the built-in messages. Your own catalog
-cannot translate framework keys: a message there named after one has no effect (`RTR0107`).
+cannot translate framework keys: a message there named after one has no effect (`RAXTR0107`).
 
 ## Packages and versions
 
-The adapter and Runic.CommandLine move in lockstep: each Translations minor
-supports exactly one Runic.CommandLine minor, and its package depends on
-`Runic.CommandLine` `[0.y.0, 0.(y+1).0-0.0)`. The adapter compiles the
-`runic-command-line` catalog from the sources that the Runic.CommandLine
-package carries under `translations/` (`runic.json`, `en.rmf2`, `de.rmf2` and
+The adapter and RunicArtifex.CommandLine move in lockstep: each Translations minor
+supports exactly one RunicArtifex.CommandLine minor, and its package depends on
+`RunicArtifex.CommandLine` `[0.y.0, 0.(y+1).0-0.0)`. The adapter compiles the
+`rax-command-line` catalog from the sources that the RunicArtifex.CommandLine
+package carries under `translations/` (`rax.json`, `en.ramf2`, `de.ramf2` and
 the key list `text-keys.json`), so it has text for every key of exactly the
 Command Line release it is built against, and reads each key's argument names
 from that release's `CommandTextKeys`.
 
-| Runic.Translations.CommandLine | Runic.CommandLine |
+| RunicArtifex.Translations.CommandLine | RunicArtifex.CommandLine |
 | --- | --- |
 | 0.16.x | 0.15.x |
 | 0.15.x | 0.14.x |
@@ -228,7 +228,7 @@ from that release's `CommandTextKeys`.
 | 0.10.x | 0.12.x |
 | 0.9.x | 0.9.x |
 
-Runic.CommandLine 0.10 and 0.11 have no adapter release. Another combination
+RunicArtifex.CommandLine 0.10 and 0.11 have no adapter release. Another combination
 is NuGet warning `NU1608` at restore, and keys the adapter does not know stay
-English. Every Runic.CommandLine minor is followed in the same release train
+English. Every RunicArtifex.CommandLine minor is followed in the same release train
 by a Translations release for it, and patches add no keys.

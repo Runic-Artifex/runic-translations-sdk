@@ -1,12 +1,12 @@
 using System;
 using System.Threading.Tasks;
 using Example.ReadableConsumer;
-using Runic.Translations;
+using RunicArtifex.Translations;
 
 // Readable accessors: one member per canonical key, the same names as ESM.
 ITranslationManager manager = await ShopTextCatalog.CreateManagerAsync("en").ConfigureAwait(false);
 var text = new ShopText(manager);
-var renderer = new Rmf2InlineRenderer(ShopTextCatalog.Rmf2MarkupContract);
+var renderer = new Ramf2InlineRenderer(ShopTextCatalog.Ramf2MarkupContract);
 int retries = 0;
 
 // Typed slots: bind every slot with named arguments. A wrong kind, a missing or
@@ -21,8 +21,8 @@ BoundLocalizedTextContent rating = text.Messages.checkout_rating.Bind(new(
 Require(text.Messages.greeting(name: "Ada") == "Hello Ada", "greeting");
 // `user-name` is not a C# identifier, so that parameter keeps its encoded name.
 Require(text.Messages.profile_badge(r_757365722d6e616d65: "ada") == "Signed in as ada", "badge");
-Require(renderer.ToPlainText(help, new Rmf2PlainTextOptions { AllowActionLabels = true }) == "Read the guide or try again.", "help");
-Require(renderer.ToPlainText(rating, new Rmf2PlainTextOptions { AnnotateLinkDestinations = true }) == "Rated 5 stars by our customers (https://example.test/reviews).", "rating");
+Require(renderer.ToPlainText(help, new Ramf2PlainTextOptions { AllowActionLabels = true }) == "Read the guide or try again.", "help");
+Require(renderer.ToPlainText(rating, new Ramf2PlainTextOptions { AnnotateLinkDestinations = true }) == "Rated 5 stars by our customers (https://example.test/reviews).", "rating");
 
 // The same bound values render the German content; its help text omits the
 // conditional retry slot (min: 0), which stays a required argument in C#.

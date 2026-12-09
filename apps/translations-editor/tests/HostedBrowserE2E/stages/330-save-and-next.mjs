@@ -49,7 +49,7 @@ export default async function saveAndNext(context) {
   await waitFor(async () => await selected() === "zeta", "Ctrl+Enter selects the next missing message");
   await waitFor(async () => await saveState() === "Saved", "nothing unsaved after Save and next");
   const written = await readFile(enPath, "utf8");
-  for (const line of ["deleted =", "one {{One file deleted}}", "* {{Several files deleted}}"]) assert.ok(written.includes(line), `en.rmf2 lacks ${line}`);
+  for (const line of ["deleted =", "one {{One file deleted}}", "* {{Several files deleted}}"]) assert.ok(written.includes(line), `en.ramf2 lacks ${line}`);
 
   // The button: zeta is saved and the next missing message is alpha.first, at the top of the list.
   await editor().fill("Last message");

@@ -1,5 +1,5 @@
-import { m } from 'virtual:runic-translations/dashboard';
-import { configureLocaleResolver, createLocaleSource } from 'virtual:runic-translations/dashboard/runtime';
+import { m } from 'virtual:rax-translations/dashboard';
+import { configureLocaleResolver, createLocaleSource } from 'virtual:rax-translations/dashboard/runtime';
 
 // The page's locale: the browser's language, resolved to a catalog locale (en or de), and a switch.
 const locale = createLocaleSource({ initialLocale: navigator.language });

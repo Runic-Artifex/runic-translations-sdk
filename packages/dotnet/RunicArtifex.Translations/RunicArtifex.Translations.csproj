@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/translations.props" />
+  <PropertyGroup>
+    <TargetFramework>$(RaxTranslationsCompatibilityTargetFramework)</TargetFramework>
+    <AssemblyName>RunicArtifex.Translations</AssemblyName>
+    <RootNamespace>RunicArtifex.Translations</RootNamespace>
+    <RaxTranslationsShippingProject>true</RaxTranslationsShippingProject>
+    <!-- Packed under lib/; its public API is tracked in PublicAPI.*.txt. -->
+    <RaxTrackPublicApi>true</RaxTrackPublicApi>
+    <Description>Runtime contracts for compiled Runic Translations.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- These identifiers are fixed by the portable v1 source/runtime contract. -->
+    <NoWarn>$(NoWarn);CA1716;CA1720</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Checks the generated CLDR selectors against every pinned rule sample. -->
+    <InternalsVisibleTo Include="RunicArtifex.Translations.Runtime.Tests" />
+    <!-- The transport conformance corpus still writes version 1 cases. -->
+    <InternalsVisibleTo Include="RunicArtifex.Translations.Compiler.Tests" />
+    <!-- The formatting preview (eng/translations/Ramf2Preview.cs, compiled into both) formats with a requested locale,
+         the catalog's bidi isolation and a preview time zone through the runtime's internal entry points
+         (UseLocalTimeZone, the FormatContent overload); the editor's add-language picker resolves requested tags with
+         LocaleRequestResolver. Both friends build from this repository and ship their own copy of this assembly, so
+         these internals are a same-release contract, not API. -->
+    <InternalsVisibleTo Include="RunicArtifex.Translations.Editor" />
+    <InternalsVisibleTo Include="RunicArtifex.Translations.Tool" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pinned CLDR list patterns and relative time, deflated (eng/generate-cldr.mjs). -->
+    <EmbeddedResource Include="Formatting/GeneratedLocaleData.bin" LogicalName="RunicArtifex.Translations.GeneratedLocaleData.bin" />
+    <!-- Removes the Hot Reload test override from trimmed and NativeAOT publishes (TranslationHotReload.IsOverrideSupported). -->
+    <EmbeddedResource Include="Properties/ILLink.Substitutions.xml" LogicalName="ILLink.Substitutions.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\..\specs\translations\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\..\specs\translations\cldr\LICENSE" Pack="true" PackagePath="licenses" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/translations.targets" />
+</Project>

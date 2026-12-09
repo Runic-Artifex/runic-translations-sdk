@@ -32,7 +32,7 @@ It prints `BUN_OPERATION_HISTORY_OK`. CI runs it in the `Build and test` job. To
 try it by hand, generate the catalogue and start the server:
 
 ```sh
-dotnet run --project tools/dotnet-runic-translations -c Release -- generate \
+dotnet run --project tools/RunicArtifex.Translations.Tool -c Release -- generate \
   --project examples/bun/operation-history/translations \
   --output examples/bun/operation-history/generated --emit-esm
 PORT=3000 bun examples/bun/operation-history/server.ts

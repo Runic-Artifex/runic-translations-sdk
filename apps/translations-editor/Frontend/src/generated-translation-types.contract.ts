@@ -1,4 +1,4 @@
-import { m } from "virtual:runic-translations/editor";
+import { m } from "virtual:rax-translations/editor";
 
 const title: string = m.app_title();
 const count: string = m.ui_count_messages({ count: 2n }, { locale: "de" });

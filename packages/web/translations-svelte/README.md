@@ -1,6 +1,6 @@
 # `@runic-artifex/translations-svelte`
 
-Svelte 5 helpers for Runic Translations locale state and RMF2 inline and
+Svelte 5 helpers for Runic Translations locale state and RAMF2 inline and
 document content.
 
 ```ts
@@ -25,11 +25,11 @@ requests stay isolated, and a server without it renders the base locale unless
 a call passes `{ locale }`. `useMessageLocale(configureLocaleResolver, () => locale)` sets one
 catalog's own resolver only, as before 0.9.
 
-In development with `@runic-artifex/vite-plugin-runic-translations` 0.12 or
+In development with `@runic-artifex/vite-plugin-rax-translations` 0.12 or
 later, an edited message updates in place: every template, `$derived` and
 `$effect` that reads `m.*()` through `useMessageLocale` (either form) runs again
 with the new text, and component state is kept. It follows the plugin's
-[text-change channel](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/esm.md#text-changes-during-development)
+[text-change channel](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/esm.md#text-changes-during-development)
 with one listener for the page while anything reads a message through it, and
 only in the browser. Without a reader the plugin reloads the page instead.
 Production builds never write the channel.
@@ -37,20 +37,20 @@ Production builds never write the channel.
 The
 `./inline` and `./document` components work in any Svelte 5 app built with Vite,
 with or without SvelteKit; see
-[Svelte without SvelteKit](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/quickstart-vite.md#svelte-without-sveltekit).
+[Svelte without SvelteKit](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/quickstart-vite.md#svelte-without-sveltekit).
 
 The browser-safe `@runic-artifex/translations-svelte/testing`
 entry point provides pseudo-localization, RTL isolation, plural boundary values,
 and accessibility stress fixtures. `@runic-artifex/translations-svelte/inline`
 exports `LocalizedInline` and `inlineFactory` for localized structured content.
 `@runic-artifex/translations-svelte/document` exports `LocalizedDocument` and
-`documentFactory` for RMF2 document messages: semantic paragraphs, headings and
+`documentFactory` for RAMF2 document messages: semantic paragraphs, headings and
 lists that hydrate by occurrence path, with no inline styles. Pass
 `documentFactory` to the catalog's `createDocumentRenderer` once, then render
 its output with `<LocalizedDocument {nodes} />`. A top-level block whose content
 locale is written in the other direction than the page gets `dir` beside `lang`;
 the page has the provided locale's direction (`SvelteLocale.direction`, the same
-as `%runic.dir%`, else left to right) unless you pass `pageDirection`, and
+as `%rax.dir%`, else left to right) unless you pass `pageDirection`, and
 `textDirection(locale)` from the package root gives a locale's direction (see
-[right-to-left text](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/bidi.md)). The document block set is open: a later minor release may add blocks, and the renderer fails on a block name it does not know, so update the adapter with the compiler. Inline binding kinds (`runic:link`, `runic:action`, `runic:icon`) are closed. See
-[Web document adapters](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/rmf2.md#web-document-adapters).
+[right-to-left text](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/bidi.md)). The document block set is open: a later minor release may add blocks, and the renderer fails on a block name it does not know, so update the adapter with the compiler. Inline binding kinds (`rax:link`, `rax:action`, `rax:icon`) are closed. See
+[Web document adapters](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/ramf2.md#web-document-adapters).

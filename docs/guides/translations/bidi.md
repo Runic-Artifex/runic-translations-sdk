@@ -14,8 +14,8 @@ With isolation, each placeholder is wrapped in Unicode isolate characters, chose
 | --- | --- | --- |
 | Text from the caller (`:string`) and literals | `U+2068` FSI … `U+2069` PDI | FSI … PDI |
 | Numbers, dates and times (direction of their formatting locale) | bare when left to right | `U+2067` RLI … PDI when right to left, `U+2066` LRI … PDI when left to right |
-| Lists (`:runic:list`) and relative times (direction of the content locale) | bare, each list item in FSI … PDI | RLI … PDI, each list item in FSI … PDI |
-| `:runic:uuid`, `:runic:boolean` | bare | LRI … PDI |
+| Lists (`:rax:list`) and relative times (direction of the content locale) | bare, each list item in FSI … PDI | RLI … PDI, each list item in FSI … PDI |
+| `:rax:uuid`, `:rax:boolean` | bare | LRI … PDI |
 
 A list's separators are written in the content locale, so the list takes the message's direction and each item is
 isolated on its own: `Shared with {$people}` with `["نور", "Ada"]` formats as `Shared with ⁨نور⁩ and ⁨Ada⁩`, keeping
@@ -26,7 +26,7 @@ the left-to-right rules. `Hello {$name}` formats as `Hello ⁨أحمد⁩` and r
 kept in one piece. The isolate characters are invisible; they are part of the returned string, so tests compare
 formatted text with them (`isolateBidi(text)` from `@runic-artifex/translations-svelte/testing` writes FSI … PDI).
 
-`runtime.bidiIsolation` in `runic.json` chooses when isolation applies:
+`runtime.bidiIsolation` in `rax.json` chooses when isolation applies:
 
 ```json
 { "runtime": { "bidiIsolation": "default" } }
@@ -66,7 +66,7 @@ They also remove isolates that a value itself contained.
 `u:dir` of `ltr`, `rtl` or `auto` isolates its placeholder even when `bidiIsolation` is `off`. It must be a literal. A
 local without a function keeps its expression's `u:dir`; an explicit function replaces it:
 
-```rmf2
+```ramf2
 order =
   .input {$customer :string}
   .local $name = {$customer :string u:dir=auto}
@@ -76,7 +76,7 @@ order =
 ## The direction of a locale
 
 A locale is right to left when its explicit script subtag, else its likely script from CLDR likely subtags, is one of
-CLDR's right-to-left scripts (the list is pinned in `specs/translations/cldr/runic-subset-48.2.json`). So `ar`, `he`,
+CLDR's right-to-left scripts (the list is pinned in `specs/translations/cldr/rax-subset-48.2.json`). So `ar`, `he`,
 `fa`, `ur`, `pa-PK` and `ku-Arab` are right to left, and `ku`, `he-Latn` and `sd-Deva` are left to right.
 
 | Where | API |
@@ -95,12 +95,12 @@ source has it.
 
 ## Content in a page
 
-- **SvelteKit.** `createLocaleHandle` replaces `%runic.dir%` in `app.html` with the request locale's direction, beside
-  `%runic.locale%`: `<html lang="%runic.locale%" dir="%runic.dir%">`. `htmlDirectionToken` renames or disables the
+- **SvelteKit.** `createLocaleHandle` replaces `%rax.dir%` in `app.html` with the request locale's direction, beside
+  `%rax.locale%`: `<html lang="%rax.locale%" dir="%rax.dir%">`. `htmlDirectionToken` renames or disables the
   token, and `direction` replaces the default direction function.
 - **Documents on the web.** `LocalizedDocument` and the generated `createDomDocumentRenderer` give each top-level block
   `dir` beside `lang` when its content locale's direction differs from the page's, so English fallback blocks on an
-  Arabic page get `dir="ltr"`. The page's direction defaults to the active locale's, the same source as `%runic.dir%`:
+  Arabic page get `dir="ltr"`. The page's direction defaults to the active locale's, the same source as `%rax.dir%`:
   `LocalizedDocument` uses the locale that `createLocaleContext().provide(...)` provides (else left to right), and
   `createDomDocumentRenderer` reads `<html dir>` when it is `ltr` or `rtl`, else the direction of `getLocale()`, on
   every render. Pass `pageDirection` (`{ pageDirection: "rtl" }`) to state it yourself.

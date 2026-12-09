@@ -12,7 +12,7 @@ import type { UnsavedWork } from "./unsaved-work.svelte";
 
 export type RecentProject = { root: string; catalogId: string; openedAt: string };
 
-export const recentProjectsStateKey = "runic-translations:recent:1";
+export const recentProjectsStateKey = "rax-translations:recent:1";
 const recentProjectLimit = 8;
 
 /** The recent projects kept in the native editor state; an unreadable record is none. */
@@ -60,7 +60,7 @@ export class WorkspaceController {
   openDialogOpen = $state(false);
   recentProjects = $state<RecentProject[]>([]);
   /**
-   * runic.json changed through a library operation (the catalog joined "overrides") while there was unsaved work, so
+   * rax.json changed through a library operation (the catalog joined "overrides") while there was unsaved work, so
    * the workspace was not reloaded: the page says so and offers the reload once the work is saved.
    */
   projectReloadPending = $state(false);

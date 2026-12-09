@@ -7,7 +7,7 @@ export interface LibraryControllerOptions {
     | "loadLibrary" | "overrideLibraryMessage" | "saveLibraryOverride" | "revertLibraryOverride"
     | "keepLibraryOverride" | "addLibraryLocale">;
   hasUnsavedWork: () => boolean;
-  /** runic.json changed on disk: with unsaved work the reload waits and the page says so, else it reloads now. */
+  /** rax.json changed on disk: with unsaved work the reload waits and the page says so, else it reloads now. */
   projectChanged: (deferred: boolean) => Promise<void>;
 }
 
@@ -57,7 +57,7 @@ export class LibraryController {
         if (result.locale && result.library.locales.some((locale) => locale.tag === result.locale)) this.locale = result.locale;
         else if (!result.library.locales.some((locale) => locale.tag === this.locale)) this.locale = result.library.locales[0]?.tag ?? "";
       }
-      // The catalog joined runic.json "overrides": the project changed on disk. With unsaved work the reload waits, and
+      // The catalog joined rax.json "overrides": the project changed on disk. With unsaved work the reload waits, and
       // the page says so.
       if (result.projectChanged) await this.#options.projectChanged(this.#options.hasUnsavedWork());
       return result.ok;

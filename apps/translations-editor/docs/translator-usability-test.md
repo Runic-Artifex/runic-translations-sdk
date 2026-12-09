@@ -35,4 +35,4 @@ use the finding to prioritize a focused fix or further research.
 ## Results
 
 - [Pilot, 2026-11](translator-usability-results-2026-11.md): findings tracked in
-  [#225](https://github.com/Runic-Artifex/runic-translations-sdk/issues/225).
+  [#225](https://github.com/Runic-Artifex/translations/issues/225).

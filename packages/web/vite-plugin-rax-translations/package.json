@@ -1,0 +1,67 @@
+{
+  "name": "@runic-artifex/vite-plugin-rax-translations",
+  "version": "0.16.0",
+  "description": "Vite integration for compiling Runic Translations catalogs into application resources",
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": "^24.18.0 || ^26.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "bun -e \"import('node:fs').then(({rmSync}) => rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "bun run --bun clean && tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "bun run --bun build && bun test --timeout 120000 test/*.test.js",
+    "bench": "node bench/save-latency.mjs"
+  },
+  "peerDependencies": {
+    "vite": ">=8.3.3 <9"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Runic-Artifex/translations.git",
+    "directory": "packages/web/vite-plugin-rax-translations"
+  },
+  "homepage": "https://github.com/Runic-Artifex/translations/tree/main/packages/web/vite-plugin-rax-translations#readme",
+  "bugs": {
+    "url": "https://github.com/Runic-Artifex/translations/issues"
+  },
+  "keywords": [
+    "runic-artifex",
+    "localization",
+    "i18n",
+    "translations",
+    "vite",
+    "sveltekit",
+    "esm",
+    "tree-shaking",
+    "hmr"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public",
+    "tag": "preview"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
+  }
+}

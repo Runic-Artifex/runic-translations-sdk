@@ -1,16 +1,16 @@
 using System.Text;
-using Runic.Translations.Internal;
-using Runic.Translations.Tooling;
-using Runic.Translations.Authoring;
-using Runic.Translations.Compiler;
-using static Runic.Translations.Editor.WorkspaceFiles;
-using static Runic.Translations.Editor.WorkspaceStateReader;
+using RunicArtifex.Translations.Internal;
+using RunicArtifex.Translations.Tooling;
+using RunicArtifex.Translations.Authoring;
+using RunicArtifex.Translations.Compiler;
+using static RunicArtifex.Translations.Editor.WorkspaceFiles;
+using static RunicArtifex.Translations.Editor.WorkspaceStateReader;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// Plans structural changes as workspace transactions the session commits: creating, renaming, duplicating and deleting
-/// RMF2 resources, adding and removing locales and changing fallbacks, and importing .resx or i18next catalogs.
+/// RAMF2 resources, adding and removing locales and changing fallbacks, and importing .resx or i18next catalogs.
 /// </summary>
 internal sealed class MutationPlanner
 {
@@ -29,7 +29,7 @@ internal sealed class MutationPlanner
         _root = files.Root;
     }
 
-    internal TranslationWorkspaceTransactionPlan? PlanRmf2Mutation(EditorMutationRequest request)
+    internal TranslationWorkspaceTransactionPlan? PlanRamf2Mutation(EditorMutationRequest request)
     {
         string? config = _files.FindMf2ProjectConfig();
         if (config is null) return null;
@@ -47,7 +47,7 @@ internal sealed class MutationPlanner
         if (sources.Length == 0) return null;
         if (request.Kind is "add-locale" or "remove-locale" or "set-fallback")
             return PlanLocaleChange(request, config, layout, sources);
-        var workspace = new Rmf2Workspace(_root, new TranslationSource(Path.GetRelativePath(_root, config).Replace('\\', '/'), File.ReadAllBytes(config)), sources);
+        var workspace = new Ramf2Workspace(_root, new TranslationSource(Path.GetRelativePath(_root, config).Replace('\\', '/'), File.ReadAllBytes(config)), sources);
         string[] Target() => (request.TargetKey ?? "").Split('.', StringSplitOptions.RemoveEmptyEntries);
         if (request.Kind == "create-key")
         {
@@ -61,19 +61,19 @@ internal sealed class MutationPlanner
         }
         var origin = workspace.Documents.SelectMany(file => file.Nodes.Where(node => !node.IsGroup).Select(node => (file, node)))
             .FirstOrDefault(item => string.Join('_', workspace.LogicalPath(item.file.Source.Path, item.node)) == request.SourceKey);
-        if (origin.node is null) throw new TranslationAuthoringException("Select an existing RMF2 resource.");
+        if (origin.node is null) throw new TranslationAuthoringException("Select an existing RAMF2 resource.");
         var logical = workspace.LogicalPath(origin.file.Source.Path, origin.node);
         return request.Kind switch {
             "rename-key" => workspace.MutateResource(logical, Target()),
             "duplicate-key" => workspace.MutateResource(logical, Target(), duplicate: true),
             "delete-key" => workspace.MutateResource(logical, null),
-            _ => throw new TranslationAuthoringException("This operation is not available for RMF2 resources."),
+            _ => throw new TranslationAuthoringException("This operation is not available for RAMF2 resources."),
         };
     }
 
-    // Locale changes go through Tooling's planner, the code of runic-translations locale add|remove: runic.json keeps its
+    // Locale changes go through Tooling's planner, the code of rax-translations locale add|remove: rax.json keeps its
     // formatting and only the changed entry's bytes change. The editor seeds a new locale from a declared one (copyFrom)
-    // and gives the copied messages the plural and ordinal variants the new locale needs (RTR0095's repair: copies of
+    // and gives the copied messages the plural and ordinal variants the new locale needs (RAXTR0095's repair: copies of
     // the * variant); removing a locale redirects the locales that fall back to it (the base locale by default).
     private TranslationWorkspaceTransactionPlan PlanLocaleChange(EditorMutationRequest request, string config, TranslationManifestLayout layout, TranslationSource[] sources)
     {
@@ -101,7 +101,7 @@ internal sealed class MutationPlanner
         var created = plan.CreatedFiles.Select(file => new TranslationSource(inputs.DisplayPath(file.Path), file.Bytes)).ToList();
         if (created.Count != 0) created = SeedPluralCategories(plan, inputs, sources, created);
         var deleted = plan.DeletedFiles.Select(inputs.DisplayPath).ToHashSet(StringComparer.Ordinal);
-        Rmf2ProjectCompilation compilation = TranslationCompiler.CompileRmf2ProjectV5(new TranslationSource(project.Path, plan.ProjectBytes),
+        Ramf2ProjectCompilation compilation = TranslationCompiler.CompileRamf2ProjectV5(new TranslationSource(project.Path, plan.ProjectBytes),
             sources.Where(source => !deleted.Contains(source.Path)).Concat(created).ToArray());
         if (!compilation.Success || compilation.Project is null)
             throw new TranslationAuthoringException("The complete edited catalog is invalid: " + string.Join("; ", compilation.Diagnostics
@@ -119,18 +119,18 @@ internal sealed class MutationPlanner
 
     private static string WorkspaceRevision(byte[] bytes) => Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes));
 
-    // Each copied message whose plural or ordinal selector lacks a category the new locale needs gets it, as the RTR0095
+    // Each copied message whose plural or ordinal selector lacks a category the new locale needs gets it, as the RAXTR0095
     // quick fix adds it: a copy of the * variant. Repairs within one file never overlap, so they apply back to front.
     private static List<TranslationSource> SeedPluralCategories(TranslationLocalePlan plan, TranslationProjectSources inputs,
         TranslationSource[] sources, List<TranslationSource> created)
     {
-        Rmf2ProjectCompilation compilation = TranslationCompiler.CompileRmf2ProjectV5(new TranslationSource(inputs.Project.Path, plan.ProjectBytes),
+        Ramf2ProjectCompilation compilation = TranslationCompiler.CompileRamf2ProjectV5(new TranslationSource(inputs.Project.Path, plan.ProjectBytes),
             sources.Concat(created).ToArray());
         var seeded = new List<TranslationSource>(created.Count);
         foreach (TranslationSource source in created)
         {
             byte[] bytes = source.GetUtf8Bytes();
-            foreach (Rmf2DiagnosticQuickFix fix in Rmf2DiagnosticActions.GetProjectQuickFixes(compilation, source).OrderByDescending(static fix => fix.StartByte))
+            foreach (Ramf2DiagnosticQuickFix fix in Ramf2DiagnosticActions.GetProjectQuickFixes(compilation, source).OrderByDescending(static fix => fix.StartByte))
                 bytes = [.. bytes.AsSpan(0, fix.StartByte), .. Encoding.UTF8.GetBytes(fix.NewText), .. bytes.AsSpan(fix.StartByte + fix.LengthBytes)];
             seeded.Add(new TranslationSource(source.Path, bytes));
         }
@@ -140,7 +140,7 @@ internal sealed class MutationPlanner
     private const int MaximumImportEntries = 500;
 
     /// <summary>
-    /// Plans importing a .resx or i18next catalog with Tooling's importer (runic-translations import) against the saved
+    /// Plans importing a .resx or i18next catalog with Tooling's importer (rax-translations import) against the saved
     /// files: the outcome of each message and the files it writes, as a workspace transaction that commits only when
     /// none of them changed since. A relative source is resolved against the workspace root.
     /// </summary>
@@ -197,8 +197,8 @@ internal sealed class MutationPlanner
                     : new TranslationWorkspaceEdit(relative, TranslationWorkspaceEditKind.Replace, WorkspaceRevision(write.OriginalBytes), write.Bytes));
                 after[relative] = new TranslationSource(relative, write.Bytes);
             }
-            Rmf2ProjectCompilation compilation = TranslationCompiler.CompileRmf2ProjectV5(project, after.Values.ToArray(), null, cancellationToken);
-            Rmf2ProjectCompilation counted = TranslationStatus.ForStatus(compilation, project, after.Values.ToArray(), cancellationToken) ?? compilation;
+            Ramf2ProjectCompilation compilation = TranslationCompiler.CompileRamf2ProjectV5(project, after.Values.ToArray(), null, cancellationToken);
+            Ramf2ProjectCompilation counted = TranslationStatus.ForStatus(compilation, project, after.Values.ToArray(), cancellationToken) ?? compilation;
             return (result, new TranslationWorkspaceTransactionPlan(_root, counted.Project?.Id ?? _reader.CatalogId ?? "", edits, counted));
         }
         finally

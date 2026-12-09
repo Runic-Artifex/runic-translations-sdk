@@ -5,7 +5,7 @@
 //
 //   bun tests/lsp-generic-client/client.mjs <workspace> -- <server command...>
 //
-// <workspace> holds runic.json, en.rmf2 and de.rmf2 as eng/lsp-smoke.mjs writes them. No dependencies: Bun or Node.
+// <workspace> holds rax.json, en.ramf2 and de.ramf2 as eng/lsp-smoke.mjs writes them. No dependencies: Bun or Node.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -16,11 +16,11 @@ const separator = process.argv.indexOf("--");
 assert.ok(separator === 3 && process.argv.length > 4, "Usage: client.mjs <workspace> -- <server command...>");
 const workspace = resolve(process.argv[2]);
 const [command, ...args] = process.argv.slice(4);
-const timeoutMs = Number(process.env.RUNIC_LSP_SMOKE_TIMEOUT_MS ?? 60_000);
+const timeoutMs = Number(process.env.RAX_LSP_SMOKE_TIMEOUT_MS ?? 60_000);
 
 const uriOf = name => pathToFileURL(resolve(workspace, name)).href;
-const englishUri = uriOf("en.rmf2"), germanUri = uriOf("de.rmf2");
-const english = readFileSync(resolve(workspace, "en.rmf2"), "utf8");
+const englishUri = uriOf("en.ramf2"), germanUri = uriOf("de.ramf2");
+const english = readFileSync(resolve(workspace, "en.ramf2"), "utf8");
 
 // The UTF-16 position of the first occurrence of a needle, moved by delta characters.
 function at(text, needle, delta = 0) {
@@ -115,7 +115,7 @@ try {
   // The capabilities a generic client typically advertises; deliberately no initializationOptions.
   const initialize = await result("initialize", {
     processId: process.pid,
-    clientInfo: { name: "runic-lsp-generic-client-smoke" },
+    clientInfo: { name: "rax-lsp-generic-client-smoke" },
     rootUri: pathToFileURL(workspace).href,
     workspaceFolders: [{ uri: pathToFileURL(workspace).href, name: "smoke" }],
     capabilities: {
@@ -131,17 +131,17 @@ try {
     },
   });
   const capabilities = initialize.capabilities;
-  assert.equal(capabilities.experimental?.runic?.protocol, 2, "experimental.runic.protocol");
+  assert.equal(capabilities.experimental?.rax?.protocol, 2, "experimental.rax.protocol");
   assert.equal(capabilities.hoverProvider, true, "hoverProvider");
   assert.ok(capabilities.completionProvider, "completionProvider");
   assert.equal(capabilities.renameProvider?.prepareProvider, true, "renameProvider.prepareProvider");
   assert.ok(capabilities.codeActionProvider?.codeActionKinds?.includes("quickfix"), "codeActionProvider quickfix");
-  step("initialize", `${initialize.serverInfo.name} ${initialize.serverInfo.version}, protocol ${capabilities.experimental.runic.protocol}`);
+  step("initialize", `${initialize.serverInfo.name} ${initialize.serverInfo.version}, protocol ${capabilities.experimental.rax.protocol}`);
   notify("initialized", {});
 
-  notify("textDocument/didOpen", { textDocument: { uri: englishUri, languageId: "rmf2", version: 1, text: english } });
+  notify("textDocument/didOpen", { textDocument: { uri: englishUri, languageId: "ramf2", version: 1, text: english } });
   const clean = await waitFor(message => message.method === "textDocument/publishDiagnostics" && message.params.uri === englishUri,
-    "diagnostics for en.rmf2");
+    "diagnostics for en.ramf2");
   assert.deepEqual(clean.params.diagnostics, [], "the valid catalog has diagnostics");
   step("didOpen and diagnostics", "none for the valid catalog");
 
@@ -162,15 +162,15 @@ try {
   const edited = (rename?.documentChanges ?? []).map(change => change.textDocument?.uri).sort();
   assert.deepEqual(edited, [germanUri, englishUri].sort(), `rename: ${JSON.stringify(rename)}`);
   assert.ok(rename.documentChanges.every(change => change.edits[0].newText.includes("{$person}")), "rename did not rename the input");
-  step("rename", "en.rmf2 and de.rmf2");
+  step("rename", "en.ramf2 and de.ramf2");
 
-  // An unsaved edit that adds an assignment without a body: RTR0050, whose quick fix makes the message empty.
+  // An unsaved edit that adds an assignment without a body: RAXTR0050, whose quick fix makes the message empty.
   const broken = `${english}empty =\n`;
   const published = notifications.length;
   notify("textDocument/didChange", { textDocument: { uri: englishUri, version: 2 }, contentChanges: [{ text: broken }] });
   const update = await waitFor(message => notifications.indexOf(message) >= published && message.method === "textDocument/publishDiagnostics" &&
     message.params.uri === englishUri && message.params.diagnostics.length > 0, "diagnostics after the edit");
-  const diagnostic = update.params.diagnostics.find(item => item.code === "RTR0050");
+  const diagnostic = update.params.diagnostics.find(item => item.code === "RAXTR0050");
   assert.ok(diagnostic, `diagnostics: ${JSON.stringify(update.params.diagnostics)}`);
   step("didChange and diagnostics", `${diagnostic.code ?? ""} ${diagnostic.message}`.trim());
 

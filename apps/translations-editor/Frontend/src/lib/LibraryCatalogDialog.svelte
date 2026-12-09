@@ -12,8 +12,8 @@
   import { getUiText, displayNotice, type UiNotice } from "#lib/ui-text.js";
 
   // A library catalog of an installed package (T5d): layer 0 is the library's text, read-only; layer 1 the application's
-  // overrides in translations/overrides/<catalog>/<locale>.rmf2. Everything the dialog shows and writes goes through the
-  // editor session and Tooling, as the build, the language server and runic-translations overrides see it.
+  // overrides in translations/overrides/<catalog>/<locale>.ramf2. Everything the dialog shows and writes goes through the
+  // editor session and Tooling, as the build, the language server and rax-translations overrides see it.
   let {
     open = $bindable(false),
     busy = false,
@@ -33,7 +33,7 @@
   }: {
     open?: boolean;
     busy?: boolean;
-    /** The open project's runic.json: drafts are kept per project, so two projects that override one library do not share them. */
+    /** The open project's rax.json: drafts are kept per project, so two projects that override one library do not share them. */
     project?: string;
     libraries: EditorLibrarySummary[];
     library?: EditorLibraryView;

@@ -1,14 +1,14 @@
 <Project>
   <PropertyGroup>
-    <RunicBuildModeProperty>RunicTranslationsBuildMode</RunicBuildModeProperty>
-    <RunicBuildMode>$(RunicTranslationsBuildMode)</RunicBuildMode>
-    <RunicPolicyIcon>$(MSBuildThisFileDirectory)../branding/translations/icon.png</RunicPolicyIcon>
+    <RaxBuildModeProperty>RaxTranslationsBuildMode</RaxBuildModeProperty>
+    <RaxBuildMode>$(RaxTranslationsBuildMode)</RaxBuildMode>
+    <RaxPolicyIcon>$(MSBuildThisFileDirectory)../branding/translations/icon.png</RaxPolicyIcon>
     <PackageTags Condition="'$(PackageTags)' == ''">runic-artifex;i18n;localization;resources;dotnet;nativeaot</PackageTags>
   </PropertyGroup>
   <Import Project="common.props" />
   <PropertyGroup>
-    <RunicTranslationsBuildMode>$(RunicBuildMode)</RunicTranslationsBuildMode>
-    <RunicTranslationsCompatibilityTargetFramework>$(RunicTargetFramework)</RunicTranslationsCompatibilityTargetFramework>
-    <RunicTranslationsGeneratorTargetFramework>$(RunicTargetFramework)</RunicTranslationsGeneratorTargetFramework>
+    <RaxTranslationsBuildMode>$(RaxBuildMode)</RaxTranslationsBuildMode>
+    <RaxTranslationsCompatibilityTargetFramework>$(RaxTargetFramework)</RaxTranslationsCompatibilityTargetFramework>
+    <RaxTranslationsGeneratorTargetFramework>$(RaxTargetFramework)</RaxTranslationsGeneratorTargetFramework>
   </PropertyGroup>
 </Project>

@@ -1,19 +1,19 @@
 using System.Security.Cryptography;
 using System.Text;
-using Runic.Translations.Compiler;
-using Runic.Translations.Tooling;
+using RunicArtifex.Translations.Compiler;
+using RunicArtifex.Translations.Tooling;
 
-namespace Runic.Translations.Editor;
+namespace RunicArtifex.Translations.Editor;
 
 /// <summary>
 /// The editor's review data, read and written in two files: review states, notes and per-unit source fingerprints in
-/// the SDK review file <c>&lt;catalog&gt;.review.json</c> beside runic.json (through <see cref="TranslationReviewFile"/>,
-/// the same file and rules as <c>runic-translations review mark</c>, <c>xliff import</c>, <c>validate</c> and the
+/// the SDK review file <c>&lt;catalog&gt;.review.json</c> beside rax.json (through <see cref="TranslationReviewFile"/>,
+/// the same file and rules as <c>rax-translations review mark</c>, <c>xliff import</c>, <c>validate</c> and the
 /// language server), and preview samples, terminology and the notes of rows without a review entry in the editor's own
-/// <c>.runic-translations/&lt;catalog&gt;.editor-state.json</c>.
-/// "Stale" is the SDK definition: the entry's fingerprint differs from the message's current one (RTR0090).
-/// The compilation passed in is the review compilation (<see cref="TranslationReviewFile.ForReview(Rmf2ProjectCompilation, TranslationSource, System.Collections.Generic.IEnumerable{TranslationSource}, TranslationCompilerOptions, System.Threading.CancellationToken)"/>), so review data
-/// is read and written while translations are incomplete or invalid; only errors in runic.json or the base locale
+/// <c>.rax-translations/&lt;catalog&gt;.editor-state.json</c>.
+/// "Stale" is the SDK definition: the entry's fingerprint differs from the message's current one (RAXTR0090).
+/// The compilation passed in is the review compilation (<see cref="TranslationReviewFile.ForReview(Ramf2ProjectCompilation, TranslationSource, System.Collections.Generic.IEnumerable{TranslationSource}, TranslationCompilerOptions, System.Threading.CancellationToken)"/>), so review data
+/// is read and written while translations are incomplete or invalid; only errors in rax.json or the base locale
 /// leave it without fingerprints. The snapshot revision covers both files; a save whose revision is out of date
 /// re-applies the user's changes onto the current files (other writers change the review file routinely).
 /// </summary>
@@ -39,8 +39,8 @@ internal sealed class EditorReviewStore
         internal string? Revision => CombinedRevision(ReviewBytes, EditorState.Revision);
     }
 
-    /// <summary>The per-unit fingerprints of a review compilation, or null when runic.json or the base locale has errors.</summary>
-    internal static IReadOnlyDictionary<string, string>? Fingerprints(Rmf2ProjectCompilation? compilation) =>
+    /// <summary>The per-unit fingerprints of a review compilation, or null when rax.json or the base locale has errors.</summary>
+    internal static IReadOnlyDictionary<string, string>? Fingerprints(Ramf2ProjectCompilation? compilation) =>
         compilation is { Success: true, Project: not null } ? TranslationInterchange.ComputeSourceFingerprints(compilation) : null;
 
     /// <summary>
@@ -49,7 +49,7 @@ internal sealed class EditorReviewStore
     /// the review file first when <paramref name="migrationBaseValues"/> is supplied (the editor's former per-value
     /// fingerprints of the base text); until it can move, its states are shown read-only.
     /// </summary>
-    internal EditorReviewSnapshot Load(Rmf2ProjectCompilation? compilation, IReadOnlyDictionary<string, string>? migrationBaseValues = null)
+    internal EditorReviewSnapshot Load(Ramf2ProjectCompilation? compilation, IReadOnlyDictionary<string, string>? migrationBaseValues = null)
     {
         Files files = Read();
         IReadOnlyDictionary<string, string>? fingerprints = Fingerprints(compilation);
@@ -58,7 +58,7 @@ internal sealed class EditorReviewStore
         {
             if (fingerprints is null || migrationBaseValues is null || files.ReviewError is not null)
                 return Snapshot(files, PendingEntries(files),
-                    files.ReviewError ?? "The editor's review states move to " + DisplayPath + " once runic.json and the base locale have no errors.",
+                    files.ReviewError ?? "The editor's review states move to " + DisplayPath + " once rax.json and the base locale have no errors.",
                     EditorNotice.Create("ui_backend_review_migration_pending", ("path", DisplayPath)), fingerprints, migrationPending: true);
             notice = Migrate(files, compilation!, fingerprints, migrationBaseValues);
             files = Read();
@@ -103,16 +103,16 @@ internal sealed class EditorReviewStore
     /// and samples, terminology and the notes of rows without a review entry to the editor state. Notes, samples and
     /// terminology always save; a state the user set needs its fingerprint, which the frontend takes from the snapshot
     /// it loaded. A state recorded for a source that changed on disk since is saved with that older fingerprint, so it
-    /// shows as stale (RTR0090) instead of approving text nobody saw. When the files changed since
+    /// shows as stale (RAXTR0090) instead of approving text nobody saw. When the files changed since
     /// <see cref="EditorReviewSaveRequest.ExpectedRevision"/>, the user's changes are re-applied onto them.
     /// </summary>
-    internal EditorReviewSnapshot Save(EditorReviewSaveRequest request, Rmf2ProjectCompilation? compilation)
+    internal EditorReviewSnapshot Save(EditorReviewSaveRequest request, Ramf2ProjectCompilation? compilation)
     {
         Files files = Read();
         if (files.ReviewError is not null) throw new TranslationEditorStateException(files.ReviewError);
         if (files.EditorState.Error is not null) throw new TranslationEditorStateException(files.EditorState.Error);
         if (NeedsMigration(files))
-            throw new TranslationEditorStateException("Fix the errors in runic.json or the base locale once so the editor can move its review states into " + DisplayPath + ".");
+            throw new TranslationEditorStateException("Fix the errors in rax.json or the base locale once so the editor can move its review states into " + DisplayPath + ".");
         IReadOnlyDictionary<string, string>? fingerprints = Fingerprints(compilation);
         IReadOnlyList<EditorReviewEntry> entries = request.Entries;
         IReadOnlyList<EditorTerminologyEntry> terminology = request.Terminology;
@@ -268,7 +268,7 @@ internal sealed class EditorReviewStore
         Files files = Read();
         if (files.ReviewError is not null) throw new TranslationInterchangeException("REVIEW-INVALID", files.ReviewError);
         if (NeedsMigration(files))
-            throw new TranslationEditorStateException("Fix the errors in runic.json or the base locale once so the editor can move its review states into " + DisplayPath + ".");
+            throw new TranslationEditorStateException("Fix the errors in rax.json or the base locale once so the editor can move its review states into " + DisplayPath + ".");
         return (files.Review, files.ReviewBytes, files.Revision);
     }
 
@@ -346,9 +346,9 @@ internal sealed class EditorReviewStore
         .Select(static entry => new EditorReviewEntry(entry.Key, entry.Locale, entry.State ?? "draft", entry.Note, null, entry.Samples, Implicit: entry.State is null))
         .ToArray();
 
-    private static EditorReviewEntry[] Entries(Files files, Rmf2ProjectCompilation? compilation, IReadOnlyDictionary<string, string>? fingerprints)
+    private static EditorReviewEntry[] Entries(Files files, Ramf2ProjectCompilation? compilation, IReadOnlyDictionary<string, string>? fingerprints)
     {
-        Rmf2ProjectV5? project = fingerprints is null ? null : compilation!.Project;
+        Ramf2ProjectV5? project = fingerprints is null ? null : compilation!.Project;
         var editorEntries = files.EditorState.State.Entries.ToDictionary(static entry => TranslationReviewFile.Identity(entry.Key, entry.Locale), StringComparer.Ordinal);
         var result = new List<EditorReviewEntry>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -375,12 +375,12 @@ internal sealed class EditorReviewStore
     // current per-unit fingerprint. An approval is kept only where its recorded value still matches the current base text;
     // every other recorded state whose base text changed becomes needs-review. An entry the review file already has wins.
     // States of removed or renamed messages and undeclared locales are dropped. The version 1 file is copied to
-    // .runic-translations/<catalog>.editor-state.v1.json first; notes, samples and terminology stay in the editor state,
+    // .rax-translations/<catalog>.editor-state.v1.json first; notes, samples and terminology stay in the editor state,
     // which is rewritten as version 2. The notice counts what moved, what needs review, what was dropped and what the
     // review file already had.
-    private EditorNotice Migrate(Files files, Rmf2ProjectCompilation compilation, IReadOnlyDictionary<string, string> fingerprints, IReadOnlyDictionary<string, string> baseValues)
+    private EditorNotice Migrate(Files files, Ramf2ProjectCompilation compilation, IReadOnlyDictionary<string, string> fingerprints, IReadOnlyDictionary<string, string> baseValues)
     {
-        Rmf2ProjectV5 project = compilation.Project!;
+        Ramf2ProjectV5 project = compilation.Project!;
         var translatedLocales = new HashSet<string>(project.Locales.Select(static locale => locale.Tag).Where(tag => tag != project.DefaultLocale), StringComparer.Ordinal);
         var merged = (files.Review?.Entries ?? []).ToDictionary(static entry => TranslationReviewFile.Identity(entry.Key, entry.Locale), StringComparer.Ordinal);
         int moved = 0, demoted = 0, dropped = 0, kept = 0;

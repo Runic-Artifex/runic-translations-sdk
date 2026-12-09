@@ -2,7 +2,7 @@ import type { EditorCatalog } from "./contracts";
 import type { UiText, UiTextArguments } from "./ui-text";
 
 /**
- * What a project is for (D074.2). A project whose runic.json declares one real locale, the base locale, is a
+ * What a project is for (D074.2). A project whose rax.json declares one real locale, the base locale, is a
  * content-editing project: people edit the application's text in that language, and nothing is translated. Every
  * other project is a translation project. Configured `pseudoLocales` are generated, read-only developer tools, so they
  * never make a project a translation project.

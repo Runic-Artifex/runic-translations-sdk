@@ -9,7 +9,7 @@
   import { Spinner } from "#lib/components/ui/spinner/index.js";
   import { getUiText, displayNotice } from "#lib/ui-text.js";
 
-  // Import from .resx or i18next through the runic-translations importer (L5-26): the dry run lists every message's
+  // Import from .resx or i18next through the rax-translations importer (L5-26): the dry run lists every message's
   // outcome and the files it writes; "Import once" applies exactly that plan.
   let {
     busy = false,
