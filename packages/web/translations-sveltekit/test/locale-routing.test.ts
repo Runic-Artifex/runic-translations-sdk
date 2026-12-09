@@ -17,13 +17,19 @@ const routing = createLocaleRouting({
   baseLocalePath: "unprefixed",
 });
 
+// The default cookie's and app.html tokens' names before the Runic Artifex rename (D096.9).
+const formerCookieName = "runic_locale"; // rax-rename: keep
+const formerTokens = { language: "%runic.locale%", direction: "%runic.dir%" }; // rax-rename: keep
+
 function requestEvent(pathname: string, options: Readonly<{
   cookie?: string;
+  formerCookie?: string;
   acceptLanguage?: string;
 }> = {}) {
   const url = new URL(pathname, "https://example.test");
   const values = new Map<string, string>();
   if (options.cookie) values.set("rax_locale", options.cookie);
+  if (options.formerCookie) values.set(formerCookieName, options.formerCookie);
   const set = vi.fn((name: string, value: string) => values.set(name, value));
   const cookies = {
     get: (name: string) => values.get(name),
@@ -148,6 +154,40 @@ describe("Runic SvelteKit request integration", () => {
     const { readFileSync } = await import("node:fs");
     const body = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8").split("\n").slice(3).join("\n");
     expect(body("../src/translations/direction.ts")).toBe(body("../../translations-svelte/src/translations/direction.ts"));
+  });
+
+  test("reads the former cookie when the current one is absent, and writes only the current one", async () => {
+    // The cookie decides before the URL, so an unprefixed path does not settle the locale first.
+    const byCookie = createLocaleRouting({ locales: ["en", "de"] as const, baseLocale: "en", baseLocalePath: "unprefixed", resolutionOrder: ["cookie", "url"] });
+    const handled = async (options: Parameters<typeof requestEvent>[1], handleOptions: Parameters<typeof createLocaleHandle>[1] = {}) => {
+      const { event, set } = requestEvent("/setup", options);
+      await createLocaleHandle(byCookie, { canonicalRedirect: false, htmlLanguageToken: false, htmlDirectionToken: false, ...handleOptions })({ event, resolve: async () => new Response("ok") });
+      return { locale: localeFromLocals(event.locals, byCookie), set };
+    };
+    expect((await handled({ formerCookie: "de" })).locale).toBe("de");
+    // The current cookie wins over the former one.
+    expect((await handled({ cookie: "en", formerCookie: "de" })).locale).toBe("en");
+    // A configured name is the application's own cookie: the former default is not read.
+    expect((await handled({ formerCookie: "de" }, { cookie: { name: "app_locale" } })).locale).toBe("en");
+    expect((await handled({ formerCookie: "de" }, { cookie: false })).locale).toBe("en");
+    const { set } = await handled({ formerCookie: "de" }, { persistLocale: true });
+    expect(set).toHaveBeenCalledTimes(1);
+    expect(set).toHaveBeenCalledWith("rax_locale", "de", expect.objectContaining({ path: "/" }));
+  });
+
+  test("replaces the former app.html tokens beside the current ones", async () => {
+    const page = `<html lang="${formerTokens.language}" dir="${formerTokens.direction}"><body>%rax.locale% %rax.dir%</body></html>`;
+    const render = async (handle: Handle, pathname: string) => {
+      const { event } = requestEvent(pathname);
+      const response = await handle({ event, resolve: async (_event, options) => new Response(await options?.transformPageChunk?.({ html: page, done: true })) });
+      return response.text();
+    };
+    const rtl = createLocaleRouting({ locales: ["en", "ar"] as const, baseLocale: "en", baseLocalePath: "unprefixed" });
+    expect(await render(createLocaleHandle(rtl), "/ar/setup")).toBe('<html lang="ar" dir="rtl"><body>ar rtl</body></html>');
+    // A configured token is the only one replaced.
+    expect(await render(createLocaleHandle(rtl, { htmlLanguageToken: "%lang%", htmlDirectionToken: "%dir%" }), "/ar/setup")).toBe(page);
+    expect(await render(createLocaleHandle(rtl, { htmlDirectionToken: false }), "/ar/setup"))
+      .toBe(`<html lang="ar" dir="${formerTokens.direction}"><body>ar %rax.dir%</body></html>`);
   });
 
   test("redirects non-canonical locale URLs", async () => {

@@ -53,6 +53,13 @@ export interface RequestLocale {
   readonly timeZone: string | undefined;
 }
 
+// The default cookie and app.html tokens as they were named before the Runic Artifex rename. Through 1.0.x the handle reads
+// the former cookie when the current one is absent (and writes only the current one), and replaces the former tokens
+// beside the current ones, so visitors keep their chosen locale and an app.html of 0.16 keeps working (D096.9).
+const formerCookieName = "runic_locale"; // rax-rename: keep
+const formerHtmlLanguageToken = "%runic.locale%"; // rax-rename: keep
+const formerHtmlDirectionToken = "%runic.dir%"; // rax-rename: keep
+
 export function createLocaleHandle<Locale extends string>(
   routing: LocaleRouting<Locale>,
   options: LocaleHandleOptions<Locale> = {},
@@ -65,16 +72,18 @@ export function createLocaleHandle<Locale extends string>(
     httpOnly: configuredCookie.httpOnly ?? true,
     sameSite: configuredCookie.sameSite ?? "lax",
   } satisfies LocaleCookieOptions;
+  // The former cookie is read only for the default name: a configured name is the application's own.
+  const formerCookie = cookie && configuredCookie?.name === undefined ? formerCookieName : undefined;
   const localsKey = options.localsKey ?? "locale";
   const requestedLocaleKey = options.requestedLocaleKey ?? "requestedLocale";
-  const htmlLanguageToken = options.htmlLanguageToken ?? "%rax.locale%";
-  const htmlDirectionToken = options.htmlDirectionToken ?? "%rax.dir%";
+  const htmlLanguageTokens = tokens(options.htmlLanguageToken, "%rax.locale%", formerHtmlLanguageToken);
+  const htmlDirectionTokens = tokens(options.htmlDirectionToken, "%rax.dir%", formerHtmlDirectionToken);
 
   return async ({ event, resolve }) => {
     const applicationLocale = await options.applicationLocale?.(event);
     const resolution = routing.resolveLocale({
       url: event.url,
-      ...(cookie ? { cookieLocale: event.cookies.get(cookie.name) } : {}),
+      ...(cookie ? { cookieLocale: event.cookies.get(cookie.name) ?? (formerCookie === undefined ? undefined : event.cookies.get(formerCookie)) } : {}),
       ...(applicationLocale === undefined ? {} : { applicationLocale }),
       acceptLanguage: event.request.headers.get("accept-language"),
     });
@@ -105,12 +114,12 @@ export function createLocaleHandle<Locale extends string>(
       }
     }
 
-    const direction = htmlDirectionToken === false ? undefined : (options.direction ?? textDirection)(resolution.locale);
-    const render = () => resolve(event, htmlLanguageToken === false && htmlDirectionToken === false ? undefined : {
+    const direction = htmlDirectionTokens.length === 0 ? undefined : (options.direction ?? textDirection)(resolution.locale);
+    const render = () => resolve(event, htmlLanguageTokens.length === 0 && htmlDirectionTokens.length === 0 ? undefined : {
       transformPageChunk: ({ html }) => {
         let page = html;
-        if (htmlLanguageToken !== false) page = page.replaceAll(htmlLanguageToken, escapeHtmlAttribute(resolution.locale));
-        if (htmlDirectionToken !== false) page = page.replaceAll(htmlDirectionToken, direction === "rtl" ? "rtl" : "ltr");
+        for (const token of htmlLanguageTokens) page = page.replaceAll(token, escapeHtmlAttribute(resolution.locale));
+        for (const token of htmlDirectionTokens) page = page.replaceAll(token, direction === "rtl" ? "rtl" : "ltr");
         return page;
       },
     });
@@ -118,6 +127,12 @@ export function createLocaleHandle<Locale extends string>(
       ? options.runWithLocale(resolution.locale, render, { requestedLocale: request.requestedLocale, ...(timeZone === undefined ? {} : { timeZone }) })
       : render();
   };
+}
+
+// The app.html tokens to replace: none for false, the configured one, or by default the current token and its former name.
+function tokens(configured: string | false | undefined, current: string, former: string): readonly string[] {
+  if (configured === false) return [];
+  return configured === undefined ? [current, former] : [configured];
 }
 
 export function createLocaleReroute<Locale extends string>(
