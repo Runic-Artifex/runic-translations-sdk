@@ -52,7 +52,6 @@
     <_RaxTranslationsRenamedName Include="RunicTranslationsGeneratedFile" NewName="RaxTranslationsGeneratedFile" Kind="item" Condition="'@(RunicTranslationsGeneratedFile)' != '' and '@(RaxTranslationsGeneratedFile)' == ''" />
     <_RaxTranslationsRenamedName Include="RunicTranslationsReportUnusedMessages" NewName="RaxTranslationsReportUnusedMessages" Kind="property" Condition="'$(RunicTranslationsReportUnusedMessages)' != ''" />
     <_RaxTranslationsRenamedName Include="RunicTranslationsWebOutputPath" NewName="RaxTranslationsWebOutputPath" Kind="property" Condition="'$(RunicTranslationsWebOutputPath)' != ''" />
-    <_RaxTranslationsRenamedName Include="RunicTranslationsPackedCatalog" NewName="RaxTranslationsPackedCatalog" Kind="item" Condition="'@(RunicTranslationsPackedCatalog)' != ''" />
     <_RaxTranslationsRenamedName Include="RunicTranslationCatalog" NewName="RaxTranslationCatalog" Kind="property" Condition="'$(RunicTranslationCatalog)' != ''" />
     <_RaxTranslationsRenamedName Include="RunicTranslationDefaultCatalog" NewName="RaxTranslationDefaultCatalog" Kind="property" Condition="'$(RunicTranslationDefaultCatalog)' != ''" />
     <_RaxTranslationsRenamedName Include="RunicTranslationsXamlReferencedCatalogs" NewName="RaxTranslationsXamlReferencedCatalogs" Kind="property" Condition="'$(RunicTranslationsXamlReferencedCatalogs)' != ''" />

@@ -439,7 +439,7 @@ Artifex rename (D079.11), with `RAXTR0110` for package IDs and `RAXTR0111` for
 environment variables. Their list is
 `build/RunicArtifex.Translations.RenamedNames.targets`, generated from
 `eng/rename/old-names.json`. 0.16 listed no name; 0.17, the rename release,
-lists the 34 public build properties and items of 0.16, each reported once as
+lists 33 public build properties and items of 0.16, each reported once as
 "The Runic Translations build property X is renamed to Y", and its 8 package
 IDs (`RAXTR0110`), through 1.0.x. `RaxApplicationLocales`,
 `RaxApplicationLocale`, `RaxTranslationProject` and
