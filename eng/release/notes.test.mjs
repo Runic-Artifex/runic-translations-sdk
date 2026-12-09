@@ -34,10 +34,10 @@ test('split names fragments by section and issue', () => scratch(directory => {
   const listed = section => readdirSync(join(directory, section)).sort();
   // A feature heading without (#issue) is named by its words; a cross-repository
   // reference (command-line#98) is not this repository's issue.
-  expect(listed('features')).toEqual(['command-line-text-for-rax-command.md', 'tool.md']);
+  expect(listed('features')).toEqual(['command-line-text-for-runic-command.md', 'tool.md']); // rax-rename: keep
   expect(listed('upgrading')).toHaveLength(5);
   expect(readFileSync(join(directory, 'upgrading/_intro.md'), 'utf8')).toBe('## Upgrading from 0.10\n');
-  expect(listed('ci')).toEqual(['ci-builds-against-rax-command-line.md']);
+  expect(listed('ci')).toEqual(['ci-builds-against-runic-command-line.md']); // rax-rename: keep
   expect(readFileSync(join(directory, '_intro.md'), 'utf8')).toStartWith(`# Runic Translations ${FIXTURE}\n`);
 }));
 
