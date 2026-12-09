@@ -313,14 +313,14 @@ internal sealed class Ramf2DiagnosticLspTests
         session.Request("initialize", new JsonObject { ["rootUri"] = new Uri(temporary.Path).AbsoluteUri, ["capabilities"] = new JsonObject() });
         // A new unsaved translation already belongs to its catalog.
         session.Notify("textDocument/didOpen", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri, ["version"] = 1, ["text"] = "title = Hallo\n" } });
-        JsonNode info = session.Request("runic/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri } })["result"]!;
+        JsonNode info = session.Request("rax/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri } })["result"]!;
         Assert.Equal("app", info["catalog"]?.GetValue<string>(), info.ToJsonString());
         Assert.Equal("de", info["locale"]?.GetValue<string>(), info.ToJsonString());
         Assert.Equal("en", info["baseLocale"]?.GetValue<string>(), info.ToJsonString());
         Assert.Equal(configUri, info["project"]?.GetValue<string>(), info.ToJsonString());
         // An unsaved catalog rename in the open manifest is what the status shows.
         session.Notify("textDocument/didOpen", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = configUri, ["version"] = 1, ["text"] = PlainProject.Replace("\"app\"", "\"shop\"", StringComparison.Ordinal) } });
-        JsonNode config = session.Request("runic/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = configUri } })["result"]!;
+        JsonNode config = session.Request("rax/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = configUri } })["result"]!;
         Assert.Equal("shop", config["catalog"]?.GetValue<string>(), config.ToJsonString());
         Assert.True(config["locale"] is null, config.ToJsonString());
     }
@@ -356,8 +356,10 @@ internal sealed class Ramf2DiagnosticLspTests
         Assert.Contains("Shown on the toolbar.", baseHover);
     }
 
-    [Test, DisplayName("LSP reports stale review entries from the review file, marks them reviewed and shows the state in hover")]
-    public void ReviewFileState()
+    [Test, DisplayName("LSP reports stale review entries from the review file, marks them reviewed and shows the state in hover (client of the former spelling: $former)")]
+    [Arguments(false)]
+    [Arguments(true)]
+    public void ReviewFileState(bool former)
     {
         using TemporaryDirectory temporary = new();
         File.WriteAllText(temporary.Resolve("rax.json"), PlainProject);
@@ -376,7 +378,11 @@ internal sealed class Ramf2DiagnosticLspTests
             "{\"key\":\"notes_pinned\",\"locale\":\"de\",\"state\":\"approved\",\"sourceFingerprint\":\"sha256:" + new string('0', 64) + "\"}]}");
         string deUri = new Uri(temporary.Resolve("de.ramf2")).AbsoluteUri;
         using Session session = new(temporary.Path);
-        session.Request("initialize", new JsonObject { ["rootUri"] = new Uri(temporary.Path).AbsoluteUri, ["capabilities"] = new JsonObject() });
+        var initialize = new JsonObject { ["rootUri"] = new Uri(temporary.Path).AbsoluteUri, ["capabilities"] = new JsonObject() };
+        // A client of the former spelling (DevKit 0.24) gets the command in its spelling, and it runs (D096.5).
+        if (former) initialize["initializationOptions"] = new JsonObject { ["runicConfigurationSync"] = true, ["runicProtocol"] = 2 };  // rax-rename: keep
+        session.Request("initialize", initialize);
+        string markReviewed = former ? "runic.markReviewed" : "rax.markReviewed";  // rax-rename: keep
         session.Notify("textDocument/didOpen", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri, ["version"] = 1, ["text"] = german } });
         Flush(session, deUri);
         JsonNode stale = LastDiagnostics(session, deUri).Single(item => item?["code"]?.GetValue<string>() == "RAXTR0090")!;
@@ -388,12 +394,12 @@ internal sealed class Ramf2DiagnosticLspTests
 
         JsonArray actions = session.Request("textDocument/codeAction", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri },
             ["range"] = new JsonObject { ["start"] = Position(1, 2), ["end"] = Position(1, 8) }, ["context"] = new JsonObject { ["diagnostics"] = new JsonArray() } })["result"]!.AsArray();
-        JsonNode mark = actions.Single(action => action?["command"]?["command"]?.GetValue<string>() == "rax.markReviewed")!;
+        JsonNode mark = actions.Single(action => action?["command"]?["command"]?.GetValue<string>() == markReviewed)!;
         Assert.Equal("Mark the 'de' translation of 'notes.pinned' reviewed (approved)", mark["title"]!.GetValue<string>());
         Assert.True(session.Request("codeAction/resolve", mark.DeepClone().AsObject())["error"] is null, "The command action did not resolve.");
         JsonObject command = mark["command"]!.AsObject();
         Assert.True(session.Request("workspace/executeCommand", new JsonObject { ["command"] = command["command"]!.GetValue<string>(), ["arguments"] = command["arguments"]!.DeepClone() })["error"] is null,
-            "rax.markReviewed failed.");
+            markReviewed + " failed.");
         Flush(session, deUri);
         Assert.False(LastDiagnostics(session, deUri).Any(item => item?["code"]?.GetValue<string>() == "RAXTR0090"), "RAXTR0090 remained after marking the entry reviewed.");
         Assert.False(File.ReadAllText(reviewPath).Contains(new string('0', 64), StringComparison.Ordinal), "The review file still records the old source.");
@@ -522,7 +528,7 @@ internal sealed class Ramf2DiagnosticLspTests
 
         // The unsaved rax.json is found under the client's spelling of its URI.
         session.Notify("textDocument/didOpen", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = configUri, ["version"] = 1, ["text"] = PlainProject.Replace("\"app\"", "\"shop\"", StringComparison.Ordinal) } });
-        JsonNode info = session.Request("runic/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri } })["result"]!;
+        JsonNode info = session.Request("rax/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri } })["result"]!;
         Assert.Equal("shop", info["catalog"]?.GetValue<string>(), info.ToJsonString());
         Assert.Equal("de", info["locale"]?.GetValue<string>(), info.ToJsonString());
         Assert.Equal(configUri, info["project"]?.GetValue<string>(), info.ToJsonString());

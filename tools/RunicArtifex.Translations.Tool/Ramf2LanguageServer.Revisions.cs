@@ -14,7 +14,7 @@ namespace RunicArtifex.Translations.Tool;
 //
 // - A request that only reads its document's syntax (outline, folding, semantic tokens, formatting, prepareRename)
 //   depends on its document.
-// - Other read requests (hover, completion, the code-action listing, runic/message, runic/documentInfo) also depend on
+// - Other read requests (hover, completion, the code-action listing, rax/message, rax/documentInfo) also depend on
 //   the project: rax.json, review files, restore and install state and the configuration.
 // - A request that returns locations or edits in other files (rename, definition, references, workspace/executeCommand,
 //   codeAction/resolve, and a code-action listing whose refactorings carry their edit) depends on every file below the
@@ -92,7 +92,7 @@ internal sealed partial class Ramf2LanguageServer
         if (_requestMethod == "workspace/executeCommand" && args["arguments"] is JsonArray arguments)
         {
             if (arguments.Count > 0) uris.Add(arguments[0]);
-            if (args["command"] is JsonValue command && command.TryGetValue(out string? name) && name == "rax.inlineResource" && arguments.Count > 1) uris.Add(arguments[1]);
+            if (args["command"] is JsonValue command && command.TryGetValue(out string? name) && CurrentName(name) == "rax.inlineResource" && arguments.Count > 1) uris.Add(arguments[1]);
         }
         return uris.OfType<JsonNode>();
     }

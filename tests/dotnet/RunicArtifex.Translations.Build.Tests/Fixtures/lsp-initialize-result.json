@@ -70,10 +70,10 @@
           "rax.renderPreview"
         ],
         "requests": [
-          "runic/documentInfo",
-          "runic/libraryCatalogs",
-          "runic/libraryDocument",
-          "runic/message"
+          "rax/documentInfo",
+          "rax/libraryCatalogs",
+          "rax/libraryDocument",
+          "rax/message"
         ]
       }
     }

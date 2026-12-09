@@ -35,7 +35,7 @@ internal sealed class Ramf2ValidationLspTests
             first();
             Assert.True(_entered.Wait(TimeSpan.FromSeconds(10)), "The change was not held.");
             queue();
-            int marker = session.Start("runic/libraryCatalogs", new JsonObject());
+            int marker = session.Start("rax/libraryCatalogs", new JsonObject());
             session.Notify("$/cancelRequest", new JsonObject { ["id"] = marker });
             Assert.True(_cancelled.Wait(TimeSpan.FromSeconds(10)), "The reader did not reach the queued changes.");
             _released.Set();
@@ -57,7 +57,7 @@ internal sealed class Ramf2ValidationLspTests
         string.Join(",", publication["params"]!["diagnostics"]!.AsArray().Select(diagnostic => diagnostic!["code"]!.GetValue<string>()));
 
     // A request answered after the queued changes: every notification before it is processed.
-    private static void Settle(Session session) => session.Request("runic/libraryCatalogs", new JsonObject());
+    private static void Settle(Session session) => session.Request("rax/libraryCatalogs", new JsonObject());
 
     [Test, DisplayName("LSP validates a burst of queued edits once and publishes only the last edit's diagnostics")]
     public void BurstValidatedOnce()
