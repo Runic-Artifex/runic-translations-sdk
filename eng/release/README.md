@@ -327,6 +327,14 @@ and `sdk: run@`) itself, and during a train `main` stays frozen from the release
 pull request until the publish. See rax-sdk's `eng/train/README.md`,
 "Choreography".
 
+The **train-gate** input (default on) runs this gate. Clear it only for the
+rename releases (0.17.0 and its patches, D079.12): they are ordinary releases
+against published packages, not a train, and the gate at the pin predates the
+RunicArtifex IDs, so it cannot take their candidates
+(`gh workflow run publish-preview.yml -R Runic-Artifex/translations --ref main
+-f version=<version> -f train-gate=false`). The `publish` job then runs without
+it; a gate that ran and failed, or was cancelled, still blocks it.
+
 ## Verifying a release
 
 Every package and the SBOM of a release have a signed build-provenance
