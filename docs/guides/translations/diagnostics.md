@@ -438,9 +438,13 @@ From 0.16 `RAXTR0086` is also the MSBuild code of the old-name guards of the Run
 Artifex rename (D079.11), with `RAXTR0110` for package IDs and `RAXTR0111` for
 environment variables. Their list is
 `build/RunicArtifex.Translations.RenamedNames.targets`, generated from
-`eng/rename/old-names.json`; 0.16 lists no name. The rename release adds its
-renamed `Runic*` properties and items, each reported once as "The Runic
-Translations build property X is renamed to Y", through 1.0.x.
+`eng/rename/old-names.json`. 0.16 listed no name; 0.17, the rename release,
+lists the 34 public build properties and items of 0.16, each reported once as
+"The Runic Translations build property X is renamed to Y", and its 8 package
+IDs (`RAXTR0110`), through 1.0.x. `RaxApplicationLocales`,
+`RaxApplicationLocale`, `RaxTranslationProject` and
+`RaxTranslationsGeneratedFile` are also read by the Runic SDK: a project that
+sets both spellings, as it must while it builds on SDK 0.24, gets no error.
 
 ## rax-translations tool codes
 

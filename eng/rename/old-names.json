@@ -17,7 +17,219 @@
       "packages/dotnet/RunicArtifex.Translations.Build/build/RunicArtifex.Translations.RenamedNames.targets"
     ]
   },
-  "packages": [],
-  "msbuild": [],
+  "packages": [
+    {
+      "old": "Runic.Translations.Build",
+      "new": "RunicArtifex.Translations.Build"
+    },
+    {
+      "old": "Runic.Translations.CommandLine",
+      "new": "RunicArtifex.Translations.CommandLine"
+    },
+    {
+      "old": "Runic.Translations.Hosting",
+      "new": "RunicArtifex.Translations.Hosting"
+    },
+    {
+      "old": "Runic.Translations.Tooling",
+      "new": "RunicArtifex.Translations.Tooling"
+    },
+    {
+      "old": "Runic.Translations.Wpf",
+      "new": "RunicArtifex.Translations.Wpf"
+    },
+    {
+      "old": "Runic.Translations",
+      "new": "RunicArtifex.Translations"
+    },
+    {
+      "old": "Runic.Translations.Templates",
+      "new": "RunicArtifex.Translations.Templates"
+    },
+    {
+      "old": "dotnet-runic-translations",
+      "new": "RunicArtifex.Translations.Tool"
+    }
+  ],
+  "msbuild": [
+    {
+      "old": "RunicTranslationProject",
+      "new": "RaxTranslationProject",
+      "kind": "item",
+      "whenNewUnset": true,
+      "note": "Also read by sdk: in the D079.12 window a project that still uses that family's last release sets both spellings, which stays quiet."
+    },
+    {
+      "old": "RunicApplicationLocales",
+      "new": "RaxApplicationLocales",
+      "kind": "property",
+      "whenNewUnset": true,
+      "note": "Also read by sdk: in the D079.12 window a project that still uses that family's last release sets both spellings, which stays quiet."
+    },
+    {
+      "old": "RunicApplicationLocale",
+      "new": "RaxApplicationLocale",
+      "kind": "item",
+      "whenNewUnset": true,
+      "note": "Also read by sdk: in the D079.12 window a project that still uses that family's last release sets both spellings, which stays quiet."
+    },
+    {
+      "old": "RunicTranslationsPackCatalog",
+      "new": "RaxTranslationsPackCatalog",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsEmitEsm",
+      "new": "RaxTranslationsEmitEsm",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsCldrSubset",
+      "new": "RaxTranslationsCldrSubset",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsOutputPath",
+      "new": "RaxTranslationsOutputPath",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationXaml",
+      "new": "RaxTranslationXaml",
+      "kind": "item"
+    },
+    {
+      "old": "RunicTranslationsValidateXaml",
+      "new": "RaxTranslationsValidateXaml",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsXamlCatalog",
+      "new": "RaxTranslationsXamlCatalog",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationKind",
+      "new": "RaxTranslationKind",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsToolCommand",
+      "new": "RaxTranslationsToolCommand",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsPseudoLocales",
+      "new": "RaxTranslationsPseudoLocales",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsEmitJson",
+      "new": "RaxTranslationsEmitJson",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationMf2",
+      "new": "RaxTranslationMf2",
+      "kind": "item"
+    },
+    {
+      "old": "RunicTranslationsCldrLocale",
+      "new": "RaxTranslationsCldrLocale",
+      "kind": "item"
+    },
+    {
+      "old": "RunicTranslationsGenerateOnBuild",
+      "new": "RaxTranslationsGenerateOnBuild",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsToolInput",
+      "new": "RaxTranslationsToolInput",
+      "kind": "item"
+    },
+    {
+      "old": "RunicTranslationsPackCatalogProps",
+      "new": "RaxTranslationsPackCatalogProps",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsStampRuntimeRange",
+      "new": "RaxTranslationsStampRuntimeRange",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsOutputStamp",
+      "new": "RaxTranslationsOutputStamp",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsToolAdditionalArguments",
+      "new": "RaxTranslationsToolAdditionalArguments",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsFillApplicationLocales",
+      "new": "RaxTranslationsFillApplicationLocales",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsGeneratedFile",
+      "new": "RaxTranslationsGeneratedFile",
+      "kind": "item",
+      "whenNewUnset": true,
+      "note": "Also read by sdk: in the D079.12 window a project that still uses that family's last release sets both spellings, which stays quiet."
+    },
+    {
+      "old": "RunicTranslationsReportUnusedMessages",
+      "new": "RaxTranslationsReportUnusedMessages",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsWebOutputPath",
+      "new": "RaxTranslationsWebOutputPath",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsPackedCatalog",
+      "new": "RaxTranslationsPackedCatalog",
+      "kind": "item"
+    },
+    {
+      "old": "RunicTranslationCatalog",
+      "new": "RaxTranslationCatalog",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationDefaultCatalog",
+      "new": "RaxTranslationDefaultCatalog",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationsXamlReferencedCatalogs",
+      "new": "RaxTranslationsXamlReferencedCatalogs",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationOverride",
+      "new": "RaxTranslationOverride",
+      "kind": "item"
+    },
+    {
+      "old": "RunicTranslationOverrideCatalog",
+      "new": "RaxTranslationOverrideCatalog",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationPackage",
+      "new": "RaxTranslationPackage",
+      "kind": "property"
+    },
+    {
+      "old": "RunicTranslationPackedCatalog",
+      "new": "RaxTranslationPackedCatalog",
+      "kind": "property"
+    }
+  ],
   "environment": []
 }

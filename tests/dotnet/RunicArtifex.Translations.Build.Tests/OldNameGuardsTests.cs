@@ -11,7 +11,7 @@ using TUnit.Core;
 namespace RunicArtifex.Translations.Build.Tests;
 
 // The old-name guards of the Runic Artifex rename (D079.11): build/RunicArtifex.Translations.RenamedNames.targets is generated
-// by eng/rename/old-names.mjs from eng/rename/old-names.json. 0.16 ships the lists empty; the rename release fills them.
+// by eng/rename/old-names.mjs from eng/rename/old-names.json. 0.16 shipped the lists empty; 0.17, the rename release, fills them.
 // These cases run the generator (with Bun) on the shipped input and on a test-only list.
 internal sealed class OldNameGuardsTests
 {
@@ -20,14 +20,15 @@ internal sealed class OldNameGuardsTests
     private static readonly string[] Kinds = ["packages", "msbuild", "environment"];
     private static readonly string[] QuietBuilds = ["-p:DesignTimeBuild=true", "-p:_TargetAssemblyProjectName=App"];
 
-    [Test, DisplayName("old-name guards: the shipped guard file matches eng/rename/old-names.json, whose lists are empty")]
+    [Test, DisplayName("old-name guards: the shipped guard file matches eng/rename/old-names.json, which lists the names 0.16 shipped")]
     public void ShippedFileIsCurrent()
     {
         ProcessResult check = Run(RepositoryPaths.Root, "bun", [Generator, "--check"]);
         Assert.Equal(0, check.ExitCode, "Regenerate with bun eng/rename/old-names.mjs:\n" + check.Combined);
         JsonNode input = JsonNode.Parse(File.ReadAllText(Input))!;
-        foreach (string list in Kinds)
-            Assert.Equal(0, input[list]!.AsArray().Count, $"0.16 ships the {list} list empty");
+        Assert.Equal(8, input["packages"]!.AsArray().Count, "0.17 lists the 8 package IDs that 0.16 shipped");
+        Assert.Equal(34, input["msbuild"]!.AsArray().Count, "0.17 lists the 34 public build properties and items of 0.16");
+        Assert.Equal(0, input["environment"]!.AsArray().Count, "0.16 read no environment variable a user sets");
         Assert.Equal("RAXTR0110|RAXTR0086|RAXTR0111",
             string.Join('|', Kinds.Select(kind => (string)input["family"]!["diagnostics"]![kind]!)));
         string targets = File.ReadAllText(RepositoryPaths.Resolve("packages", "dotnet", "RunicArtifex.Translations.Build", "build", "RunicArtifex.Translations.Build.targets"));

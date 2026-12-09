@@ -2,41 +2,91 @@
   <!-- Generated from eng/rename/old-names.json
        by eng/rename/old-names.mjs: do not edit; change the input and regenerate.
        Old-name guards (D079.11), shipped through 1.0.x and removed in 2.0:
-       RTR0110: an old package ID is in the package graph (a PackageReference, or a package that NuGet resolved);
-       RTR0086: the project sets an old public MSBuild property or item;
-       RTR0111: an old environment variable is set.
+       RAXTR0110: an old package ID is in the package graph (a PackageReference, or a package that NuGet resolved);
+       RAXTR0086: the project sets an old public MSBuild property or item;
+       RAXTR0111: an old environment variable is set.
        Each name is reported once. A root package imports this file once, also when two of the family's packages ship it. -->
   <PropertyGroup>
-    <_RunicTranslationsRenamedNamesImported>true</_RunicTranslationsRenamedNamesImported>
+    <_RaxTranslationsRenamedNamesImported>true</_RaxTranslationsRenamedNamesImported>
   </PropertyGroup>
-  <!-- Old package IDs: none. -->
-  <!-- Old public MSBuild properties and items: none. -->
+  <!-- Old package IDs. -->
+  <ItemGroup>
+    <_RaxTranslationsRenamedPackage Include="runic.translations.build" Name="Runic.Translations.Build" NewName="RunicArtifex.Translations.Build" />
+    <_RaxTranslationsRenamedPackage Include="runic.translations.commandline" Name="Runic.Translations.CommandLine" NewName="RunicArtifex.Translations.CommandLine" />
+    <_RaxTranslationsRenamedPackage Include="runic.translations.hosting" Name="Runic.Translations.Hosting" NewName="RunicArtifex.Translations.Hosting" />
+    <_RaxTranslationsRenamedPackage Include="runic.translations.tooling" Name="Runic.Translations.Tooling" NewName="RunicArtifex.Translations.Tooling" />
+    <_RaxTranslationsRenamedPackage Include="runic.translations.wpf" Name="Runic.Translations.Wpf" NewName="RunicArtifex.Translations.Wpf" />
+    <_RaxTranslationsRenamedPackage Include="runic.translations" Name="Runic.Translations" NewName="RunicArtifex.Translations" />
+    <_RaxTranslationsRenamedPackage Include="runic.translations.templates" Name="Runic.Translations.Templates" NewName="RunicArtifex.Translations.Templates" />
+    <_RaxTranslationsRenamedPackage Include="dotnet-runic-translations" Name="dotnet-runic-translations" NewName="RunicArtifex.Translations.Tool" />
+  </ItemGroup>
+  <!-- Old public MSBuild properties and items. -->
+  <ItemGroup>
+    <!-- Also read by sdk: in the D079.12 window a project that still uses that family's last release sets both spellings, which stays quiet. -->
+    <_RaxTranslationsRenamedName Include="RunicTranslationProject" NewName="RaxTranslationProject" Kind="item" Condition="'@(RunicTranslationProject)' != '' and '@(RaxTranslationProject)' == ''" />
+    <!-- Also read by sdk: in the D079.12 window a project that still uses that family's last release sets both spellings, which stays quiet. -->
+    <_RaxTranslationsRenamedName Include="RunicApplicationLocales" NewName="RaxApplicationLocales" Kind="property" Condition="'$(RunicApplicationLocales)' != '' and '$(RaxApplicationLocales)' == ''" />
+    <!-- Also read by sdk: in the D079.12 window a project that still uses that family's last release sets both spellings, which stays quiet. -->
+    <_RaxTranslationsRenamedName Include="RunicApplicationLocale" NewName="RaxApplicationLocale" Kind="item" Condition="'@(RunicApplicationLocale)' != '' and '@(RaxApplicationLocale)' == ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsPackCatalog" NewName="RaxTranslationsPackCatalog" Kind="property" Condition="'$(RunicTranslationsPackCatalog)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsEmitEsm" NewName="RaxTranslationsEmitEsm" Kind="property" Condition="'$(RunicTranslationsEmitEsm)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsCldrSubset" NewName="RaxTranslationsCldrSubset" Kind="property" Condition="'$(RunicTranslationsCldrSubset)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsOutputPath" NewName="RaxTranslationsOutputPath" Kind="property" Condition="'$(RunicTranslationsOutputPath)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationXaml" NewName="RaxTranslationXaml" Kind="item" Condition="'@(RunicTranslationXaml)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsValidateXaml" NewName="RaxTranslationsValidateXaml" Kind="property" Condition="'$(RunicTranslationsValidateXaml)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsXamlCatalog" NewName="RaxTranslationsXamlCatalog" Kind="property" Condition="'$(RunicTranslationsXamlCatalog)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationKind" NewName="RaxTranslationKind" Kind="property" Condition="'$(RunicTranslationKind)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsToolCommand" NewName="RaxTranslationsToolCommand" Kind="property" Condition="'$(RunicTranslationsToolCommand)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsPseudoLocales" NewName="RaxTranslationsPseudoLocales" Kind="property" Condition="'$(RunicTranslationsPseudoLocales)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsEmitJson" NewName="RaxTranslationsEmitJson" Kind="property" Condition="'$(RunicTranslationsEmitJson)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationMf2" NewName="RaxTranslationMf2" Kind="item" Condition="'@(RunicTranslationMf2)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsCldrLocale" NewName="RaxTranslationsCldrLocale" Kind="item" Condition="'@(RunicTranslationsCldrLocale)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsGenerateOnBuild" NewName="RaxTranslationsGenerateOnBuild" Kind="property" Condition="'$(RunicTranslationsGenerateOnBuild)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsToolInput" NewName="RaxTranslationsToolInput" Kind="item" Condition="'@(RunicTranslationsToolInput)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsPackCatalogProps" NewName="RaxTranslationsPackCatalogProps" Kind="property" Condition="'$(RunicTranslationsPackCatalogProps)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsStampRuntimeRange" NewName="RaxTranslationsStampRuntimeRange" Kind="property" Condition="'$(RunicTranslationsStampRuntimeRange)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsOutputStamp" NewName="RaxTranslationsOutputStamp" Kind="property" Condition="'$(RunicTranslationsOutputStamp)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsToolAdditionalArguments" NewName="RaxTranslationsToolAdditionalArguments" Kind="property" Condition="'$(RunicTranslationsToolAdditionalArguments)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsFillApplicationLocales" NewName="RaxTranslationsFillApplicationLocales" Kind="property" Condition="'$(RunicTranslationsFillApplicationLocales)' != ''" />
+    <!-- Also read by sdk: in the D079.12 window a project that still uses that family's last release sets both spellings, which stays quiet. -->
+    <_RaxTranslationsRenamedName Include="RunicTranslationsGeneratedFile" NewName="RaxTranslationsGeneratedFile" Kind="item" Condition="'@(RunicTranslationsGeneratedFile)' != '' and '@(RaxTranslationsGeneratedFile)' == ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsReportUnusedMessages" NewName="RaxTranslationsReportUnusedMessages" Kind="property" Condition="'$(RunicTranslationsReportUnusedMessages)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsWebOutputPath" NewName="RaxTranslationsWebOutputPath" Kind="property" Condition="'$(RunicTranslationsWebOutputPath)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsPackedCatalog" NewName="RaxTranslationsPackedCatalog" Kind="item" Condition="'@(RunicTranslationsPackedCatalog)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationCatalog" NewName="RaxTranslationCatalog" Kind="property" Condition="'$(RunicTranslationCatalog)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationDefaultCatalog" NewName="RaxTranslationDefaultCatalog" Kind="property" Condition="'$(RunicTranslationDefaultCatalog)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationsXamlReferencedCatalogs" NewName="RaxTranslationsXamlReferencedCatalogs" Kind="property" Condition="'$(RunicTranslationsXamlReferencedCatalogs)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationOverride" NewName="RaxTranslationOverride" Kind="item" Condition="'@(RunicTranslationOverride)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationOverrideCatalog" NewName="RaxTranslationOverrideCatalog" Kind="property" Condition="'$(RunicTranslationOverrideCatalog)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationPackage" NewName="RaxTranslationPackage" Kind="property" Condition="'$(RunicTranslationPackage)' != ''" />
+    <_RaxTranslationsRenamedName Include="RunicTranslationPackedCatalog" NewName="RaxTranslationPackedCatalog" Kind="property" Condition="'$(RunicTranslationPackedCatalog)' != ''" />
+  </ItemGroup>
   <!-- Old environment variables: none. -->
 
   <!-- ErrorAndContinue reports every old name, not only the first. -->
-  <Target Name="RunicTranslationsReportRenamedNames" BeforeTargets="PrepareForBuild"
-          Condition="('@(_RunicTranslationsRenamedName)' != '' or '@(_RunicTranslationsRenamedEnvironmentVariable)' != '') and '$(DesignTimeBuild)' != 'true' and '$(_TargetAssemblyProjectName)' == '' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
-    <Error Code="RTR0086" File="$(MSBuildProjectFullPath)" HelpKeyword="RTR0086" ContinueOnError="ErrorAndContinue"
-           Condition="'@(_RunicTranslationsRenamedName)' != ''"
-           Text="The Runic Translations build %(_RunicTranslationsRenamedName.Kind) %(_RunicTranslationsRenamedName.Identity) is renamed to %(_RunicTranslationsRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
-    <Error Code="RTR0111" File="$(MSBuildProjectFullPath)" HelpKeyword="RTR0111" ContinueOnError="ErrorAndContinue"
-           Condition="'@(_RunicTranslationsRenamedEnvironmentVariable)' != ''"
-           Text="The environment variable %(_RunicTranslationsRenamedEnvironmentVariable.Identity) is renamed to %(_RunicTranslationsRenamedEnvironmentVariable.NewName). The old name no longer applies; set %(_RunicTranslationsRenamedEnvironmentVariable.NewName) instead and remove %(_RunicTranslationsRenamedEnvironmentVariable.Identity) from the environment." />
+  <Target Name="RaxTranslationsReportRenamedNames" BeforeTargets="PrepareForBuild"
+          Condition="('@(_RaxTranslationsRenamedName)' != '' or '@(_RaxTranslationsRenamedEnvironmentVariable)' != '') and '$(DesignTimeBuild)' != 'true' and '$(_TargetAssemblyProjectName)' == '' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
+    <Error Code="RAXTR0086" File="$(MSBuildProjectFullPath)" HelpKeyword="RAXTR0086" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxTranslationsRenamedName)' != ''"
+           Text="The Runic Translations build %(_RaxTranslationsRenamedName.Kind) %(_RaxTranslationsRenamedName.Identity) is renamed to %(_RaxTranslationsRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
+    <Error Code="RAXTR0111" File="$(MSBuildProjectFullPath)" HelpKeyword="RAXTR0111" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxTranslationsRenamedEnvironmentVariable)' != ''"
+           Text="The environment variable %(_RaxTranslationsRenamedEnvironmentVariable.Identity) is renamed to %(_RaxTranslationsRenamedEnvironmentVariable.NewName). The old name no longer applies; set %(_RaxTranslationsRenamedEnvironmentVariable.NewName) instead and remove %(_RaxTranslationsRenamedEnvironmentVariable.Identity) from the environment." />
   </Target>
 
   <!-- After restore, PackageDependencies lists every package of the graph, the transitive ones too. Package IDs
        compare without case. -->
-  <Target Name="RunicTranslationsReportRenamedPackages" AfterTargets="ResolvePackageAssets"
-          Condition="'@(_RunicTranslationsRenamedPackage)' != '' and '$(DesignTimeBuild)' != 'true' and '$(_TargetAssemblyProjectName)' == '' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
+  <Target Name="RaxTranslationsReportRenamedPackages" AfterTargets="ResolvePackageAssets"
+          Condition="'@(_RaxTranslationsRenamedPackage)' != '' and '$(DesignTimeBuild)' != 'true' and '$(_TargetAssemblyProjectName)' == '' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
     <PropertyGroup>
-      <_RunicTranslationsPackageGraph>;@(PackageReference);@(PackageDependencies);</_RunicTranslationsPackageGraph>
-      <_RunicTranslationsPackageGraph>$(_RunicTranslationsPackageGraph.ToLowerInvariant())</_RunicTranslationsPackageGraph>
+      <_RaxTranslationsPackageGraph>;@(PackageReference);@(PackageDependencies);</_RaxTranslationsPackageGraph>
+      <_RaxTranslationsPackageGraph>$(_RaxTranslationsPackageGraph.ToLowerInvariant())</_RaxTranslationsPackageGraph>
     </PropertyGroup>
     <ItemGroup>
-      <_RunicTranslationsRenamedPackageInGraph Include="@(_RunicTranslationsRenamedPackage)" Condition="$(_RunicTranslationsPackageGraph.Contains(';%(Identity);'))" />
+      <_RaxTranslationsRenamedPackageInGraph Include="@(_RaxTranslationsRenamedPackage)" Condition="$(_RaxTranslationsPackageGraph.Contains(';%(Identity);'))" />
     </ItemGroup>
-    <Error Code="RTR0110" File="$(MSBuildProjectFullPath)" HelpKeyword="RTR0110" ContinueOnError="ErrorAndContinue"
-           Condition="'@(_RunicTranslationsRenamedPackageInGraph)' != ''"
-           Text="$(MSBuildProjectName) references the package %(_RunicTranslationsRenamedPackageInGraph.Name), directly or through another package. It is renamed to %(_RunicTranslationsRenamedPackageInGraph.NewName), and packages of the old and the new names do not work together. Run rax migrate (dnx RunicArtifex.Tool migrate without a tool manifest) to move the project to the new names." />
+    <Error Code="RAXTR0110" File="$(MSBuildProjectFullPath)" HelpKeyword="RAXTR0110" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxTranslationsRenamedPackageInGraph)' != ''"
+           Text="$(MSBuildProjectName) references the package %(_RaxTranslationsRenamedPackageInGraph.Name), directly or through another package. It is renamed to %(_RaxTranslationsRenamedPackageInGraph.NewName), and packages of the old and the new names do not work together. Run rax migrate (dnx RunicArtifex.Tool migrate without a tool manifest) to move the project to the new names." />
   </Target>
 </Project>
