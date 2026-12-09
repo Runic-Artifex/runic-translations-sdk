@@ -78,16 +78,16 @@
         "resolved": "0.11.6",
         "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
-      "runic.translations.authoring": {
+      "runicartifex.translations.authoring": {
         "type": "Project",
         "dependencies": {
-          "Runic.Translations.Compiler": "[0.16.0, )"
+          "RunicArtifex.Translations.Compiler": "[0.16.0, )"
         }
       },
-      "runic.translations.compiler": {
+      "runicartifex.translations.compiler": {
         "type": "Project"
       },
-      "runic.translations.tooling": {
+      "runicartifex.translations.tooling": {
         "type": "Project"
       }
     }
