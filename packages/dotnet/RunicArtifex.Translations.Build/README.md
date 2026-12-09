@@ -43,9 +43,9 @@ then adds `runic/<catalog>/` (its `rax.json`, sources and `contract.json`) and
 `buildTransitive/<PackageId>.props`, which declares the packed catalog as a
 `RaxTranslationsPackedCatalog` item to every project that references the
 package. Name the catalog after the package in lower case (`RAXTR0105` warns
-otherwise); `runic-` catalog IDs are reserved for the Runic packages
-(`RAXTR0106`, which relies on nuget.org reserving the `Runic.` ID prefix for the
-Runic organization). NuGet imports `buildTransitive/<PackageId>.props` instead
+otherwise); `rax-` catalog IDs are reserved for the Runic Artifex packages
+(`RAXTR0106`, which relies on nuget.org reserving the `RunicArtifex.` ID prefix
+for the Runic Artifex organization). NuGet imports `buildTransitive/<PackageId>.props` instead
 of `build/<PackageId>.props`, so when the library packs its own
 `build/<PackageId>.props`, the generated file imports it; its settings then
 also reach projects that reference the library transitively. A library that
