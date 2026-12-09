@@ -153,7 +153,7 @@ environment) runs `eng/release/ci-artifact.mjs`:
 - `prepare` requires exactly the `eng/workspace.json` packages at the requested
   version, packed from the dispatched commit for this repository. It records
   their hashes.
-- `describe` writes `rax-translations-sdk-<version>.cdx.json`, a CycloneDX 1.6
+- `describe` writes `translations-<version>.cdx.json`, a CycloneDX 1.6
   SBOM of exactly those files (`sbom.py`, standard library only; it reads package metadata
   and executes nothing). Every file must declare the release version. It is
   deterministic for a commit. The inventory and SBOM
@@ -347,9 +347,9 @@ version=0.8.0
 gh release download "v$version" -R Runic-Artifex/translations
 gh attestation verify "RunicArtifex.Translations.$version.nupkg" -R Runic-Artifex/translations \
   --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml
-gh attestation verify "rax-translations-sdk-$version.cdx.json" -R Runic-Artifex/translations \
+gh attestation verify "translations-$version.cdx.json" -R Runic-Artifex/translations \
   --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml
-# The SBOM attestation (CycloneDX); the release asset rax-translations-sdk-<version>.cdx.json is the same document.
+# The SBOM attestation (CycloneDX); the release asset translations-<version>.cdx.json is the same document.
 gh attestation verify "RunicArtifex.Translations.$version.nupkg" -R Runic-Artifex/translations \
   --predicate-type https://cyclonedx.org/bom \
   --signer-workflow Runic-Artifex/translations/.github/workflows/publish-preview.yml
