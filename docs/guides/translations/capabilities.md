@@ -11,7 +11,7 @@ Implementations: **dotnet, esm**
 
 | Key      | Implementation                                  | Status | Localized dates and times                                                                                  | Conformance                                                                       |
 | -------- | ----------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `dotnet` | RunicArtifex.Translations (.NET)                       | stable | platform globalization: .NET's ICU on Linux and macOS, ICU or NLS on Windows; time zones from TimeZoneInfo | [status](../../../specs/translations/conformance/status/dotnet-translations.json) |
+| `dotnet` | RunicArtifex.Translations (.NET)                | stable | platform globalization: .NET's ICU on Linux and macOS, ICU or NLS on Windows; time zones from TimeZoneInfo | [status](../../../specs/translations/conformance/status/dotnet-translations.json) |
 | `esm`    | the generated ESM runtime (generate --emit-esm) | stable | the JavaScript engine's Intl.DateTimeFormat and its time zone data                                         | [status](../../../specs/translations/conformance/status/esm-translations.json)    |
 
 The status is the implementation's maturity: `stable` has no known conformance failures, `preview` and `development` may have some, each with an issue.
