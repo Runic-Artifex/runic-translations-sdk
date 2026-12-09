@@ -74,7 +74,7 @@ try {
   write(`${library}/rax/acme.grid/en.ramf2`, "empty = No rows\n");
   write(`${library}/rax/acme.grid/de.ramf2`, "empty = Keine Zeilen\n");
   write(`${library}/index.js`, 'import { m } from "./translations/acme.grid.esm-v5/messages.js";\nexport const empty = () => m.empty();\n');
-  execFileSync("dotnet", [tool, "generate", "--project", join(fixture, library, "runic/acme.grid/rax.json"), "--output", join(fixture, library, "translations"), "--emit-esm"],
+  execFileSync("dotnet", [tool, "generate", "--project", join(fixture, library, "rax/acme.grid/rax.json"), "--output", join(fixture, library, "translations"), "--emit-esm"],
     { cwd: fixture, stdio: ["ignore", "ignore", "inherit"] });
 
   // The application: its catalog, an override of the library's text, and the pages.

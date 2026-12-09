@@ -140,7 +140,7 @@ internal static partial class EditorSmokeTest
             {
                 ["version"] = 3,
                 ["libraries"] = new JsonObject { ["Acme.Table/1.0.0"] = new JsonObject { ["type"] = "package", ["path"] = "acme.table/1.0.0",
-                    ["files"] = new JsonArray("runic/acme.table/de.ramf2", "runic/acme.table/en.ramf2", "runic/acme.table/rax.json") } },
+                    ["files"] = new JsonArray("rax/acme.table/de.ramf2", "rax/acme.table/en.ramf2", "rax/acme.table/rax.json") } },
                 ["packageFolders"] = new JsonObject { [Path.Combine(container, "packages") + Path.DirectorySeparatorChar] = new JsonObject() },
             };
             File.WriteAllText(Path.Combine(app, "obj", "project.assets.json"), assets.ToJsonString());

@@ -168,7 +168,7 @@ function verifyMultiTargetedLibrary(directory, version, environment) {
   checkNugetManifests([join(output, "Acme.Toolbar.1.0.0.nupkg"), join(output, "Acme.Toolbar.1.0.0.snupkg")]);
   // The outer build packs the catalog once (RaxTranslationsPackCatalog), from translations/rax.json.
   const listing = packageEntries(join(output, "Acme.Toolbar.1.0.0.nupkg"));
-  for (const entry of ["buildTransitive/Acme.Toolbar.props", "runic/acme.toolbar/catalog.props", "runic/acme.toolbar/contract.json", "runic/acme.toolbar/en.ramf2", "runic/acme.toolbar/rax.json"])
+  for (const entry of ["buildTransitive/Acme.Toolbar.props", "rax/acme.toolbar/catalog.props", "rax/acme.toolbar/contract.json", "rax/acme.toolbar/en.ramf2", "rax/acme.toolbar/rax.json"])
     assert.ok(listing.includes(entry), `Acme.Toolbar packs ${entry}: ${listing.join(", ")}`);
 }
 
@@ -194,7 +194,7 @@ function verifyLibraryOverrides(directory, nuget, version, environment) {
   const nuspec = packageNuspec(join(feed, "Acme.Table.1.0.0.nupkg"));
   assert.ok(!nuspec.includes("RunicArtifex.Translations.Build"), "a library must not depend on the development dependency RunicArtifex.Translations.Build");
   const listing = packageEntries(join(feed, "Acme.Table.1.0.0.nupkg"));
-  for (const entry of ["build/Acme.Table.props", "buildTransitive/Acme.Table.props", "runic/acme.table/catalog.props", "runic/acme.table/contract.json", "runic/acme.table/de.ramf2", "runic/acme.table/en.ramf2", "runic/acme.table/rax.json"])
+  for (const entry of ["build/Acme.Table.props", "buildTransitive/Acme.Table.props", "rax/acme.table/catalog.props", "rax/acme.table/contract.json", "rax/acme.table/de.ramf2", "rax/acme.table/en.ramf2", "rax/acme.table/rax.json"])
     assert.ok(listing.includes(entry), `Acme.Table packs ${entry}: ${listing.join(", ")}`);
 
   // A library that packs its own buildTransitive/<id>.props must import the catalog props itself.
