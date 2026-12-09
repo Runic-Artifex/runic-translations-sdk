@@ -15,7 +15,7 @@ if (!/export interface EditorDocumentSaveRequest \{\s*readonly content: string;\
     !generatedDocument.includes(`startSave(${saveArgument}, options?: BridgeOperationStartOptions): Promise<EditorDocumentSaveOperation>`))
   throw new Error("The generated document client is missing its revision-aware save command or result operation.");
 const index = await readFile(new URL("index.html", build), "utf8");
-for (const script of ['src="webui.js"', 'src="rax-views.js"'])
+for (const script of ['src="webui.js"', 'src="runic-views.js"']) // Runic SDK 0.24's client until rename T2; rax-rename: keep
   if (!index.includes(script)) throw new Error(`The production shell omitted ${script}.`);
 if (!index.includes("./_app/immutable/")) throw new Error("The SvelteKit client entry was not emitted.");
 // Runic Desktop serves each window below a path of its own, so the shell names nothing root-relative (vite.config.ts).

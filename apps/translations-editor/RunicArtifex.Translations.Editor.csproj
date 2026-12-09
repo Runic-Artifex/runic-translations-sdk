@@ -38,7 +38,8 @@
     <RaxTranslationsToolCommand Condition="'$(RaxEditorUsePackedTranslations)' != 'true'">dotnet run --project &quot;$(RaxTranslationsRoot)tools/RunicArtifex.Translations.Tool/RunicArtifex.Translations.Tool.csproj&quot; --configuration Release --</RaxTranslationsToolCommand>
     <TranslationsRuntimePath Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)/</TranslationsRuntimePath>
     <RaxTranslationsOutputPath Condition="'$(RunicApplicationFrontendBootstrap)' != 'true'">$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/$(TranslationsRuntimePath)translations</RaxTranslationsOutputPath>
-    <RaxTranslationsOutputPath Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">obj/rax-bridge/bootstrap/obj/$(Configuration)/$(TargetFramework)/translations</RaxTranslationsOutputPath>
+    <!-- obj/runic-bridge/bootstrap is Runic SDK 0.24's bootstrap build, which the editor builds on until it adopts SDK 0.25 (rename T2). -->
+    <RaxTranslationsOutputPath Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">obj/runic-bridge/bootstrap/obj/$(Configuration)/$(TargetFramework)/translations</RaxTranslationsOutputPath>
     <RaxEditorUpdateChannel Condition="'$(RaxEditorUpdateChannel)' == ''">preview</RaxEditorUpdateChannel>
   </PropertyGroup>
 
