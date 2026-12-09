@@ -98,7 +98,7 @@ internal sealed class LibraryOverrideTests
         using var session = new Ramf2DiagnosticLspTests.Session(fixture.Root);
         session.Request("initialize", new JsonObject { ["rootUri"] = new Uri(fixture.Root).AbsoluteUri, ["capabilities"] = new JsonObject() });
         session.Notify("textDocument/didOpen", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri, ["text"] = text, ["version"] = 1 } });
-        JsonNode info = session.Request("runic/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri } })["result"]!;
+        JsonNode info = session.Request("rax/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri } })["result"]!;
         Assert.Equal("acme.table", info["catalog"]!.GetValue<string>());
         Assert.Equal("Acme.Table 1.0.0", info["library"]!.GetValue<string>());
         Assert.Equal("fr", info["locale"]!.GetValue<string>());
@@ -129,12 +129,12 @@ internal sealed class LibraryOverrideTests
         string libraryUri = definition.Single()!["uri"]!.GetValue<string>();
         Assert.True(libraryUri.StartsWith("rax-library:/acme.table/en.ramf2?project=", StringComparison.Ordinal), libraryUri);
         Assert.Equal(7, definition.Single()!["range"]!["start"]!["line"]!.GetValue<int>());
-        JsonNode document = session.Request("runic/libraryDocument", new JsonObject { ["uri"] = libraryUri })["result"]!;
+        JsonNode document = session.Request("rax/libraryDocument", new JsonObject { ["uri"] = libraryUri })["result"]!;
         Assert.Equal(PackedLibraryFixture.LibraryEnglish, document["text"]!.GetValue<string>());
-        JsonNode escape = session.Request("runic/libraryDocument", new JsonObject { ["uri"] = libraryUri.Replace("/en.ramf2?", "/..%2F..%2F..%2F..%2Fapp%2Ftranslations%2Fen.ramf2?", StringComparison.Ordinal) });
+        JsonNode escape = session.Request("rax/libraryDocument", new JsonObject { ["uri"] = libraryUri.Replace("/en.ramf2?", "/..%2F..%2F..%2F..%2Fapp%2Ftranslations%2Fen.ramf2?", StringComparison.Ordinal) });
         Assert.True(escape["error"] is not null, "A library document outside the packed catalog was read.");
 
-        JsonNode catalogs = session.Request("runic/libraryCatalogs", new JsonObject { ["uri"] = new Uri(fixture.ProjectPath).AbsoluteUri })["result"]!;
+        JsonNode catalogs = session.Request("rax/libraryCatalogs", new JsonObject { ["uri"] = new Uri(fixture.ProjectPath).AbsoluteUri })["result"]!;
         JsonNode catalog = catalogs["catalogs"]!.AsArray().Single()!;
         Assert.True(catalog["overridden"]!.GetValue<bool>(), "The overridden catalog is not reported as overridden: " + catalog.ToJsonString());
         Assert.Equal("en,de,fr", string.Join(",", catalog["locales"]!.AsArray().Select(locale => locale!["tag"]!.GetValue<string>())));
@@ -147,10 +147,54 @@ internal sealed class LibraryOverrideTests
         File.WriteAllText(reviewPath, File.ReadAllText(reviewPath).Replace("\"key\": \"rows\"", "\"key\": \"empty\"", StringComparison.Ordinal));
         string deUri = new Uri(fixture.OverridePath("de")).AbsoluteUri;
         session.Notify("textDocument/didOpen", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri, ["text"] = File.ReadAllText(fixture.OverridePath("de")), ["version"] = 1 } });
-        session.Request("runic/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri } });
+        session.Request("rax/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = deUri } });
         JsonArray german = session.Publications.Last(frame => frame["params"]?["uri"]?.GetValue<string>() == deUri)["params"]!["diagnostics"]!.AsArray();
         Assert.True(german.Any(item => item!["code"]!.GetValue<string>() == "RAXTR0090" && item["message"]!.GetValue<string>().Contains("changed since this override", StringComparison.Ordinal)),
             "No changed-library warning: " + german.ToJsonString());
+    }
+
+    [Test, DisplayName("LSP library documents use the client's scheme, runic-library: for a former client; either scheme and either request name reads them, in either catalog format (D096.5)")]  // rax-rename: keep
+    public void LanguageServerLibrarySchemes()
+    {
+        using PackedLibraryFixture fixture = PackedLibraryFixture.Create();
+        const string text = "empty = Rien\nheader {\n  sort = Trier par {$column}\n}\n";
+        string uri = new Uri(fixture.WriteOverride("fr", text)).AbsoluteUri;
+        string Definition(Ramf2DiagnosticLspTests.Session session) => session.Request("textDocument/definition", Position(uri, 2, 3))["result"]!.AsArray().Single()!["uri"]!.GetValue<string>();
+        foreach (bool formerClient in new[] { true, false })
+        {
+            using var session = new Ramf2DiagnosticLspTests.Session(fixture.Root);
+            var initialize = new JsonObject { ["rootUri"] = new Uri(fixture.Root).AbsoluteUri, ["capabilities"] = new JsonObject() };
+            if (formerClient) initialize["initializationOptions"] = new JsonObject { ["runicConfigurationSync"] = true, ["runicProtocol"] = 2 };  // rax-rename: keep
+            session.Request("initialize", initialize);
+            session.Notify("textDocument/didOpen", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri, ["text"] = text, ["version"] = 1 } });
+            string libraryUri = Definition(session);
+            string scheme = formerClient ? "runic-library" : "rax-library", otherScheme = formerClient ? "rax-library" : "runic-library";  // rax-rename: keep
+            Assert.True(libraryUri.StartsWith(scheme + ":/acme.table/en.ramf2?project=", StringComparison.Ordinal), libraryUri);
+            string other = string.Concat(otherScheme, libraryUri.AsSpan(scheme.Length));
+            foreach (string request in new[] { "rax/libraryDocument", "runic/libraryDocument" })  // rax-rename: keep
+                foreach (string document in new[] { libraryUri, other })
+                    Assert.Equal(PackedLibraryFixture.LibraryEnglish, session.Request(request, new JsonObject { ["uri"] = document })["result"]!["text"]!.GetValue<string>(), request + " " + document);
+        }
+
+        // A package packed before the rename ships the former format: its source (.rmf2) is a library document too.
+        string package = Path.Combine(fixture.Root, "packages", "acme.table", "1.0.0"), former = Path.Combine(package, "runic", PackedLibraryFixture.Catalog);  // rax-rename: keep
+        Directory.CreateDirectory(former);
+        File.WriteAllText(Path.Combine(former, "runic.json"), PackedLibraryFixture.LibraryProject);  // rax-rename: keep
+        File.WriteAllText(Path.Combine(former, "en.rmf2"), PackedLibraryFixture.LibraryEnglish);  // rax-rename: keep
+        File.WriteAllText(Path.Combine(former, "de.rmf2"), PackedLibraryFixture.LibraryGerman);  // rax-rename: keep
+        Directory.Delete(fixture.LibraryRoot, recursive: true);
+        string assets = Path.Combine(fixture.Root, "app", "obj", "project.assets.json");
+        string listed = File.ReadAllText(assets), files = "\"rax/acme.table/catalog.props\",\"rax/acme.table/contract.json\",\"rax/acme.table/de.ramf2\",\"rax/acme.table/en.ramf2\",\"rax/acme.table/rax.json\"";
+        Assert.Contains(files, listed);
+        File.WriteAllText(assets, listed.Replace(files, "\"runic/acme.table/de.rmf2\",\"runic/acme.table/en.rmf2\",\"runic/acme.table/runic.json\"", StringComparison.Ordinal));  // rax-rename: keep
+        using (var session = new Ramf2DiagnosticLspTests.Session(fixture.Root))
+        {
+            session.Request("initialize", new JsonObject { ["rootUri"] = new Uri(fixture.Root).AbsoluteUri, ["capabilities"] = new JsonObject() });
+            session.Notify("textDocument/didOpen", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri, ["text"] = text, ["version"] = 1 } });
+            string libraryUri = Definition(session);
+            Assert.True(libraryUri.StartsWith("rax-library:/acme.table/en.rmf2?project=", StringComparison.Ordinal), libraryUri);  // rax-rename: keep
+            Assert.Equal(PackedLibraryFixture.LibraryEnglish, session.Request("rax/libraryDocument", new JsonObject { ["uri"] = libraryUri })["result"]!["text"]!.GetValue<string>());
+        }
     }
 
     [Test, DisplayName("LSP override sources of a catalog no restored package ships report RAXTR0104 and keep syntax diagnostics")]

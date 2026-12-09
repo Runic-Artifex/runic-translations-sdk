@@ -97,6 +97,60 @@ internal sealed class Ramf2ProtocolLspTests
         }
     }
 
+    // A client built before the Runic Artifex rename (DevKit 0.24) names its initialization options in the former spelling.
+    internal static JsonObject FormerInitialize(string root, JsonObject capabilities) => new() {
+        ["rootUri"] = new Uri(root).AbsoluteUri, ["capabilities"] = capabilities,
+        ["initializationOptions"] = new JsonObject { ["runicConfigurationSync"] = true, ["runicProtocol"] = 2 } };  // rax-rename: keep
+
+    [Test, DisplayName("LSP writes its names in the spelling of a former client (DevKit 0.24) and answers both spellings to every client (D096.5)")]
+    public void FormerAndCurrentNames()
+    {
+        var (temporary, englishUri, _) = CreateProject();
+        using (temporary)
+        {
+            foreach (bool former in new[] { true, false })
+            {
+                using Session session = new(_ => { }, _ => { });
+                session.OnServerRequest = request => request["method"]!.GetValue<string>() == "workspace/applyEdit"
+                    ? new JsonObject { ["result"] = new JsonObject { ["applied"] = true } } : new JsonObject { ["result"] = null };
+                JsonNode capabilities = session.Request("initialize", former ? FormerInitialize(temporary.Path, FullClientCapabilities())
+                    : Initialize(temporary.Path, FullClientCapabilities(), protocol: 2))["result"]!["capabilities"]!;
+                // The client's own spelling: experimental.<namespace> with its commands and requests, and the commands it registers.
+                string own = former ? "runic" : "rax";  // rax-rename: keep
+                JsonObject experimental = capabilities["experimental"]!.AsObject();
+                Assert.Equal(own, string.Join(",", experimental.Select(property => property.Key)), experimental.ToJsonString());
+                JsonNode block = experimental[own]!;
+                Assert.Equal(Ramf2LanguageServer.LatestProtocol, block["protocol"]!.GetValue<int>());
+                string[] commands = block["commands"]!.AsArray().Select(command => command!.GetValue<string>()).ToArray();
+                Assert.Equal(string.Join(",", Ramf2LanguageServer.WorkspaceCommands.Select(command => former ? Ramf2LanguageServer.FormerName(command) : command)), string.Join(",", commands));
+                Assert.True(commands.All(command => command.StartsWith(own + ".", StringComparison.Ordinal)), block.ToJsonString());
+                Assert.True(block["requests"]!.AsArray().All(request => request!.GetValue<string>().StartsWith(own + "/", StringComparison.Ordinal)), block.ToJsonString());
+                Assert.Equal(string.Join(",", commands), string.Join(",", capabilities["executeCommandProvider"]!["commands"]!.AsArray().Select(command => command!.GetValue<string>())));
+
+                Open(session, englishUri, "title = Hello {$name}\n");
+                Flush(session, englishUri);
+                // Both spellings of a request answer alike, to either client.
+                string Info(string request) => session.Request(request, new JsonObject { ["textDocument"] = Document(englishUri) })["result"]!.ToJsonString();
+                string current = Info("rax/documentInfo");
+                Assert.Contains("\"catalog\":\"app\"", current);
+                Assert.Equal(current, Info("runic/documentInfo"), "the former spelling of documentInfo");  // rax-rename: keep
+                JsonNode unknown = session.Request("runic/unknown", new JsonObject());  // rax-rename: keep
+                Assert.Equal(-32601, unknown["error"]!["code"]!.GetValue<int>(), unknown.ToJsonString());
+                Assert.Contains("runic/unknown", unknown["error"]!["message"]!.GetValue<string>());  // rax-rename: keep
+                // Both spellings of a command run it.
+                foreach (string command in new[] { "runic.renameInput", "rax.renameInput" })  // rax-rename: keep
+                {
+                    int applied = session.ServerRequests.Count(request => request["method"]!.GetValue<string>() == "workspace/applyEdit");
+                    JsonNode rename = session.Request("workspace/executeCommand", new JsonObject {
+                        ["command"] = command, ["arguments"] = new JsonArray(englishUri, "title", "name", "person") });
+                    Assert.True(rename["error"] is null && rename["result"] is null, command + ": " + rename.ToJsonString());
+                    JsonNode edit = session.ServerRequests.Where(request => request["method"]!.GetValue<string>() == "workspace/applyEdit").Skip(applied).Single();
+                    Assert.Contains("{$person}", edit["params"]!["edit"]!.ToJsonString());
+                }
+            }
+        }
+    }
+
     [Test, DisplayName("LSP gives a generic client without initialization options the standard refactorings (#263)")]
     public void GenericClient()
     {
@@ -190,7 +244,7 @@ internal sealed class Ramf2ProtocolLspTests
             Open(session, englishUri, "title = Hello {$name}\n");
             JsonNode unknown = session.Request("textDocument/inlayHint", new JsonObject { ["textDocument"] = Document(englishUri) });
             Assert.Equal(-32601, unknown["error"]!["code"]!.GetValue<int>(), unknown.ToJsonString());
-            JsonNode unknownRax = session.Request("runic/unknown", new JsonObject());
+            JsonNode unknownRax = session.Request("rax/unknown", new JsonObject());
             Assert.Equal(-32601, unknownRax["error"]!["code"]!.GetValue<int>(), unknownRax.ToJsonString());
             // A request the server cannot carry out is RequestFailed; malformed parameters stay InvalidParams.
             JsonNode refused = session.Request("textDocument/rename", new JsonObject { ["textDocument"] = Document(englishUri), ["position"] = Position(1, 0), ["newName"] = "x" });

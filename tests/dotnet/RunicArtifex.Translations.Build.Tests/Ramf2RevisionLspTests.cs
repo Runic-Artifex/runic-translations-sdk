@@ -43,7 +43,7 @@ internal sealed class Ramf2RevisionLspTests
             Assert.True(_entered.Wait(TimeSpan.FromSeconds(10)), "The request was not held.");
             during();
             // The reader reads in order: once it has seen this cancellation, every notification sent before is queued.
-            int marker = session.Start("runic/libraryCatalogs", new JsonObject());
+            int marker = session.Start("rax/libraryCatalogs", new JsonObject());
             session.Notify("$/cancelRequest", new JsonObject { ["id"] = marker });
             Assert.True(_cancelled.Wait(TimeSpan.FromSeconds(10)), "The reader did not reach the queued notifications.");
             _released.Set();
@@ -134,7 +134,7 @@ internal sealed class Ramf2RevisionLspTests
                 ("textDocument/documentSymbol", Symbols(englishUri)), ("textDocument/foldingRange", Symbols(englishUri)),
                 ("textDocument/semanticTokens/full", Symbols(englishUri)), ("textDocument/hover", AtTitle(englishUri)),
                 ("textDocument/completion", AtTitle(englishUri)), ("textDocument/codeAction", CodeActions(englishUri)),
-                ("runic/message", AtTitle(englishUri)), ("runic/documentInfo", Symbols(englishUri)),
+                ("rax/message", AtTitle(englishUri)), ("rax/documentInfo", Symbols(englishUri)),
             ];
             int germanVersion = 1;
             foreach (var (method, args) in reads)
@@ -149,10 +149,10 @@ internal sealed class Ramf2RevisionLspTests
                 // The save of the request's own document: the disk now holds its buffer.
                 AssertAnswered(hold.WhilePending(session, method, args, Saved(session, englishUri, english)), method + " after its document was saved");
                 File.WriteAllText(temporary.Resolve("app", "en.ramf2"), English);
-                session.Request("runic/libraryCatalogs", new JsonObject());
+                session.Request("rax/libraryCatalogs", new JsonObject());
             }
-            JsonNode message = hold.WhilePending(session, "runic/message", AtTitle(englishUri), Saved(session, germanUri, German));
-            AssertAnswered(message, "runic/message");
+            JsonNode message = hold.WhilePending(session, "rax/message", AtTitle(englishUri), Saved(session, germanUri, German));
+            AssertAnswered(message, "rax/message");
             Assert.Equal("title", message["result"]!["key"]!.GetValue<string>());
         }
     }
@@ -178,7 +178,7 @@ internal sealed class Ramf2RevisionLspTests
                 Watched(session, englishUri)), "documentSymbol after an external change to its document");
             // rax.json changes the catalog every semantic request reads, but not a document's syntax.
             string manifest = Uri(temporary, "app", "rax.json");
-            AssertContentModified(hold.WhilePending(session, "runic/message", AtTitle(englishUri), Watched(session, manifest)), "runic/message after rax.json changed");
+            AssertContentModified(hold.WhilePending(session, "rax/message", AtTitle(englishUri), Watched(session, manifest)), "rax/message after rax.json changed");
             AssertContentModified(hold.WhilePending(session, "textDocument/codeAction", CodeActions(englishUri),
                 () => session.Notify("workspace/didChangeConfiguration", new JsonObject { ["settings"] = new JsonObject() })), "codeAction after a configuration change");
             AssertAnswered(hold.WhilePending(session, "textDocument/documentSymbol", Symbols(englishUri), Watched(session, manifest)), "documentSymbol after rax.json changed");

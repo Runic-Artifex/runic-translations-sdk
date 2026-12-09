@@ -17,7 +17,7 @@ namespace RunicArtifex.Translations.Tool;
 // base text, and definition opens the library source as a read-only rax-library: document.
 internal sealed partial class Ramf2LanguageServer
 {
-    /// <summary>The URI scheme of the read-only library documents that definition opens (<c>runic/libraryDocument</c>).</summary>
+    /// <summary>The URI scheme of the read-only library documents that definition opens (<c>rax/libraryDocument</c>).</summary>
     internal const string LibraryScheme = "rax-library";
 
     // The dependency resolution per project, reused while rax.json and the restore/npm inputs are unchanged.
@@ -213,25 +213,26 @@ internal sealed partial class Ramf2LanguageServer
         {
             string path = Path.GetFullPath(location.Value.Path);
             if (!TryReadProjectFile(path, out string text, out TranslationSource? encoded) || encoded is null) continue;
-            locations.Add((JsonNode)new JsonObject { ["uri"] = LibraryUri(context.Project, catalog.Dependency, path), ["range"] = Range(text, encoded, location.Value) });
+            locations.Add((JsonNode)new JsonObject { ["uri"] = LibraryUri(ClientLibraryScheme, context.Project, catalog.Dependency, path), ["range"] = Range(text, encoded, location.Value) });
         }
         return locations;
     }
 
-    // rax-library:/<catalog>/<path in the packed catalog>?project=<file URI of the application's rax.json>
-    private static string LibraryUri(string project, TranslationDependencyCatalog dependency, string path)
+    // rax-library:/<catalog>/<path in the packed catalog>?project=<file URI of the application's rax.json>, in the
+    // client's spelling of the scheme.
+    private static string LibraryUri(string scheme, string project, TranslationDependencyCatalog dependency, string path)
     {
         string relative = Path.GetRelativePath(dependency.Root, path).Replace('\\', '/');
-        return LibraryScheme + ":/" + Uri.EscapeDataString(dependency.Catalog) + "/" + string.Join("/", relative.Split('/').Select(Uri.EscapeDataString)) +
+        return scheme + ":/" + Uri.EscapeDataString(dependency.Catalog) + "/" + string.Join("/", relative.Split('/').Select(Uri.EscapeDataString)) +
             "?project=" + Uri.EscapeDataString(new Uri(Path.Combine(project, "rax.json")).AbsoluteUri);
     }
 
-    // runic/libraryDocument { uri }: the text of a library source behind a rax-library: URI. Only sources of a catalog that
-    // an installed package of that project ships can be read.
+    // rax/libraryDocument { uri }: the text of a library source behind a rax-library: URI (or the former scheme's). Only
+    // sources of a catalog that an installed package of that project ships can be read, in either catalog format.
     private JsonObject LibraryDocument(JsonObject args)
     {
         var uri = new Uri(args["uri"]?.GetValue<string>() ?? throw new ArgumentException("Missing library document URI."));
-        if (uri.Scheme != LibraryScheme) throw new ArgumentException("Not a library document URI.");
+        if (!IsLibraryScheme(uri.Scheme)) throw new ArgumentException("Not a library document URI.");
         string query = uri.Query.TrimStart('?');
         string? project = query.Split('&').Select(part => part.Split('=', 2)).Where(part => part.Length == 2 && part[0] == "project").Select(part => Uri.UnescapeDataString(part[1])).FirstOrDefault();
         if (project is null) throw new ArgumentException("The library document URI names no project.");
@@ -242,12 +243,12 @@ internal sealed partial class Ramf2LanguageServer
         TranslationDependencyCatalog catalog = resolution.Catalogs.FirstOrDefault(item => item.Catalog == segments[0])
             ?? throw new ArgumentException($"No installed package ships catalog '{segments[0]}'.");
         string path = Path.GetFullPath(Path.Combine([catalog.Root, .. segments[1..]]));
-        if (!TranslationDependencyCatalogs.IsWithin(catalog.Root, path) || !path.EndsWith(".ramf2", StringComparison.OrdinalIgnoreCase) && !path.EndsWith(".mf2", StringComparison.OrdinalIgnoreCase) || !File.Exists(path))
+        if (!TranslationDependencyCatalogs.IsWithin(catalog.Root, path) || !TranslationCatalogFormats.IsResourceSource(path) && !path.EndsWith(".mf2", StringComparison.OrdinalIgnoreCase) || !File.Exists(path))
             throw new ArgumentException("Unknown library document.");
         return new JsonObject { ["uri"] = uri.OriginalString, ["text"] = File.ReadAllText(path, Utf8), ["catalog"] = catalog.Catalog, ["package"] = catalog.Display };
     }
 
-    // runic/libraryCatalogs { uri }: the installed library catalogs of the project of a file (or of a rax.json), whether
+    // rax/libraryCatalogs { uri }: the installed library catalogs of the project of a file (or of a rax.json), whether
     // rax.json overrides each, and for the overridden ones their locales, messages and overrides.
     private JsonObject LibraryCatalogs(JsonObject args)
     {

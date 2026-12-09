@@ -65,8 +65,8 @@ internal sealed class Ramf2PreviewLspTests
         Assert.Contains("is not available", Render(session, uri, "de", timeZone: "Mars/Olympus_Mons")["error"]?["message"]?.GetValue<string>() ?? "");
         Assert.Contains("not a valid BCP 47 tag", Render(session, uri, "de", "--")["error"]?["message"]?.GetValue<string>() ?? "");
 
-        // runic/message lists the configured pseudo-locales; the preview generates them like a --pseudo-locales build.
-        JsonNode info = session.Request("runic/message", new JsonObject
+        // rax/message lists the configured pseudo-locales; the preview generates them like a --pseudo-locales build.
+        JsonNode info = session.Request("rax/message", new JsonObject
         {
             ["textDocument"] = new JsonObject { ["uri"] = uri },
             ["position"] = new JsonObject { ["line"] = 0, ["character"] = 1 },
@@ -87,8 +87,8 @@ internal sealed class Ramf2PreviewLspTests
     [Test, DisplayName("LSP reads rax.json as the compiler does: a UTF-8 BOM keeps the pseudo-locales, a duplicate member is the compiler's diagnostic")]
     public void ManifestWithBomOrDuplicateMember()
     {
-        // A BOM, as Visual Studio saves rax.json: runic/message still lists en-XA, the preview generates it, and
-        // runic/documentInfo still names the catalog.
+        // A BOM, as Visual Studio saves rax.json: rax/message still lists en-XA, the preview generates it, and
+        // rax/documentInfo still names the catalog.
         using (TemporaryDirectory temporary = new())
         {
             File.WriteAllBytes(temporary.Resolve("rax.json"), [0xEF, 0xBB, 0xBF, .. System.Text.Encoding.UTF8.GetBytes(Project)]);
@@ -100,13 +100,13 @@ internal sealed class Ramf2PreviewLspTests
                 Assert.Equal("en-XA", string.Join(',', message["result"]!["pseudoLocales"]!.AsArray().Select(item => item!.GetValue<string>())));
                 JsonNode pseudo = Render(session, uri, "en-XA", timeZone: "utc");
                 Assert.True(pseudo["error"] is null && Text(pseudo).StartsWith('['), pseudo.ToJsonString());
-                JsonNode info = session.Request("runic/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri } });
+                JsonNode info = session.Request("rax/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri } });
                 Assert.Equal("app", info["result"]?["catalog"]?.GetValue<string>());
                 Assert.Equal("en", info["result"]?["baseLocale"]?.GetValue<string>());
             }
         }
 
-        // A duplicate member: runic/message answers (no -32602), and an en-XA preview fails with the compiler's diagnostic.
+        // A duplicate member: rax/message answers (no -32602), and an en-XA preview fails with the compiler's diagnostic.
         using (TemporaryDirectory temporary = new())
         {
             File.WriteAllText(temporary.Resolve("rax.json"), Project.Replace("\"catalog\":\"app\"", "\"catalog\":\"app\",\"catalog\":\"app\"", StringComparison.Ordinal));
@@ -117,7 +117,7 @@ internal sealed class Ramf2PreviewLspTests
                 Assert.True(message["error"] is null && message["result"] is JsonObject, message.ToJsonString());
                 JsonNode pseudo = Render(session, uri, "en-XA", timeZone: "utc");
                 Assert.Contains("Duplicate JSON property 'catalog'", pseudo["error"]?["message"]?.GetValue<string>() ?? pseudo.ToJsonString());
-                JsonNode info = session.Request("runic/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri } });
+                JsonNode info = session.Request("rax/documentInfo", new JsonObject { ["textDocument"] = new JsonObject { ["uri"] = uri } });
                 Assert.True(info["error"] is null, info.ToJsonString());
             }
         }
@@ -133,7 +133,7 @@ internal sealed class Ramf2PreviewLspTests
             return (session, uri);
         }
 
-        static JsonNode Message(Session session, string uri) => session.Request("runic/message", new JsonObject
+        static JsonNode Message(Session session, string uri) => session.Request("rax/message", new JsonObject
         {
             ["textDocument"] = new JsonObject { ["uri"] = uri },
             ["position"] = new JsonObject { ["line"] = 0, ["character"] = 1 },

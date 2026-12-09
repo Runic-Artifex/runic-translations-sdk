@@ -43,10 +43,12 @@ The command is hidden from `rax-translations --help`. See
   characters, and the error codes in [Protocol revisions](#protocol-revisions).
 - **The `experimental.rax` protocol.** The capability key
   `capabilities.experimental.rax` is covered, with its members `protocol`,
-  `commands` and `requests`. So are each listed `runic.*` command and `runic/*`
+  `commands` and `requests`. So are each listed `rax.*` command and `rax/*`
   request, with their arguments, results and errors, the meaning of protocol
   revision 2, and the `initializationOptions` the server reads
-  (`raxConfigurationSync`, and `runicProtocol` for choosing a later revision).
+  (`raxConfigurationSync`, and `raxProtocol` for choosing a later revision),
+  and the former names of all of them that the server also answers
+  ([Names from before the rename](#names-from-before-the-rename)).
 
 The `initialize` result a client receives is pinned by a golden snapshot test
 (`tests/dotnet/RunicArtifex.Translations.Build.Tests/Fixtures/lsp-initialize-result.json`).
@@ -81,7 +83,7 @@ capabilities, members, commands, requests and code-action kinds.
 - **`experimental.rax`.** A change to an existing command, request, result
   or initialization option is a new protocol revision, never a silent change.
   The server offers a new revision only to a client that asks for it with
-  `initializationOptions.runicProtocol` and advertises it in
+  `initializationOptions.raxProtocol` and advertises it in
   `experimental.rax.protocol`. Every other client keeps getting revision 2
   for the rest of the major version. Removing revision 2, or renaming or
   removing the capability key, waits for a major release.
@@ -129,8 +131,8 @@ change the client sent while it was pending affects its result:
 
 - The outline, folding ranges, semantic tokens, formatting and `prepareRename`
   depend on the request's document only.
-- Hover, completion, the code-action listing, `runic/message` and
-  `runic/documentInfo` also depend on the project: `rax.json`, the review
+- Hover, completion, the code-action listing, `rax/message` and
+  `rax/documentInfo` also depend on the project: `rax.json`, the review
   files, the restore and install state of library catalogs and
   `workspace/didChangeConfiguration`.
 - Requests that return edits or locations in other files (`rename`,
@@ -149,14 +151,14 @@ describes, carries the document's latest version, and never follows a
 publication of a newer version. Requests do not wait for validation:
 
 - Completion, the outline, folding, semantic tokens, formatting,
-  `prepareRename`, `runic/message` and `runic/documentInfo` never need it.
+  `prepareRename`, `rax/message` and `rax/documentInfo` never need it.
 - Hover shows the message's compiled contract and review state from the latest
   finished validation, which can be a few changes old while a newer one runs,
   and none of them before the first validation of the catalog finishes.
 - The code-action listing offers the catalog's own quick fixes (RAXTR0095,
   **Mark … reviewed**) once the validation of the current text has finished; a
   client asks again when the diagnostics change.
-- Rename, refactorings, `runic.*` commands and `codeAction/resolve` compute
+- Rename, refactorings, `rax.*` commands and `codeAction/resolve` compute
   their edits from the current text, and compile the catalog when they need to.
 
 | Area | Methods |
@@ -168,7 +170,7 @@ publication of a newer version. Requests do not wait for validation:
 | Code actions | `textDocument/codeAction` with `codeAction/resolve`: `quickfix`, `refactor.extract` and `refactor.inline` |
 | Server to client | `client/registerCapability` (file watchers), `window/showMessageRequest` (a confirmation), `workspace/applyEdit` (command edits), `$/cancelRequest` (a cancelled confirmation or edit) |
 | Commands | `workspace/executeCommand`: `rax.extractGroup`, `rax.inlineResource`, `rax.markReviewed`, `rax.preview`, `rax.renderPreview`, `rax.renameInput`, `rax.renameSlot`, `rax.renameResource` |
-| Runic requests | `runic/documentInfo` (project, catalog, base locale and locale of a file), `runic/message` (the resource at the cursor and its inputs, slots and locales), `runic/libraryCatalogs` and `runic/libraryDocument` (installed library catalogs, for [override sources](composition.md)) |
+| Runic requests | `rax/documentInfo` (project, catalog, base locale and locale of a file), `rax/message` (the resource at the cursor and its inputs, slots and locales), `rax/libraryCatalogs` and `rax/libraryDocument` (installed library catalogs, for [override sources](composition.md); definition opens a library source as a read-only `rax-library:` document) |
 
 Edits that create files (Extract Group, Inline Resource) need the client's
 `create` resource operation; without it the server offers no Extract or Inline
@@ -179,19 +181,32 @@ promises to send its unsaved `rax.json` buffers; without it the server refuses
 such refactors rather than overwrite unsaved configuration. A client that does
 not open `rax.json` with this server, as most generic clients, leaves it out.
 
+## Names from before the rename
+
+The Runic Artifex rename (Translations 0.17) renamed the protocol's names. A
+client built before it, such as Runic DevKit 0.24, uses the former ones: <!-- rax-rename: keep -->
+`experimental.runic`, the `runic.*` commands, the `runic/*` requests, `runic-library:` documents, <!-- rax-rename: keep -->
+and the options `runicConfigurationSync` and `runicProtocol`. <!-- rax-rename: keep -->
+The server answers both spellings through 1.0.x (D096.5): every client may send
+a request, command, option or library document URI in either spelling. A client
+whose initialization options use only the former names gets the names the
+server writes in that spelling too: its capabilities (`experimental` and
+`executeCommandProvider`), the commands of its code actions and the URIs of
+library documents. Every other client gets the current names.
+
 ## Protocol revisions
 
 The server speaks revision 2 of the Runic protocol and advertises it in
 `capabilities.experimental.rax.protocol`. A client needs no initialization
-option for it: `initializationOptions.runicProtocol` is ignored, so a client that
+option for it: `initializationOptions.raxProtocol` is ignored, so a client that
 sends none, `1` or a higher number gets revision 2. A later revision will be
-negotiated through `runicProtocol` and `experimental.rax`, never changed
+negotiated through `raxProtocol` and `experimental.rax`, never changed
 silently.
 
 
 | Area | Revision 2 |
 | --- | --- |
-| Negotiation | `capabilities.experimental.rax` is `{ "protocol": 2, "commands": [...], "requests": [...] }`, listing the `runic.*` commands and `runic/*` requests; `serverInfo.version` is the tool's version (`0.15.0`) |
+| Negotiation | `capabilities.experimental.rax` is `{ "protocol": 2, "commands": [...], "requests": [...] }`, listing the `rax.*` commands and `rax/*` requests; `serverInfo.version` is the tool's version (`0.15.0`) |
 | Rename (F2) | `renameProvider.prepareProvider`. `prepareRename` returns the name and its range for a resource or group name, an MF2 local or caller input (without its `$`) and a slot reference (`ref=` of `#link`, `#action` or `#icon`), and `null` elsewhere. `rename` renames inputs and slots in every locale's resource, and updates slot contracts in `rax.json` |
 | Rename in a mixed workspace | A resource rename in a workspace that contains application sources (`.cs`, `.ts`, `.svelte` and others) asks with `window/showMessageRequest` whether to rename in resource sources only, since Runic does not update call sites. The server asks whether or not the client advertises `window.showMessage`, because Visual Studio 2026 advertises no `window` capabilities but shows the request. Declining, or answering `null`, returns no edit. A client that answers the request with an error (such as `MethodNotFound`) gets the refusal. A client that never answers leaves the rename waiting until the client cancels it |
 | Refactor code actions | `refactor.extract` on a group's name: "Extract group 'shop' to shop/en.ramf2". `refactor.inline` in a resource: one "Inline into ../en.ramf2" per resource of the same locale in an ancestor directory of its source root. A client with `textDocument.codeAction.resolveSupport` gets them without their edit, whatever properties it lists, and resolves them with `codeAction/resolve` against the document version and source revision they were offered for, like quick fixes; they answer `ContentModified` when the document changed since. A client without `resolveSupport` gets the edit in the action. Extract needs the client's `create` resource operation. Inline deletes the inlined file; for a client without `delete` it empties the file instead and says so in the title: "Inline into ../en.ramf2 (leaves en.ramf2 empty)". An empty resource adds nothing to the catalog; delete it when convenient |
@@ -200,8 +215,8 @@ silently.
 | Errors | `MethodNotFound` (-32601) for an unknown request, `InvalidParams` (-32602) for malformed parameters, `RequestFailed` (-32803) for a request that cannot be carried out |
 
 **Revision 1 was removed in 0.15.** Translations 0.13 spoke only revision 1,
-and 0.14 kept it for a client without `runicProtocol: 2`. In revision 1 the
-`runic.*` refactoring commands returned their `WorkspaceEdit` for the client to
+and 0.14 kept it for a client without `runicProtocol: 2`. In revision 1 the <!-- rax-rename: keep -->
+`runic.*` refactoring commands returned their `WorkspaceEdit` for the client to <!-- rax-rename: keep -->
 apply, there was no `prepareRename` and there were no refactor code actions, every
 failure was `InvalidParams`, an unknown request answered `null`, and
 `serverInfo.version` was `1`. From 0.15 every client gets revision 2:

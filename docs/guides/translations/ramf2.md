@@ -773,7 +773,7 @@ resource-source transaction is the opt-in boundary; callers must update native
 application call sites separately.
 Local-variable rename uses parsed symbol locations and rejects capture of an
 existing variable. Quoted literals and ordinary message text are preserved.
-The server applies the edits of the `runic.*` refactoring commands through
+The server applies the edits of the `rax.*` refactoring commands through
 `workspace/applyEdit`; a client without `workspace.applyEdit` receives the
 `WorkspaceEdit` instead. Extract and Inline code actions are resolved against the
 document revision they were offered for. File-changing commands and actions need

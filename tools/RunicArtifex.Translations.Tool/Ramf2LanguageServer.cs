@@ -75,7 +75,7 @@ internal sealed partial class Ramf2LanguageServer
     private long _outboxSequence;
     // Whether each project uses the direct MF2 layout, which decides a file's locale. Recorded
     // whenever the project is loaded and dropped on project, configuration and watched-file
-    // changes, so runic/documentInfo does not read the catalog from disk on every editor switch.
+    // changes, so rax/documentInfo does not read the catalog from disk on every editor switch.
     private readonly Dictionary<string, bool> _projectLayouts = new(PathComparer);
     private const int MaximumPublishedProjectFiles = 2_000;
     private static readonly Regex DocumentedDiagnosticId = new("^RAXTR[0-9]{4}$", RegexOptions.CultureInvariant);
@@ -147,7 +147,7 @@ internal sealed partial class Ramf2LanguageServer
     // The requests this server answers. Any other request is answered with MethodNotFound.
     private static readonly HashSet<string> RequestMethods = new(StringComparer.Ordinal) {
         "initialize", "shutdown", "codeAction/resolve", "workspace/executeCommand",
-        "runic/documentInfo", "runic/message", "runic/libraryCatalogs", "runic/libraryDocument",
+        "rax/documentInfo", "rax/message", "rax/libraryCatalogs", "rax/libraryDocument",
         "textDocument/codeAction", "textDocument/semanticTokens/full", "textDocument/documentSymbol", "textDocument/foldingRange",
         "textDocument/formatting", "textDocument/hover", "textDocument/completion", "textDocument/definition",
         "textDocument/references", "textDocument/rename", "textDocument/prepareRename",
@@ -168,7 +168,8 @@ internal sealed partial class Ramf2LanguageServer
         Task<int> worker = Task.Run(() => {
             foreach (var item in queue.GetConsumingEnumerable())
             {
-                var request = item.Request; string method = request["method"]?.GetValue<string>() ?? "";
+                // A former request or command name is answered as the current one (D096.5, Ramf2LanguageServer.FormerNames.cs).
+                var request = item.Request; string requested = request["method"]?.GetValue<string>() ?? ""; string method = CurrentName(requested);
                 JsonNode? id = request["id"]?.DeepClone();
                 JsonObject parameters = request["params"] as JsonObject ?? new JsonObject();
                 _requestCancellation = item.Cancellation.Token; _processedRevision = item.Revision; _editApplied = false;
@@ -180,7 +181,7 @@ internal sealed partial class Ramf2LanguageServer
                     // Tests can coordinate the in-process worker through the
                     // internal constructor. The production stdio entry point
                     // never supplies a hook or exposes a barrier method.
-                    _beforeRequest?.Invoke(method);
+                    _beforeRequest?.Invoke(requested);
                     if (method == "exit") return _shutdown ? 0 : 1;
                     if (_settleDiagnostics && id is not null && method is not ("initialize" or "shutdown"))
                     {
@@ -188,7 +189,7 @@ internal sealed partial class Ramf2LanguageServer
                         // Their publications go out before the response, as when validation ran on the worker.
                         lock (_revisionGate) if (item.Revision == _latestRevision) SendPublications();
                     }
-                    if (id is not null && !RequestMethods.Contains(method)) throw new MethodNotFoundException(method);
+                    if (id is not null && !RequestMethods.Contains(method)) throw new MethodNotFoundException(requested);
                     JsonNode? result = Handle(method, parameters);
                     lock (_revisionGate)
                     {
@@ -376,7 +377,7 @@ internal sealed partial class Ramf2LanguageServer
         if (method == ValidatedMethod) { ApplyValidations(); return null; }
         if (method == "initialize")
         {
-            _configurationSync = args["initializationOptions"]?["raxConfigurationSync"]?.GetValue<bool>() == true;
+            ReadInitializationOptions(args["initializationOptions"]);
             _codeDescriptionSupport = args["capabilities"]?["textDocument"]?["publishDiagnostics"]?["codeDescriptionSupport"]?.GetValue<bool>() == true;
             if (args["workspaceFolders"] is JsonArray folders)
                 foreach (var folder in folders) _workspaceRoots.Add(LocalPath(folder!["uri"]!.GetValue<string>()));
@@ -432,11 +433,11 @@ internal sealed partial class Ramf2LanguageServer
             FlushDiagnostics();
             return null;
         }
-        if (method == "runic/libraryCatalogs") return LibraryCatalogs(args);
-        if (method == "runic/libraryDocument") return LibraryDocument(args);
+        if (method == "rax/libraryCatalogs") return LibraryCatalogs(args);
+        if (method == "rax/libraryDocument") return LibraryDocument(args);
         if (method == "workspace/executeCommand")
         {
-            string command = args["command"]!.GetValue<string>();
+            string command = CurrentName(args["command"]!.GetValue<string>());
             JsonArray arguments = args["arguments"]!.AsArray();
             string sourceUri = arguments[0]!.GetValue<string>(); string sourcePath = LocalPath(sourceUri);
             var workspace = Workspace(sourcePath);
@@ -549,7 +550,7 @@ internal sealed partial class Ramf2LanguageServer
             finally { FlushDiagnostics(); }
             return null;
         }
-        if (method == "runic/documentInfo") return DocumentInfo(uri);
+        if (method == "rax/documentInfo") return DocumentInfo(uri);
         if (Path.GetFileName(LocalPath(uri)) == "rax.json") return null;
         if (method == "textDocument/codeAction")
         {
@@ -580,7 +581,7 @@ internal sealed partial class Ramf2LanguageServer
                 paths ??= reviewed is not null ? Ramf2MessageKeys.Paths(reviewed) : new Dictionary<string, IReadOnlyList<string>>();
                 string title = $"Mark the '{item.Entry.Locale}' translation of '{Ramf2MessageKeys.Display(paths, item.Entry.Key)}' reviewed ({TranslationReviewFile.StateText(item.Entry.State)})";
                 actions.Add((JsonNode)new JsonObject { ["title"] = title, ["kind"] = "quickfix",
-                    ["command"] = new JsonObject { ["title"] = title, ["command"] = "rax.markReviewed",
+                    ["command"] = new JsonObject { ["title"] = title, ["command"] = ClientName("rax.markReviewed"),
                         ["arguments"] = new JsonArray((JsonNode)JsonValue.Create(uri), JsonValue.Create(item.Entry.Key), JsonValue.Create(item.Entry.Locale)) } });
             }
             foreach (JsonNode refactor in RefactorActions(uri, buffer, from, to, only)) actions.Add(refactor);
@@ -635,7 +636,7 @@ internal sealed partial class Ramf2LanguageServer
         // just read: its nodes are the buffer's (Ramf2ResourceReader.Analyze is Read plus a second parse of every message
         // for diagnostics), so a request after typing parses the document once instead of twice (#271).
         Ramf2ResourceDocument syntax = method is "textDocument/hover" or "textDocument/completion" or "textDocument/definition" or
-            "textDocument/references" or "runic/message" ? ReadWorkspaceDocument(LocalPath(uri), uri) ?? buffer.Syntax : buffer.Syntax;
+            "textDocument/references" or "rax/message" ? ReadWorkspaceDocument(LocalPath(uri), uri) ?? buffer.Syntax : buffer.Syntax;
         Ramf2ResourceNode? entry = syntax.Nodes.LastOrDefault(n => n.Location.StartByte <= atByte && atByte <= n.Location.StartByte + n.Location.LengthBytes);
         // An override source of a library catalog: completion, hover and definition come from the packed library.
         if (method is "textDocument/hover" or "textDocument/completion" or "textDocument/definition" && OverrideContextOf(uri) is { } library)
@@ -645,7 +646,7 @@ internal sealed partial class Ramf2LanguageServer
                 "textDocument/completion" => LibraryCompletion(library, entry, atByte),
                 _ => LibraryDefinition(library, entry),
             };
-        if (method == "runic/message")
+        if (method == "rax/message")
         {
             if (entry is null) throw new TranslationAuthoringException("Place the cursor inside a resource or group.");
             string sourcePath = LocalPath(uri); var workspace = ReadWorkspace(sourcePath, uri);
@@ -755,13 +756,14 @@ internal sealed partial class Ramf2LanguageServer
         return null;
     }
     internal static readonly string[] WorkspaceCommands = ["rax.extractGroup", "rax.inlineResource", "rax.markReviewed", "rax.preview", "rax.renameInput", "rax.renameSlot", "rax.renameResource", "rax.renderPreview"];
-    internal static readonly string[] RaxRequests = ["runic/documentInfo", "runic/libraryCatalogs", "runic/libraryDocument", "runic/message"];
+    internal static readonly string[] RaxRequests = ["rax/documentInfo", "rax/libraryCatalogs", "rax/libraryDocument", "rax/message"];
 
-    // experimental.rax: the protocol revision the server speaks and the Runic commands and requests it answers.
-    private static JsonObject RaxCapability() => new() {
+    // experimental.rax (experimental.runic for a former client): the protocol revision the server speaks and the Runic
+    // commands and requests it answers, in the client's spelling. The server answers both spellings to every client.
+    private JsonObject RaxCapability() => new() {
         ["protocol"] = LatestProtocol,
-        ["commands"] = new JsonArray(WorkspaceCommands.Select(command => (JsonNode)JsonValue.Create(command)).ToArray()),
-        ["requests"] = new JsonArray(RaxRequests.Select(request => (JsonNode)JsonValue.Create(request)).ToArray()),
+        ["commands"] = new JsonArray(WorkspaceCommands.Select(command => (JsonNode)JsonValue.Create(ClientName(command))).ToArray()),
+        ["requests"] = new JsonArray(RaxRequests.Select(request => (JsonNode)JsonValue.Create(ClientName(request))).ToArray()),
     };
 
     // The server's capabilities. serverInfo.version is the tool's version (Translations release).
@@ -772,9 +774,9 @@ internal sealed partial class Ramf2LanguageServer
             ["referencesProvider"] = true, ["foldingRangeProvider"] = true, ["hoverProvider"] = true, ["definitionProvider"] = true,
             ["documentFormattingProvider"] = true, ["renameProvider"] = new JsonObject { ["prepareProvider"] = true },
             ["codeActionProvider"] = new JsonObject { ["codeActionKinds"] = new JsonArray("quickfix", "refactor.extract", "refactor.inline"), ["resolveProvider"] = true },
-            ["executeCommandProvider"] = new JsonObject { ["commands"] = new JsonArray(WorkspaceCommands.Select(command => (JsonNode)JsonValue.Create(command)).ToArray()) },
+            ["executeCommandProvider"] = new JsonObject { ["commands"] = new JsonArray(WorkspaceCommands.Select(command => (JsonNode)JsonValue.Create(ClientName(command))).ToArray()) },
             ["completionProvider"] = new JsonObject { ["triggerCharacters"] = new JsonArray("$", ":", "#", "/", "=") },
-            ["experimental"] = new JsonObject { ["rax"] = RaxCapability() },
+            ["experimental"] = new JsonObject { [_formerClient ? FormerNamespace : CurrentNamespace] = RaxCapability() },
         },
         ["serverInfo"] = new JsonObject { ["name"] = "Runic RAMF2", ["version"] = Program.Version },
     };
@@ -1160,7 +1162,7 @@ internal sealed partial class Ramf2LanguageServer
         return workspace;
     }
 
-    // The workspace of read requests (hover, completion, definition, references, runic/message) per project, kept while the
+    // The workspace of read requests (hover, completion, definition, references, rax/message) per project, kept while the
     // project's saved files and set of open buffers stay as they were, with a changed buffer updated in place
     // (Ramf2Workspace.Update re-reads that file only). Building one walks the project and compares every source with the
     // syntax cache: 6-28 ms per request at 20,000 messages x 10 locales, most of a hover or a completion (#271). It is
