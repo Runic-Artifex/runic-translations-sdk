@@ -373,8 +373,8 @@ test("publishing needs the train gate (row P-tr), and every managed CI job can b
   const { candidate, train, publish } = workflow("publish-preview.yml").jobs;
   expect(publish.needs).toEqual(["candidate", "train"]);
   expect(train.needs).toBe("candidate");
-  // Every run has the gate, the dry run too; only train-gate false (the rename releases, D079.12) skips it, and a skipped
-  // gate lets the publish go on while a failed or cancelled one blocks it (the publish condition above).
+  // Every run has the gate, the dry run too; only train-gate false skips it (0.17.0, the rename release, D079.12), and a
+  // skipped gate lets the publish go on while a failed or cancelled one blocks it (the publish condition above).
   expect(train.if).toBe("${{ inputs.train-gate }}");
   expect(workflow("publish-preview.yml").on.workflow_dispatch.inputs["train-gate"]).toEqual({ description: expect.any(String), required: false, type: "boolean", default: true });
   const [reusable, sha] = train.uses.split("@");
@@ -382,9 +382,12 @@ test("publishing needs the train gate (row P-tr), and every managed CI job can b
   expect(sha).toMatch(/^[0-9a-f]{40}$/);
   expect(train.with).toEqual({ row: "P-tr", cli: "published:${{ needs.candidate.outputs.command-line-version }}",
     translations: "run:${{ needs.candidate.outputs.ci-run-id }}", sdk: train.with.sdk, "gate-ref": sha });
-  // rax-sdk's run is selected by commit, never "the newest" (rax-sdk eng/train/README.md, "Run selection by commit").
-  expect(train.with.sdk).toMatch(/^run@[0-9a-f]{40}$/);
+  // sdk's run is selected by commit, never "the newest" (sdk eng/train/README.md, "Run selection by commit"): the
+  // commit of the pinned gate.
+  expect(train.with.sdk).toBe(`run@${sha}`);
   expect(train.permissions).toEqual({ contents: "read", actions: "read" });
+  // The pinned gate (sdk 0.25.0 and later) declares RAX_TRAIN_TOKEN; an undeclared secret fails the workflow.
+  expect(train.secrets).toEqual({ RAX_TRAIN_TOKEN: "${{ secrets.RAX_TRAIN_TOKEN }}" });
   expect(candidate.outputs["command-line-version"]).toBe("${{ steps.command-line.outputs.version }}");
 
   const { jobs } = workflow("ci.yml");
