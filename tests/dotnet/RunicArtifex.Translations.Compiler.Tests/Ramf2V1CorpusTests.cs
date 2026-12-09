@@ -290,8 +290,11 @@ internal sealed class Ramf2V1CorpusTests
     // default-shaped entries, in both digests (C# and ESM).
     // Re-pinned for the bounded contract comparison: the ESM runtime compares markup contracts entry by entry and writes
     // each v3 default entry once, in both digests (ESM only).
-    private const string EncodedOutputDigest = "2c1ce874c992e0f9b0d2fc2507a9aaa4e24f66ed6b52ef015234bf6dfd3f4243";
-    private const string HiddenEncodedOutputDigest = "3b85a4c6876b5264613cb9f43d7ca159f6ce43ca9024dfd7652f6d8820f9244d";
+    // Re-pinned for D096.8 and D096.10: the ESM runtime publishes the shared locale channel under its former name too and
+    // reads locale artifacts of releases from before the Runic Artifex rename in the current spelling, in both digests
+    // (ESM only).
+    private const string EncodedOutputDigest = "b29a205f23af5878bbe1dd588f19cc79feb92c8d47f42e1cb47d798abffecdf8";
+    private const string HiddenEncodedOutputDigest = "1fadde361ee8d1d3221189b5f14a5311a6d637d4b5ec7b2b9677d25ada7e39af";
     private static readonly string[] CorpusSources = ["en.ramf2", "de.ramf2", "fr.ramf2"];
 
     [Test, DisplayName("RAMF2 v1 corpus encoded C# and ESM outputs stay byte-identical and only hide members beside the readable surface")]

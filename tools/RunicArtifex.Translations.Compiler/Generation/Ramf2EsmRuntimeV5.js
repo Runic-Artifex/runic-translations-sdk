@@ -1427,7 +1427,7 @@ export function decodeLocaleArtifactV5(value, tables) {
   if (!isRecord(tables?.ramf2Contract) || !isRecord(tables.messageContracts)) throw new TypeError("The catalog's contract tables are required; import decodeLocaleArtifact from dynamic.js.");
   const captured = snapshotJson(value, limits.maximumDepth, limits.maximumDocumentBytes);
   if (!captured.ok) return failure(`RAXTR0023/${captured.reason}`);
-  const snapshot = captured.value;
+  const snapshot = currentSpelling(captured.value);
   const envelope = validateEnvelope(snapshot, tables); if (envelope) return failure(envelope);
   const entries = [];
   for (const [key, message] of Object.entries(snapshot.messages)) {
@@ -1546,7 +1546,7 @@ export function installOverlayV5(value, tables, options) {
   if (fallback !== null && (typeof fallback !== "string" || !localeSet.has(fallback))) throw new RangeError(`An added locale must fall back to a locale the catalog declares, not '${fallback}'.`);
   const captured = snapshotJson(value, limits.maximumDepth, limits.maximumDocumentBytes);
   if (!captured.ok) return failure(`RAXTR0023/${captured.reason}`);
-  const snapshot = captured.value, envelope = validateOverlayEnvelope(snapshot); if (envelope) return failure(envelope);
+  const snapshot = currentSpelling(captured.value), envelope = validateOverlayEnvelope(snapshot); if (envelope) return failure(envelope);
   // formatData: the CLDR data of the overlay's messages (number records, currency, unit and compact data).
   const formats = artifactFormatData(snapshot); if (formats === null) return failure("RAXTR0023/malformed");
   const locale = snapshot.locale, declared = localeSet.has(locale);
@@ -1944,6 +1944,59 @@ function isRecord(value) { return typeof value === "object" && value !== null &&
 function closedMemberError(value,allowed,required=allowed){if(!isRecord(value))return "malformed-pattern";if(Object.keys(value).some(name=>!allowed.includes(name)))return "unknown-member";return required.every(name=>Object.hasOwn(value,name))?null:"malformed-pattern";}
 function exactKeys(value, names) { if (!isRecord(value)) return false; const actual = Object.keys(value).sort(), expected = [...names].sort(); return actual.length === expected.length && actual.every((name,index) => name === expected[index] && Object.hasOwn(value,name)); }
 function cloneFreeze(value) { if (Array.isArray(value)) return Object.freeze(value.map(cloneFreeze)); if (isRecord(value)) return freezeOwnRecord(Object.keys(value).map(key => [key,cloneFreeze(value[key])])); return value; }
+// A locale artifact of a release from before the Runic Artifex rename (0.8 to 0.16), such as a translation pack made for
+// such a build, is read in the current spelling through 1.0.x (D096.10): its former execution profile is this profile, and
+// Runic's function, option, annotation and markup names in the former namespace, in its messages and its markup contract,
+// are in this namespace, the contract's names re-sorted as the compiler orders them. Only names change, never text;
+// variable and input names cannot hold a colon. With D096.1 its fingerprint is the current build's for the same catalog.
+// Any other snapshot is returned as it is.
+const formerProfile = "rmf2-execution-v2"; // rax-rename: keep
+const formerNamespace = "runic:"; // rax-rename: keep
+function currentSpelling(snapshot) {
+  if (!isRecord(snapshot) || snapshot.profile !== formerProfile) return snapshot;
+  const name = value => typeof value === "string" && value.startsWith(formerNamespace) ? "rax:" + value.slice(formerNamespace.length) : value;
+  // A frozen copy of a record with its members changed; a member the record lacks stays absent.
+  const record = (value, change) => {
+    if (!isRecord(value)) return value;
+    const copy = Object.create(null); for (const key of Object.keys(value)) copy[key] = value[key];
+    change((member, update) => { if (Object.hasOwn(copy, member)) copy[member] = update(copy[member]); }, copy); return Object.freeze(copy);
+  };
+  const members = (value, update) => record(value, (_, copy) => { for (const key of Object.keys(copy)) copy[key] = update(copy[key]); });
+  const list = (value, update) => Array.isArray(value) ? Object.freeze(value.map(update)) : value;
+  const sorted = names => names.sort((left, right) => left < right ? -1 : left > right ? 1 : 0);
+  const named = value => list(value, item => record(item, member => member("name", name)));
+  const expression = value => record(value, member => { member("function", name); member("options", named); member("annotations", named); });
+  const node = value => record(value, (member, copy) => {
+    if (copy.kind === "expression") member("expression", expression);
+    else if (copy.kind === "markup") { member("name", name); member("options", named); member("annotations", named); }
+  });
+  const ast = value => record(value, member => {
+    member("profile", value => value === formerProfile ? profile : value);
+    member("declarations", value => list(value, item => record(item, declaration => declaration("expression", expression))));
+    member("selectors", value => list(value, item => record(item, selector => selector("function", name))));
+    member("variants", value => list(value, item => record(item, variant => variant("nodes", nodes => list(nodes, node)))));
+  });
+  const contracts = value => {
+    if (!isRecord(value)) return value;
+    const copy = Object.create(null);
+    const keys = new Map(Object.keys(value).map(key => [name(key), key]));
+    for (const key of sorted([...keys.keys()])) copy[key] = value[keys.get(key)];
+    return Object.freeze(copy);
+  };
+  const contract = value => record(value, member => {
+    member("contracts", contracts);
+    member("messages", messages => members(messages, entry => record(entry, message => {
+      message("slots", slots => members(slots, slot => record(slot, kind => kind("kind", name))));
+      message("markup", markup => Array.isArray(markup) && markup.every(item => typeof item === "string") ? Object.freeze(sorted(markup.map(name))) : markup);
+    })));
+  });
+  return record(snapshot, member => {
+    member("profile", () => profile);
+    member("messages", messages => members(messages, wrapper => record(wrapper, message => message("ast", ast))));
+    member("markupContract", contract);
+  });
+}
+
 function snapshotJson(value, maximumDepth, maximumBytes) {
   const active = new WeakSet(), state = { bytes: 0, reason: null };
   const consume = count => { state.bytes += count; if (!state.reason && state.bytes > maximumBytes) state.reason = "limit-exceeded"; };
