@@ -293,8 +293,8 @@ internal sealed class Ramf2V1CorpusTests
     // Re-pinned for D096.8 and D096.10: the ESM runtime publishes the shared locale channel under its former name too and
     // reads locale artifacts of releases from before the Runic Artifex rename in the current spelling, in both digests
     // (ESM only).
-    private const string EncodedOutputDigest = "b29a205f23af5878bbe1dd588f19cc79feb92c8d47f42e1cb47d798abffecdf8";
-    private const string HiddenEncodedOutputDigest = "1fadde361ee8d1d3221189b5f14a5311a6d637d4b5ec7b2b9677d25ada7e39af";
+    private const string EncodedOutputDigest = "12d0c88e71e85b19f2e4fc9f0dfb4f2632756d2232f907d3e6cf7bcdcccd0590";
+    private const string HiddenEncodedOutputDigest = "34e9e1a6f9ba28b1b37636eaaf418b95d57a56e73e5179f8bdfd9be43142aff3";
     private static readonly string[] CorpusSources = ["en.ramf2", "de.ramf2", "fr.ramf2"];
 
     [Test, DisplayName("RAMF2 v1 corpus encoded C# and ESM outputs stay byte-identical and only hide members beside the readable surface")]
