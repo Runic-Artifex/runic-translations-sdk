@@ -8,7 +8,7 @@ Pull requests must pass the `verify` job in [CI](.github/workflows/ci.yml), whic
 
 | CI job | Local command |
 | --- | --- |
-| Source checks | `bun eng/generate-cldr.mjs --check`, `bun eng/render-capabilities.mjs --check`, `bun test --timeout 180000 eng/ci/apt-install.test.mjs` (Linux; see [Ubuntu packages in CI](#ubuntu-packages-in-ci)), `bun test eng/ci/platform-changes.test.mjs`, `bun test eng/conformance/vendor.test.mjs` (the vendored conformance core; see [its README](eng/conformance/README.md)), `bun eng/conformance/cli.ts cases` and `bun eng/conformance/cli.ts lint` (the Translations case list and status files), and `actionlint` (available in the rax-sdk development shell) |
+| Source checks | `bun eng/generate-cldr.mjs --check`, `bun eng/render-capabilities.mjs --check`, `bun test --timeout 180000 eng/ci/apt-install.test.mjs` (Linux; see [Ubuntu packages in CI](#ubuntu-packages-in-ci)), `bun test eng/ci/platform-changes.test.mjs`, `bun test eng/conformance/vendor.test.mjs` (the vendored conformance core; see [its README](eng/conformance/README.md)), `bun eng/conformance/cli.ts cases` and `bun eng/conformance/cli.ts lint` (the Translations case list and status files), and `actionlint` (available in the sdk development shell) |
 | Build and test | `bun run test` (heavy; prefer the focused commands in the README while iterating; it includes the compiled corpus check, `bun eng/generate-corpus.mjs --check`), then `bun examples/bun/operation-history/verify.ts`, `bun eng/conformance/cli.ts dotnet-translations` and `bun eng/conformance/cli.ts esm-translations` ([conformance driver](eng/conformance/README.md#translations)) |
 | Packed consumer / SDK 10.0.115 | `bun eng/run.mjs pack`, then `bun eng/verify-sdk-band.mjs --sdk 10.0.115 --dotnet <dotnet>` with SDK 10.0.115 installed beside that `dotnet` (`dotnet-install.sh --version 10.0.115 --install-dir <temporary directory>`): a consumer of the packed packages builds and runs on the 10.0.1xx band (Roslyn 5.0) with the typed catalog and no `CS8032`/`CS9057`, and an older compiler fails with `RAXTR0112`. The generator builds against Roslyn 4.14 (its `Directory.Packages.props`); `RoslynVersionTests` in the Generator suite keeps every shipped Roslyn component at 5.0 or older |
 | Vite in-place message updates / Chromium | `bun run --bun build` in `packages/web/vite-plugin-rax-translations` and in `packages/web/translations-svelte`, then `bun run --bun test:hmr` in `packages/web/translations-svelte` (builds the CLI; set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to a Chromium, such as the `editor` dev shell's) |
@@ -46,7 +46,7 @@ through its pull request, not a second time as a branch push, and a newer push t
 Linux runs every test on every change. The macOS jobs (`Localized formatting / macOS`, `Editor / native window /
 osx-arm64`) and the Windows jobs (`Localized formatting / Windows`, `Editor / native window / win-x64`) only add what
 can behave differently on that platform, so they run only where a change can make a difference there. macOS runners
-are the scarcest (at most 5 macOS jobs at once across rax-sdk, Translations and Command Line).
+are the scarcest (at most 5 macOS jobs at once across sdk, Translations and Command Line).
 
 - **Pull requests and ordinary pushes to `main`:** each platform's jobs run when the change touches a path in its list,
   [`eng/ci/macos-paths.txt`](eng/ci/macos-paths.txt) or [`eng/ci/windows-paths.txt`](eng/ci/windows-paths.txt). Each
@@ -81,7 +81,7 @@ process code), add it to that platform's list.
 Outside pull requests such a run uploads the `ci-full-run` artifact. Publish preview
 (`eng/release/ci-artifact.mjs find-ci`) takes a release's packages only from a green full run on `main` of the
 dispatched commit: its push run when it is a version or release commit, or a nightly or dispatched run of it. The
-rax-sdk train (gate and train feed, rax-sdk `eng/train/README.md`, "Run selection by commit") takes only a green
+sdk train (gate and train feed, sdk `eng/train/README.md`, "Run selection by commit") takes only a green
 full run at or after its pinned commit. Neither dispatches CI itself. When a commit has only an ordinary push run, both
 fail and name the command that starts a full run: `gh workflow run ci.yml -R Runic-Artifex/translations --ref
 main` (while `main` is still at that commit). The platform jobs upload only their failure logs, so no consumer reads
@@ -89,7 +89,7 @@ an artifact that an ordinary push run lacks.
 
 ## Ubuntu packages in CI
 
-Linux jobs install Ubuntu packages through [`.github/actions/apt-install`](.github/actions/apt-install/action.yml), which runs [`eng/ci/apt-install.sh`](eng/ci/apt-install.sh); both are ported from rax-sdk, whose `eng/ci/README.md` ("Ubuntu packages") documents them in full. No workflow step runs `apt-get` directly. The runners' Ubuntu mirrors can crawl (an EC2 mirror delivered about 40 kB/s in #258), so the script does not give apt a fixed time per attempt:
+Linux jobs install Ubuntu packages through [`.github/actions/apt-install`](.github/actions/apt-install/action.yml), which runs [`eng/ci/apt-install.sh`](eng/ci/apt-install.sh); both are ported from sdk, whose `eng/ci/README.md` ("Ubuntu packages") documents them in full. No workflow step runs `apt-get` directly. The runners' Ubuntu mirrors can crawl (an EC2 mirror delivered about 40 kB/s in #258), so the script does not give apt a fixed time per attempt:
 
 - **Probe.** Before the first download it measures each candidate mirror (the runner's own Ubuntu mirrors plus `azure.archive.ubuntu.com` and `archive.ubuntu.com`) with a ranged 2 MB GET of the largest archive to fetch, and puts the fastest first.
 - **Progress bounds.** `apt-get install --download-only` is stopped after 60 seconds without growth of the archives, or, while an untried mirror is left, when its average rate after 45 seconds is below 1 MB/s. The next attempt uses the fastest untried mirror and resumes the partial downloads. All attempts (at most five) share a 20-minute budget, so a slow last mirror that keeps delivering still finishes. The install then runs with `--no-download`. The `APT_*` variables at the top of the script set these limits.
@@ -126,7 +126,7 @@ A pull request with a user-facing change adds its release notes as fragments und
 During a release train (see [Release trains](eng/release/README.md#release-trains)),
 `RaxCommandLineVersion` in `eng/Versions.props` can name a Command Line release
 that is not on nuget.org yet. CI then builds against the train feed. Locally,
-pack rax-cli-sdk with `eng/pack.sh <version> <dir>`, run
+pack Command Line with `eng/pack.sh <version> <dir>`, run
 `bun eng/train-feed.mjs prepare --from <dir>`, and set
 `RAX_TRAIN_FEED=$PWD/artifacts/train-feed/nuget` for every command. Restores then
 run unlocked against a lock file in `obj/` and leave the committed

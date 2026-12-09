@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// The conformance adapter of the generated ESM runtime (rax-sdk's eng/conformance/PROTOCOL.md,
+// The conformance adapter of the generated ESM runtime (sdk's eng/conformance/PROTOCOL.md,
 // rax.conformance-adapter/1): `bun eng/conformance/cli.ts esm-translations` starts it after its build step has written
 // the catalogs. One JSON request per line on stdin, one response per line on stdout; everything else goes to stderr.
 //

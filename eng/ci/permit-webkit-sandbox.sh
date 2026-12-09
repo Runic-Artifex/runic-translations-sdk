@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ubuntu restricts capabilities inside unprivileged user namespaces. Permit the distribution's bwrap helper, which
 # WebKitGTK uses for its web process sandbox, without disabling AppArmor or WebKit's sandbox, then prove bwrap can
-# start. The same script as rax-sdk's eng/ci/permit-webkit-sandbox.sh (v0.22.0).
+# start. The same script as sdk's eng/ci/permit-webkit-sandbox.sh (v0.22.0).
 set -euo pipefail
 test "$(command -v bwrap)" = /usr/bin/bwrap
 sudo tee /etc/apparmor.d/rax-ci-bwrap > /dev/null <<'PROFILE'

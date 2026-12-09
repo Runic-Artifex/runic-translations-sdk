@@ -5,7 +5,7 @@ package: neither references the other, and each side uses the other's public,
 typed seams. [Translate a Runic Views app](rax-views.md) walks through all of
 them; in short:
 
-- **Locale.** Since rax-sdk 0.17, the application sets one locale on
+- **Locale.** Since SDK 0.17, the application sets one locale on
   `IRunicApplicationLocale`; the C# catalogs follow it with
   `locale.Follow(translations.SetLocaleAsync)` (a `TranslationContext`, or an
   `ITranslationManager`), and every window and its pages follow it, unless a

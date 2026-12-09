@@ -17,7 +17,7 @@ are in [the diagnostics reference](../../docs/guides/translations/diagnostics.md
 properties and items (`RAXTR0086`); no environment variable, since 0.16 read none that a user sets. The packed-catalog
 item is left out: a library packed before the rename declares it in its `buildTransitive` props, and the build reads it
 there as the former item, with `RAXTR0109` (rename plan §6.4). Four of the MSBuild
-names are also read by rax-sdk and stay quiet while a project sets both spellings (`whenNewUnset`), as it must while it
+names are also read by sdk and stay quiet while a project sets both spellings (`whenNewUnset`), as it must while it
 still uses SDK 0.24.
 
 ## Changing the list
@@ -57,6 +57,6 @@ The input, version 1:
 Package IDs compare without case. A family may list the old IDs of another family's packages that its own packages
 cannot work beside.
 
-`old-names.mjs` is a copy of rax-sdk's `packages/dotnet/Runic.Application.Views/rename/old-names.mjs`; rax-cli-sdk
+`old-names.mjs` is a copy of sdk's `packages/dotnet/Runic.Application.Views/rename/old-names.mjs`; Command Line
 has the same copy. Each repository's family settings are in its input, so the copies stay identical: change the script in
-rax-sdk first, then copy it here.
+sdk first, then copy it here.

@@ -1,7 +1,7 @@
 name: Install the locked Chromium browser
 description: >-
   Install Playwright's Chromium from a directory's locked playwright-core with its Ubuntu dependencies, and set
-  PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH. The dependencies go through .github/actions/apt-install (as rax-sdk's
+  PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH. The dependencies go through .github/actions/apt-install (as sdk's
   install-browser action does), the browser download through eng/ci/install-chromium.sh. Ubuntu only.
 inputs:
   working-directory:

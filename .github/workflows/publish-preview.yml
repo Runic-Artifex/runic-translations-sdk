@@ -234,4 +234,4 @@ jobs:
       - name: Move npm latest to this release
         run: bun eng/release/publish.mjs tag-latest "$VERSION"
       - name: Note the documentation catalog step
-        run: echo "Published $VERSION. Update the docs catalog in rax-site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Published $VERSION. Update the docs catalog in site (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"

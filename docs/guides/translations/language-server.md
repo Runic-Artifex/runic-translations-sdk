@@ -4,7 +4,7 @@
 `.mf2` and grouped `.ramf2` resources and their `rax.json` project files. It is
 part of the `RunicArtifex.Translations.Tool` .NET tool and is released with every
 Translations release. The editor extensions in
-[rax-editors](https://github.com/Runic-Artifex/editors) (VS Code and
+[editors](https://github.com/Runic-Artifex/editors) (VS Code and
 Visual Studio 2026) are clients of this server; they do not bundle a server of
 their own. The VS Code extension is becoming one Runic extension for Translations
 and the Runic SDK
@@ -24,12 +24,12 @@ The command is hidden from `rax-translations --help`. See
   change needs a major release. Until 1.0 a minor release may still change it,
   with upgrade steps in its release notes
   ([Versions before 1.0](../../../eng/release/README.md#versions-before-10)).
-- The editor extensions are versioned and released by rax-editors. Its
+- The editor extensions are versioned and released from the editors repository. Its
   [README](https://github.com/Runic-Artifex/editors#language-server-and-supported-translations-versions)
   lists the Translations releases each extension release is tested with. Up to
   0.11, the extensions were also attached to the Translations GitHub release; from
   0.12.0 install them from the
-  [rax-editors releases](https://github.com/Runic-Artifex/editors/releases).
+  [editors releases](https://github.com/Runic-Artifex/editors/releases).
 
 ### What the promise covers
 
@@ -223,7 +223,7 @@ failure was `InvalidParams`, an unknown request answered `null`, and
 
 - Runic DevKit 0.22 and later (VS Code and Visual Studio 2026) always ask for
   revision 2 and are unaffected.
-- The Runic extensions of rax-editors 0.21 and earlier expect a refactoring
+- The extensions of editors 0.21 and earlier expect a refactoring
   command (Rename Input, Rename Slot, Rename Resource, Extract Group, Inline
   Resource from the command palette or menu) to return its edit. Against a 0.15
   tool the server applies the edit itself through `workspace/applyEdit` and the
@@ -367,6 +367,6 @@ The protocol is covered by the `Ramf2*LspTests` suites in
 tool, installs it as a local tool in a new project and drives it with a minimal
 stdio LSP client (`tests/lsp-generic-client/client.mjs`) through the command
 above, without initialization options: `initialize`, diagnostics, hover,
-completion, `prepareRename` and rename, a quick fix, and shutdown. rax-editors
+completion, `prepareRename` and rename, a quick fix, and shutdown. The editors repository
 runs its extension-host and native Visual Studio tests against the released tool
 from NuGet.

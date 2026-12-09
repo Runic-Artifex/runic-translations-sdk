@@ -157,7 +157,7 @@ README). It swaps the message's table into the module the page already holds,
 so a call of `m.key()` formats the new text, and then reports the change on a
 second global channel, so the code that rendered messages can render them again.
 The channel is a protocol between packages, like the shared locale channel, and
-rax-sdk's text helpers follow it too.
+the SDK's text helpers follow it too.
 
 The channel is an object at `globalThis[Symbol.for("rax.translations.text")]`,
 and through 1.0.x the same object at its name before the Runic Artifex rename,
@@ -211,8 +211,8 @@ channel.listeners.add(render); // render() calls m.*() again
 ### Message markers
 
 Under `vite dev`, the plugin (0.12 or later) also adds a `markers` member to the
-channel. While an inspector turns marker mode on, such as rax-sdk's Runic
-Inspect in select mode, every generated message function puts an invisible
+channel. While an inspector turns marker mode on, such as the SDK's Runic
+Artifex Inspect in select mode, every generated message function puts an invisible
 marker in front of the text it returns. The marker names the message's catalog,
 key and locale, so the inspector can tell which message a selected element
 shows. Marker mode is off unless something turns it on, and it does not exist in
@@ -271,8 +271,8 @@ on the dev server, `/__rax-translations/message`, for editing a translation
 from the page: `GET` reads a message in every locale (its text as authored, its
 inputs and plural or selector variants, the source file and line, and a hash per
 file), and `POST` writes one locale's whole message text back to its `.ramf2` or
-`.mf2` source, which then updates in place as described above. rax-sdk's Runic
-Inspect builds its editing card on it. The requests, responses and errors are
+`.mf2` source, which then updates in place as described above. The SDK's Runic
+Artifex Inspect builds its editing card on it. The requests, responses and errors are
 documented in the plugin's README, under "In-page editing API".
 
 The write goes through `rax-translations serve` and the Translations Editor's

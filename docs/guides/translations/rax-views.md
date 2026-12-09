@@ -1,8 +1,8 @@
 # Translate a Runic Views app
 
-> **Requires rax-sdk 0.17 or later.** This guide uses `IRunicApplicationLocale`,
-> `syncDocumentLocale`, `configureFieldErrorText` and other rax-sdk APIs that
-> 0.17 adds. The linked rax-sdk READMEs on `main` describe the latest release.
+> **Requires Runic Artifex SDK 0.17 or later.** This guide uses `IRunicApplicationLocale`,
+> `syncDocumentLocale`, `configureFieldErrorText` and other SDK APIs that
+> 0.17 adds. The linked SDK READMEs on `main` describe the latest release.
 
 A Runic Views application shows text in three places: the page, which formats
 its own messages; ViewModels, which produce status lines and validation
@@ -17,7 +17,7 @@ language switch, in six steps:
 5. [Native text](#5-native-text): menus, dialogs, the tray.
 6. [Tests](#6-tests).
 
-It needs Runic Translations 0.9 or later and rax-sdk 0.17 or later
+It needs Runic Translations 0.9 or later and SDK 0.17 or later
 (`Runic.Application.Views`, `@runic-artifex/views` and the package of your page
 framework; see the note above). The Runic side of each step is described in detail in
 [Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)

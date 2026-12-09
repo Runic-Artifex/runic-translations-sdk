@@ -850,7 +850,7 @@ evidence for the implemented contract, not a claim of general Unicode MF2 or
 general XLIFF conformance.
 
 The VS Code and Visual Studio extensions in
-[rax-editors](https://github.com/Runic-Artifex/editors) run this language
+[editors](https://github.com/Runic-Artifex/editors) run this language
 server from the project's local tool and add native IDE navigation and preview
 commands; their READMEs describe configuration, supported refactor scope and host
 checks. The VS Code extension is becoming one Runic extension for Translations

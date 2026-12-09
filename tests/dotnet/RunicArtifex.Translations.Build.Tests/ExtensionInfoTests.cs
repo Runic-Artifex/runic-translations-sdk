@@ -6,7 +6,7 @@ namespace RunicArtifex.Translations.Build.Tests;
 
 // rax-translations as an extension of the Runic core tool (rename plan P2): dotnet runic translations … runs it with
 // the arguments unchanged, and dotnet runic doctor reads --extension-info. This is the core's contract
-// (rax-sdk tools/dotnet-runic/ToolExtensions.cs, ParseInfo and the dispatch).
+// (sdk tools/dotnet-runic/ToolExtensions.cs, ParseInfo and the dispatch).
 internal sealed class ExtensionInfoTests
 {
     [Test, DisplayName("--extension-info prints name, version and extensionProtocol 1 as one JSON line")]

@@ -362,7 +362,7 @@ rax-translations serve
 - `verify` renders in isolation and byte-compares the selected expected output, including extra-file detection.
 - `schema` copies the bundled source, artifact, manifest, normalized-AST, capability, review-file and tool payload schemas.
 - `serve` is a persistent compiler for development servers, used by `@runic-artifex/vite-plugin-rax-translations`. It keeps unchanged sources parsed and compiled between requests, so a request after an edit recompiles only the edited files. See [serve protocol](#serve-protocol).
-- `lsp` runs the RAMF2 language server over standard input/output for the VS Code and Visual Studio extensions in [rax-editors](https://github.com/Runic-Artifex/editors) and for other LSP clients; see the [language server guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/language-server.md). It is hidden from help; from 1.0 its standard LSP surface and the `experimental.rax` protocol are covered by the compatibility rules, as the guide's [Compatibility](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/language-server.md#compatibility) section describes.
+- `lsp` runs the RAMF2 language server over standard input/output for the VS Code and Visual Studio extensions in [editors](https://github.com/Runic-Artifex/editors) and for other LSP clients; see the [language server guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/language-server.md). It is hidden from help; from 1.0 its standard LSP surface and the `experimental.rax` protocol are covered by the compatibility rules, as the guide's [Compatibility](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/language-server.md#compatibility) section describes.
 
 `generate` leaves output files whose bytes are unchanged untouched, so file watchers only see artifacts that changed.
 
@@ -478,7 +478,7 @@ Trust model: `serve` has the same authority as the one-shot commands run by the 
 
 ## Run under `dotnet runic`
 
-From rax-sdk 0.24, `dotnet runic translations …` runs this tool as an extension of the Runic core tool: it passes the arguments after `translations` unchanged (a leading `--format` first) and exits with this tool's exit code, so `dotnet runic translations status` is `rax-translations status`. The core finds the tool through `RAX_TRANSLATIONS_TOOL` (a path), the nearest tool manifest (`dotnet tool run rax-translations`), `node_modules/.bin` or `PATH`, and prints the install command when it finds none. Its `doctor` checks this tool's version with `--extension-info`, which prints one JSON object on one line and exits 0:
+From SDK 0.24, `dotnet runic translations …` runs this tool as an extension of the Runic core tool: it passes the arguments after `translations` unchanged (a leading `--format` first) and exits with this tool's exit code, so `dotnet runic translations status` is `rax-translations status`. The core finds the tool through `RAX_TRANSLATIONS_TOOL` (a path), the nearest tool manifest (`dotnet tool run rax-translations`), `node_modules/.bin` or `PATH`, and prints the install command when it finds none. Its `doctor` checks this tool's version with `--extension-info`, which prints one JSON object on one line and exits 0:
 
 ```text
 {"name":"translations","version":"0.17.0","extensionProtocol":1,"command":"rax-translations","package":"RunicArtifex.Translations.Tool"}
