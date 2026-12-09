@@ -380,7 +380,7 @@ or `RAXCLI1021`.
 
 Every command writes human text by default. `--format json` (or
 `RAX_COMMANDLINE_OUTPUT=json`) writes one `rax.commandline/1` envelope to
-standard output instead. `--rax-output` is the former spelling of
+standard output instead. `--runic-output` is the former spelling of <!-- rax-rename: keep -->
 `--format`; it is still accepted until 2.0 but no longer listed in help or
 completions.
 

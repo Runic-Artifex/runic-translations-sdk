@@ -43,8 +43,11 @@ internal static class Program
 
     /// <summary>Selects human or JSON output, as in every Runic tool.</summary>
     internal const string FormatOptionName = "--format";
-    /// <summary>The former spelling of <see cref="FormatOptionName"/>, a hidden alias until 2.0.</summary>
-    internal const string FormerFormatOptionName = "--rax-output";
+    /// <summary>
+    /// The former spelling of <see cref="FormatOptionName"/>, from before Command Line 0.8, a hidden alias until
+    /// 2.0. The Runic Artifex rename keeps it as it was: scripts written for it still work (D090.1).
+    /// </summary>
+    internal const string FormerFormatOptionName = "--runic-output";  // rax-rename: keep
 
     /// <summary>The translations commands and <c>support</c>.</summary>
     internal static CommandCatalog CreateCatalog() =>

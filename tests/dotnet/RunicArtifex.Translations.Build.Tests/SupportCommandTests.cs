@@ -140,16 +140,19 @@ internal sealed class SupportCommandTests
             Assert.Equal(exitCode, Program.ExitCodeOf(category), category.ToString());
     }
 
-    [Test, DisplayName("--rax-output is a hidden alias of --format")]
+    // The former spelling, from before Command Line 0.8: the Runic Artifex rename keeps it as it was (D090.1).
+    private const string FormerOutputSelector = "--runic-output";  // rax-rename: keep
+
+    [Test, DisplayName("--runic-output, the former spelling of --format, is a hidden alias")]  // rax-rename: keep
     public void FormerOutputSelectorIsAnAlias()
     {
         CommandCatalog catalog = Program.CreateCatalog();
         Assert.Equal("--format", catalog.OutputSelector);
-        Assert.Equal("--rax-output", string.Join('|', catalog.OutputSelectorAliases));
+        Assert.Equal(FormerOutputSelector, string.Join('|', catalog.OutputSelectorAliases));
 
         using TemporaryDirectory temporary = new();
         WriteEditorZip(temporary, EditorSummary);
-        foreach (string[] selector in new[] { new[] { "--rax-output", "json" }, new[] { "--rax-output=json" } })
+        foreach (string[] selector in new[] { new[] { "--format", "json" }, new[] { FormerOutputSelector, "json" }, new[] { FormerOutputSelector + "=json" } })
         {
             ProcessResult json = TestFixture.RunTool(temporary, ["support", "preview", "--editor-diagnostics", "editor.zip", .. selector]);
             Assert.Equal(0, json.ExitCode, json.Combined);
@@ -162,13 +165,13 @@ internal sealed class SupportCommandTests
             ProcessResult help = TestFixture.RunTool(temporary, arguments);
             Assert.Equal(0, help.ExitCode, help.Combined);
             Assert.Contains("--format <human|json>", help.StandardOutput);
-            Assert.False(help.StandardOutput.Contains("--rax-output", StringComparison.Ordinal), help.StandardOutput);
+            Assert.False(help.StandardOutput.Contains(FormerOutputSelector, StringComparison.Ordinal), help.StandardOutput);
         }
 
         ProcessResult completion = TestFixture.RunTool(temporary, "completion", "bash");
         Assert.Equal(0, completion.ExitCode, completion.Combined);
         Assert.Contains("--format", completion.StandardOutput);
-        Assert.False(completion.StandardOutput.Contains("--rax-output", StringComparison.Ordinal), completion.StandardOutput);
+        Assert.False(completion.StandardOutput.Contains(FormerOutputSelector, StringComparison.Ordinal), completion.StandardOutput);
     }
 
     private static void AssertFault(ProcessResult result, int exitCode, string code)
