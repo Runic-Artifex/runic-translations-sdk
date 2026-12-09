@@ -307,7 +307,7 @@ public sealed class TranslationsGenerator : IIncrementalGenerator
         if (projects.Count != 1)
         {
             diagnostics.Add(Diagnostic.Create(TranslationsDiagnostics.DuplicateInputs, Location.None,
-                "Exactly one Runic translation project must be supplied."));
+                "Exactly one Translations project must be supplied."));
             return new LinkResult(diagnostics.ToImmutable(), null, false);
         }
         if (!runtimeAbi.IsCompatible)
@@ -379,7 +379,7 @@ public sealed class TranslationsGenerator : IIncrementalGenerator
                 .SelectMany(static locale => locale.DirectResources)
                 .FirstOrDefault(translation => string.Equals(translation.Key, message.Key, StringComparison.Ordinal));
             string text = "Message '" + name + "' has no effect: '" + name + "' is a " + CommandLineCatalog + " key, and TranslationCommandTextResolver " +
-                "takes framework text only from the " + CommandLineCatalog + " catalog since Runic Translations 0.15. To change that text, move the message " +
+                "takes framework text only from the " + CommandLineCatalog + " catalog since Translations 0.15. To change that text, move the message " +
                 "to translations/overrides/" + CommandLineCatalog + "/<locale>.ramf2 and list { \"catalog\": \"" + CommandLineCatalog + "\", \"from\": " +
                 "\"RunicArtifex.Translations.CommandLine\" } in rax.json \"overrides\"; rename it if it is your own text.";
             var diagnostic = new TranslationDiagnostic("RAXTR0107", TranslationDiagnosticSeverity.Warning, text,

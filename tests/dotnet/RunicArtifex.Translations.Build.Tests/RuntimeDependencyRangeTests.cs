@@ -81,7 +81,7 @@ internal sealed class RuntimeDependencyRangeTests
             foreach (string label in new[] { "-0.0", "-0.1", "-0.0.1", "-1", "-a", "-alpha", "-beta.1", "-preview.1", "-rc.1", "" })
                 Assert.False(range.Satisfies(NuGetVersion.Parse(next + label)), $"{text} excludes {next}{label}");
             // Only next-0 sorts below the bound (SemVer 2.0: a label with more identifiers sorts higher). nuget.org cannot
-            // host it, since it is not SemVer 2.0 and its label starts with a digit, and no Runic release uses it.
+            // host it, since it is not SemVer 2.0 and its label starts with a digit, and no Runic Artifex release uses it.
             NuGetVersion lowest = NuGetVersion.Parse(next + "-0");
             Assert.True(range.Satisfies(lowest) && !lowest.IsSemVer2, $"{text} admits only {lowest}, which nuget.org rejects");
         }

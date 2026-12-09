@@ -1,6 +1,6 @@
 # RunicArtifex.Translations.Templates
 
-Start a compiler-valid Runic Translations RAMF2 project or a complete .NET 10 localization class library.
+Start a compiler-valid Runic Artifex Translations RAMF2 project or a complete .NET 10 localization class library.
 
 ## Install
 
@@ -8,7 +8,7 @@ Start a compiler-valid Runic Translations RAMF2 project or a complete .NET 10 lo
 dotnet new install RunicArtifex.Translations.Templates@<VERSION>
 ```
 
-Replace `<VERSION>` with the current version shown on NuGet. The standalone project targets .NET 10 and pins the Runic Translations runtime, build package, and local tool to that exact release.
+Replace `<VERSION>` with the current version shown on NuGet. The standalone project targets .NET 10 and pins the Translations runtime, build package, and local tool to that exact release.
 
 ## Create a complete project
 
@@ -55,7 +55,7 @@ to run the generated library from a console application and restore it on CI.
 | `--locales` | none | Additional locale tags, comma-separated, such as `de,fr`. |
 | `--namespace` | the name | Namespace of the generated C# API. |
 | `--class-name` | `ProductText` | Class name of the generated C# API. |
-| `--package-version` | the template's | Runic Translations package and tool version (project template). |
+| `--package-version` | the template's | Translations package and tool version (project template). |
 | `--emit-esm` | `false` | Also emit ESM output on build (project template). |
 
 `--locales` declares the locales in `rax.json` and sets
@@ -72,7 +72,7 @@ plugin's manifest mode; the build then runs the pinned local tool. A web app tha
 owns its own translations uses the plugin's project mode instead and needs no
 build output from this project.
 
-The options use kebab-case, like the other Runic templates; the camelCase
+The options use kebab-case, like the other Runic Artifex templates; the camelCase
 aliases of earlier releases (`--defaultLocale`, `--className`,
 `--packageVersion`) were removed. `--locales` takes a comma-separated list,
 unlike `rax-translations init --locale`, which is repeatable and accepts

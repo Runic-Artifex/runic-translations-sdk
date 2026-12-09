@@ -47,7 +47,7 @@ internal static class TranslationCatalogFormats
 
     internal static string SourceExtension(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? ".ramf2" : ".rmf2";  // rax-rename: keep
 
-    /// <summary>The MF2 namespace of the functions, options and markup Runic defines, with its colon.</summary>
+    /// <summary>The MF2 namespace of the functions, options and markup Translations defines, with its colon.</summary>
     internal static string Namespace(TranslationCatalogFormat format) => format == TranslationCatalogFormat.Rax ? "rax:" : "runic:";  // rax-rename: keep
 
     /// <summary>The package folder that holds packed catalogs, <c>rax</c> or the former one.</summary>

@@ -72,8 +72,8 @@ export function selectArtifact(artifacts, run, name = ARTIFACT) {
 // package, and restored without its lock files; such a run is never published (COMPATIBILITY.md 3.4).
 export function refuseTrainFeed(artifacts, run) {
   if (artifacts.some(artifact => artifact.name === TRAIN_FEED_ARTIFACT))
-    throw new Error(`CI run ${run.html_url} built against the ${TRAIN_FEED_ARTIFACT} (an unpublished Runic Command Line candidate), so it cannot be published. ` +
-      "Publish Runic Command Line first, commit the lock files refreshed against nuget.org, and publish the commit whose CI ran without the train feed.");
+    throw new Error(`CI run ${run.html_url} built against the ${TRAIN_FEED_ARTIFACT} (an unpublished Command Line candidate), so it cannot be published. ` +
+      "Publish Command Line first, commit the lock files refreshed against nuget.org, and publish the commit whose CI ran without the train feed.");
 }
 
 export async function findCiPackages({ repository, sha, token, fetchImpl = fetch }) {

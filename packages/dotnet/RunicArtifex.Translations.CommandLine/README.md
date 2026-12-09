@@ -2,7 +2,7 @@
 
 `RunicArtifex.Translations.CommandLine` translates the help, errors, prompts and
 faults of a [RunicArtifex.CommandLine](https://github.com/Runic-Artifex/command-line)
-app with Runic Translations. It ships English and German text for every
+app with Runic Artifex Translations. It ships English and German text for every
 framework key, so a German invocation shows no English framework text and you
 write no key mapping.
 
@@ -26,7 +26,7 @@ return await new CommandApp(GeneratedCommandCatalog.Create())
 
 ## Versions
 
-The adapter carries the Runic Translations version and supports exactly one
+The adapter carries the Translations version and supports exactly one
 RunicArtifex.CommandLine minor (lockstep): its package depends on
 `RunicArtifex.CommandLine` `[0.y.0, 0.(y+1).0-0.0)` and on `RunicArtifex.Translations` and
 `RunicArtifex.Translations.Hosting` of its own minor. Every RunicArtifex.CommandLine minor is

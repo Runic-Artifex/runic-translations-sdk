@@ -1,6 +1,6 @@
 /**
  * Stable, framework-neutral presentation cases for exercising a localized
- * Runic application. They intentionally contain no renderer, catalog, or
+ * Runic Artifex application. They intentionally contain no renderer, catalog, or
  * application state: a consumer mounts these values in its own UI tests.
  */
 export type LocalizationStressDirection = "ltr" | "rtl";

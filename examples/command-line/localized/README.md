@@ -1,6 +1,6 @@
 # Localized command-line app
 
-A RunicArtifex.CommandLine app translated with Runic Translations and
+A RunicArtifex.CommandLine app translated with Runic Artifex Translations and
 `RunicArtifex.Translations.CommandLine`, without a key mapping. The catalog in
 `translations/` holds only the app's own text: the `DescriptionKey` values and
 the greeting. Help labels, errors and faults come from the adapter's built-in

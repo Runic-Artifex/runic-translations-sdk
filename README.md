@@ -1,6 +1,6 @@
-# Runic Translations SDK
+# Runic Artifex Translations
 
-Runic Translations provides deterministic RAMF2 compilation, runtime libraries, build integration, editor tooling, the language server for the [editor extensions](https://github.com/Runic-Artifex/editors), and Vite integration. It is independently versioned and released from the application SDK.
+Translations provides deterministic RAMF2 compilation, runtime libraries, build integration, editor tooling, the language server for the [editor extensions](https://github.com/Runic-Artifex/editors), and Vite integration. It is independently versioned and released from the application SDK.
 
 ## Start with packages
 
@@ -28,17 +28,17 @@ to print the first message from a console application.
 - [Translations Editor](https://github.com/Runic-Artifex/translations/blob/main/apps/translations-editor/README.md): build and launch the companion desktop editor from source. The editor is a separate product with its own releases; it is not part of the SDK packages.
 - [RAMF2 guide](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/ramf2.md): source syntax, compiler contracts, and supported execution profile.
 - [Migrate from .resx](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/migrate-resx.md) and [from i18next](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/migrate-i18next.md): import an existing catalog with `rax-translations import`.
-- [Translate a Runic Views app](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/rax-views.md): one catalog for the page, ViewModels and native text, with the window's and the application's language from SDK 0.17.
+- [Translate a Runic Artifex Views app](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/rax-views.md): one catalog for the page, ViewModels and native text, with the window's and the application's language from SDK 0.17.
 - [Ship translations in a library](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/libraries.md): a component library's own catalog in a NuGet and an npm package, overridden by applications; see the [component-library example](https://github.com/Runic-Artifex/translations/tree/main/examples/component-library).
 - [Work with translators and translation tools](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/translators.md): XLIFF 2.1 export and import, review state, stale translations, plurals and coverage gates.
 - [Ship translation updates without a release](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/ota.md): load translation packs at run time in .NET and on the web.
 - [Command-line apps](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/command-line.md): translate RunicArtifex.CommandLine help and errors with `RunicArtifex.Translations.CommandLine`, with built-in English and German text.
-- [Framework text](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/framework-text.md): the catalogs of Runic's own text (`rax-command-line`, `rax-views`), how to register and override them, and the German style guide.
+- [Framework text](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/framework-text.md): the catalogs of Runic Artifex's own text (`rax-command-line`, `rax-views`), how to register and override them, and the German style guide.
 
 `RunicArtifex.Translations.CommandLine` carries the Translations version and supports
-exactly one Runic Command Line minor; use the pair from one row:
+exactly one Runic Artifex Command Line minor; use the pair from one row:
 
-| Runic Translations | RunicArtifex.CommandLine |
+| Translations | RunicArtifex.CommandLine |
 | --- | --- |
 | 0.16.x | 0.15.x |
 | 0.15.x | 0.14.x |
@@ -60,7 +60,7 @@ direnv exec . bun run build
 direnv exec . dotnet run --project tests/dotnet/RunicArtifex.Translations.Compiler.Tests --configuration Release --no-build
 ```
 
-Translations components build from this repository. Runic Command Line,
+Translations components build from this repository. Command Line,
 Application, and Platform dependencies use independently pinned published
 packages; a sibling SDK checkout is not required. Product guides are canonical
 in `docs/guides/translations`; schemas are canonical in `specs/translations/schemas`.

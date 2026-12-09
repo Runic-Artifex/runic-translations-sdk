@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.eu/schemas/translations/capabilities-v2.schema.json",
-  "title": "Runic Translations capability matrix v2",
+  "title": "Runic Artifex Translations capability matrix v2",
   "description": "The locales and formatter equivalence classes of a Translations release, with one entry per implementation and its status. Version 2 replaces version 1's closed backends tuple with an open set of implementation keys, so an implementation such as rust is added without a new version (specs/translations/capabilities.md).",
   "type": "object",
   "additionalProperties": false,

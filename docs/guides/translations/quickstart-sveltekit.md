@@ -77,7 +77,7 @@ authoring syntax.
 
 ## 3. Configure Vite and TypeScript
 
-Add the Runic plugin before `sveltekit()` in `vite.config.ts`:
+Add the Translations plugin before `sveltekit()` in `vite.config.ts`:
 
 ```ts
 import adapter from '@sveltejs/adapter-node';
@@ -165,7 +165,7 @@ message calls in the rest of the request. It also stores the tag the visitor
 asked for in `event.locals.requestedLocale`, such as `de-CH` when a
 `Accept-Language: de-CH` preference resolves to `de`; messages then show the
 `de` text with Swiss numbers and dates. One `runWithLocale` serves every catalog
-in the app, including those of component libraries built with Runic
+in the app, including those of component libraries built with
 Translations 0.9 or later.
 
 Create `src/hooks.ts`:

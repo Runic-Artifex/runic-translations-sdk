@@ -4,7 +4,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Translations.Build.Tests;
 
-// rax-translations as an extension of the Runic core tool (rename plan P2): dotnet runic translations … runs it with
+// rax-translations as an extension of the Runic Artifex core tool (rename plan P2): dotnet runic translations … runs it with
 // the arguments unchanged, and dotnet runic doctor reads --extension-info. This is the core's contract
 // (sdk tools/dotnet-runic/ToolExtensions.cs, ParseInfo and the dispatch).
 internal sealed class ExtensionInfoTests

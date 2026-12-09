@@ -1,7 +1,7 @@
 {
   "name": "@runic-artifex/translations-sveltekit",
   "version": "0.18.0",
-  "description": "SvelteKit locale routing and request integration for Runic Translations",
+  "description": "SvelteKit locale routing and request integration for Runic Artifex Translations",
   "homepage": "https://github.com/Runic-Artifex/translations/tree/main/packages/web/translations-sveltekit#readme",
   "bugs": {
     "url": "https://github.com/Runic-Artifex/translations/issues"

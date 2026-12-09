@@ -29,7 +29,7 @@ internal static class Ramf2FormatDataV1
     internal const string CurrencyFunction = "currency";
     /// <summary>The <c>:unit</c> function and its <c>unit</c> option.</summary>
     internal const string UnitFunction = "unit";
-    /// <summary>The Runic options of <c>:number</c> that select compact notation (MF2 has none; its options need a namespace).</summary>
+    /// <summary>The Translations options of <c>:number</c> that select compact notation (MF2 has none; its options need a namespace).</summary>
     internal const string NotationOption = "rax:notation";
     internal const string CompactDisplayOption = "rax:compactDisplay";
 

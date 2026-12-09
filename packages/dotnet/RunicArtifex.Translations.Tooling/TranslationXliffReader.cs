@@ -12,7 +12,7 @@ using RunicArtifex.Translations.Compiler;
 namespace RunicArtifex.Translations.Tooling;
 
 /// <summary>
-/// Reads XLIFF 2.0/2.1 documents of the Runic profile, versions 2 and 3, and what translation management systems
+/// Reads XLIFF 2.0/2.1 documents of the Runic Artifex profile, versions 2 and 3, and what translation management systems
 /// write from them. Document-level problems (not XLIFF, another catalog, another execution contract) throw
 /// <see cref="TranslationInterchangeException"/>; everything else is decided per unit.
 /// </summary>
@@ -53,7 +53,7 @@ internal static class TranslationXliffReader
         string targetLocale = (string?)root.Attribute("trgLang") ?? throw new TranslationInterchangeException("XLIFF21-ROOT", "The XLIFF document has no trgLang; it is not a translation.");
         XElement[] files = root.Elements(Xliff + "file").ToArray();
         if (files.Length != 1) throw new TranslationInterchangeException("XLIFF21-FILE", "The XLIFF document must contain exactly one file.");
-        string catalog = (string?)files[0].Attribute("id") ?? throw new TranslationInterchangeException("XLIFF21-FILE", "The XLIFF file has no id; Runic exports the catalog identifier there.");
+        string catalog = (string?)files[0].Attribute("id") ?? throw new TranslationInterchangeException("XLIFF21-FILE", "The XLIFF file has no id; Runic Artifex Translations exports the catalog identifier there.");
 
         if (live is not null)
         {
@@ -211,16 +211,16 @@ internal static class TranslationXliffReader
             {
                 case "rax:unit":
                 case TranslationInterchange.PreRenameUnitNote:
-                    if (unit.Metadata is not null) throw new UnitProblem("XLIFF21-METADATA", "The unit has two Runic unit notes.");
+                    if (unit.Metadata is not null) throw new UnitProblem("XLIFF21-METADATA", "The unit has two Runic Artifex unit notes.");
                     unit.Metadata = ParseUnitNote(value.Trim());
                     break;
                 case "rax:review":
                 case TranslationInterchange.PreRenameReviewNote:
-                    if (unit.Review is not null) throw new UnitProblem("XLIFF21-REVIEW", "The unit has two Runic review notes.");
+                    if (unit.Review is not null) throw new UnitProblem("XLIFF21-REVIEW", "The unit has two Runic Artifex review notes.");
                     unit.Review = ParseReviewNote(value.Trim());
                     break;
                 case "description":
-                    break; // Runic's readable description; the sources stay authoritative.
+                    break; // the readable description Translations writes; the sources stay authoritative.
                 default:
                     if (!string.IsNullOrWhiteSpace(value)) unit.ForeignNotes.Add(category ?? string.Empty);
                     break;
@@ -339,14 +339,14 @@ internal static class TranslationXliffReader
     {
         string key = unit.Id;
         string location = "/" + key;
-        if (!TranslationInterchange.IsKey(key)) return UnitDecision.Refuse(key, "XLIFF21-UNIT-ID", "The unit identifier '" + key + "' is not a Runic message key.");
+        if (!TranslationInterchange.IsKey(key)) return UnitDecision.Refuse(key, "XLIFF21-UNIT-ID", "The unit identifier '" + key + "' is not a Runic Artifex Translations message key.");
         if (unit.Problem is { } problem) return UnitDecision.Refuse(key, problem.Code, problem.Message);
         foreach (string category in unit.ForeignNotes.Distinct(StringComparer.Ordinal))
             context.Losses.Add(new("XLIFF21-NOTE-IGNORED", location, category.Length == 0 ? "A note without a category was ignored; the sources do not store translator notes." : "A note of category '" + category + "' was ignored; the sources do not store translator notes.", false));
         if (unit.HasMarkers) context.Losses.Add(new("XLIFF21-MARKER-IGNORED", location, "<mrk> annotations were removed; their text was kept.", false));
         foreach (string subState in unit.SubStates.Distinct(StringComparer.Ordinal))
             if (subState is not (TranslationInterchange.NeedsReviewSubState or TranslationInterchange.PreRenameNeedsReviewSubState))
-                context.Losses.Add(new("XLIFF21-SUBSTATE-IGNORED", location, "The segment subState '" + subState + "' is not a Runic state and was ignored.", false));
+                context.Losses.Add(new("XLIFF21-SUBSTATE-IGNORED", location, "The segment subState '" + subState + "' is not a Runic Artifex state and was ignored.", false));
 
         TranslationInterchangeSourceUnit? live = null;
         if (context.Live is not null && !context.LiveUnits.TryGetValue(key, out live))
@@ -383,7 +383,7 @@ internal static class TranslationXliffReader
             IReadOnlyList<TranslationInterchangePiece>? decomposedSource = TranslationInterchangePattern.Decompose(string.Concat(unit.Source.Select(static inline => inline.Text)));
             IReadOnlyList<TranslationInterchangePiece>? decomposedTarget = TranslationInterchangePattern.Decompose(string.Concat(unit.Target.Select(static inline => inline.Text)));
             if (decomposedSource is null || decomposedSource.Any(static piece => !piece.IsText) || decomposedTarget is null || decomposedTarget.Any(static piece => !piece.IsText))
-                return UnitDecision.Refuse(key, "XLIFF21-STRUCTURED-IMPORT", "A structured Runic message cannot be imported from the profile 2 text profile.");
+                return UnitDecision.Refuse(key, "XLIFF21-STRUCTURED-IMPORT", "A structured Runic Artifex Translations message cannot be imported from the profile 2 text profile.");
             sourceContent = new(decomposedSource, null); targetContent = new(decomposedTarget, null);
         }
         else
@@ -499,7 +499,7 @@ internal static class TranslationXliffReader
         if (sourceChanged && context.Options.SourceChangePolicy == TranslationSourceChangePolicy.Refuse)
             return UnitDecision.Refuse(key, "XLIFF21-SOURCE-CHANGED", "The source of '" + key + "' changed after export.");
 
-        // Review state: a Runic review note that agrees with the segment state keeps its note and fingerprint;
+        // Review state: a Runic Artifex review note that agrees with the segment state keeps its note and fingerprint;
         // otherwise the segment state is authoritative.
         TranslationReviewState state = MapSegmentState(segmentState, (unit.SubStates.Contains(TranslationInterchange.NeedsReviewSubState) || unit.SubStates.Contains(TranslationInterchange.PreRenameNeedsReviewSubState)), context.ProfileVersion);
         string? note = unit.Review?.Note;
@@ -513,7 +513,7 @@ internal static class TranslationXliffReader
         if (unit.Review is { } review)
         {
             if (stateDeclared && review.State != state)
-                context.Losses.Add(new("XLIFF21-STATE-CHANGED", location, "The segment state '" + segmentState + "' replaces the Runic review state '" + TranslationReviewStates.ToWire(review.State) + "'.", false));
+                context.Losses.Add(new("XLIFF21-STATE-CHANGED", location, "The segment state '" + segmentState + "' replaces the Runic Artifex review state '" + TranslationReviewStates.ToWire(review.State) + "'.", false));
             else
             {
                 state = review.State;
@@ -848,7 +848,7 @@ internal static class TranslationXliffReader
             JsonElement root = document.RootElement;
             TranslationInterchange.RequireObject(root, "XLIFF21-METADATA");
             try { TranslationInterchange.RequireAllowed(root, "executionProfile", "messageGrammarVersion", "interchangeProfile", "interchangeProfileVersion", "structured", "description", "since", "deprecated", "tags", "placeholders", "sourceFingerprint"); }
-            catch (TranslationInterchangeException exception) { throw new TranslationInterchangeException("XLIFF21-METADATA", "Runic unit metadata is invalid.", exception); }
+            catch (TranslationInterchangeException exception) { throw new TranslationInterchangeException("XLIFF21-METADATA", "Runic Artifex unit metadata is invalid.", exception); }
             return new UnitNote(
                 TranslationInterchange.RequiredString(root, "executionProfile", "XLIFF21-METADATA"),
                 TranslationInterchange.Required(root, "messageGrammarVersion", JsonValueKind.Number, "XLIFF21-METADATA").GetInt32(),
@@ -863,7 +863,7 @@ internal static class TranslationXliffReader
                 TranslationInterchange.OptionalString(root, "sourceFingerprint", "XLIFF21-METADATA"));
         }
         catch (Exception exception) when (exception is FormatException or JsonException or InvalidOperationException)
-        { throw new TranslationInterchangeException("XLIFF21-METADATA", "Runic unit metadata is invalid.", exception); }
+        { throw new TranslationInterchangeException("XLIFF21-METADATA", "Runic Artifex unit metadata is invalid.", exception); }
     }
 
     private static ReviewNote ParseReviewNote(string encoded)
@@ -874,14 +874,14 @@ internal static class TranslationXliffReader
             JsonElement root = document.RootElement;
             TranslationInterchange.RequireObject(root, "XLIFF21-REVIEW");
             try { TranslationInterchange.RequireAllowed(root, "state", "note", "sourceFingerprint"); }
-            catch (TranslationInterchangeException exception) { throw new TranslationInterchangeException("XLIFF21-REVIEW", "Runic review metadata is invalid.", exception); }
+            catch (TranslationInterchangeException exception) { throw new TranslationInterchangeException("XLIFF21-REVIEW", "Runic Artifex review metadata is invalid.", exception); }
             return new ReviewNote(
                 TranslationInterchange.ReviewState(TranslationInterchange.RequiredString(root, "state", "XLIFF21-REVIEW"), "XLIFF21-REVIEW"),
                 TranslationInterchange.OptionalString(root, "note", "XLIFF21-REVIEW"),
                 TranslationInterchange.OptionalString(root, "sourceFingerprint", "XLIFF21-REVIEW"));
         }
         catch (Exception exception) when (exception is FormatException or JsonException or InvalidOperationException)
-        { throw new TranslationInterchangeException("XLIFF21-REVIEW", "Runic review metadata is invalid.", exception); }
+        { throw new TranslationInterchangeException("XLIFF21-REVIEW", "Runic Artifex review metadata is invalid.", exception); }
     }
 
     private static string[] ParseStrings(string encoded)
@@ -889,12 +889,12 @@ internal static class TranslationXliffReader
         try
         {
             using JsonDocument document = JsonDocument.Parse(Convert.FromBase64String(encoded));
-            if (document.RootElement.ValueKind != JsonValueKind.Array) throw new TranslationInterchangeException("XLIFF21-TAGS", "Runic tag metadata is invalid.");
-            string[] result = document.RootElement.EnumerateArray().Select(item => item.ValueKind == JsonValueKind.String ? item.GetString()! : throw new TranslationInterchangeException("XLIFF21-TAGS", "Runic tag metadata is invalid.")).ToArray();
-            if (result.Length > 64 || result.Distinct(StringComparer.Ordinal).Count() != result.Length) throw new TranslationInterchangeException("XLIFF21-TAGS", "Runic tag metadata is invalid.");
+            if (document.RootElement.ValueKind != JsonValueKind.Array) throw new TranslationInterchangeException("XLIFF21-TAGS", "Runic Artifex tag metadata is invalid.");
+            string[] result = document.RootElement.EnumerateArray().Select(item => item.ValueKind == JsonValueKind.String ? item.GetString()! : throw new TranslationInterchangeException("XLIFF21-TAGS", "Runic Artifex tag metadata is invalid.")).ToArray();
+            if (result.Length > 64 || result.Distinct(StringComparer.Ordinal).Count() != result.Length) throw new TranslationInterchangeException("XLIFF21-TAGS", "Runic Artifex tag metadata is invalid.");
             return result;
         }
-        catch (Exception exception) when (exception is FormatException or JsonException) { throw new TranslationInterchangeException("XLIFF21-TAGS", "Runic tag metadata is invalid.", exception); }
+        catch (Exception exception) when (exception is FormatException or JsonException) { throw new TranslationInterchangeException("XLIFF21-TAGS", "Runic Artifex tag metadata is invalid.", exception); }
     }
 
     private static List<TranslationInterchangePlaceholder> ParsePlaceholders(string encoded)
@@ -902,7 +902,7 @@ internal static class TranslationXliffReader
         try
         {
             using JsonDocument document = JsonDocument.Parse(Convert.FromBase64String(encoded));
-            if (document.RootElement.ValueKind != JsonValueKind.Array) throw new TranslationInterchangeException("XLIFF21-PLACEHOLDERS", "Runic placeholder metadata is invalid.");
+            if (document.RootElement.ValueKind != JsonValueKind.Array) throw new TranslationInterchangeException("XLIFF21-PLACEHOLDERS", "Runic Artifex placeholder metadata is invalid.");
             var result = new List<TranslationInterchangePlaceholder>();
             foreach (JsonElement item in document.RootElement.EnumerateArray())
             {
@@ -912,10 +912,10 @@ internal static class TranslationXliffReader
                     TranslationInterchange.RequiredString(item, "type", "XLIFF21-PLACEHOLDERS"),
                     TranslationInterchange.RequiredString(item, "format", "XLIFF21-PLACEHOLDERS")));
             }
-            if (result.Count > 32 || result.Select(static item => item.Name).Distinct(StringComparer.Ordinal).Count() != result.Count) throw new TranslationInterchangeException("XLIFF21-PLACEHOLDERS", "Runic placeholder metadata is invalid.");
+            if (result.Count > 32 || result.Select(static item => item.Name).Distinct(StringComparer.Ordinal).Count() != result.Count) throw new TranslationInterchangeException("XLIFF21-PLACEHOLDERS", "Runic Artifex placeholder metadata is invalid.");
             return result;
         }
-        catch (Exception exception) when (exception is FormatException or JsonException) { throw new TranslationInterchangeException("XLIFF21-PLACEHOLDERS", "Runic placeholder metadata is invalid.", exception); }
+        catch (Exception exception) when (exception is FormatException or JsonException) { throw new TranslationInterchangeException("XLIFF21-PLACEHOLDERS", "Runic Artifex placeholder metadata is invalid.", exception); }
     }
 
     // Profile 2 stamped approvals with one fingerprint over every unit of the document.

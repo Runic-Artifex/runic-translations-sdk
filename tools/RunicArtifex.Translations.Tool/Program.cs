@@ -18,7 +18,7 @@ namespace RunicArtifex.Translations.Tool;
 internal static class Program
 {
     private static readonly ICommandConsole PresentationConsole = new SpectreCommandConsole();
-    // Exit codes, shared by every Runic tool and RunicArtifex.CommandLine's defaults since 0.8.
+    // Exit codes, shared by every Runic Artifex tool and RunicArtifex.CommandLine's defaults since 0.8.
     internal const int Success = CommandExitCodes.Success;
     /// <summary>The command failed, such as a verify difference or an I/O failure, or a resource was unavailable.</summary>
     internal const int CommandFailure = CommandExitCodes.CommandFailure;
@@ -41,7 +41,7 @@ internal static class Program
         return metadata < 0 ? informational : informational[..metadata];
     }
 
-    /// <summary>Selects human or JSON output, as in every Runic tool.</summary>
+    /// <summary>Selects human or JSON output, as in every Runic Artifex tool.</summary>
     internal const string FormatOptionName = "--format";
     /// <summary>
     /// The former spelling of <see cref="FormatOptionName"/>, from before Command Line 0.8, a hidden alias until

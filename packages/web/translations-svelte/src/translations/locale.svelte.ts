@@ -1,7 +1,7 @@
 import { textDirection, type TextDirection } from "./direction.js";
 
 /**
- * Structural copy of the framework-neutral Runic Translations locale contract.
+ * Structural copy of the framework-neutral Runic Artifex Translations locale contract.
  * Keeping this structural avoids making generated translations a runtime
  * dependency of the Svelte adapter.
  */

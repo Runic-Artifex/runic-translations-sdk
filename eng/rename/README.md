@@ -13,7 +13,7 @@ The old-name guards (D079.11) fail a build that still uses a name the Runic Arti
 Each name is reported once, and the message names the new name; a package error also names `rax migrate`. `RAXTR0086` is
 the code that already reports the names from before the `Runic` prefix, so a renamed MSBuild name has one code. The codes
 are in [the diagnostics reference](../../docs/guides/translations/diagnostics.md#raxtr0110). 0.16 listed no name.
-0.17, the rename release, lists the 8 package IDs of Runic Translations 0.16 (`RAXTR0110`) and 33 of its 34 public build
+0.17, the rename release, lists the 8 package IDs of Translations 0.16 (`RAXTR0110`) and 33 of its 34 public build
 properties and items (`RAXTR0086`). The packed-catalog item is left out: a library packed before the rename declares
 it in its `buildTransitive` props, and the build reads it there as the former item, with `RAXTR0109` (rename plan
 §6.4). Four of the MSBuild names are also read by sdk and stay quiet while a project sets both spellings

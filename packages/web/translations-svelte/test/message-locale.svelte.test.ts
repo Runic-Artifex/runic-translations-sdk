@@ -210,7 +210,7 @@ describe("useMessageLocale", () => {
     // A library generated before the rename follows the application's locale: one channel object under both names.
     expect(formerLibrary.empty()).toBe("Keine Zeilen");
     expect(host[formerLocale]).toBe(host[Symbol.for("rax.translations.locale")]);
-    // The text-change channel too, which Runic SDK 0.24's Views and Inspect use under its former name.
+    // The text-change channel too, which SDK 0.24's Views and Inspect use under its former name.
     expect(host[Symbol.for("rax.translations.text")]).toBeDefined();
     expect(host[formerText]).toBe(host[Symbol.for("rax.translations.text")]);
     await unmount(component);

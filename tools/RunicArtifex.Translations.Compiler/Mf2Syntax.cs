@@ -293,7 +293,7 @@ internal static class Mf2SyntaxReader
         }
         return value.ToString().Normalize(NormalizationForm.FormC);
     }
-    /// <summary>Validates Runic's balanced inline profile without changing the MF2 syntax tree.</summary>
+    /// <summary>Validates the balanced inline profile of Translations without changing the MF2 syntax tree.</summary>
     public static IReadOnlyList<TranslationDiagnostic> ValidateInlineProfile(Mf2SyntaxDocument syntax)
     {
         ArgumentNullException.ThrowIfNull(syntax);
@@ -362,7 +362,7 @@ internal static class Mf2SyntaxReader
         private bool _ascii = true;
         private int _at;
         private readonly string? _given;
-        // The catalog format the source's name tells (TranslationCatalogFormats): a .ramf2 source spells Runic's namespace rax:.
+        // The catalog format the source's name tells (TranslationCatalogFormats): a .ramf2 source spells the Translations namespace rax:.
         private readonly TranslationCatalogFormat _format;
         internal Reader(TranslationSource source, TranslationCompilerOptions options, CancellationToken cancellation, string? text = null, bool tokens = true)
         { _source = source; _options = options; _cancellation = cancellation; _given = text; _tokens = tokens ? new() : null; _format = TranslationCatalogFormats.OfSource(source.Path); }

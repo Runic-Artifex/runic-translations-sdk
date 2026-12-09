@@ -42,7 +42,7 @@ internal static class TranslationPackV5Loader
                 !root["markupContract"].TryGetProperty("version", out JsonElement markupVersion) ||
                 markupVersion.ValueKind != JsonValueKind.Number || !markupVersion.TryGetInt32(out int markupVersionNumber) ||
                 markupVersionNumber is not (Ramf2MarkupContract.Version or Ramf2MarkupContract.CompactVersion))
-                throw Error("The external pack was built for another Runic markup contract and must be rebuilt with the current compiler.", TranslationPackFailureReason.MarkupContractVersionMismatch);
+                throw Error("The external pack was built for another Runic Artifex markup contract and must be rebuilt with the current compiler.", TranslationPackFailureReason.MarkupContractVersionMismatch);
             string catalog = String(root["catalog"]), locale = String(root["locale"]), fingerprint = String(root["contractFingerprint"]);
             if (!TranslationPackValidation.IsCatalog(catalog)) throw Error("The external pack catalog identifier is invalid.");
             if (!TranslationPackValidation.IsCanonicalLocale(locale)) throw Error("The external pack locale is not canonical.");
@@ -123,7 +123,7 @@ internal static class TranslationPackV5Loader
                 !root["markupContract"].TryGetProperty("version", out JsonElement markupVersion) ||
                 markupVersion.ValueKind != JsonValueKind.Number || !markupVersion.TryGetInt32(out int markupVersionNumber) ||
                 markupVersionNumber is not (Ramf2MarkupContract.Version or Ramf2MarkupContract.CompactVersion))
-                throw Error("The overlay pack was built for another Runic markup contract and must be rebuilt with the current compiler.", TranslationPackFailureReason.MarkupContractVersionMismatch);
+                throw Error("The overlay pack was built for another Runic Artifex markup contract and must be rebuilt with the current compiler.", TranslationPackFailureReason.MarkupContractVersionMismatch);
             string catalog = String(root["catalog"]), locale = String(root["locale"]), fingerprint = String(root["contractFingerprint"]);
             if (!TranslationPackValidation.IsCatalog(catalog)) throw Error("The overlay pack catalog identifier is invalid.");
             if (!TranslationPackValidation.IsCanonicalLocale(locale)) throw Error("The overlay pack locale is not canonical.");

@@ -10,7 +10,7 @@
     <RaxTranslationsShippingProject>true</RaxTranslationsShippingProject>
     <!-- Packed under lib/; its public API is tracked in PublicAPI.*.txt. -->
     <RaxTrackPublicApi>true</RaxTrackPublicApi>
-    <Description>Translates RunicArtifex.CommandLine help, errors and faults with Runic Translations, with built-in English and German text.</Description>
+    <Description>Translates RunicArtifex.CommandLine help, errors and faults with Runic Artifex Translations, with built-in English and German text.</Description>
     <PackageTags>runic-artifex;i18n;localization;command-line;cli;dotnet;nativeaot</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- Packs rax/rax-command-line/, so an application overrides the built-in text in its rax.json

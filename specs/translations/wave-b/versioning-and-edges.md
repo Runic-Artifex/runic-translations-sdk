@@ -27,14 +27,14 @@ not. `SourceHash` separately records complete source freshness.
 
 ## Cross-owner edges
 
-Runic Translations owns the bytes and schemas for locale, ESM, and asset
+Runic Artifex Translations owns the bytes and schemas for locale, ESM, and asset
 metadata. Browser and hosting systems may consume these versioned
 artifacts but do not redefine their properties, ordering, hash, or compatibility
 rules.
 
 The asset manifest lists relative path, complete-byte SHA-256, byte length,
 media type, and optional locale. A host may aggregate or copy listed assets but
-must verify their bytes and must not synthesize a different Runic Translations
+must verify their bytes and must not synthesize a different Translations
 fingerprint. Host URL routing and deployment policy remain host-owned.
 
 The ESM-v5 package owns its JavaScript modules, declaration files, and web module

@@ -87,7 +87,7 @@ Create `index.html`:
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8">
-  <title>Runic Translations example</title>
+  <title>Runic Artifex Translations example</title>
   <div id="app"></div>
   <script type="module" src="/main.js"></script>
 </html>
@@ -116,7 +116,7 @@ for all virtual entry points and options.
 
 ## Svelte without SvelteKit
 
-A Vite and Svelte app, such as a Runic application's frontend, uses
+A Vite and Svelte app, such as a Runic Artifex application's frontend, uses
 `@runic-artifex/translations-svelte` beside the plugin:
 
 ```bash
@@ -231,7 +231,7 @@ diagnostics, and `2` represents invalid invocation or an operational failure.
 
 For SvelteKit locale routing and request-scoped SSR, continue with the
 [SvelteKit quick start](quickstart-sveltekit.md). It passes the generated
-`/server` context to the Runic SvelteKit adapter.
+`/server` context to the Translations SvelteKit adapter.
 
 ## Troubleshooting
 

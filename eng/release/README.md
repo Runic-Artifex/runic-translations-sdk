@@ -1,6 +1,6 @@
-# Releasing Runic Translations SDK
+# Releasing Runic Artifex Translations
 
-Runic Translations releases eight NuGet packages together: `RunicArtifex.Translations`,
+Translations releases eight NuGet packages together: `RunicArtifex.Translations`,
 `RunicArtifex.Translations.Build`, `RunicArtifex.Translations.CommandLine`, `RunicArtifex.Translations.Hosting`, `RunicArtifex.Translations.Tooling`,
 `RunicArtifex.Translations.Wpf`, `RunicArtifex.Translations.Templates`, and
 `RunicArtifex.Translations.Tool`. It also releases the Vite, Svelte, and SvelteKit
@@ -283,7 +283,7 @@ longer checks it, and nuget.org accepts the bound (0.9.1 shipped
 
 ## Release trains
 
-Runic Command Line, Runic Translations and Runic SDK release as one train, in
+Runic Artifex Command Line, Translations and Runic Artifex SDK release as one train, in
 that order (D060). `RunicArtifex.Translations.CommandLine` supports exactly one Command
 Line minor, so a Translations release that moves `RaxCommandLineVersion`
 follows a Command Line release.
@@ -441,7 +441,7 @@ and install lines; pull requests add their notes beside it as fragments (see
 ### Release candidates and 1.0.0
 
 Translations goes through `1.0.0-rc.N` to `1.0.0` in the release train, after
-Command Line and before Runic SDK. An rc is a routine release, except:
+Command Line and before SDK. An rc is a routine release, except:
 
 - **Validate version** accepts `1.0.0-rc.N` and `1.0.0` (see
   [Release versions](#release-versions)).
@@ -464,7 +464,7 @@ configuration from the former SDK repository.
 
 ## Versions before 1.0
 
-Releases before 1.0 use plain `0.y.z` versions, as Runic SDK does from 0.9.0
+Releases before 1.0 use plain `0.y.z` versions, as SDK does from 0.9.0
 (no `-preview.N` suffix; the last such release was `0.7.0-preview.4`). Until 1.0:
 
 - A new minor release (`0.8.0`, `0.9.0`) may contain breaking changes, each listed
@@ -479,7 +479,7 @@ Releases before 1.0 use plain `0.y.z` versions, as Runic SDK does from 0.9.0
 ## Versioning and support from 1.0
 
 This policy takes effect with 1.0.0. The
-[Runic SDK release guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
+[SDK release guide](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
 has the shared policy for the three SDKs: SemVer rules and what counts as
 breaking, enforcement, package tiers, .NET versions, deprecation and fixes. The
 [documentation portal](https://docs.runic-artifex.eu/support/policy/) states the
@@ -501,14 +501,14 @@ same policy. For Translations:
 - The `lsp` command of `RunicArtifex.Translations.Tool` (hidden from help) is covered
   by these rules: the standard LSP surface it advertises in `initialize` and the
   `experimental.rax` protocol, including that capability key, with its `rax.*`
-  commands and `rax/*` requests. A change to the Runic protocol is a new revision
+  commands and `rax/*` requests. A change to the Runic Artifex protocol is a new revision
   that a client asks for, and removing a revision needs a major release (see
   [the language server's compatibility](../../docs/guides/translations/language-server.md#compatibility)).
-  Runic DevKit, the VS Code and Visual Studio extensions that launch it, is
+  Runic Artifex DevKit, the VS Code and Visual Studio extensions that launch it, is
   versioned and released by
   [editors](https://github.com/Runic-Artifex/editors), not here.
-- `RunicArtifex.Translations.CommandLine` depends on Runic Command Line. Translations
-  ships 1.0.0 after Command Line 1.0.0 and before Runic SDK 1.0.0 in one release
+- `RunicArtifex.Translations.CommandLine` depends on Command Line. Translations
+  ships 1.0.0 after Command Line 1.0.0 and before SDK 1.0.0 in one release
   train. Until 1.0 it references the Command Line minor it was tested with
   (`[0.y.0, 0.(y+1))`), and from 1.0 the tested major (`[1.y.0, 2.0)`); a plain
   Translations release never depends on a Command Line prerelease. Its release notes

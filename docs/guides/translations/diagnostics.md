@@ -1,6 +1,6 @@
 # Diagnostics
 
-The Runic Translations compiler reports `RAXTR` diagnostics. The same IDs and
+The Runic Artifex Translations compiler reports `RAXTR` diagnostics. The same IDs and
 messages appear in every host: the C# source generator in
 `RunicArtifex.Translations.Build` (as compiler errors and warnings), the
 `rax-translations` tool (`validate`, `generate`, `verify`, `serve`), the
@@ -355,7 +355,7 @@ replace links with real files or directories.
 External translation pack is rejected. This is the runtime's classification of
 a rejected external translation pack.
 `RAXTR0023/markup-contract-version-mismatch` means the pack was built for another
-Runic markup contract version (for example by an earlier compiler release);
+Runic Artifex markup contract version (for example by an earlier compiler release);
 rebuild the pack with the current compiler.
 `RAXTR0023/document-structure-mismatch` means a document message in the pack has
 a block structure that no base-locale variant of the generated contract has;
@@ -417,8 +417,8 @@ Keys of another catalog cannot be checked by the build; the WPF adapter still ch
 ## RAXTR0086
 
 An MSBuild name of `RunicArtifex.Translations.Build` was renamed or removed. The build
-fails instead of ignoring the setting. Since 0.8 every public property, item and
-metadata name starts with `Runic`:
+fails instead of ignoring the setting. Since 0.17 every public property, item and
+metadata name starts with `Rax` (from 0.8 to 0.16, `Runic`):
 
 | Old name | New name |
 | --- | --- |
@@ -444,7 +444,7 @@ lists 33 public build properties and items of 0.16, each reported once as
 0.17 said "Runic Translations"), and its 8 package
 IDs (`RAXTR0110`), through 1.0.x. `RaxApplicationLocales`,
 `RaxApplicationLocale`, `RaxTranslationProject` and
-`RaxTranslationsGeneratedFile` are also read by the Runic SDK: a project that
+`RaxTranslationsGeneratedFile` are also read by the Runic Artifex SDK: a project that
 sets both spellings, as it must while it builds on SDK 0.24, gets no error.
 
 ## rax-translations tool codes
@@ -756,7 +756,7 @@ and its own catalog has a message named after a `rax-command-line` key, such
 as `help.usage` or `diagnostics.unknownOption`; the warning names the key.
 `TranslationCommandTextResolver` takes framework text only from the
 `rax-command-line` catalog and its overlays, so it never shows such a message.
-Up to Runic Translations 0.14 the message overrode the framework text, a second
+Up to Translations 0.14 the message overrode the framework text, a second
 override path that 0.14 deprecated and 0.15 removed.
 
 To change the framework text, move the message to
@@ -900,7 +900,7 @@ with its interchange code: `XLIFF21-MALFORMED` (not well-formed XML),
 `XLIFF21-FILE` (not exactly one `<file>`, no units), `XLIFF21-CATALOG-MISMATCH`,
 `XLIFF21-SOURCE-LOCALE` or `XLIFF21-TARGET-LOCALE` (another catalog, base locale
 or an undeclared target locale), `XLIFF21-CONTRACT` or `XLIFF21-PROFILE`
-(another execution contract or Runic profile), `XLIFF21-LIMIT` (more than 8 MiB,
+(another execution contract or Runic Artifex profile), `XLIFF21-LIMIT` (more than 8 MiB,
 50,000 units, or elements nested deeper than 64 levels, counting `<xliff>` as
 level 0), or a `REVIEW-*` code for the review file. It also names a source or
 review file that changed on disk during `xliff import`. The fault is `RAXTR0092`
@@ -926,7 +926,7 @@ declarations or `.match`, or drops its variants), `XLIFF21-VARIANT-KEY` (an adde
 variant whose `equivStart` is not only MF2 keys), `XLIFF21-TARGET-INVALID` (the target does not compile against the base
 message), `XLIFF21-UNKNOWN-KEY`, `XLIFF21-DUPLICATE-UNIT`, `XLIFF21-UNIT-ID`,
 `XLIFF21-STATE` (an unknown segment state), `XLIFF21-SOURCE-CHANGED` (with
-`--source-changed refuse`) or `XLIFF21-METADATA` (an unreadable Runic note).
+`--source-changed refuse`) or `XLIFF21-METADATA` (an unreadable Runic Artifex note).
 Fix the unit in the TMS or the file and import it again. With
 `--fail-on refused` a refused unit fails the whole import instead (`RAXTR0092`).
 Skipped units

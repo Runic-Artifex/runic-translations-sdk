@@ -9,7 +9,7 @@ namespace RunicArtifex.Translations.Generator.Tests;
 
 /// <summary>
 /// A Roslyn component (source generator, analyzer or code fix) runs inside the consumer's compiler. One built against
-/// a newer Roslyn than that compiler's is skipped with CS9057, so the typed catalog goes missing. Runic accepts every
+/// a newer Roslyn than that compiler's is skipped with CS9057, so the typed catalog goes missing. Translations accepts every
 /// .NET 10 SDK band (sdk#1454, D088.6), including 10.0.1xx, whose compiler is Roslyn 5.0: every shipped component
 /// builds against Roslyn 5.0 or older, while the tests keep the repository's newer Roslyn.
 /// </summary>

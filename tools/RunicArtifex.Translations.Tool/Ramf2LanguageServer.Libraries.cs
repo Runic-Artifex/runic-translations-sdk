@@ -174,7 +174,7 @@ internal sealed partial class Ramf2LanguageServer
             TranslationLibraryMessage? message = catalog.Message(entry!.Key);
             var items = new SortedDictionary<string, string>(StringComparer.Ordinal);
             foreach (string input in message?.Inputs ?? []) items[input.Split(':')[0]] = "Library input " + input;
-            foreach (string label in new[] { "one", "two", "few", "many", "zero", "*" }) items.TryAdd(label, "Runic semantic translation contract");
+            foreach (string label in new[] { "one", "two", "few", "many", "zero", "*" }) items.TryAdd(label, "Runic Artifex semantic translation contract");
             return new JsonArray(items.Select(item => (JsonNode)new JsonObject { ["label"] = item.Key, ["detail"] = item.Value, ["kind"] = 6 }).ToArray());
         }
         IReadOnlyList<string> parent = entry is null ? [] : entry.IsGroup && atByte > entry.NameLocation.StartByte + entry.NameLocation.LengthBytes ? entry.Path : entry.Path.Take(entry.Path.Count - 1).ToArray();

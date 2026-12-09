@@ -5,10 +5,10 @@
     "Class Library",
     "Localization",
     "Resources",
-    "Runic"
+    "Runic Artifex"
   ],
   "identity": "RunicArtifex.Translations.Project",
-  "name": "Runic Translations project",
+  "name": "Runic Artifex Translations project",
   "shortName": "rax-translations-project",
   "description": "Creates a .NET class library with a conventional rax.json and RAMF2 locale files containing MF2 messages and generated C# APIs; --emit-esm adds ESM output for web front ends.",
   "sourceName": "RaxTranslationsProject",
@@ -91,7 +91,7 @@
     "packageVersion": {
       "type": "parameter",
       "datatype": "string",
-      "description": "Matching Runic Translations package and tool version. Default: this template's version.",
+      "description": "Matching Runic Artifex Translations package and tool version. Default: this template's version.",
       "defaultValue": "0.1.0",
       "replaces": "__PACKAGE_VERSION__"
     },

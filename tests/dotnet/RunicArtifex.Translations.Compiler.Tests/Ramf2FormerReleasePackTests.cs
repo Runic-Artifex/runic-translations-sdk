@@ -13,7 +13,7 @@ namespace RunicArtifex.Translations.Compiler.Tests;
 
 // A translation pack made by the published 0.16.0 tool for its own build (tests/fixtures/translations/generated-0.16.0),
 // loaded by the current .NET and web runtimes for the same catalog after the Runic Artifex rename. The pack names the
-// execution profile and Runic's markup and options in the former spelling; through 1.0.x the runtimes read it as the
+// execution profile and Translations' markup and options in the former spelling; through 1.0.x the runtimes read it as the
 // current format (D096.10), and its contract fingerprint is the current build's (D096.1).
 [Category("ramf2-semantic-v5"), NotInParallel]
 internal sealed class Ramf2FormerReleasePackTests

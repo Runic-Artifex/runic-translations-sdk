@@ -4,7 +4,7 @@
     <TargetFramework>$(RaxTranslationsGeneratorTargetFramework)</TargetFramework>
     <AssemblyName>RunicArtifex.Translations.Generator</AssemblyName>
     <RootNamespace>RunicArtifex.Translations.Generator</RootNamespace>
-    <Description>Incremental C# source generator for Runic Translations.</Description>
+    <Description>Incremental C# source generator for Runic Artifex Translations.</Description>
     <IsPackable>false</IsPackable>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <DevelopmentDependency>true</DevelopmentDependency>

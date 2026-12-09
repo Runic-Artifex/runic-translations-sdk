@@ -28,7 +28,7 @@ internal readonly struct PluralOperands
     internal UInt128 F { get; }
     /// <summary>t: the visible fraction digits as an integer, without trailing zeros.</summary>
     internal UInt128 T { get; }
-    /// <summary>e (synonym c): the compact decimal exponent. Runic never formats compact notation, so runtime values use 0.</summary>
+    /// <summary>e (synonym c): the compact decimal exponent. Translations never formats compact notation, so runtime values use 0.</summary>
     internal int E { get; }
 
     /// <summary>Gets the operands of <paramref name="coefficient"/> / 10^<paramref name="scale"/>.</summary>

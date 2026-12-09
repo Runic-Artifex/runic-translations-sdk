@@ -5,20 +5,20 @@ Date: 7 August 2026
 
 ## Context
 
-Runic Translations already owns a deterministic compiler, versioned source and
+Runic Artifex Translations already owns a deterministic compiler, versioned source and
 artifact contracts, generated C#, and a Native-AOT-compatible .NET runtime. The
 next product tranche must support TypeScript/ESM without creating a second source
 compiler or making the browser depend on .NET runtime behavior. A later C++
 backend must fit the same design.
 
 Compiler-oriented JavaScript localization systems demonstrate useful output
-properties such as typed message functions and message-level tree-shaking. Runic
+properties such as typed message functions and message-level tree-shaking. Translations
 needs those properties without adopting another system's source format, project
 model, runtime, or compatibility policy.
 
 ## Decision
 
-1. The .NET compiler is the only implementation that parses and validates Runic
+1. The .NET compiler is the only implementation that parses and validates Translations
    authoring sources.
 2. Authored messages lower to a normalized, target-neutral message AST before any
    backend renders output.
@@ -34,7 +34,7 @@ model, runtime, or compatibility policy.
    lifecycle remain host responsibilities.
 8. Cross-process localization uses catalog ID, contract fingerprint, stable key
    name, and typed arguments. Integer key IDs never cross process boundaries.
-9. Paraglide JS and inlang are research influences only. Runic provides no
+9. Paraglide JS and inlang are research influences only. Translations provides no
    compatibility contract for them.
 10. A future C++ target is a generator backend over the same IR, not a second
     compiler.

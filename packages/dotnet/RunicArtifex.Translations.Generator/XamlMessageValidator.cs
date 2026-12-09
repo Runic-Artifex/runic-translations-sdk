@@ -148,7 +148,7 @@ internal sealed class XamlMessageValidator
         element.Name.NamespaceName == MarkupCompatibilityNamespace || IsIgnorable(element, element.Name.NamespaceName);
 
     // A namespace listed by mc:Ignorable on this element or an ancestor, resolved where it is declared.
-    // Namespaces that WPF understands (its own and Runic's) are compiled even when listed.
+    // Namespaces that WPF understands (its own and Translations') are compiled even when listed.
     private static bool IsIgnorable(XElement scope, string ns)
     {
         if (ns.Length == 0 || ns is XamlNamespace or PresentationNamespace || IsRax(ns)) return false;

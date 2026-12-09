@@ -1,6 +1,6 @@
 # RunicArtifex.Translations.Hosting
 
-Register one shared Runic Translations context, its catalogs and overlays with `Microsoft.Extensions.DependencyInjection`.
+Register one shared Runic Artifex Translations context, its catalogs and overlays with `Microsoft.Extensions.DependencyInjection`.
 An application and each library it uses add their catalogs; every catalog switches to one locale together.
 
 ## Install

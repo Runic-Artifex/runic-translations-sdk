@@ -10,7 +10,7 @@ using Session = RunicArtifex.Translations.Build.Tests.Ramf2DiagnosticLspTests.Se
 
 namespace RunicArtifex.Translations.Build.Tests;
 
-// The versioned Runic protocol (experimental.rax). Every session speaks protocol 2: revision 1, the behaviour of
+// The versioned Runic Artifex protocol (experimental.rax). Every session speaks protocol 2: revision 1, the behaviour of
 // Translations 0.13 for a client without the runicProtocol opt-in, was removed in 0.15 (D069.3, D070.1, #263).
 internal sealed class Ramf2ProtocolLspTests
 {

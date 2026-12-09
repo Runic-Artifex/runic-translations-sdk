@@ -1,6 +1,6 @@
 # Framework text
 
-Runic's own packages write some text that the user of an application sees: command-line help and errors,
+Runic Artifex's own packages write some text that the user of an application sees: command-line help and errors,
 prompts, validation messages, dialog titles, standard menus. That text comes in two framework catalogs, each
 with English and German, which you register next to your own catalog. This page lists them, shows how to
 register and override them, lists what stays English on purpose, and ends with the
@@ -16,7 +16,7 @@ register and override them, lists what stays English on purpose, and ends with t
 Keys and their inputs are API: an override names them, and the build checks it. A message whose meaning
 changes gets a new key, and keys are added only in minor releases.
 
-**Versions.** `rax-views` has the Runic SDK's version and depends on the `Runic.Application.Views` of the
+**Versions.** `rax-views` has the Runic Artifex SDK's version and depends on the `Runic.Application.Views` of the
 same release, so it always matches. The `rax-command-line` sources (`rax.json`, `en.ramf2`, `de.ramf2`,
 `text-keys.json`) ship under `translations/` in the `RunicArtifex.CommandLine` package, and
 `RunicArtifex.Translations.CommandLine` compiles them from the exact Command Line release it references. The two
@@ -156,7 +156,7 @@ framework catalog (`RAXTR0103`).
 
 **No end-user text**, so nothing to translate: `RunicArtifex.Translations`, `.Hosting`, `.Wpf`, `.Build`,
 `.Generator`, `.Authoring` and `.Tooling`; the npm packages `translations-svelte`, `translations-sveltekit`
-and `vite-plugin-rax-translations`; `RunicArtifex.CommandLine.Testing`; the Runic SDK's asset,
+and `vite-plugin-rax-translations`; `RunicArtifex.CommandLine.Testing`; the SDK's asset,
 server, test and analyzer packages, and its platform packages beyond the dialog titles above.
 
 **Stays English on purpose:**
@@ -168,7 +168,7 @@ server, test and analyzer packages, and its platform packages beyond the dialog 
   extensions;
 - the `[key]` missing-message marker of `RunicArtifex.Translations.Wpf`, a deliberate developer signal;
 - CS-WebUI's own pages, which live in the CS-WebUI repository; see
-  [Runic's own text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views.CsWebUi/README.md#raxs-own-text).
+  [Runic Artifex's own text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.CsWebUi/README.md#runic-artifexs-own-text).
 
 Text your application supplies is yours to translate: menu items, notifications, `[Command]` descriptions,
 hosted-region fallbacks, and polkit and macOS authorization messages.

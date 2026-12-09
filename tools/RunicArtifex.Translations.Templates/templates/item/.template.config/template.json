@@ -4,10 +4,10 @@
   "classifications": [
     "Localization",
     "Resources",
-    "Runic"
+    "Runic Artifex"
   ],
   "identity": "RunicArtifex.Translations.Item",
-  "name": "Runic Translations files",
+  "name": "Runic Artifex Translations files",
   "shortName": "rax-translations",
   "description": "Adds a minimal compiler-valid rax.json and RAMF2 locale project containing MF2 messages.",
   "tags": {

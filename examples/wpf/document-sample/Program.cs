@@ -51,7 +51,7 @@ internal static class Program
         DockPanel.SetDock(buttons, Dock.Top); DockPanel.SetDock(status, Dock.Bottom);
         root.Children.Add(buttons); root.Children.Add(status); root.Children.Add(viewer);
         Render();
-        var window = new Window { Title = "Runic RAMF2 document sample", Width = 640, Height = 420, Content = root };
+        var window = new Window { Title = "Runic Artifex RAMF2 document sample", Width = 640, Height = 420, Content = root };
         return new Application().Run(window);
     }
 }

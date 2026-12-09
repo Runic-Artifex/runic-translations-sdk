@@ -8,7 +8,7 @@ import { isLocalUser, type LocalUserCheck } from "./local-user.js";
 export const editRoute = "__rax-translations/message";
 /**
  * Hosts and networks, besides loopback, that may use the in-page editing API: comma- or space-separated. The setting is
- * shared with vite-plugin-rax's dev endpoints (Runic Inspect), so one variable covers both plugins.
+ * shared with vite-plugin-rax's dev endpoints (Runic Artifex Inspect), so one variable covers both plugins.
  */
 export const allowEnvironmentVariable = "RAX_DEV_ALLOW";
 /**

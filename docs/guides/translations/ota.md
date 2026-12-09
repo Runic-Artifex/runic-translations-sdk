@@ -20,7 +20,7 @@ was built with. Text that a pack does not supply keeps the release's own text.
 | **Exact pack**: .NET `ExternalTranslationSnapshotFactory`, web `decodeLocalePack` | Only a pack whose contract fingerprint and markup contract equal the running release's, for a locale it declares. | 0.8 |
 
 Use overlays in new code. They let one pack serve every release in the field
-that runs Runic Translations 0.15 or later. Packs of 0.15 carry markup contract
+that runs Translations 0.15 or later. Packs of 0.15 carry markup contract
 version 3, which runtimes before 0.15 do not read
 ([details](../../../specs/translations/ramf2-execution-v2.md#markup-contract-version-3)).
 Releases built before 0.15, and code that uses the exact-pack loaders, need a

@@ -695,7 +695,7 @@ In Czech, `2` selects `few` but `2.0` (`minimumFractionDigits=1`) selects `many`
 
 Exact numeric keys compare the canonical value of the same visible decimal. MF2
 leaves the exact-match serialization implementation-defined once fraction digit
-options are set; Runic chooses the visible decimal so a key always agrees with
+options are set; Translations chooses the visible decimal so a key always agrees with
 the displayed number and with the category on that selector. Thus `1.4` with
 `maximumFractionDigits=0` matches key `1`, and a percent selector whose value is
 `1` matches key `100`, as in the MF2 `:percent` example. Padding does not
@@ -805,7 +805,7 @@ the literal requirement **3**, then call `EnsureRamf2RuntimeAbi(3)` or
 `SupportsRamf2RuntimeAbi(3)`. These methods execute against the loaded runtime
 and accept requirement 3. ABI 3 is ABI 2 plus markup contract v2: every
 exported contract carries `placement` and `children`, and markup options may use
-the bounded `integer` type. Runtimes of Runic Translations 0.15 and later accept
+the bounded `integer` type. Runtimes of Translations 0.15 and later accept
 markup contract versions 2 and 3 ([version 3](#markup-contract-version-3)) and
 earlier runtimes exactly version 2; an artifact or pack with another markup
 contract version is rejected as `RAXTR0023/markup-contract-version-mismatch` and
@@ -813,7 +813,7 @@ must be rebuilt. A generated constant that aliases the runtime's
 constant is not a compatibility check. Missing or unknown ABI markers are
 rejected.
 
-RAMF2 ABI **4** (Runic Translations 0.14) changes only how generated C# stores a
+RAMF2 ABI **4** (Translations 0.14) changes only how generated C# stores a
 catalog, not what it means. It embeds a locale as raw DEFLATE data (RFC 1951) of
 the same UTF-8 JSON, with its inflated length, read by
 `GeneratedCatalogSupport.ReadDeflatedValues(data, length)` on the locale's first
@@ -834,7 +834,7 @@ instead of a string literal. The runtime's `Ramf2RuntimeAbiVersion` is **4** and
 `MinimumRamf2RuntimeAbiVersion` stays **3**, so it runs both. ESM output,
 external packs and the caller contract keep ABI 3.
 
-RAMF2 ABI **5** (Runic Translations 0.15) again changes only how generated C#
+RAMF2 ABI **5** (Translations 0.15) again changes only how generated C#
 stores a catalog. It embeds each locale in the
 [binary encoding](#generated-locale-data-binary-encoding) below as raw DEFLATE
 data with its inflated length, read by
@@ -854,7 +854,7 @@ caller contract keep ABI 3.
 
 ### Markup contract version 3
 
-Markup contract version 3 (Runic Translations 0.15, D077.16) is version 2
+Markup contract version 3 (Translations 0.15, D077.16) is version 2
 without the message entries of the default shape, with the catalog's locales
 instead: `{"version": 3, "contracts": {...}, "locales": [...], "messages":
 {...}}`. A message entry has the default shape when it is exactly

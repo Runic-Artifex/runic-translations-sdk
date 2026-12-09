@@ -26,7 +26,7 @@ interface ApplicationSettings {
 
 
 export interface RaxTranslationsOptions {
-  /** Runic translation directory or rax.json path. Defaults to ./translations. Watches recursive .mf2 and .ramf2 inputs. */
+  /** Translations project directory or rax.json path. Defaults to ./translations. Watches recursive .mf2 and .ramf2 inputs. */
   readonly project?: string;
   /** Generated artifact directory for project mode. Defaults to ./.rax/translations. */
   readonly output?: string;
@@ -929,22 +929,22 @@ function snapshotOf(loaded: LoadedManifest): CatalogSnapshot {
 async function loadManifest(manifestPath: string): Promise<LoadedManifest> {
   const document = JSON.parse(await readFile(manifestPath, "utf8")) as WebModuleManifest;
   if (!document || typeof document !== "object" || Array.isArray(document))
-    throw new Error("The Runic Translations web module manifest must be an object.");
+    throw new Error("The Runic Artifex Translations web module manifest must be an object.");
   if (document.webModuleManifestVersion !== 3)
-    throw new Error(`Unsupported Runic Translations web module manifest version '${String(document.webModuleManifestVersion)}'.`);
+    throw new Error(`Unsupported Runic Artifex Translations web module manifest version '${String(document.webModuleManifestVersion)}'.`);
   if (document.esmAbiVersion !== supportedEsmAbiVersion)
-    throw new Error(`Unsupported Runic ESM ABI version '${String(document.esmAbiVersion)}'. Expected '${supportedEsmAbiVersion}'.`);
+    throw new Error(`Unsupported Runic Artifex Translations ESM ABI version '${String(document.esmAbiVersion)}'. Expected '${supportedEsmAbiVersion}'.`);
   if (document.ramf2RuntimeAbiVersion !== supportedRamf2RuntimeAbiVersion || document.messageGrammarVersion !== 5 ||
       document.profile !== "ramf2-execution-v2" || document.generatedNameVersion !== 1 ||
       typeof document.sourceHash !== "string" || !/^sha256:[a-f0-9]{64}$/.test(document.sourceHash))
-    throw new Error("The Runic Translations v3 web module manifest has an incompatible RAMF2 execution contract.");
+    throw new Error("The Runic Artifex Translations v3 web module manifest has an incompatible RAMF2 execution contract.");
   if (typeof document.catalog !== "string" || !document.entrypoints ||
       typeof document.contractFingerprint !== "string" || !/^sha256:[a-f0-9]{64}$/.test(document.contractFingerprint))
-    throw new Error("The Runic Translations web module manifest is malformed.");
+    throw new Error("The Runic Artifex Translations web module manifest is malformed.");
   if (!catalogPattern.test(document.catalog))
-    throw new Error(`The Runic Translations v${document.webModuleManifestVersion} web module manifest has an invalid catalog ID.`);
+    throw new Error(`The Runic Artifex Translations v${document.webModuleManifestVersion} web module manifest has an invalid catalog ID.`);
   if (typeof document.entrypoints !== "object" || Array.isArray(document.entrypoints))
-    throw new Error(`The Runic Translations v${document.webModuleManifestVersion} web module manifest has malformed entrypoints.`);
+    throw new Error(`The Runic Artifex Translations v${document.webModuleManifestVersion} web module manifest has malformed entrypoints.`);
   const root = dirname(manifestPath);
   const realRoot = await realpath(root);
   const expectedEntrypoints: Readonly<Record<EntryKind | "types", string>> = {
@@ -956,18 +956,18 @@ async function loadManifest(manifestPath: string): Promise<LoadedManifest> {
     dynamic: "dynamic.js",
   };
   if ((Object.keys(expectedEntrypoints) as (keyof typeof expectedEntrypoints)[]).some(kind => document.entrypoints[kind] !== expectedEntrypoints[kind]))
-    throw new Error(`The Runic Translations v${document.webModuleManifestVersion} web module manifest has invalid entrypoints.`);
+    throw new Error(`The Runic Artifex Translations v${document.webModuleManifestVersion} web module manifest has invalid entrypoints.`);
   if (!Array.isArray(document.assets))
-    throw new Error("The Runic Translations web module manifest does not declare its generated assets.");
+    throw new Error("The Runic Artifex Translations web module manifest does not declare its generated assets.");
   const assets = new Map<string, string>();
   for (const asset of document.assets as unknown[]) {
     if (!asset || typeof asset !== "object" || Array.isArray(asset))
-      throw new Error(`The Runic Translations v${document.webModuleManifestVersion} web module manifest contains a malformed asset.`);
+      throw new Error(`The Runic Artifex Translations v${document.webModuleManifestVersion} web module manifest contains a malformed asset.`);
     const { path: assetPath, sha256, byteLength, mediaType } = asset as Partial<Record<keyof ManifestAsset, unknown>>;
     if (typeof assetPath !== "string" || !/^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9_$.-]+(?:\/[A-Za-z0-9_$.-]+)*$/.test(assetPath) || typeof sha256 !== "string" ||
         !/^[a-f0-9]{64}$/.test(sha256) || !Number.isSafeInteger(byteLength) || (byteLength as number) < 0 ||
         typeof mediaType !== "string" || !["text/javascript", "text/typescript"].includes(mediaType) || assets.has(assetPath))
-      throw new Error("The Runic Translations web module manifest contains an invalid generated asset entry.");
+      throw new Error("The Runic Artifex Translations web module manifest contains an invalid generated asset entry.");
     const path = await containedReal(root, realRoot, assetPath);
     await checkIntegrity(path, assetPath, sha256, byteLength as number);
     assets.set(assetPath, path);
@@ -975,12 +975,12 @@ async function loadManifest(manifestPath: string): Promise<LoadedManifest> {
   for (const path of Object.values(expectedEntrypoints)) {
     contained(root, path);
     if (!assets.has(path))
-      throw new Error("The Runic Translations web module manifest omits a required generated entrypoint.");
+      throw new Error("The Runic Artifex Translations web module manifest omits a required generated entrypoint.");
   }
   const runtime = await readFile(assets.get(expectedEntrypoints.runtime)!, "utf8");
   const runtimeFingerprint = /^export const contractFingerprint = ("sha256:[a-f0-9]{64}");$/m.exec(runtime)?.[1];
   if (runtimeFingerprint !== JSON.stringify(document.contractFingerprint))
-    throw new Error("The Runic Translations web module manifest fingerprint does not match its generated runtime.");
+    throw new Error("The Runic Artifex Translations web module manifest fingerprint does not match its generated runtime.");
   const markers = new Map([...runtime.matchAll(/^export const (esmAbiVersion|ramf2RuntimeAbiVersion|messageGrammarVersion|profile|generatedNameVersion|sourceHash) = (.+);$/gm)]
     .map(match => [match[1], match[2]]));
   const expected = {
@@ -992,14 +992,14 @@ async function loadManifest(manifestPath: string): Promise<LoadedManifest> {
     sourceHash: JSON.stringify(document.sourceHash),
   };
   if (Object.entries(expected).some(([name, value]) => markers.get(name) !== value))
-    throw new Error("The Runic Translations v3 web module manifest does not match its generated RAMF2 runtime contract.");
+    throw new Error("The Runic Artifex Translations v3 web module manifest does not match its generated RAMF2 runtime contract.");
   const generatedPaths = new Set(assets.values());
   // A catalog generated with a shared runtime imports ../runtime-core.js; it is the same file for every catalog of a directory.
   const shared = (document as { readonly sharedRuntime?: unknown }).sharedRuntime;
   if (shared !== undefined) {
     const { path: sharedPath, sha256, byteLength } = (shared ?? {}) as Partial<Record<"path" | "sha256" | "byteLength", unknown>>;
     if (sharedPath !== "../runtime-core.js" || typeof sha256 !== "string" || !/^[a-f0-9]{64}$/.test(sha256) || !Number.isSafeInteger(byteLength))
-      throw new Error("The Runic Translations web module manifest has an invalid shared runtime.");
+      throw new Error("The Runic Artifex Translations web module manifest has an invalid shared runtime.");
     const path = join(dirname(root), "runtime-core.js");
     if (lstatSync(path).isSymbolicLink()) throw new Error("A generated shared runtime must not be a symbolic link.");
     await checkIntegrity(path, sharedPath, sha256, byteLength as number);
@@ -1019,7 +1019,7 @@ async function loadManifest(manifestPath: string): Promise<LoadedManifest> {
 async function checkIntegrity(path: string, name: string, sha256: string, byteLength: number): Promise<void> {
   const content = await readFile(path);
   if (content.byteLength !== byteLength || createHash("sha256").update(content).digest("hex") !== sha256)
-    throw new Error(`Generated Runic asset integrity check failed: '${name}'.`);
+    throw new Error(`Generated Runic Artifex Translations asset integrity check failed: '${name}'.`);
 }
 
 // The Vite environment a hook runs in ("client", "ssr" or a custom one).
@@ -1104,7 +1104,7 @@ async function writeTypeDeclarations(path: string, catalog: string, root: string
     contained(root, relativePath);
     const asset = assets.get(relativePath);
     if (!asset)
-      throw new Error(`The Runic Translations web module manifest omits the '${kind}' generated type declarations.`);
+      throw new Error(`The Runic Artifex Translations web module manifest omits the '${kind}' generated type declarations.`);
     sources.set(kind, await readFile(asset, "utf8"));
   }
   const virtual = (kind: EntryKind) => `virtual:rax-translations/${catalog}${kind === "messages" ? "" : `/${kind}`}`;
@@ -1130,7 +1130,7 @@ async function writeTypeDeclarations(path: string, catalog: string, root: string
   const messagesMap = await readMessagesDeclarationMap(assets.get(messagesTypes)!, messages);
   const parts = [
     "// <auto-generated />",
-    "// Generated from the validated Runic web module manifest. Do not edit." +
+    "// Generated from the validated Runic Artifex Translations web module manifest. Do not edit." +
       references.map(reference => `\n/// <reference path=${JSON.stringify(reference)} />`).join(""),
     moduleDeclaration("messages", virtual("messages"), messages),
     moduleDeclaration("messages", `${virtual("messages")}/messages`, messages),
@@ -1178,7 +1178,7 @@ async function safeTypeDeclarationsPath(path: string, manifestPath: string, asse
   for (const current of ancestors) {
     try {
       if (lstatSync(current).isSymbolicLink())
-        throw new Error(`Generated Runic type declaration paths must not traverse symbolic links: '${path}'.`);
+        throw new Error(`Generated Runic Artifex Translations type declaration paths must not traverse symbolic links: '${path}'.`);
     } catch (error) {
       if (errorCode(error) !== "ENOENT") throw error;
     }
@@ -1186,11 +1186,11 @@ async function safeTypeDeclarationsPath(path: string, manifestPath: string, asse
   await mkdir(dirname(path), { recursive: true });
   for (const current of ancestors) {
     if (lstatSync(current).isSymbolicLink())
-      throw new Error(`Generated Runic type declaration paths must not traverse symbolic links: '${path}'.`);
+      throw new Error(`Generated Runic Artifex Translations type declaration paths must not traverse symbolic links: '${path}'.`);
   }
   try {
     if (lstatSync(path).isSymbolicLink())
-      throw new Error(`Generated Runic type declaration path must not be a symbolic link: '${path}'.`);
+      throw new Error(`Generated Runic Artifex Translations type declaration path must not be a symbolic link: '${path}'.`);
   } catch (error) {
     if (errorCode(error) !== "ENOENT") throw error;
   }
@@ -1205,7 +1205,7 @@ async function safeTypeDeclarationsPath(path: string, manifestPath: string, asse
   const folded = canonical.toLowerCase();
   if ([manifest, ...assets.values()].some(protectedPath =>
     protectedPath === canonical || protectedPath.toLowerCase() === folded))
-    throw new Error("Generated Runic virtual type declarations must not overwrite the manifest or one of its assets.");
+    throw new Error("Generated Runic Artifex Translations virtual type declarations must not overwrite the manifest or one of its assets.");
   return canonical;
 }
 
@@ -1214,10 +1214,10 @@ function readProject(config: string, output: string): ProjectSources {
   try {
     settings = JSON.parse(readFileSync(config, "utf8")) as typeof settings;
   } catch (error) {
-    throw new Error(`Could not read Runic translation project '${config}': ${(error as Error).message}`);
+    throw new Error(`Could not read the Translations project '${config}': ${(error as Error).message}`);
   }
   if (!settings || settings.schemaVersion !== 1 || typeof settings.catalog !== "string" || settings.catalog.length === 0)
-    throw new Error("The Runic translation project must declare schemaVersion 1 and a catalog ID.");
+    throw new Error("The Translations project must declare schemaVersion 1 and a catalog ID.");
   const project = dirname(config);
   const sourceFiles = [config];
   function discover(directory: string): void {
@@ -1233,7 +1233,7 @@ function readProject(config: string, output: string): ProjectSources {
   }
   const mounts = settings.sourceRoots;
   if (mounts !== undefined && (!Array.isArray(mounts) || mounts.some(mount => !mount || typeof mount.path !== "string" || mount.path.length === 0)))
-    throw new Error("Runic translation sourceRoots must contain non-empty paths.");
+    throw new Error("Translations project sourceRoots must contain non-empty paths.");
   const roots = mounts ? (mounts as { path: string }[]).map(mount => resolve(project, mount.path)) : [project];
   for (const root of roots) discover(root);
   return {
@@ -1311,7 +1311,7 @@ function withoutPseudoLocales(code: string): string {
   result = result.replace(/^[ \t]*messages\[("[A-Za-z-]+")\] = freezeGenerated[A-Za-z]*\(.*\);\r?\n/gm,
     (line, tag: string) => pseudo.includes(tag) ? "" : line);
   if (pseudo.some(tag => result.includes(`messages[${tag}]`)))
-    throw new Error("A generated Runic message module contains pseudo-locale text that the plugin cannot remove; regenerate the catalog without pseudo-locales.");
+    throw new Error("A generated Runic Artifex Translations message module contains pseudo-locale text that the plugin cannot remove; regenerate the catalog without pseudo-locales.");
   return result;
 }
 

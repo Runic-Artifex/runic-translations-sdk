@@ -1,8 +1,8 @@
-# Runic Desktop integration
+# Runic Artifex Desktop integration
 
-Runic Translations and the Runic application packages connect without an adapter
+Runic Artifex Translations and the Runic Artifex application packages connect without an adapter
 package: neither references the other, and each side uses the other's public,
-typed seams. [Translate a Runic Views app](rax-views.md) walks through all of
+typed seams. [Translate a Runic Artifex Views app](rax-views.md) walks through all of
 them; in short:
 
 - **Locale.** Since SDK 0.17, the application sets one locale on
@@ -15,17 +15,17 @@ them; in short:
   the page formats it in the window's language through `configureTranslatedText`
   (`@runic-artifex/views`). The Views generator recognizes the type by name and
   calls `TranslationReference.Parse` and
-  `TranslationReferenceJsonContext.Default.TranslationReference`, which Runic
+  `TranslationReferenceJsonContext.Default.TranslationReference`, which
   Translations keeps stable.
 - **Native text.** Menus, standard menu titles, `DesktopPlatformTexts` and tray
   text come from the catalog and are set again when the locale changes.
-- **Delivery.** Compiled production locale artifacts are ordinary Runic Assets
+- **Delivery.** Compiled production locale artifacts are ordinary Runic Artifex Assets
   entries and use the same `Runic.Assets.Desktop` streaming, cache, and
   cancellation path as the rest of the frontend. Development ESM modules and
-  locale HMR remain owned by the Runic Translations Vite plugin while the Runic
+  locale HMR remain owned by the Translations Vite plugin while the SDK's
   Vite plugin injects the Desktop bootstrap.
 
-Runic Desktop does not interpret catalogs, fallbacks, messages or translation
+Desktop does not interpret catalogs, fallbacks, messages or translation
 diagnostics; locale negotiation, formatting and fallback stay in the generated
 runtimes.
 
@@ -69,7 +69,7 @@ The packages that `dotnet runic package` makes, and the macOS development bundle
 too. When the project does not set `RaxApplicationLocales`, RunicArtifex.Translations.Build adds `baseLocale` and `locales`
 from `rax.json` as `RaxApplicationLocale` items, so macOS shows its own text (the About panel, the open and save
 panels) in the user's language. See
-[The application's languages for Runic packaging](https://github.com/Runic-Artifex/translations/blob/main/packages/dotnet/RunicArtifex.Translations.Build/README.md#the-applications-languages-for-rax-packaging).
+[The application's languages for Runic Artifex packaging](https://github.com/Runic-Artifex/translations/blob/main/packages/dotnet/RunicArtifex.Translations.Build/README.md#the-applications-languages-for-rax-packaging).
 
 The [shared-catalog example](https://github.com/Runic-Artifex/translations/tree/main/examples/shared-catalog)
 is a tray process that formats a frontend's catalog in English and German, and

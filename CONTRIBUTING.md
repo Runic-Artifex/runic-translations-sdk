@@ -1,6 +1,6 @@
 # Contributing
 
-Use the locked development environment through `direnv exec . <command>` or `nix develop . -c <command>`. Run focused checks while changing a component; GitHub runs the complete cross-platform matrix. The editor intentionally uses published Runic Application, Platform, and Command Line packages, while Translations components remain project references in this repository.
+Use the locked development environment through `direnv exec . <command>` or `nix develop . -c <command>`. Run focused checks while changing a component; GitHub runs the complete cross-platform matrix. The editor intentionally uses published Runic Artifex Application, Platform, and Command Line packages, while Translations components remain project references in this repository.
 
 ## Checks
 
@@ -121,7 +121,7 @@ Packing `RunicArtifex.Translations`, `RunicArtifex.Translations.Tooling` and `Ru
 
 A pull request with a user-facing change adds its release notes as fragments under `eng/release/notes/<version>/`, `<version>` being the candidate on `main`: one file per entry, in the directory of its section, named by the issue or pull request, for example `features/176.md` (a `## Title` section with its issue), `breaking/176.md` and `fixes/180.md` (list items). Never edit `eng/release/notes/<version>.md`: the release pull request assembles it from the fragments. `bun eng/release/notes.mjs check` validates them; [the release guide](eng/release/README.md#release-notes) lists the sections, names and order. A note about the Translations Editor alone goes to the editor's own notes, `eng/release/notes/editor/<editor version>/`, in the same layout; the editor's version is `RaxTranslationsEditorVersion` in `apps/translations-editor/Directory.Build.props`, not the Translations version (D078.3). A change to both, such as a review file the CLI and the editor write, keeps its note in the Translations notes and adds a short one for the editor.
 
-## Building against an unpublished Runic Command Line
+## Building against an unpublished Runic Artifex Command Line
 
 During a release train (see [Release trains](eng/release/README.md#release-trains)),
 `RaxCommandLineVersion` in `eng/Versions.props` can name a Command Line release
@@ -136,7 +136,7 @@ on nuget.org.
 
 ## Dependencies
 
-The `bun.lock` files of `examples/component-library/web` and `examples/shared-catalog/Frontend` lock only third-party packages: `bun eng/verify-packages.mjs` (the `Build and test` job) installs the example with the current commit's packed Runic packages and fails when the rest of the install differs from the committed lock. Update them with `RAX_UPDATE_EXAMPLE_LOCKS=1 bun eng/verify-examples.mjs` after `bun eng/run.mjs pack`.
+The `bun.lock` files of `examples/component-library/web` and `examples/shared-catalog/Frontend` lock only third-party packages: `bun eng/verify-packages.mjs` (the `Build and test` job) installs the example with the current commit's packed Runic Artifex packages and fails when the rest of the install differs from the committed lock. Update them with `RAX_UPDATE_EXAMPLE_LOCKS=1 bun eng/verify-examples.mjs` after `bun eng/run.mjs pack`.
 
 `bun run dependencies:audit` reports known vulnerabilities in every tracked `bun.lock` and in the NuGet graphs of the solution and the editor. It runs weekly in [Dependency audit](.github/workflows/dependency-audit.yml) and never upgrades packages. Pin GitHub Actions to a full commit SHA with a `# vX.Y.Z` comment.
 

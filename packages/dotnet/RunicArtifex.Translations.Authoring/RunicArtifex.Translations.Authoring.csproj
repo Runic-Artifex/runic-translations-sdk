@@ -6,7 +6,7 @@
     <RootNamespace>RunicArtifex.Translations.Authoring</RootNamespace>
     <!-- Packed under lib/ of RunicArtifex.Translations.Tooling; its public API is tracked in PublicAPI.*.txt. -->
     <RaxTrackPublicApi>true</RaxTrackPublicApi>
-    <Description>Shared project creation and workspace authoring for Runic Translations.</Description>
+    <Description>Shared project creation and workspace authoring for Runic Artifex Translations.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>false</IsPackable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

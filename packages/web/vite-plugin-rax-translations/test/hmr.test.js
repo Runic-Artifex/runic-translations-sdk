@@ -448,7 +448,7 @@ test("the dev client resolves only in development and the transform never runs w
 // Values of the sandbox's realm, as plain values of this one.
 const plain = value => JSON.parse(JSON.stringify(value));
 
-// The text-change channel's name before the Runic Artifex rename, which Runic Translations before 0.17 and Runic SDK 0.24's
+// The text-change channel's name before the Runic Artifex rename, which Translations before 0.17 and SDK 0.24's
 // Views and Inspect use.
 const formerTextKey = Symbol.for("runic.translations.text"); // rax-rename: keep
 
@@ -522,7 +522,7 @@ test("the dev client publishes the text-change channel under its former name too
   page.textChanged(); page.afterUpdate();
   assert.deepEqual(seen, [1]);
   assert.deepEqual(page.reloads, [], "a listener under the former name counts");
-  // Marker mode turned on through the former name, as Runic SDK 0.24's Inspect does, marks text.
+  // Marker mode turned on through the former name, as SDK 0.24's Inspect does, marks text.
   page.context[formerTextKey].markers.set(true);
   assert.notEqual(page.marked("Hello", "app", "title", () => "en"), "Hello");
 

@@ -189,10 +189,10 @@ internal sealed class Ramf2DiagnosticLspTests
         JsonNode symbolRename = session.Request("textDocument/rename", new JsonObject {
             ["textDocument"] = new JsonObject { ["uri"] = sourceUri }, ["position"] = Position(0, 0), ["newName"] = "renamed" });
         foreach ((string operation, JsonNode response) in new[] { ("rax.renderPreview", preview), ("rax.renameResource", rename), ("textDocument/rename", symbolRename) })
-            Assert.Equal("Runic project root must be an object.", response["error"]?["message"]?.GetValue<string>() ?? response.ToJsonString(), operation);
+            Assert.Equal("The Translations project root must be an object.", response["error"]?["message"]?.GetValue<string>() ?? response.ToJsonString(), operation);
         JsonArray config = session.Publications.Last(frame => frame["method"]?.GetValue<string>() == "textDocument/publishDiagnostics" &&
             frame["params"]?["uri"]?.GetValue<string>() == configUri)["params"]!["diagnostics"]!.AsArray();
-        Assert.True(config.Any(diagnostic => diagnostic?["message"]?.GetValue<string>() == "Runic project root must be an object."),
+        Assert.True(config.Any(diagnostic => diagnostic?["message"]?.GetValue<string>() == "The Translations project root must be an object."),
             "The open rax.json did not receive the root-kind diagnostic: " + config.ToJsonString());
     }
 

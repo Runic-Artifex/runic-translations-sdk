@@ -57,9 +57,9 @@
     <Error Condition="'@(Page->HasMetadata('TranslationsValidateXaml'))' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The Page metadata 'TranslationsValidateXaml' was renamed to 'RaxTranslationsValidateXaml'." />
     <Error Condition="'@(ApplicationDefinition->HasMetadata('TranslationsValidateXaml'))' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The ApplicationDefinition metadata 'TranslationsValidateXaml' was renamed to 'RaxTranslationsValidateXaml'." />
     <Error Condition="'@(RaxTranslationXaml->HasMetadata('TranslationsValidateXaml'))' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The RaxTranslationXaml metadata 'TranslationsValidateXaml' was renamed to 'RaxTranslationsValidateXaml'." />
-    <Error Condition="'$(TranslationsEmitTypeScript)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitTypeScript' was removed: Runic Translations has no TypeScript emitter; RaxTranslationsEmitEsm writes the ESM package with its type declarations. Delete the property." />
-    <Error Condition="'$(TranslationsEmitTemplateManifest)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitTemplateManifest' was removed: Runic Translations has no template manifest output. Delete the property." />
-    <Error Condition="'$(TranslationsEmitCpp)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitCpp' was removed: Runic Translations does not generate C++ (C++ is planned for 2.0). Delete the property." />
+    <Error Condition="'$(TranslationsEmitTypeScript)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitTypeScript' was removed: Runic Artifex Translations has no TypeScript emitter; RaxTranslationsEmitEsm writes the ESM package with its type declarations. Delete the property." />
+    <Error Condition="'$(TranslationsEmitTemplateManifest)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitTemplateManifest' was removed: Runic Artifex Translations has no template manifest output. Delete the property." />
+    <Error Condition="'$(TranslationsEmitCpp)' != ''" Code="RAXTR0086" HelpKeyword="RAXTR0086" Text="The MSBuild property 'TranslationsEmitCpp' was removed: Runic Artifex Translations does not generate C++ (C++ is planned for 2.0). Delete the property." />
   </Target>
 
   <!-- rax.json pseudoLocales (en-XA, ar-XB) are generated in Debug builds only, so release builds and packages leave
@@ -72,7 +72,7 @@
     <CompilerVisibleProperty Include="RaxTranslationsPseudoLocales" />
   </ItemGroup>
 
-  <!-- A Runic project marker is the single declaration; its locale documents are discovered beside the declared marker. -->
+  <!-- A Translations project marker is the single declaration; its locale documents are discovered beside the declared marker. -->
   <ItemGroup Condition="'@(RaxTranslationProject)' == '' and Exists('$(MSBuildProjectDirectory)\translations\rax.json')">
     <RaxTranslationProject Include="$(MSBuildProjectDirectory)\translations\rax.json" />
   </ItemGroup>
@@ -85,7 +85,7 @@
     <CompilerVisibleProperty Include="RaxTranslationsReportUnusedMessages" />
   </ItemGroup>
 
-  <!-- RaxApplicationLocale items from rax.json for Runic packaging; buildMultiTargeting imports it into the outer evaluation. -->
+  <!-- RaxApplicationLocale items from rax.json for Runic Artifex packaging; buildMultiTargeting imports it into the outer evaluation. -->
   <Import Project="RunicArtifex.Translations.Build.Locales.targets" Condition="'$(_RaxTranslationsLocalesTargetsImported)' != 'true'" />
 
   <!-- At execution time the declared project items exist and transformed wildcard
@@ -345,7 +345,7 @@
       <_TranslationsToolReportedError Condition="$([System.String]::Copy('%(_TranslationsToolOutputLine.Identity)').Contains(': error '))">true</_TranslationsToolReportedError>
     </PropertyGroup>
     <Error Condition="'$(_TranslationsToolExitCode)' != '0' and !('$(_TranslationsToolExitCode)' == '2' and ('$(_TranslationsGeneratorReportsDiagnostics)' == 'true' or '$(_TranslationsToolReportedError)' == 'true'))"
-           Text="The Runic Translations tool exited with code $(_TranslationsToolExitCode)." />
+           Text="The Runic Artifex Translations tool exited with code $(_TranslationsToolExitCode)." />
     <ItemGroup Condition="'$(_TranslationsToolExitCode)' == '0'">
       <_TranslationsStagedArtifact Include="$(_TranslationsStagingRoot)**\*" />
       <_TranslationsGeneratedArtifact Include="@(_TranslationsStagedArtifact->'$(_TranslationsOutputRoot)%(RecursiveDir)%(Filename)%(Extension)')" />
@@ -376,7 +376,7 @@
   <Target Name="_RaxTranslationsVerifyDeferredFailure"
           AfterTargets="CoreCompile"
           Condition="'$(_TranslationsToolExitCode)' == '2' and '$(_TranslationsGeneratorReportsDiagnostics)' == 'true'">
-    <Error Text="The Runic Translations tool reported translation errors; run 'rax-translations validate --project @(RaxTranslationProject->'%(RootDir)%(Directory)')' for details." />
+    <Error Text="The Runic Artifex Translations tool reported translation errors; run 'rax-translations validate --project @(RaxTranslationProject->'%(RootDir)%(Directory)')' for details." />
   </Target>
 
   <Target Name="RaxTranslationsCollectTranslationArtifacts"

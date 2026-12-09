@@ -71,7 +71,7 @@ export function nuspecVersionProblems(nuspec) {
 }
 
 // Dependencies released in lockstep with this repository (COMPATIBILITY.md R2/R3, D061.13, D061.16): the Translations
-// runtime and Hosting, and Runic Command Line. Each must be [F, U) with U the next minor before 1.0 (the next major from
+// runtime and Hosting, and Command Line. Each must be [F, U) with U the next minor before 1.0 (the next major from
 // 1.0) in the -0.0 form, so one range form covers every cross-repository dependency and the next line's previews.
 const lockstepDependency = /^(RunicArtifex\.Translations|RunicArtifex\.Translations\.Hosting|RunicArtifex\.CommandLine(\..+)?)$/i;
 

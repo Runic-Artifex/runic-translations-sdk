@@ -4,7 +4,7 @@
 invocation and interchange, and bundles the
 authoring assembly `RunicArtifex.Translations.Authoring` for MF2 project scaffolding.
 The compiler and authoring assemblies ship inside this package; it
-intentionally does not reference the runtime or Runic Command Line.
+intentionally does not reference the runtime or Runic Artifex Command Line.
 
 The public API is the compiler (`TranslationCompiler`, `TranslationSource`,
 `TranslationCompilerOptions`, `TranslationDiagnostic` and the compilation
@@ -52,7 +52,7 @@ of them compiles against its source. A target `<ph>` may only use the
 expressions of the source (and, with the live compilation, of the current
 translation), compared in canonical form; another function or option, or a
 literal in place of a variable, is `XLIFF21-PLACEHOLDER-CHANGED`. A target that
-is a copy of the source, with no segment state and no Runic review note, is
+is a copy of the source, with no segment state and no Runic Artifex review note, is
 applied as needs-review (`XLIFF21-TARGET-COPIES-SOURCE`). Foreign notes, unknown
 attributes, module metadata, `<mrk>` annotations, groups and resegmented units
 are accepted, and what is dropped is reported in `Report`. A document nested
@@ -66,7 +66,7 @@ changed since export as needs-review, or refuses it
 Review state maps to XLIFF as `draft` → `initial`, `translated` → `translated`,
 `needs-review` → `translated` with `subState="rax:needs-review"`, and
 `approved` → `final`; on import a segment state is authoritative when no
-matching Runic review note is present, and `reviewed` reads as approved. The
+matching Runic Artifex review note is present, and `reviewed` reads as approved. The
 compact `rax.translations.interchange-review/2` JSON (`ExportReviewJson`,
 `ImportReviewJson`, which also reads `/1`) is the Git-friendly authoritative
 form. Each entry records a per-unit source fingerprint

@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // The train feed (local-planning COMPATIBILITY.md 3.4; sdk eng/train/README.md): builds this repository against
-// the Runic Command Line release of its train before that release is on nuget.org.
+// the Command Line release of its train before that release is on nuget.org.
 //
 //   bun eng/train-feed.mjs prepare [--output <dir>] [--from <dir>] [--commit <command-line commit>]
 //
@@ -64,7 +64,7 @@ export function feedPackages(directory, version) {
   const files = readdirSync(directory).filter(name => name.endsWith(".nupkg")).sort();
   const expected = COMMAND_LINE_PACKAGES.map(id => `${id}.${version}.nupkg`);
   const missing = expected.filter(file => !files.includes(file));
-  if (missing.length) throw new Error(`${directory} lacks ${missing.join(", ")}; pack Runic Command Line ${version} into it first.`);
+  if (missing.length) throw new Error(`${directory} lacks ${missing.join(", ")}; pack Command Line ${version} into it first.`);
   return expected.map(file => ({ file, sha256: sha256(join(directory, file)) }));
 }
 

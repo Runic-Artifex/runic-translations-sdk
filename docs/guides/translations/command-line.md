@@ -2,7 +2,7 @@
 
 `RunicArtifex.Translations.CommandLine` connects a
 [RunicArtifex.CommandLine](https://github.com/Runic-Artifex/command-line) app to
-Runic Translations. Its `TranslationCommandTextResolver` translates help
+Runic Artifex Translations. Its `TranslationCommandTextResolver` translates help
 labels, parse and value errors, `CommandPrompts` hints and errors, faults and
 your `DescriptionKey` and `LongDescriptionKey` values. It ships English and German text for every
 framework key, so you translate only your own text and write no key mapping.

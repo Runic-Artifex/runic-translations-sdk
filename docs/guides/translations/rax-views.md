@@ -1,13 +1,13 @@
-# Translate a Runic Views app
+# Translate a Runic Artifex Views app
 
 > **Requires Runic Artifex SDK 0.17 or later.** This guide uses `IRunicApplicationLocale`,
 > `syncDocumentLocale`, `configureFieldErrorText` and other SDK APIs that
 > 0.17 adds. The linked SDK READMEs on `main` describe the latest release.
 
-A Runic Views application shows text in three places: the page, which formats
+A Views application shows text in three places: the page, which formats
 its own messages; ViewModels, which produce status lines and validation
 messages; and native surfaces such as menus, the tray and dialogs, which C#
-sets. This guide connects all three to one Runic Translations catalog and one
+sets. This guide connects all three to one Runic Artifex Translations catalog and one
 language switch, in six steps:
 
 1. [One catalog](#1-one-catalog-for-the-page-and-c) for the page and the C# side.
@@ -17,9 +17,9 @@ language switch, in six steps:
 5. [Native text](#5-native-text): menus, dialogs, the tray.
 6. [Tests](#6-tests).
 
-It needs Runic Translations 0.9 or later and SDK 0.17 or later
+It needs Translations 0.9 or later and SDK 0.17 or later
 (`Runic.Application.Views`, `@runic-artifex/views` and the package of your page
-framework; see the note above). The Runic side of each step is described in detail in
+framework; see the note above). The SDK side of each step is described in detail in
 [Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)
 in the `Runic.Application.Views` README.
 
@@ -95,10 +95,10 @@ public partial class EditorViewModel : ObservableObject
 
 A member, DTO member, command input or result of type `TranslationReference`
 crosses the Bridge as the reference's JSON and is a `TextReference` on the page.
-The Views packages do not reference Runic Translations: the Views generator
+The Views packages do not reference Translations: the Views generator
 recognizes the type by name, and the code it generates into your application
 calls `TranslationReference.Parse` and
-`TranslationReferenceJsonContext.Default.TranslationReference`. Runic
+`TranslationReferenceJsonContext.Default.TranslationReference`.
 Translations keeps both members stable. Messages with markup have no factory,
 as a reference resolves to plain text; see
 [text references](transport.md) for nesting one message in another and for what
@@ -174,7 +174,7 @@ syncDocumentLocale();   // <html lang dir> follow the window's language
   resolver of its own, so text of component libraries
   ([Ship translations in a library](libraries.md)) switches with the page's. A
   page with only its own catalog can call the catalog's
-  `configureLocaleResolver` instead, as the Runic README does.
+  `configureLocaleResolver` instead, as the SDK's README does.
 - Show references with the framework's `useText` helper
   (`useText(() => view.state?.status).current` in Svelte). A reference the
   page cannot translate shows its fallback text.
@@ -294,8 +294,8 @@ to negotiate.
 
 ## 5. Native text
 
-Runic ships no translations of its own. Native surfaces take their text from
-your catalog, and you set it again in the `LocaleChanged` handler. With Runic
+The SDK ships no translations of its own. Native surfaces take their text from
+your catalog, and you set it again in the `LocaleChanged` handler. With Runic Artifex
 Desktop, the menus belong to the `DesktopHost` that `RunicDesktopHost.Run`
 starts (`desktopHost.Desktop`):
 
@@ -328,20 +328,20 @@ void UpdateNativeText(DesktopHost desktop)
 ```
 
 - **Menus.** `DesktopHost.SetMenuBar` replaces the application's menus.
-  `DesktopHost.SetStandardMenuTitles` retitles the standard menus that Runic
+  `DesktopHost.SetStandardMenuTitles` retitles the standard menus that Desktop
   adds on macOS (About, Edit, Quit, …); on Windows and Linux, which show no
   standard menus, the call only checks the titles. The About, Hide and Quit
   titles may contain `{0}` for the application's name, and no other title may
   contain braces; formatting the name into the message, as above, lets the
   translation place it. On CS-WebUI, `RunicCsWebUiHost.SetMenuBar` replaces the
   menus, and there are no standard menus.
-- **Dialogs and pages Runic shows.** `DesktopPlatformTexts.Current` holds the
-  text Runic shows where the platform has none: dialog titles, the suggested
+- **Dialogs and pages the SDK shows.** `DesktopPlatformTexts.Current` holds the
+  text the SDK shows where the platform has none: dialog titles, the suggested
   "Untitled" name, shortcut key names, browser error pages. Dialogs opened later
   use the new text.
 - **Tray and notifications.** Format them from the context when you show them,
   and rebuild a tray menu on a switch.
-- **Direction and the web view.** With Runic Desktop on Windows and Linux, the
+- **Direction and the web view.** With Runic Artifex Desktop on Windows and Linux, the
   window's locale gives the native window its direction (right to left for
   `ar`, `he`, `fa`, …), also after a switch, and the web view its language
   (its context menu, form validation, `navigator.language`) when the window

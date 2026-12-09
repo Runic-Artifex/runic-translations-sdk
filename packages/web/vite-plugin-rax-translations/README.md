@@ -1,6 +1,6 @@
 # @runic-artifex/vite-plugin-rax-translations
 
-Import generated Runic Translations messages through stable Vite virtual modules, with typed message inputs, production tree shaking, source watching, and HMR. The plugin maps compiler-produced ESM into Vite; it never parses translation authoring JSON in JavaScript.
+Import generated Runic Artifex Translations messages through stable Vite virtual modules, with typed message inputs, production tree shaking, source watching, and HMR. The plugin maps compiler-produced ESM into Vite; it never parses translation authoring JSON in JavaScript.
 
 ## Install
 
@@ -311,7 +311,7 @@ write your sources. Prefer addresses and networks, such as Tailscale's
 `100.64.0.0/10`. The environment variable takes the
 same entries separated by commas or spaces, and adds to the option.
 `RAX_DEV_ALLOW` is the setting vite-plugin-rax (`@runic-artifex/vite-plugin-rax`)
-also reads for Runic Inspect's dev endpoints, so one variable admits a client to
+also reads for Runic Artifex Inspect's dev endpoints, so one variable admits a client to
 both. `RUNIC_TRANSLATIONS_EDIT_ALLOW`, its former name, was removed in 0.13: the <!-- rax-rename: keep -->
 plugin ignores it and warns when it is set. An invalid
 entry stops the dev server with an error naming it. When the list is not empty,

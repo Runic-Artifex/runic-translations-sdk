@@ -17,7 +17,7 @@ internal sealed class Ramf2CatalogFormatTests
         { "schemaVersion": 1, "catalog": "acme-grid", "code": { "namespace": "Acme.Grid", "className": "GridText" },
           "baseLocale": "en", "locales": ["en", "de"], "sourceRoots": [{ "path": "text", "namespace": ["grid"] }] }
         """;
-    // Runic's own functions and markup in the former namespace; the rax spelling below differs only in it.
+    // Translations' own functions and markup in the former namespace; the rax spelling below differs only in it.
     private const string LibraryEnglish = "id = Row {$id :runic:uuid style=n}\nsorted = Sorted: {$sorted :runic:boolean}\nhelp = Read {#runic:link}the guide{/runic:link}\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{One row}}\n  * {{{$count} rows}}\n";  // rax-rename: keep
     private const string LibraryGerman = "id = Zeile {$id :runic:uuid style=n}\nsorted = Sortiert: {$sorted :runic:boolean}\nhelp = Lies {#runic:link}die Anleitung{/runic:link}\nrows =\n  .input {$count :integer}\n  .match $count\n  one {{Eine Zeile}}\n  * {{{$count} Zeilen}}\n";  // rax-rename: keep
 
@@ -103,7 +103,7 @@ internal sealed class Ramf2CatalogFormatTests
         Assert.Equal<string?>(null, TranslationCatalogFormats.FormerFormatWarning("acme-grid", "Acme.Grid", TranslationCatalogFormat.Rax, TranslationCatalogFormat.Rax));
     }
 
-    // A catalog with Runic's built-in markup (paired, standalone, functional and block, with slots) beside a custom name
+    // A catalog with Translations' built-in markup (paired, standalone, functional and block, with slots) beside a custom name
     // that sorts between the current and the former namespace, and an input of a built-in function.
     private const string PinnedProject = """
         { "schemaVersion": 1, "catalog": "pinned", "code": { "namespace": "Pinned", "className": "PinnedText" }, "baseLocale": "en",

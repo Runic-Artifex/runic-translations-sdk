@@ -6,7 +6,7 @@
     <RootNamespace>RunicArtifex.Translations.Compiler</RootNamespace>
     <!-- Packed under lib/ of RunicArtifex.Translations.Tooling; its public API is tracked in PublicAPI.*.txt. -->
     <RaxTrackPublicApi>true</RaxTrackPublicApi>
-    <Description>Pure deterministic compiler kernel for Runic Translations.</Description>
+    <Description>Pure deterministic compiler kernel for Runic Artifex Translations.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>false</IsPackable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

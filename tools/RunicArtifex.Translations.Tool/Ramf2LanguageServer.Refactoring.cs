@@ -62,7 +62,7 @@ internal sealed partial class Ramf2LanguageServer
     }
 
     // textDocument/rename. A resource rename in a workspace that contains application sources asks
-    // the user with window/showMessageRequest instead of refusing, because Runic does not rewrite call sites. The
+    // the user with window/showMessageRequest instead of refusing, because the server does not rewrite call sites. The
     // server asks whether or not the client advertises window.showMessage: Visual Studio 2026 advertises no `window`
     // capabilities yet shows the request as an InfoBar (SPIKE-VS-0). A client that answers with an error (such as
     // MethodNotFound) gets the refusal; declining, or answering null, returns no edit.
@@ -94,7 +94,7 @@ internal sealed partial class Ramf2LanguageServer
         {
             choice = ClientRequest("window/showMessageRequest", new JsonObject {
                 ["type"] = 2,
-                ["message"] = $"This workspace contains application sources (C#, TypeScript, Svelte and others). Runic renames '{key}' to '{newName}' in resource sources only; it does not update call sites. Rename in resource sources?",
+                ["message"] = $"This workspace contains application sources (C#, TypeScript, Svelte and others). Runic Artifex Translations renames '{key}' to '{newName}' in resource sources only; it does not update call sites. Rename in resource sources?",
                 ["actions"] = new JsonArray(new JsonObject { ["title"] = RenameInResourceSources }, new JsonObject { ["title"] = "Cancel" }),
             });
         }
@@ -178,7 +178,7 @@ internal sealed partial class Ramf2LanguageServer
         TranslationWorkspaceTransactionPlan plan = data["refactor"]!.GetValue<string>() switch {
             "extractGroup" => workspace.Extract(path, data["group"]!.AsArray().Select(segment => segment!.GetValue<string>()).ToArray()),
             "inlineResource" => workspace.Inline(path, LocalPath(data["destination"]!.GetValue<string>())),
-            _ => throw new ArgumentException("Unknown Runic refactoring."),
+            _ => throw new ArgumentException("Unknown Translations refactoring."),
         };
         JsonObject resolved = action.DeepClone().AsObject();
         resolved["edit"] = WorkspaceEdit(plan, emptyInsteadOfDelete: !_deleteFiles);

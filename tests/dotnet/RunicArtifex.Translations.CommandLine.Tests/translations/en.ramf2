@@ -1,5 +1,5 @@
 # Application text, keyed by DescriptionKey. help.usage and diagnostics.unknownOption are named after framework keys,
-# which has no effect since Runic Translations 0.15: the framework text is shown (ResolverTests).
+# which has no effect since Translations 0.15: the framework text is shown (ResolverTests).
 commands {
   greet = Greet a person
   storeShow = Show the store

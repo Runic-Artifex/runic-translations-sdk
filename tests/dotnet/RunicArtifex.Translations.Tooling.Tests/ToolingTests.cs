@@ -55,7 +55,7 @@ internal sealed class ToolingTests
         }
         byte[] unknown = Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(TranslationInterchange.ExportReviewJson(
             new TranslationInterchangeReview("app", [new TranslationInterchangeReviewEntry("hello", "de", TranslationReviewState.Draft)]))).Replace("\"draft\"", "\"final\"", StringComparison.Ordinal));
-        // Version 1 as Runic Translations wrote it before the Runic Artifex rename (D096.4), and under the current prefix.
+        // Version 1 as Translations wrote it before the Runic Artifex rename (D096.4), and under the current prefix.
         foreach (string formerSchema in new[] { "runic.translations.interchange-review/1", "rax.translations.interchange-review/1" })  // rax-rename: keep
         {
             byte[] former = Encoding.UTF8.GetBytes("{\"$schema\":\"" + formerSchema + "\",\"catalog\":\"app\",\"entries\":[{\"key\":\"hello\",\"locale\":\"de\",\"state\":\"approved\",\"sourceFingerprint\":\"sha256:00\"}]}");
@@ -304,7 +304,7 @@ internal sealed class ToolingTests
             throw new InvalidOperationException("RunicArtifex.Translations.Tooling must not reference RunicArtifex.CommandLine.");
     }
 
-    // The harmless level is zero, as in Runic SDK: an uninitialized severity never reads as an error.
+    // The harmless level is zero, as in the SDK: an uninitialized severity never reads as an error.
     [Test, DisplayName("diagnostic severity orders Information, Warning, Error from zero")]
     public void SeverityIsOrderedFromInformation()
     {

@@ -1,6 +1,6 @@
 # Shared catalog: frontend and C#
 
-One Runic Translations catalog serves a web frontend and a C# process. The
+One Runic Artifex Translations catalog serves a web frontend and a C# process. The
 catalog lives with the frontend in `Frontend/translations`, where the Vite
 plugin compiles it for the page (`m.page_title()`). `Tray` is a small C#
 program standing in for the code outside the Views, such as a tray menu or

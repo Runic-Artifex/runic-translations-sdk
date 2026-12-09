@@ -26,7 +26,7 @@ export const editorNotesDirectory = join(notesDirectory, 'editor');
 // example "## Upgrading from 0.19"). `match` recognizes the section when splitting.
 // Sections with a `parent` are subsections of it. `loose` lists separate entries with
 // a blank line. Every other `##` section is a feature section (features/).
-// Runic Translations lists its feature sections before Upgrading, and CI under
+// Translations lists its feature sections before Upgrading, and CI under
 // "Release engineering"; sdk's copy of this file differs only there.
 export const SECTIONS = [
   {name: 'highlights', heading: '## Highlights', match: /^Highlights$/},

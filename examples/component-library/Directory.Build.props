@@ -1,5 +1,5 @@
 <Project>
-  <!-- The example builds against published or packed Runic Translations packages, like an application outside this
+  <!-- The example builds against published or packed Translations packages, like an application outside this
        repository, so it does not import the repository's Directory.Build.props or central package versions.
        eng/verify-examples.mjs passes the candidate's version as RaxTranslationsVersion. -->
   <PropertyGroup>

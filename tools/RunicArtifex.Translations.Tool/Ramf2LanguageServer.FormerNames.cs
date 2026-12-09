@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 
 namespace RunicArtifex.Translations.Tool;
 
-// The Runic protocol's names in two spellings (D096.5): the current ones (rax/… requests, rax.… commands,
+// The Runic Artifex protocol's names in two spellings (D096.5): the current ones (rax/… requests, rax.… commands,
 // experimental.rax, rax-library: documents, raxConfigurationSync) and the former ones that a client built before the
 // Runic Artifex rename uses (DevKit 0.24: `runic/…` requests, `runic.…` commands, `experimental.runic`, `runic-library:`,  // rax-rename: keep
 // `runicProtocol` and `runicConfigurationSync`). The server answers both through 1.0.x, so DevKit 0.24 and a renamed DevKit  // rax-rename: keep

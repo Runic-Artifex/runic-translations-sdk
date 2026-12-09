@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.eu/schemas/translations/project-v1.schema.json",
-  "title": "Runic Translations project v1",
+  "title": "Runic Artifex Translations project v1",
   "type": "object",
   "required": [
     "schemaVersion",

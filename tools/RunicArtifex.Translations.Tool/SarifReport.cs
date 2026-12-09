@@ -96,7 +96,7 @@ internal static class SarifReport
             writer.WriteString("uri", new System.Uri(Path.TrimEndingDirectorySeparator(root) + Path.DirectorySeparatorChar).AbsoluteUri);
             writer.WriteEndObject();
             writer.WriteEndObject();
-            // Diagnostic columns count UTF-16 code units, as every Runic host reports them.
+            // Diagnostic columns count UTF-16 code units, as every Runic Artifex host reports them.
             writer.WriteString("columnKind", "utf16CodeUnits");
             writer.WriteStartArray("results");
             foreach (TranslationsToolDiagnostic diagnostic in diagnostics)

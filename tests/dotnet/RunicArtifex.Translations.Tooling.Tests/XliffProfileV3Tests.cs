@@ -115,7 +115,7 @@ internal sealed class XliffProfileV3Tests
         Require(xml.Contains("<note category=\"description\">Shown on the toolbar.\n@param $name - the signed-in user</note>", StringComparison.Ordinal),
             "The readable description note is missing: " + xml);
         TranslationXliffImportResult imported = TranslationInterchange.ImportXliff21(Encoding.UTF8.GetBytes(xml));
-        Require(imported.Report.Losses.All(loss => loss.Code != "XLIFF21-NOTE-IGNORED"), "Runic's own description note was reported as foreign.");
+        Require(imported.Report.Losses.All(loss => loss.Code != "XLIFF21-NOTE-IGNORED"), "Translations' own description note was reported as foreign.");
     }
 
     [Test, DisplayName("a TMS file with foreign notes, attributes, groups, markers and missing notes imports per unit")]

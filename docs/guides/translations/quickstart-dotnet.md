@@ -1,7 +1,7 @@
 # .NET consumer quick start
 
 This workflow installs packages into an ordinary .NET application. It requires
-the .NET 10 SDK and a published Translations release; it does not require a Runic
+the .NET 10 SDK and a published Translations release; it does not require a Translations
 source checkout. Replace `<VERSION>` with one exact version available on NuGet.
 Use that version for the template, runtime, build package, and compiler tool.
 
@@ -108,7 +108,7 @@ method with one parameter per input otherwise.
 
 Change the title in `en.ramf2`, rebuild, and the same
 typed property prints the new text. Your application's reference to its own
-translations library is an ordinary project reference; all Runic dependencies
+translations library is an ordinary project reference; all Runic Artifex dependencies
 come from packages.
 
 ### Edit text while the app runs

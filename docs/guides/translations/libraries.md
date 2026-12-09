@@ -21,7 +21,7 @@ SvelteKit application; CI builds and runs it. The .NET API is described in
 
 ## The catalog
 
-A library's catalog is an ordinary Runic Translations project
+A library's catalog is an ordinary Runic Artifex Translations project
 (`translations/rax.json` and its `.ramf2` sources), with three rules:
 
 - **Name the catalog after the package, in lower case:** `acme.widgets` for the
@@ -29,7 +29,7 @@ A library's catalog is an ordinary Runic Translations project
   ID, so it must be unique among the libraries an application uses. A .NET
   library whose catalog ID differs from its package ID gets warning `RAXTR0105`
   when it packs it. Catalog IDs that start with `rax-` or the former `runic-` are reserved for the <!-- rax-rename: keep -->
-  Runic packages (`RAXTR0106`; for npm, for the `@runic-artifex` packages).
+  Runic Artifex packages (`RAXTR0106`; for npm, for the `@runic-artifex` packages).
 - **Make the generated code public** for .NET: `"code": { "namespace": "Acme.Widgets", "className": "WidgetsText", "visibility": "public" }`,
   so the application can register `WidgetsTextCatalog.Registration`.
 - **Treat keys and inputs as API.** An application's overrides and packs are
@@ -102,7 +102,7 @@ frameworks, is covered in [The library](composition.md#the-library).
 ### Library catalog formats
 
 The Runic Artifex rename (0.17) renamed the packed catalog: a package packs
-`rax/<catalog>/rax.json` with `*.ramf2` sources, which spell Runic's MF2
+`rax/<catalog>/rax.json` with `*.ramf2` sources, which spell Translations' MF2
 namespace `rax:` (`:rax:uuid`, `{#rax:link}`), and declares it as a
 `RaxTranslationsPackedCatalog` item. A package built before the rename ships
 the former names: <!-- rax-rename: keep -->
@@ -116,7 +116,7 @@ replacement). When a package ships both, the `rax` one is used. A catalog in
 the former format warns with [`RAXTR0109`](diagnostics.md#raxtr0109).
 
 Reading the former format does not spare a library its rebuild. A library
-packed with Runic Translations 0.16 or earlier depends on the former
+packed with Translations 0.16 or earlier depends on the former
 `Runic.Translations` package, and a package of a former ID in an application's <!-- rax-rename: keep -->
 package graph fails the build with [`RAXTR0110`](diagnostics.md#raxtr0110):
 packages of the former and the new IDs do not work together. Rebuild such a
@@ -160,7 +160,7 @@ with its overrides and locales.
   export const storageTitle = () => m.storage_title();
   ```
 
-- The library needs no dependency on a Runic package: the generated modules
+- The library needs no dependency on a Runic Artifex package: the generated modules
   are self-contained. It sets no locale: its runtime reads the page's shared
   locale channel and, on a server, the request's locale (both since 0.9; see
   [Several catalogs on one page](esm.md#several-catalogs-on-one-page)). A
@@ -238,7 +238,7 @@ the same minor before 1.0, and within the same major from 1.0. A library packed
 with `RunicArtifex.Translations.Build` 0.17.0 therefore depends on
 `[0.17.0, 0.18.0-0.0)`; an application may use a later 0.17 runtime, and gets NuGet
 warning `NU1608` with a runtime outside the range. Release a library update for
-each breaking Runic Translations release. Don't pack with
+each breaking Translations release. Don't pack with
 `RunicArtifex.Translations.Build` 0.9.0: it wrote the upper bound `0.10.0-0`, and
 nuget.org rejects a package with that bound.
 
