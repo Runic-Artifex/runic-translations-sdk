@@ -123,7 +123,7 @@ assert.ok(text(message).indexOf("RAXTR0201") < text(message).indexOf("RAXTR0096"
 assert.match(text(message), /RAXTR0201 RAXTR0201 \[ui_validation_place_line line=3\] translations\/de\.ramf2:7:22/, "A line inside the message, the file position second.");
 assert.match(message, /title="\[ui_validation_file_position path=translations\/de\.ramf2 line=7 column=22\]"/, "The file position is the tooltip.");
 assert.match(scoped, /<section[^>]*aria-labelledby="[^"]+-blocking"[^>]*data-testid="diagnostics-blocking"/);
-assert.match(text(section("blocking")), /^\[ui_validation_blocking_heading\] RAXTR0002 RAXTR0002 runic\.json:1:1 RAXTR0070 RAXTR0070 \[ui_validation_place_message message=notes\.title locale=de\] translations\/de\.ramf2:3:11$/,
+assert.match(text(section("blocking")), /^\[ui_validation_blocking_heading\] RAXTR0002 RAXTR0002 rax\.json:1:1 RAXTR0070 RAXTR0070 \[ui_validation_place_message message=notes\.title locale=de\] translations\/de\.ramf2:3:11$/,
   "Errors about no message and in other messages are visible without expanding, each naming its message or file.");
 assert.deepEqual([...section("blocking").matchAll(/data-severity="(\w+)"/g)].map(([, severity]) => severity), ["error", "error"]);
 const other = section("other");
