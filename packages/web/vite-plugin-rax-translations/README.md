@@ -346,7 +346,7 @@ A library package ships its catalog for applications with three things in its `p
 - `rax/acme.grid/` holds the catalog's `rax.json` and sources, so the application can regenerate it;
 - `./rax-translations` exports the prebuilt catalog's web module manifest (`rax-translations generate --emit-esm`);
 - the library's own code imports its catalog by a relative path (`./translations/acme.grid.esm-v5/messages.js`), not a
-  virtual ID. Catalog IDs that start with `runic-` are reserved for the `@runic-artifex` packages.
+  virtual ID. Catalog IDs that start with `rax-` or the former `runic-` are reserved for the `@runic-artifex` packages. <!-- rax-rename: keep -->
 
 `raxTranslations({ dependencies: "auto" })` finds the application's `package.json` (the nearest at or above Vite's
 `root`), every dependency it declares that declares `raxTranslations`, and, transitively, the dependencies those

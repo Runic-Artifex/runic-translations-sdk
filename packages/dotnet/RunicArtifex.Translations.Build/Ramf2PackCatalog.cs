@@ -102,7 +102,7 @@ public sealed class Ramf2PackCatalog : ITask
             }
 
             string catalog = linked.Id;
-            // rax-* catalog IDs belong to the first-party RunicArtifex packages (D055.3), and so do the former runic-* IDs of
+            // rax-* catalog IDs belong to the first-party RunicArtifex packages (D055.3), and so do the former `runic-*` IDs of  // rax-rename: keep
             // packages packed before the Runic Artifex rename. nuget.org reserves the RunicArtifex. ID prefix for the
             // organization (D079.15), so a package that passes this check is first-party; npm packages are checked by their
             // @runic-artifex scope in the Vite plugin.

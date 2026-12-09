@@ -90,10 +90,10 @@ internal sealed class Ramf2OverrideTests
         // zh-TW resolves to zh-Hant (never the Simplified zh), sr-ME to sr-Latn (never the Cyrillic sr), en-GB to en-001.
         const string project = "{ \"schemaVersion\": 1, \"catalog\": \"acme-grid\", \"code\": { \"namespace\": \"Acme.Grid\", \"className\": \"GridText\" }, \"baseLocale\": \"en\", " +
             "\"locales\": [\"en\", \"en-001\", \"fr\", \"sr\", \"sr-Latn\", \"zh\", \"zh-Hant\"], \"validation\": { \"translationCompleteness\": \"allow\" } }";
-        TranslationSource[] sources = FilterLocales.Select(locale => new TranslationSource("runic/acme-grid/" + locale + ".ramf2", Encoding.UTF8.GetBytes("title = " + locale + "\n"))).ToArray();
+        TranslationSource[] sources = FilterLocales.Select(locale => new TranslationSource("rax/acme-grid/" + locale + ".ramf2", Encoding.UTF8.GetBytes("title = " + locale + "\n"))).ToArray();
         string Kept(params string[] locales)
         {
-            Ramf2ProjectCompilation result = TranslationCompiler.CompileRamf2OverlayV5(new TranslationSource("runic/acme-grid/rax.json", Encoding.UTF8.GetBytes(project)),
+            Ramf2ProjectCompilation result = TranslationCompiler.CompileRamf2OverlayV5(new TranslationSource("rax/acme-grid/rax.json", Encoding.UTF8.GetBytes(project)),
                 sources, [], locales: locales);
             Assert.True(result.Success, Describe(result));
             return string.Join(",", result.Project!.Locales.Select(locale => locale.Tag));

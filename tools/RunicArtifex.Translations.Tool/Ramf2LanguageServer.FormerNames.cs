@@ -5,8 +5,8 @@ namespace RunicArtifex.Translations.Tool;
 
 // The Runic protocol's names in two spellings (D096.5): the current ones (rax/… requests, rax.… commands,
 // experimental.rax, rax-library: documents, raxConfigurationSync) and the former ones that a client built before the
-// Runic Artifex rename uses (DevKit 0.24: runic/… requests, runic.… commands, experimental.runic, runic-library:,
-// runicProtocol and runicConfigurationSync). The server answers both through 1.0.x, so DevKit 0.24 and a renamed DevKit
+// Runic Artifex rename uses (DevKit 0.24: `runic/…` requests, `runic.…` commands, `experimental.runic`, `runic-library:`,  // rax-rename: keep
+// `runicProtocol` and `runicConfigurationSync`). The server answers both through 1.0.x, so DevKit 0.24 and a renamed DevKit  // rax-rename: keep
 // both work (D079.13, D093.5). Every name is handled in its current spelling; a client that names its initialization
 // options in the former spelling only gets the names the server writes (its capabilities, the commands of its code
 // actions, the URIs of library documents) in that spelling too. The lines that spell the former names are marked.

@@ -758,7 +758,7 @@ internal sealed partial class Ramf2LanguageServer
     internal static readonly string[] WorkspaceCommands = ["rax.extractGroup", "rax.inlineResource", "rax.markReviewed", "rax.preview", "rax.renameInput", "rax.renameSlot", "rax.renameResource", "rax.renderPreview"];
     internal static readonly string[] RaxRequests = ["rax/documentInfo", "rax/libraryCatalogs", "rax/libraryDocument", "rax/message"];
 
-    // experimental.rax (experimental.runic for a former client): the protocol revision the server speaks and the Runic
+    // experimental.rax (`experimental.runic` for a former client): the protocol revision the server speaks and the Runic  // rax-rename: keep
     // commands and requests it answers, in the client's spelling. The server answers both spellings to every client.
     private JsonObject RaxCapability() => new() {
         ["protocol"] = LatestProtocol,

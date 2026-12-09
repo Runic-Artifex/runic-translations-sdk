@@ -99,7 +99,7 @@ export function discoverDependencyCatalogs(start: string): DependencyDiscovery {
     const { catalog, project } = declared as Record<string, unknown>;
     if (typeof catalog !== "string" || !catalogPattern.test(catalog)) fail("raxTranslations.catalog must be a catalog ID such as 'acme.grid'.");
     if (typeof project !== "string" || project.length === 0) fail("raxTranslations.project must name the packed rax.json.");
-    // rax-* catalog IDs belong to the first-party Runic Artifex packages (D055.3), and so do the former runic-* IDs of packages
+    // rax-* catalog IDs belong to the first-party Runic Artifex packages (D055.3), and so do the former `runic-*` IDs of packages  // rax-rename: keep
     // built before the rename; npm scopes are owned, so the scope is a real check.
     if (((catalog as string).startsWith("rax-") || (catalog as string).startsWith("runic-")) && !name.startsWith("@runic-artifex/")) // rax-rename: keep
       fail(`catalog ID '${catalog as string}' is reserved for the Runic packages (RAXTR0106).`);

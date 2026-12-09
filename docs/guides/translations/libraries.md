@@ -28,7 +28,7 @@ A library's catalog is an ordinary Runic Translations project
   NuGet package `Acme.Widgets`. Applications name overrides and packs by catalog
   ID, so it must be unique among the libraries an application uses. A .NET
   library whose catalog ID differs from its package ID gets warning `RAXTR0105`
-  when it packs it. Catalog IDs that start with `runic-` are reserved for the
+  when it packs it. Catalog IDs that start with `rax-` or the former `runic-` are reserved for the <!-- rax-rename: keep -->
   Runic packages (`RAXTR0106`; for npm, for the `@runic-artifex` packages).
 - **Make the generated code public** for .NET: `"code": { "namespace": "Acme.Widgets", "className": "WidgetsText", "visibility": "public" }`,
   so the application can register `WidgetsTextCatalog.Registration`.
@@ -117,7 +117,7 @@ the former format warns with [`RAXTR0109`](diagnostics.md#raxtr0109).
 
 Reading the former format does not spare a library its rebuild. A library
 packed with Runic Translations 0.16 or earlier depends on the former
-`Runic.Translations` package, and a package of a former ID in an application's
+`Runic.Translations` package, and a package of a former ID in an application's <!-- rax-rename: keep -->
 package graph fails the build with [`RAXTR0110`](diagnostics.md#raxtr0110):
 packages of the former and the new IDs do not work together. Rebuild such a
 library with the current release and republish it before an application on
