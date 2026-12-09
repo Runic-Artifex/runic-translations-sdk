@@ -150,7 +150,8 @@ jobs:
           mkdir -p "$out"
           cp "artifacts/package/deb/rax-translations-editor_${VERSION}_amd64.deb" "$out/"
           cp "artifacts/package/rpm/rax-translations-editor-${VERSION}-1.x86_64.rpm" "$out/"
-          cp "artifacts/package/appimage/Rax_Translations_Editor-${VERSION}-x86_64.AppImage" "$out/rax-translations-editor-${VERSION}-x86_64.AppImage"
+          # appimagetool names the AppImage after the desktop entry's Name, the product name "Runic Translations Editor"
+          cp "artifacts/package/appimage/Runic_Translations_Editor-${VERSION}-x86_64.AppImage" "$out/rax-translations-editor-${VERSION}-x86_64.AppImage"  # rax-rename: keep
           chmod +x "$out/rax-translations-editor-${VERSION}-x86_64.AppImage"
       # The archive holds the deb's application folder with package-manifest.json; the launcher and
       # `desktop-entry install` make it a desktop application.
