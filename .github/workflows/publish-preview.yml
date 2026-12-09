@@ -12,6 +12,11 @@ on:
         required: false
         type: boolean
         default: false
+      train-gate:
+        description: "Run the train compatibility gate (row P-tr); false only for the rename releases (D079.12): the pinned SDK gate predates the RunicArtifex IDs"
+        required: false
+        type: boolean
+        default: true
 
 concurrency:
   group: publish-preview
@@ -124,9 +129,12 @@ jobs:
   # H2), with warnings as errors. Before building, the gate refuses to publish if Translations main moved since the
   # commit rax-sdk's train feed served (H5; rax-sdk eng/train/README.md, "Choreography"). Publishing needs it; a
   # dry run runs it too. A release pull request moves the pin itself (step 2 of the choreography): the uses SHA,
-  # gate-ref and sdk's run@ name one rax-sdk main commit.
+  # gate-ref and sdk's run@ name one rax-sdk main commit. The train-gate input skips it only for the rename releases
+  # (D079.12: ordinary releases against published packages, not a train), whose candidates the pinned gate cannot take:
+  # it predates the RunicArtifex IDs.
   train:
     needs: candidate
+    if: ${{ inputs.train-gate }}
     permissions:
       contents: read
       actions: read
@@ -141,9 +149,10 @@ jobs:
       # Only if GitHub refuses this job's token for the other repositories' artifacts (D061.12).
       RUNIC_TRAIN_TOKEN: ${{ secrets.RUNIC_TRAIN_TOKEN }}
 
+  # A skipped gate (train-gate false) lets the publish go on; a failed or cancelled one blocks it.
   publish:
     needs: [candidate, train]
-    if: ${{ !inputs.dry-run }}
+    if: ${{ !cancelled() && !inputs.dry-run && needs.candidate.result == 'success' && (needs.train.result == 'success' || needs.train.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: preview

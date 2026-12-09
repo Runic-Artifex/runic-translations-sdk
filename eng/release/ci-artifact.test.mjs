@@ -284,7 +284,7 @@ test("a dry run performs every read-only check and never reaches OIDC, publicati
   const checks = candidate.steps.filter(s => /publish\.mjs|release-check/.test(s.run ?? "")).map(s => s.run);
   expect(checks).toEqual(['bun eng/release/publish.mjs publish "$VERSION" --dry-run', 'bun eng/release/ci-artifact.mjs release-check "$VERSION"',
     'bun eng/release/publish.mjs tag-latest "$VERSION" --dry-run']);
-  expect(publish.if).toBe("${{ !inputs.dry-run }}");
+  expect(publish.if).toBe("${{ !cancelled() && !inputs.dry-run && needs.candidate.result == 'success' && (needs.train.result == 'success' || needs.train.result == 'skipped') }}");
   expect(publish.environment).toBe("preview");
   expect(publish.permissions).toEqual({ contents: "write", "id-token": "write", attestations: "write", actions: "read" });
   for (const permission of ["id-token", "attestations", "contents"])
@@ -373,7 +373,10 @@ test("publishing needs the train gate (row P-tr), and every managed CI job can b
   const { candidate, train, publish } = workflow("publish-preview.yml").jobs;
   expect(publish.needs).toEqual(["candidate", "train"]);
   expect(train.needs).toBe("candidate");
-  expect(train.if).toBeUndefined();
+  // Every run has the gate, the dry run too; only train-gate false (the rename releases, D079.12) skips it, and a skipped
+  // gate lets the publish go on while a failed or cancelled one blocks it (the publish condition above).
+  expect(train.if).toBe("${{ inputs.train-gate }}");
+  expect(workflow("publish-preview.yml").on.workflow_dispatch.inputs["train-gate"]).toEqual({ description: expect.any(String), required: false, type: "boolean", default: true });
   const [reusable, sha] = train.uses.split("@");
   expect(reusable).toBe("Runic-Artifex/sdk/.github/workflows/train-compat.yml");
   expect(sha).toMatch(/^[0-9a-f]{40}$/);
