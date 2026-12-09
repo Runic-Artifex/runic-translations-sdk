@@ -66,9 +66,9 @@ test("a published NuGet package compares by exact entry names, including [Conten
 // one owned by another account, one whose versions are all unlisted, and a new ID.
 const search = "https://azuresearch-usnc.nuget.org/query";
 const fixtures = {
-  "rax.translations": { owners: ["runic-artifex"] },
-  "rax.translations.foreign": { owners: ["someone-else"] },
-  "rax.translations.unlisted": { unlisted: true },
+  "runicartifex.translations": { owners: ["runic-artifex"] },
+  "runicartifex.translations.foreign": { owners: ["someone-else"] },
+  "runicartifex.translations.unlisted": { unlisted: true },
 };
 async function nugetFixture(url) {
   const json = value => new Response(JSON.stringify(value), { status: 200 });
@@ -94,7 +94,7 @@ test("nuget.org ownership lookups need no key and tell new IDs from published on
 
 test("package globs follow nuget.org: * matches any run, case-insensitively", () => {
   expect(globMatches("*", "RunicArtifex.Translations.Tool")).toBe(true);
-  expect(globMatches("RunicArtifex.Translations*", "rax.translations.commandline")).toBe(true);
+  expect(globMatches("RunicArtifex.Translations*", "runicartifex.translations.commandline")).toBe(true);
   expect(globMatches("RunicArtifex.Translations", "RunicArtifex.Translations.CommandLine")).toBe(false);
   expect(globMatches("Runic.*.Build", "RaxXTranslations.Build")).toBe(false);
 });
