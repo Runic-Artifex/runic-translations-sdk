@@ -1,0 +1,8 @@
+{
+  "$schema": "https://runic-artifex.eu/schemas/translations/project-v1.schema.json",
+  "schemaVersion": 1,
+  "catalog": "acme-table",
+  "code": { "namespace": "Acme.Table.Translations", "className": "TableText" },
+  "baseLocale": "en",
+  "locales": ["en", "de"]
+}
