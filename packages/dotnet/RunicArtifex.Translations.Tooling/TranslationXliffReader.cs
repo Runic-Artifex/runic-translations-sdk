@@ -210,10 +210,12 @@ internal static class TranslationXliffReader
             switch (category)
             {
                 case "rax:unit":
+                case TranslationInterchange.PreRenameUnitNote:
                     if (unit.Metadata is not null) throw new UnitProblem("XLIFF21-METADATA", "The unit has two Runic unit notes.");
                     unit.Metadata = ParseUnitNote(value.Trim());
                     break;
                 case "rax:review":
+                case TranslationInterchange.PreRenameReviewNote:
                     if (unit.Review is not null) throw new UnitProblem("XLIFF21-REVIEW", "The unit has two Runic review notes.");
                     unit.Review = ParseReviewNote(value.Trim());
                     break;
@@ -282,9 +284,12 @@ internal static class TranslationXliffReader
         if (contracts.Length == 0) return TranslationInterchange.XliffProfileVersion;
         if (contracts.Length != 1) throw new TranslationInterchangeException("XLIFF21-CONTRACT", "Every imported XLIFF unit must declare the same execution and interchange contract.");
         var contract = contracts[0];
-        if (contract.ExecutionProfile != Ramf2ProjectCompilation.CurrentExecutionProfile || contract.MessageGrammarVersion != Ramf2ProjectCompilation.CurrentMessageGrammarVersion)
+        // A document exported before the Runic Artifex rename names the same contract and profile with the former names.
+        if (contract.ExecutionProfile is not (Ramf2ProjectCompilation.CurrentExecutionProfile or Ramf2ProjectV5.FormerProfile) ||
+            contract.MessageGrammarVersion != Ramf2ProjectCompilation.CurrentMessageGrammarVersion)
             throw new TranslationInterchangeException("XLIFF21-CONTRACT", "The XLIFF document does not target the supported RAMF2 execution contract.");
-        if (contract.InterchangeProfile != TranslationInterchange.XliffProfile || contract.InterchangeProfileVersion is not (2 or TranslationInterchange.XliffProfileVersion))
+        if (contract.InterchangeProfile is not (TranslationInterchange.XliffProfile or TranslationInterchange.PreRenameXliffProfile) ||
+            contract.InterchangeProfileVersion is not (2 or TranslationInterchange.XliffProfileVersion))
             throw new TranslationInterchangeException("XLIFF21-PROFILE", "The XLIFF document does not use a supported closed interchange profile.");
         return contract.InterchangeProfileVersion;
     }
@@ -340,7 +345,7 @@ internal static class TranslationXliffReader
             context.Losses.Add(new("XLIFF21-NOTE-IGNORED", location, category.Length == 0 ? "A note without a category was ignored; the sources do not store translator notes." : "A note of category '" + category + "' was ignored; the sources do not store translator notes.", false));
         if (unit.HasMarkers) context.Losses.Add(new("XLIFF21-MARKER-IGNORED", location, "<mrk> annotations were removed; their text was kept.", false));
         foreach (string subState in unit.SubStates.Distinct(StringComparer.Ordinal))
-            if (subState != TranslationInterchange.NeedsReviewSubState)
+            if (subState is not (TranslationInterchange.NeedsReviewSubState or TranslationInterchange.PreRenameNeedsReviewSubState))
                 context.Losses.Add(new("XLIFF21-SUBSTATE-IGNORED", location, "The segment subState '" + subState + "' is not a Runic state and was ignored.", false));
 
         TranslationInterchangeSourceUnit? live = null;
@@ -496,7 +501,7 @@ internal static class TranslationXliffReader
 
         // Review state: a Runic review note that agrees with the segment state keeps its note and fingerprint;
         // otherwise the segment state is authoritative.
-        TranslationReviewState state = MapSegmentState(segmentState, unit.SubStates.Contains(TranslationInterchange.NeedsReviewSubState), context.ProfileVersion);
+        TranslationReviewState state = MapSegmentState(segmentState, (unit.SubStates.Contains(TranslationInterchange.NeedsReviewSubState) || unit.SubStates.Contains(TranslationInterchange.PreRenameNeedsReviewSubState)), context.ProfileVersion);
         string? note = unit.Review?.Note;
         if (copiedSource)
         {
