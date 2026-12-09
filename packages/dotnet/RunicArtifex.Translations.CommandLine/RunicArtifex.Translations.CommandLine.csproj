@@ -48,19 +48,17 @@
     <None Update="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
   <!-- PkgRunicArtifex_CommandLine comes from the restore output, so it is empty while restore itself evaluates the project.
-       A Command Line release built after the Runic Artifex rename ships the catalog in the new format (translations/rax.json
-       with .ramf2 sources), which is preferred; today's releases ship translations/rax.json with .ramf2 sources
-       (rename plan §6.4, P6). -->
+       RunicArtifex.CommandLine ships the catalog in the renamed format (translations/rax.json with .ramf2 sources) from its
+       first release, 0.16.0 (rename plan §6.4). -->
   <PropertyGroup Condition="'$(PkgRunicArtifex_CommandLine)' != ''">
     <_RaxCommandLineCatalogProject>$(PkgRunicArtifex_CommandLine)/translations/rax.json</_RaxCommandLineCatalogProject>
-    <_RaxCommandLineCatalogProject Condition="Exists('$(PkgRunicArtifex_CommandLine)/translations/rax.json')">$(PkgRunicArtifex_CommandLine)/translations/rax.json</_RaxCommandLineCatalogProject>
   </PropertyGroup>
   <ItemGroup Condition="'$(PkgRunicArtifex_CommandLine)' != ''">
     <RaxTranslationProject Include="$(_RaxCommandLineCatalogProject)" />
   </ItemGroup>
   <Target Name="_RaxCommandLineCatalogSources" BeforeTargets="CoreCompile" Condition="'$(PkgRunicArtifex_CommandLine)' != ''">
     <Error Condition="!Exists('$(_RaxCommandLineCatalogProject)')"
-           Text="RunicArtifex.CommandLine $(RaxCommandLineVersion) has no translations/rax.json or translations/rax.json. RunicArtifex.Translations.CommandLine compiles the rax-command-line catalog from the RunicArtifex.CommandLine package, which carries it from 0.12.0." />
+           Text="RunicArtifex.CommandLine $(RaxCommandLineVersion) has no translations/rax.json. RunicArtifex.Translations.CommandLine compiles the rax-command-line catalog from the RunicArtifex.CommandLine package, which carries it in this format from 0.16.0." />
   </Target>
   <Import Project="../RunicArtifex.Translations.Build/build/RunicArtifex.Translations.Build.targets" />
   <Import Project="../../../eng/build/translations.targets" />
