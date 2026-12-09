@@ -11,8 +11,11 @@ export const editRoute = "__rax-translations/message";
  * shared with vite-plugin-rax's dev endpoints (Runic Inspect), so one variable covers both plugins.
  */
 export const allowEnvironmentVariable = "RAX_DEV_ALLOW";
-/** The variable of 0.12 and earlier, removed in 0.13: the plugin warns when it is set, and reads `RAX_DEV_ALLOW` only. */
-export const removedAllowEnvironmentVariable = "RAX_TRANSLATIONS_EDIT_ALLOW";
+/**
+ * The variable of 0.12 and earlier, removed in 0.13: the plugin warns when it is set, and reads `RAX_DEV_ALLOW` only. It
+ * keeps the name users set then; the Runic Artifex rename does not respell it (D090.1).
+ */
+export const removedAllowEnvironmentVariable = "RUNIC_TRANSLATIONS_EDIT_ALLOW"; // rax-rename: keep
 /** The largest request body the API reads (the compiler's request limit is 1 MiB). */
 const maximumBody = 512 * 1024;
 /** How long a resolved host name of the allow list is trusted. */
