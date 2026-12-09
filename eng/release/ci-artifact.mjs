@@ -19,9 +19,6 @@ import { assertNpmSource } from "./npm-inputs.mjs";
 
 // The repository the workflows run in: the GitHub API, gh and the release inventory use it.
 export const REPOSITORY = "Runic-Artifex/translations";
-// The packages' repository URLs (Directory.Build.props, package.json) keep the name from before the repository rename
-// until the rename commits (rename plan §6.5, R1); a package may name either.
-export const PACKAGE_REPOSITORIES = [REPOSITORY, "Runic-Artifex/translations"];
 export const CI_WORKFLOW = ".github/workflows/ci.yml";
 export const ARTIFACT = "rax-translations-packages";
 const SCHEMA = "rax.translations.preview/1";
@@ -137,8 +134,7 @@ export function scan(directory, version, source, inventory = workspace, { npmSou
       const metadata = read(path);
       assert.equal(metadata.name, name, `${file} declares ${metadata.name}`);
       assert.equal(metadata.version, version, `${file} declares version ${metadata.version}`);
-      assert.ok(PACKAGE_REPOSITORIES.some(name => normalizeRepository(metadata.repository) === `https://github.com/${name}`),
-        `${file} names repository ${metadata.repository}`);
+      assert.equal(normalizeRepository(metadata.repository), `https://github.com/${REPOSITORY}`, `${file} names repository ${metadata.repository}`);
       if (registry === "npm") npmSource(name, metadata.source, source, { file });
       else assert.equal(metadata.source, source, `${file} was packed from ${metadata.source}, not ${source}`);
       packages.push({ registry, name, file: `${registry}/${file}`, sha256: sha256(readFileSync(path)) });
