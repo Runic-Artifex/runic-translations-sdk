@@ -23,15 +23,15 @@ def nupkg(name, nuspec_extra='', files={}):
 <id>{name}</id><version>{version}</version><license type="expression">MIT</license>
 <repository type="git" url="https://github.com/Runic-Artifex/translations" commit="{source}" />{nuspec_extra}</metadata></package>''')
         for path, content in files.items(): z.writestr(path, content)
-nupkg('Runic.Fixture.Core')
-nupkg('Runic.Fixture', f'<dependencies><group targetFramework="net10.0"><dependency id="Runic.Fixture.Core" version="[{version}]" /><dependency id="Third.Party" version="1.2.3" /></group></dependencies>')
+nupkg('RunicArtifex.Fixture.Core')
+nupkg('RunicArtifex.Fixture', f'<dependencies><group targetFramework="net10.0"><dependency id="RunicArtifex.Fixture.Core" version="[{version}]" /><dependency id="Third.Party" version="1.2.3" /></group></dependencies>')
 deps = {'runtimeTarget': {'name': '.NETCoreApp,Version=v10.0'},
-        'targets': {'.NETCoreApp,Version=v10.0': {f'dotnet-fixture/{version}': {'dependencies': {'Fixture.Helper': '1.0.0', 'Runic.Fixture.Core': version}},
+        'targets': {'.NETCoreApp,Version=v10.0': {f'dotnet-fixture/{version}': {'dependencies': {'Fixture.Helper': '1.0.0', 'RunicArtifex.Fixture.Core': version}},
                                                   'Fixture.Helper/1.0.0': {'dependencies': {'Bundled.Lib': '2.0.0'}},
-                                                  'Bundled.Lib/2.0.0': {}, f'Runic.Fixture.Core/{version}': {}}},
+                                                  'Bundled.Lib/2.0.0': {}, f'RunicArtifex.Fixture.Core/{version}': {}}},
         'libraries': {f'dotnet-fixture/{version}': {'type': 'project'}, 'Fixture.Helper/1.0.0': {'type': 'project'},
                       'Bundled.Lib/2.0.0': {'type': 'package', 'sha512': 'sha512-' + base64.b64encode(bytes(range(64))).decode()},
-                      f'Runic.Fixture.Core/{version}': {'type': 'project'}, 'Microsoft.NETCore.App/10.0.0': {'type': 'runtimepack'}}}
+                      f'RunicArtifex.Fixture.Core/{version}': {'type': 'project'}, 'Microsoft.NETCore.App/10.0.0': {'type': 'runtimepack'}}}
 nupkg('dotnet-fixture', '<packageTypes><packageType name="DotnetTool" /></packageTypes>',
       {'tools/net10.0/any/dotnet-fixture.deps.json': '﻿' + json.dumps(deps)})
 os.makedirs(f'{out}/npm', exist_ok=True)
@@ -58,7 +58,7 @@ const nuget = name => `nuget/${name}.${VERSION}.nupkg`;
 const npmFile = `npm/runic-artifex-fixture-${VERSION}.tgz`;
 
 test('the SBOM describes each artifact by hash with its declared and bundled dependencies', () => withFixtures(directory => {
-  const {result, bom} = sbom(directory, [nuget('Runic.Fixture'), nuget('Runic.Fixture.Core'), nuget('dotnet-fixture'), npmFile]);
+  const {result, bom} = sbom(directory, [nuget('RunicArtifex.Fixture'), nuget('RunicArtifex.Fixture.Core'), nuget('dotnet-fixture'), npmFile]);
   expect(result.stderr).toBe('');
   expect(bom).toMatchObject({bomFormat: 'CycloneDX', specVersion: '1.6', version: 1});
   expect(bom.serialNumber).toMatch(/^urn:uuid:[0-9a-f-]{36}$/);
@@ -67,10 +67,10 @@ test('the SBOM describes each artifact by hash with its declared and bundled dep
     purl: `pkg:github/runic-artifex/translations@v${VERSION}`});
   const components = Object.fromEntries(bom.components.map(c => [c['bom-ref'], c]));
   const edges = Object.fromEntries(bom.dependencies.map(d => [d.ref, d.dependsOn]));
-  const core = `pkg:nuget/Runic.Fixture.Core@${VERSION}`, fixture = `pkg:nuget/Runic.Fixture@${VERSION}`, tool = `pkg:nuget/dotnet-fixture@${VERSION}`;
+  const core = `pkg:nuget/RunicArtifex.Fixture.Core@${VERSION}`, fixture = `pkg:nuget/RunicArtifex.Fixture@${VERSION}`, tool = `pkg:nuget/dotnet-fixture@${VERSION}`;
   const npm = `pkg:npm/%40runic-artifex/fixture@${VERSION}`;
   expect(edges.release).toEqual([npm, tool, core, fixture].sort());
-  expect(components[core].hashes).toEqual([{alg: 'SHA-256', content: sha256(join(directory, 'packages', nuget('Runic.Fixture.Core')))}]);
+  expect(components[core].hashes).toEqual([{alg: 'SHA-256', content: sha256(join(directory, 'packages', nuget('RunicArtifex.Fixture.Core')))}]);
   expect(components[npm].hashes[0].content).toBe(sha256(join(directory, 'packages', npmFile)));
   expect(components[fixture]).toMatchObject({type: 'library', licenses: [{expression: 'MIT'}]});
   expect(components[fixture].properties).toContainEqual({name: 'rax:source-commit', value: source});
@@ -93,7 +93,7 @@ test('the SBOM describes each artifact by hash with its declared and bundled dep
 }));
 
 test('the SBOM is deterministic and rejects artifacts of another version', () => withFixtures(directory => {
-  const files = [nuget('Runic.Fixture.Core'), npmFile];
+  const files = [nuget('RunicArtifex.Fixture.Core'), npmFile];
   sbom(directory, files, join(directory, 'a.json')); sbom(directory, [...files].reverse(), join(directory, 'b.json'));
   expect(readFileSync(join(directory, 'a.json'), 'utf8')).toBe(readFileSync(join(directory, 'b.json'), 'utf8'));
   const {result} = sbom(directory, files, join(directory, 'c.json'), '9.9.9-preview.9');
@@ -103,7 +103,7 @@ test('the SBOM is deterministic and rejects artifacts of another version', () =>
 
 test('describe writes the same SBOM of exactly the release packages', () => withFixtures(directory => {
   const packages = join(directory, 'packages');
-  const inventory = {nuget: ['Runic.Fixture', 'Runic.Fixture.Core', 'dotnet-fixture'].map(name => ({name})), npm: [{name: '@runic-artifex/fixture'}]};
+  const inventory = {nuget: ['RunicArtifex.Fixture', 'RunicArtifex.Fixture.Core', 'dotnet-fixture'].map(name => ({name})), npm: [{name: '@runic-artifex/fixture'}]};
   const first = describe(packages, VERSION, source, join(directory, 'first'), 1790000000, inventory);
   const second = describe(packages, VERSION, source, join(directory, 'second'), 1790000000, inventory);
   expect(first).toEndWith(`translations-${VERSION}.cdx.json`);

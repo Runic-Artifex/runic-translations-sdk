@@ -5,10 +5,10 @@
 
   <!-- The application's languages for Runic Artifex packaging (#264). When the project leaves RaxApplicationLocales
        empty, each rax.json adds its baseLocale and then its locales (strings, or objects with a tag), without the
-       pseudoLocales, as RaxApplicationLocale items in front of the project's own ones. `dotnet runic package` and the
+       pseudoLocales, as RaxApplicationLocale items in front of the project's own ones. `dotnet rax package` and the
        macOS development bundle read RaxApplicationLocales and these items; they keep each language once and take an
        item's Name and Description for it, so the first baseLocale is the development language. This happens during
-       evaluation, because `dotnet runic package` reads the project with -getProperty and -getItem and runs no target;
+       evaluation, because `dotnet rax package` reads the project with -getProperty and -getItem and runs no target;
        an evaluation cannot turn items into a property, so the languages are items. The JSON is read with regular
        expressions (comments are removed first), and the first 128 languages count. A project with several rax.json
        files gets the languages of all of them, the first file's baseLocale first. RaxTranslationsFillApplicationLocales

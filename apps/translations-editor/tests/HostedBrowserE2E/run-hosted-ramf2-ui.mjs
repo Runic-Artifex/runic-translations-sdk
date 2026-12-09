@@ -68,11 +68,11 @@ try {
       cwd: dirname(assembly), env: hostEnvironment, stdio: ["pipe", "pipe", "pipe"],
     });
     const timer = setTimeout(() => reject(new Error("Hosted editor did not announce its loopback URL within 30 seconds.")), 30_000);
-    // The serve-only protocol's first RUNIC_APPLICATION_URL= line, the window's capability URL. It admits one browser,
+    // The serve-only protocol's first RAX_APPLICATION_URL= line, the window's capability URL. It admits one browser,
     // so the driver opens this full URL; the surface's root ("/") does not carry its token.
     const consume = (bytes) => {
       hostOutput += bytes;
-      const match = /^RUNIC_APPLICATION_URL=(http:\/\/(?:127\.0\.0\.1|localhost):\d+\/\S*)$/m.exec(hostOutput);
+      const match = /^RAX_APPLICATION_URL=(http:\/\/(?:127\.0\.0\.1|localhost):\d+\/\S*)$/m.exec(hostOutput);
       if (match) { clearTimeout(timer); resolveReady(match[1]); }
     };
     host.stdout.on("data", consume);

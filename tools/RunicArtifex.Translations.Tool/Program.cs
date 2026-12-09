@@ -165,7 +165,7 @@ internal static class Program
     }
 
     // `support <mode>` names its mode as a subcommand; an unknown mode keeps the code of the former
-    // dotnet runic support --mode, RAXTRSUP001. `support` alone prints the group's help.
+    // dotnet rax support --mode, RAXTRSUP001. `support` alone prints the group's help.
     private static bool IsUnknownSupportMode(CommandDiagnostic diagnostic) =>
         diagnostic.Code == "RAXCLI1002" && diagnostic.Path.Count >= 1 && diagnostic.Path[0] == SupportCommandModule.Group;
 

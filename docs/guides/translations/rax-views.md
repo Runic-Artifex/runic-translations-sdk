@@ -1,6 +1,6 @@
 # Translate a Runic Artifex Views app
 
-> **Requires Runic Artifex SDK 0.17 or later.** This guide uses `IRunicApplicationLocale`,
+> **Requires Runic Artifex SDK 0.17 or later.** This guide uses `IRaxApplicationLocale`,
 > `syncDocumentLocale`, `configureFieldErrorText` and other SDK APIs that
 > 0.17 adds. The linked SDK READMEs on `main` describe the latest release.
 
@@ -18,10 +18,10 @@ language switch, in six steps:
 6. [Tests](#6-tests).
 
 It needs Translations 0.9 or later and SDK 0.17 or later
-(`Runic.Application.Views`, `@runic-artifex/views` and the package of your page
+(`RunicArtifex.Application.Views`, `@runic-artifex/views` and the package of your page
 framework; see the note above). The SDK side of each step is described in detail in
-[Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)
-in the `Runic.Application.Views` README.
+[Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)
+in the `RunicArtifex.Application.Views` README.
 
 ## 1. One catalog for the page and C#
 
@@ -106,7 +106,7 @@ happens when a stored reference meets a changed catalog.
 
 **Validation messages.** Give a validation message a reference, and the page
 shows it in the window's language, with the message as the fallback. For the
-built-in DataAnnotations attributes, register `RunicValidationOptions.TextFor`:
+built-in DataAnnotations attributes, register `RaxValidationOptions.TextFor`:
 
 ```ramf2
 validation {
@@ -116,7 +116,7 @@ validation {
 ```
 
 ```csharp
-services.AddSingleton(new RunicValidationOptions
+services.AddSingleton(new RaxValidationOptions
 {
     TextFor = (attribute, member) => attribute switch
     {
@@ -126,8 +126,8 @@ services.AddSingleton(new RunicValidationOptions
     },
 });
 
-static RunicTextReference Text(TranslationReference reference) =>
-    RunicTextReference.Create(reference, TranslationReferenceJsonContext.Default.TranslationReference);
+static RaxTextReference Text(TranslationReference reference) =>
+    RaxTextReference.Create(reference, TranslationReferenceJsonContext.Default.TranslationReference);
 ```
 
 `member.DisplayName` is the member's `[Display(Name = …)]`, else its
@@ -137,9 +137,9 @@ message argument (`new TranslationReferenceArgument(nameReference)`) does not
 fit the generated factories, whose `field` parameter is a `string`: build that
 reference by hand, as [Writing references](transport.md#writing-references)
 shows.
-`RunicValidationMessage.Text`, `RunicValidationResult` and ReactiveUI.Validation
+`RaxValidationMessage.Text`, `RaxValidationResult` and ReactiveUI.Validation
 take references the same way; see
-[Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text).
+[Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text).
 
 ## 3. The page
 
@@ -169,7 +169,7 @@ syncDocumentLocale();   // <html lang dir> follow the window's language
 - `m.*()` calls in templates render again on a switch because the resolver
   reads `useTextLocale()`, which is reactive. React, Vue and Angular differ in
   how they read it; see the table under **The page** in
-  [Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text).
+  [Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text).
 - `configureSharedLocaleResolver` sets the locale of every catalog that has no
   resolver of its own, so text of component libraries
   ([Ship translations in a library](libraries.md)) switches with the page's. A
@@ -237,7 +237,7 @@ see [Several catalogs on one page](esm.md#several-catalogs-on-one-page).
 ## 4. The application's language
 
 Most applications show one language in every window. Set it on
-`IRunicApplicationLocale`, which `AddRunicWindowService()` registers, and let
+`IRaxApplicationLocale`, which `AddRaxWindowService()` registers, and let
 the C# catalog follow it:
 
 ```csharp
@@ -245,7 +245,7 @@ TranslationContext translations = await TranslationContext.CreateBuilder()
     .AddCatalog(NotesTextCatalog.Registration)
     .BuildAsync();
 
-var locale = services.GetRequiredService<IRunicApplicationLocale>();
+var locale = services.GetRequiredService<IRaxApplicationLocale>();
 locale.Follow(translations.SetLocaleAsync);           // the C# catalog switches first
 locale.LocaleChanged += (_, _) => UpdateNativeText();  // then menus, tray, dialogs (step 5)
 
@@ -270,7 +270,7 @@ private async Task SwitchLanguageAsync(string language)
   together), then moves every window that has no locale of its own, then raises
   `LocaleChanged`, so code that rebuilds native text reads text that is already
   translated.
-- A window that needs its own language sets `IRunicWindowLocale.Locale`, and
+- A window that needs its own language sets `IRaxWindowLocale.Locale`, and
   `null` to follow the application again. Save `OwnLocale`, not `Locale`, to
   restore a window's choice.
 - The page cannot choose a language of its own: a switch on the page calls a
@@ -289,20 +289,20 @@ With `RunicArtifex.Translations.Hosting`, register the context in the same servi
 collection (`services.AddRaxTranslations(...).AddCatalog(NotesTextCatalog.Registration, context => new NotesText(context))`)
 and pass `GetRequiredService<ITranslationContext>().SetLocaleAsync` to `Follow`.
 A web application (CS-WebUI) still has one locale per window; its
-`RunicConnection.Languages` reports the browser's languages for the application
+`RaxConnection.Languages` reports the browser's languages for the application
 to negotiate.
 
 ## 5. Native text
 
 The SDK ships no translations of its own. Native surfaces take their text from
 your catalog, and you set it again in the `LocaleChanged` handler. With Runic Artifex
-Desktop, the menus belong to the `DesktopHost` that `RunicDesktopHost.Run`
+Desktop, the menus belong to the `DesktopHost` that `RaxDesktopHost.Run`
 starts (`desktopHost.Desktop`):
 
 ```csharp
-return RunicDesktopHost.Run(provider, options, async desktopHost =>
+return RaxDesktopHost.Run(provider, options, async desktopHost =>
 {
-    var locale = desktopHost.Services.GetRequiredService<IRunicApplicationLocale>();
+    var locale = desktopHost.Services.GetRequiredService<IRaxApplicationLocale>();
     locale.LocaleChanged += (_, _) => UpdateNativeText(desktopHost.Desktop);
     UpdateNativeText(desktopHost.Desktop);
     // … open the windows
@@ -333,7 +333,7 @@ void UpdateNativeText(DesktopHost desktop)
   standard menus, the call only checks the titles. The About, Hide and Quit
   titles may contain `{0}` for the application's name, and no other title may
   contain braces; formatting the name into the message, as above, lets the
-  translation place it. On CS-WebUI, `RunicCsWebUiHost.SetMenuBar` replaces the
+  translation place it. On CS-WebUI, `RaxCsWebUiHost.SetMenuBar` replaces the
   menus, and there are no standard menus.
 - **Dialogs and pages the SDK shows.** `DesktopPlatformTexts.Current` holds the
   text the SDK shows where the platform has none: dialog titles, the suggested
@@ -351,7 +351,7 @@ void UpdateNativeText(DesktopHost desktop)
   allows one language per profile. macOS takes both from the application
   bundle (below).
   `syncDocumentLocale()` (step 3) sets `lang` and `dir` on the page. See
-  [Runic.Application.Views.Desktop](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views.Desktop/README.md).
+  [RunicArtifex.Application.Views.Desktop](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md).
 - **macOS.** List your languages in `RaxApplicationLocales`
   (`<RaxApplicationLocales>en;de</RaxApplicationLocales>`), so macOS shows
   its own text in the application (the About panel, open and save panels) in
@@ -362,10 +362,10 @@ void UpdateNativeText(DesktopHost desktop)
 
 - **Catalog.** Run `rax-translations validate` in CI; the build already
   checks both sides of the shared catalog.
-- **ViewModels.** `RunicWindowTestHost.Create<EditorViewModel>(services)` binds
+- **ViewModels.** `RaxWindowTestHost.Create<EditorViewModel>(services)` binds
   the window to the services' locale. `await host.ApplicationLocale.SetLocaleAsync("de")`
   switches the application, and `host.Content.Locale` shows the window's
-  locale. A view state (`RunicViewState<TModel>`, from `host.Root.Snapshot()`
+  locale. A view state (`RaxViewState<TModel>`, from `host.Root.Snapshot()`
   or a state tracker's `State`) reads a `TranslationReference` member with
   `Read`; resolve it with the context to check the text a user sees:
 
@@ -383,8 +383,8 @@ void UpdateNativeText(DesktopHost desktop)
 
 - [ ] One `rax.json` with the frontend, named in the C# project.
 - [ ] ViewModels produce `TranslationReference`s from `NotesText.References`, never formatted sentences.
-- [ ] `RunicValidationOptions.TextFor` for built-in attributes; `configureFieldErrorText` for field errors.
+- [ ] `RaxValidationOptions.TextFor` for built-in attributes; `configureFieldErrorText` for field errors.
 - [ ] `configureTranslatedText`, `useTextLocale` (or your framework's equivalent) and `syncDocumentLocale` in `main.ts`; `configureSharedLocaleResolver` with library catalogs.
-- [ ] `IRunicApplicationLocale.Follow(translations.SetLocaleAsync)` and an initial locale from settings or `DesktopLanguages.Preferred`.
+- [ ] `IRaxApplicationLocale.Follow(translations.SetLocaleAsync)` and an initial locale from settings or `DesktopLanguages.Preferred`.
 - [ ] Menus, standard menu titles, `DesktopPlatformTexts` and the tray set again on `LocaleChanged`.
 - [ ] `RaxApplicationLocales` for macOS.

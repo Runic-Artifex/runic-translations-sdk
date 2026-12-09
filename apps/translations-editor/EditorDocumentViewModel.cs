@@ -1,9 +1,9 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
 
 namespace RunicArtifex.Translations.Editor;
 
@@ -65,7 +65,7 @@ public sealed class EditorDocumentViewModel : ReactiveObject, IDisposable
 {
     private readonly EditorSession _session;
     private readonly EditorViewModel _owner;
-    private readonly IRunicModelContext _modelContext;
+    private readonly IRaxModelContext _modelContext;
     private readonly IDisposable _validationErrors;
     private readonly IDisposable _saveErrors;
     private string _content;
@@ -75,7 +75,7 @@ public sealed class EditorDocumentViewModel : ReactiveObject, IDisposable
     private EditorOperationResult? _lastSave;
 
     internal EditorDocumentViewModel(EditorSession session, EditorViewModel owner, EditorDocument document, ISequencer scheduler,
-        IRunicModelContext modelContext)
+        IRaxModelContext modelContext)
     {
         _session = session;
         _owner = owner;
@@ -146,4 +146,4 @@ public sealed class EditorDocumentViewModel : ReactiveObject, IDisposable
     }
 }
 
-public sealed partial class EditorDocumentView : ReactiveRunicView<EditorDocumentViewModel>;
+public sealed partial class EditorDocumentView : ReactiveRaxView<EditorDocumentViewModel>;

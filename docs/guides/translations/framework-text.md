@@ -11,12 +11,12 @@ register and override them, lists what stays English on purpose, and ends with t
 | Text of | Catalog id | Ships in (NuGet / npm) | Register | Override `from` | Key list |
 | --- | --- | --- | --- | --- | --- |
 | `RunicArtifex.CommandLine`, `.Processes`, `.Spectre`: help, usage errors and their hints, help links, prompts, faults (including the process faults `RAXCLI6001`–`RAXCLI6011`), redaction notes | `rax-command-line` | `RunicArtifex.Translations.CommandLine` / none | `.AddCatalog(TranslationCommandTextResolver.CatalogRegistration)` and `new TranslationCommandTextResolver(context, AppTextCatalog.CatalogId)`; or `AddRaxCommandLineTranslations()` | `"RunicArtifex.Translations.CommandLine"` | Command Line [`text-keys.md`](https://github.com/Runic-Artifex/command-line/blob/main/docs/guides/command-line/text-keys.md); `translations/text-keys.json` in the `RunicArtifex.CommandLine` package |
-| `Runic.Platform`, `Runic.Desktop`, `Runic.Application.Views`, `@runic-artifex/views`: validation, field errors, dialog titles, "Untitled", shortcut key names, browser-window error pages, standard macOS menus | `rax-views` | `Runic.Application.Views.Translations` / `@runic-artifex/views-translations` | `AddRunicViewsTranslations()`; or `.AddCatalog(RunicViewsTranslations.CatalogRegistration)` with `FollowPlatformTexts` and `MenuTitles`; page: `configureRunicViewsText()` | `["Runic.Application.Views.Translations", "@runic-artifex/views-translations"]` | [Keys](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views.Translations/README.md#keys) in the package README |
+| `RunicArtifex.Platform`, `RunicArtifex.Desktop`, `RunicArtifex.Application.Views`, `@runic-artifex/views`: validation, field errors, dialog titles, "Untitled", shortcut key names, browser-window error pages, standard macOS menus | `rax-views` | `RunicArtifex.Application.Views.Translations` / `@runic-artifex/views-translations` | `AddRaxViewsTranslations()`; or `.AddCatalog(RaxViewsTranslations.CatalogRegistration)` with `FollowPlatformTexts` and `MenuTitles`; page: `configureRaxViewsText()` | `["RunicArtifex.Application.Views.Translations", "@runic-artifex/views-translations"]` | [Keys](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.Translations/README.md#keys) in the package README |
 
 Keys and their inputs are API: an override names them, and the build checks it. A message whose meaning
 changes gets a new key, and keys are added only in minor releases.
 
-**Versions.** `rax-views` has the Runic Artifex SDK's version and depends on the `Runic.Application.Views` of the
+**Versions.** `rax-views` has the Runic Artifex SDK's version and depends on the `RunicArtifex.Application.Views` of the
 same release, so it always matches. The `rax-command-line` sources (`rax.json`, `en.ramf2`, `de.ramf2`,
 `text-keys.json`) ship under `translations/` in the `RunicArtifex.CommandLine` package, and
 `RunicArtifex.Translations.CommandLine` compiles them from the exact Command Line release it references. The two
@@ -42,7 +42,7 @@ them. Without dependency injection, for a command-line app or a GUI app with a c
 TranslationContext translations = TranslationContext.CreateBuilder()
     .AddCatalog(AppTextCatalog.Registration)
     .AddCatalog(TranslationCommandTextResolver.CatalogRegistration)   // rax-command-line
-    .AddCatalog(RunicViewsTranslations.CatalogRegistration)           // rax-views (desktop apps)
+    .AddCatalog(RaxViewsTranslations.CatalogRegistration)           // rax-views (desktop apps)
     .AddOverlays(AppTextCatalog.Overlays)                      // your build-time overrides of all three
     .Build("de");
 
@@ -51,7 +51,7 @@ var app = new CommandApp(GeneratedCommandCatalog.Create())
     Culture = CultureInfo.GetCultureInfo("de"),
     TextResolver = new TranslationCommandTextResolver(translations, AppTextCatalog.CatalogId),
 };
-using var platformTexts = RunicViewsTranslations.FollowPlatformTexts(translations);
+using var platformTexts = RaxViewsTranslations.FollowPlatformTexts(translations);
 await translations.SetLocaleAsync("de");   // application, command-line and Views text together
 ```
 
@@ -62,13 +62,13 @@ services.AddRaxTranslations(options => options.InitialLocale = settings.Language
     .AddCatalog(AppTextCatalog.Registration, context => new AppText(context))
     .AddOverlays(AppTextCatalog.Overlays);
 services.AddRaxCommandLineTranslations(AppTextCatalog.CatalogId);   // rax-command-line + ICommandTextResolver
-services.AddRunicViewsTranslations();                                 // rax-views
+services.AddRaxViewsTranslations();                                 // rax-views
 ```
 
 `AddRaxCommandLineTranslations(applicationCatalogId)` adds `rax-command-line` to the shared context and
 registers an `ICommandTextResolver` over that context; set it as `CommandApp.TextResolver`. The application
-catalog you name must be registered with the context. For what `AddRunicViewsTranslations()` sets up, see the
-[Runic.Application.Views.Translations README](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/Runic.Application.Views.Translations/README.md#use-it).
+catalog you name must be registered with the context. For what `AddRaxViewsTranslations()` sets up, see the
+[RunicArtifex.Application.Views.Translations README](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.Translations/README.md#use-it).
 
 **Use the context or builder constructor.** The snapshot and manager constructors of
 `TranslationCommandTextResolver` use the adapter's built-in `rax-command-line` snapshot, without the
@@ -85,7 +85,7 @@ List the framework catalogs in your `rax.json` and write override files beside y
 ```json
 "overrides": [
   { "catalog": "rax-command-line", "from": "RunicArtifex.Translations.CommandLine" },
-  { "catalog": "rax-views", "from": ["Runic.Application.Views.Translations", "@runic-artifex/views-translations"] }
+  { "catalog": "rax-views", "from": ["RunicArtifex.Application.Views.Translations", "@runic-artifex/views-translations"] }
 ]
 ```
 
@@ -164,7 +164,7 @@ server, test and analyzer packages, and its platform packages beyond the dialog 
 - exception messages, logs, traces and events, and build diagnostics (`RAXTRxxxx`, `RAXCLI9xxx`, `RAX*`);
 - the `message` fields of the Bridge and the host protocol, which are diagnostics;
 - development-only UI, such as the missing-view placeholders of the page outlets and the Vite dev overlay;
-- developer and translator tools: `dotnet runic`, `rax-translations`, the Translations Editor and the IDE
+- developer and translator tools: `dotnet rax`, `rax-translations`, the Translations Editor and the IDE
   extensions;
 - the `[key]` missing-message marker of `RunicArtifex.Translations.Wpf`, a deliberate developer signal;
 - CS-WebUI's own pages, which live in the CS-WebUI repository; see
@@ -176,7 +176,7 @@ hosted-region fallbacks, and polkit and macOS authorization messages.
 ## Check it in your tests
 
 ```csharp
-foreach (string id in new[] { TranslationCommandTextResolver.CatalogId, RunicViewsTranslations.CatalogId })
+foreach (string id in new[] { TranslationCommandTextResolver.CatalogId, RaxViewsTranslations.CatalogId })
     Assert.True(translations.TryGetManager(id, out _), id + " is not registered");
 Assert.Contains("de", translations.SupportedLocales);   // every catalog, framework included, has German
 ```

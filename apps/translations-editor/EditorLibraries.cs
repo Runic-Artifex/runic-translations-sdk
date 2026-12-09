@@ -4,7 +4,7 @@ using System.Text.Json;
 using ReactiveUI;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 using RunicArtifex.Translations.Authoring;
 using RunicArtifex.Translations.Compiler;
 using RunicArtifex.Translations.Tooling;

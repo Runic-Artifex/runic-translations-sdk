@@ -19,7 +19,7 @@ export default async function oneLanguageProject(context) {
   await writeFile(join(content, "rax.json"), JSON.stringify({
     schemaVersion: 1,
     catalog: "rax-content-e2e",
-    code: { namespace: "Runic.HostedBrowserProof.Content", className: "Texts" },
+    code: { namespace: "RunicArtifex.HostedBrowserProof.Content", className: "Texts" },
     baseLocale: "de", locales: ["de"], pseudoLocales: ["en-XA"],
   }, null, 2) + "\n");
   await writeFile(dePath, [

@@ -57,8 +57,8 @@ internal sealed class ApiShapeTests
         Assert.True(typeof(TranslationManager).Assembly.GetType("RunicArtifex.Translations.ITranslationSnapshotNotifier") is null, "ITranslationSnapshotNotifier still exists.");
     }
 
-    // sdk's generated Bridge code (Runic.Application.Views.Codegen, BridgeTypeGraph) and its test host
-    // (Runic.Application.Testing, RunicWireValue) use these members by name, without a reference to this package from
+    // sdk's generated Bridge code (RunicArtifex.Application.Views.Codegen, BridgeTypeGraph) and its test host
+    // (RunicArtifex.Application.Testing, RaxWireValue) use these members by name, without a reference to this package from
     // the Views packages: keep them, with these shapes, in every release (L3-19).
     [Test, DisplayName("the members sdk's generated Bridge code and test host call keep their shape")]
     public void RaxSdkBridgeContract()
@@ -77,12 +77,12 @@ internal sealed class ApiShapeTests
         Assert.Equal("Saved Notes.", read.FallbackText);
         Assert.Throws<JsonException>(() => TranslationReference.Parse("{}"));
 
-        // Recognized by name and assembly (BridgeTextReferences.IsTranslationReference, RunicWireValue.IsTextReference).
+        // Recognized by name and assembly (BridgeTextReferences.IsTranslationReference, RaxWireValue.IsTextReference).
         Type type = typeof(TranslationReference);
         Assert.Equal("RunicArtifex.Translations.TranslationReference", type.FullName);
         Assert.Equal("RunicArtifex.Translations", type.Assembly.GetName().Name);
 
-        // Reflection in RunicWireValue: TranslationReferenceJsonContext.Default.TranslationReference and Parse(string).
+        // Reflection in RaxWireValue: TranslationReferenceJsonContext.Default.TranslationReference and Parse(string).
         object? context = type.Assembly.GetType("RunicArtifex.Translations.TranslationReferenceJsonContext")
             ?.GetProperty("Default", BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
         Assert.True(context?.GetType().GetProperty("TranslationReference")?.GetValue(context) is JsonTypeInfo<TranslationReference>,

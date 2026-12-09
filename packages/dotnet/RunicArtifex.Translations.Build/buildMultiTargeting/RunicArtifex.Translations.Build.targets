@@ -2,6 +2,6 @@
   <!-- The outer build of a multi-targeted library generates the package's .nuspec, so it needs the version rule's
        dependency range too. The per-framework builds import build/RunicArtifex.Translations.Build.targets as usual. -->
   <Import Project="../build/RunicArtifex.Translations.Build.Pack.targets" Condition="'$(_RaxTranslationsPackTargetsImported)' != 'true'" />
-  <!-- dotnet runic package evaluates the outer project, so the application languages are filled there too. -->
+  <!-- dotnet rax package evaluates the outer project, so the application languages are filled there too. -->
   <Import Project="../build/RunicArtifex.Translations.Build.Locales.targets" Condition="'$(_RaxTranslationsLocalesTargetsImported)' != 'true'" />
 </Project>

@@ -6,7 +6,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Translations.Build.Tests;
 
-// #264: the languages of rax.json become RaxApplicationLocale items during evaluation, as `dotnet runic package` reads
+// #264: the languages of rax.json become RaxApplicationLocale items during evaluation, as `dotnet rax package` reads
 // them with -getProperty and -getItem, unless the project sets RaxApplicationLocales.
 internal sealed class ApplicationLocalesTests
 {
@@ -112,7 +112,7 @@ internal sealed class ApplicationLocalesTests
         File.WriteAllText(path, text, new UTF8Encoding(false));
     }
 
-    // As dotnet runic package reads the project: the property, and each item as its tag with ":Name" when it has one.
+    // As dotnet rax package reads the project: the property, and each item as its tag with ":Name" when it has one.
     private static (string Property, string[] Items) Evaluate(string directory, string project, params string[] properties)
     {
         ProcessResult result = Processes.DotNet(directory, ["msbuild", project, "-nologo",

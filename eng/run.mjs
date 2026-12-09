@@ -407,7 +407,7 @@ async function main() {
       break;
     case "verify-editor-packed": verifyEditorPacked(version); break;
     case "publish-editor": publishEditor(process.argv[3]); break;
-    // The web packages the editor's frontend consumes, before dotnet runic package or dotnet publish builds the editor
+    // The web packages the editor's frontend consumes, before dotnet rax package or dotnet publish builds the editor
     // (.github/workflows/release-editor.yml).
     case "build-web": buildWeb(); break;
     case "native-aot": testNativeAot(); break;

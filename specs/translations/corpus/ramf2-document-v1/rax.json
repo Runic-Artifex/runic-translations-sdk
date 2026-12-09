@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "catalog": "documents",
   "code": {
-    "namespace": "Runic.Conformance",
+    "namespace": "RunicArtifex.Conformance",
     "className": "DocumentText",
     "visibility": "public"
   },

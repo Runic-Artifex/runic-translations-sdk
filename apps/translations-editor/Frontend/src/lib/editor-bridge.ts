@@ -289,7 +289,7 @@ export interface EditorBridge {
   openDocument(path: string): Promise<EditorDocumentState | undefined>;
   validate(path: string, content: string): Promise<ValidationResult>;
   save(path: string, content: string, revision: string): Promise<EditorDocumentSaveResult>;
-  /** Sets the window's locale (`IRunicWindowLocale`), which the window's pages and native surfaces follow. */
+  /** Sets the window's locale (`IRaxWindowLocale`), which the window's pages and native surfaces follow. */
   setUiLocale(locale: string): Promise<void>;
   /**
    * Answers the host's question whether the window may close now (the close button, Alt+F4, the window manager, and

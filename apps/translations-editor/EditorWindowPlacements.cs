@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Runic.Desktop;
+using RunicArtifex.Desktop;
 
 namespace RunicArtifex.Translations.Editor;
 
@@ -9,7 +9,7 @@ namespace RunicArtifex.Translations.Editor;
 /// the recovery copies for the record's entries.
 /// </summary>
 /// <remarks>
-/// <para>Runic Desktop restores the placement (<c>RunicDesktopHostOptions.Placement</c>) and keeps it on a monitor that
+/// <para>Runic Desktop restores the placement (<c>RaxDesktopHostOptions.Placement</c>) and keeps it on a monitor that
 /// exists now: bounds saved on a monitor since disconnected move to the work area they overlap most, or the nearest, and
 /// shrink to fit it. A placement holds the size of the window when it is not maximized, whether it is maximized or
 /// full-screen, and its position where the platform reports one. GTK 4 reports a position only on X11 and sets none on

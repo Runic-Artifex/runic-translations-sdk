@@ -33,15 +33,15 @@ are in `eng/release/notes/editor/` ([Release notes](../../../eng/release/README.
 
 | File | Built with | Contents |
 | --- | --- | --- |
-| `rax-translations-editor_<version>_amd64.deb` | `dotnet runic package deb` | The editor in `/usr/lib/eu.runicartifex.TranslationsEditor`, `/usr/bin/RunicArtifex.Translations.Editor`, the desktop entry, icon and AppStream metadata. Depends on `libgtk-4-1` and `libwebkitgtk-6.0-4` (Ubuntu 24.04, Debian 13). |
-| `rax-translations-editor-<version>-1.x86_64.rpm` | `dotnet runic package rpm` | The same files. Requires `webkitgtk6.0` (Fedora). |
-| `rax-translations-editor-<version>-x86_64.AppImage` | `dotnet runic package appimage` | The same files in an AppImage, which uses the system's GTK 4 and WebKitGTK 6. |
+| `rax-translations-editor_<version>_amd64.deb` | `dotnet rax package deb` | The editor in `/usr/lib/eu.runicartifex.TranslationsEditor`, `/usr/bin/RunicArtifex.Translations.Editor`, the desktop entry, icon and AppStream metadata. Depends on `libgtk-4-1` and `libwebkitgtk-6.0-4` (Ubuntu 24.04, Debian 13). |
+| `rax-translations-editor-<version>-1.x86_64.rpm` | `dotnet rax package rpm` | The same files. Requires `webkitgtk6.0` (Fedora). |
+| `rax-translations-editor-<version>-x86_64.AppImage` | `dotnet rax package appimage` | The same files in an AppImage, which uses the system's GTK 4 and WebKitGTK 6. |
 | `rax-translations-editor-<version>-linux-x64.tar.gz` | the deb's files | The application folder with the `rax-translations-editor` launcher and `package-manifest.json`. |
-| `rax-translations-editor-<version>-osx-arm64.dmg` | `dotnet runic package macos` | `Runic Translations Editor.app`, ad-hoc signed, for Apple silicon. |
+| `rax-translations-editor-<version>-osx-arm64.dmg` | `dotnet rax package macos` | `Runic Translations Editor.app`, ad-hoc signed, for Apple silicon. |
 | `rax-translations-editor-<version>-win-x64.zip` | `dotnet publish --self-contained` | The application folder with the `rax-translations-editor.cmd` launcher and `package-manifest.json`. |
 
 The Linux and macOS editors are NativeAOT executables, made by rax-sdk's
-`dotnet runic package` at the rax-sdk version the editor is built on
+`dotnet rax package` at the rax-sdk version the editor is built on
 (`RaxSdkDependencyVersion`). The Windows editor is a self-contained .NET
 application. None needs an SDK, Node.js or a separate .NET runtime. Every package
 carries the static editor frontend, the example workspace, the licence, the
@@ -191,7 +191,7 @@ They exclude workspace roots, relative file paths, diagnostic messages, JSON sou
 **Spelling dictionaries** are the editor's only network requests (D074.10, D086.2). When a project has the system
 language and no dictionary for it is installed, the editor downloads that dictionary on its own. Turn this off with
 **Editor settings → Download my language's dictionary automatically**. Every other language downloads only after you
-choose **Download** in the composer. A download requests only the HTTPS addresses in `Runic.Spelling`'s pinned catalog,
+choose **Download** in the composer. A download requests only the HTTPS addresses in `RunicArtifex.Spelling`'s pinned catalog,
 `raw.githubusercontent.com` files at a fixed commit. It sends a generic `User-Agent` and no workspace, text or user data;
 GitHub sees the request's IP address. The files are checked against the catalog's SHA-256 before they are installed in
 the folder that all Runic applications share. That folder also holds each dictionary's license and readme. Words added

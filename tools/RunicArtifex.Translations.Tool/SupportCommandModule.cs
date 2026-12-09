@@ -15,7 +15,7 @@ namespace RunicArtifex.Translations.Tool;
 /// <summary>
 /// <c>rax-translations support preview|collect|remove</c>: a local, unsigned support envelope
 /// (<c>rax.support-envelope/1</c>) built from the Translations Editor's diagnostic ZIP. It moved here from
-/// <c>dotnet runic support --mode &lt;mode&gt;</c>, which forwards to it until 2.0. The command never uploads anything.
+/// <c>dotnet rax support --mode &lt;mode&gt;</c>, which forwards to it until 2.0. The command never uploads anything.
 /// </summary>
 [CommandGroup(Group, Description = "Preview, collect or remove a local support envelope built from an Editor diagnostic ZIP.")]
 internal static class SupportCommandModule
@@ -48,7 +48,7 @@ internal static class SupportCommandModule
     [CommandResult(PayloadType, typeof(SupportCommandJsonContext))]
     internal static Task<CommandOutcome<SupportCommandResult>> Preview(
         [Option("--editor-diagnostics", ValueName = "zip", Description = EditorDiagnosticsDescription)] string editorDiagnostics = "",
-        // Accepted and ignored, as by the former dotnet runic support --mode preview, whose arguments are forwarded.
+        // Accepted and ignored, as by the former dotnet rax support --mode preview, whose arguments are forwarded.
         [Option("--destination", Hidden = true, ValueName = "path")] string destination = "",
         CancellationToken cancellationToken = default) =>
         ExecuteAsync("preview", editorDiagnostics, destination, cancellationToken);
@@ -123,7 +123,7 @@ internal sealed record SupportCommandResult(
     [property: JsonPropertyName("omissions")] IReadOnlyList<string> Omissions,
     [property: JsonPropertyName("outboundTransportAttempts")] int OutboundTransportAttempts)
 {
-    /// <summary>The human text of the former <c>dotnet runic support</c>.</summary>
+    /// <summary>The human text of the former <c>dotnet rax support</c>.</summary>
     public string ToHumanOutput() => $"Support {Mode}: selected {string.Join(", ", Collectors.DefaultIfEmpty("none"))}; omitted {string.Join(", ", Omissions.DefaultIfEmpty("none"))}; outbound transport attempts: {OutboundTransportAttempts}; digest: {Digest}" + (Destination is null ? string.Empty : $"; path: {Destination}");
 }
 

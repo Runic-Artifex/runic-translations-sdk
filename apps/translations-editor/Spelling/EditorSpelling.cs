@@ -1,5 +1,5 @@
-using Runic.Platform;
-using Runic.Spelling;
+using RunicArtifex.Platform;
+using RunicArtifex.Spelling;
 
 namespace RunicArtifex.Translations.Editor;
 
@@ -23,7 +23,7 @@ internal sealed record EditorSpellingOptions
 }
 
 /// <summary>
-/// The editor's own spell checker (D074.10): one Hunspell checker per edited language, through <c>Runic.Spelling</c>,
+/// The editor's own spell checker (D074.10): one Hunspell checker per edited language, through <c>RunicArtifex.Spelling</c>,
 /// which skips placeholders and markup (<see cref="EditorSpellingRanges"/>). The page turns the webview's checker off
 /// and draws the marks itself.
 /// </summary>

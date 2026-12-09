@@ -115,7 +115,7 @@ there they work outside text fields only. AltGr is never one of them.
 ### Spell checking
 
 The editor checks spelling itself, in the language of the text being edited (D074.10): each language has its own
-Hunspell checker from rax-sdk's `Runic.Spelling` (a preview package). The webview's spell checker is off, since it
+Hunspell checker from rax-sdk's `RunicArtifex.Spelling` (a preview package). The webview's spell checker is off, since it
 checks every field in the same languages. Misspelled words get a wavy underline in the pattern box, in a variant's
 message source and in the composer's message source. Placeholders, markup, escapes and a message's MF2 syntax are
 skipped. Put the caret in a marked word to see corrections, or add the word to your own word list. All Runic
@@ -125,9 +125,9 @@ Where the dictionaries come from:
 
 - English (`en_US`, `en_GB`) ships with the editor.
 - The system's Hunspell dictionaries are used when the system has them.
-- Other languages are downloaded from the pinned catalog of `Runic.Spelling`. The catalog names each file by a fixed
+- Other languages are downloaded from the pinned catalog of `RunicArtifex.Spelling`. The catalog names each file by a fixed
   commit on GitHub and checks its size and SHA-256 before it installs the file. Downloads go to the dictionary folder
-  that all Runic applications share (`~/.local/share/runic/dictionaries` on Linux).
+  that all Runic applications share (`~/.local/share/rax/dictionaries` on Linux).
 
 The dictionary of your system language downloads on its own when a project has that language and none is installed
 (D086.2). The composer says so while the download runs. Other languages are offered in the composer first, with their
@@ -328,7 +328,7 @@ screen lists them. The **Catalogs** section of the sidebar switches between
 them; each catalog keeps its own selected message, locale, filter and search.
 
 The same section lists the open project's **library catalogs**: catalogs that an
-installed package packs (a restored NuGet package's `runic/<catalog>/`, or an npm
+installed package packs (a restored NuGet package's `rax/<catalog>/`, or an npm
 dependency's `raxTranslations`), found through the restore output and
 `node_modules` as the build and the Vite plugin find them; restore the project
 first. **Libraries…** shows a library catalog in two layers: the library's text
@@ -403,7 +403,7 @@ Wayland desktop GTK 4 neither reports nor sets a window's position, so the
 editor opens at its size and maximized state wherever the compositor places it.
 A stored placement the editor cannot read, for example one an older or newer
 version wrote, is ignored, and the window opens at 1440×900. `serve` opens no window: it prints
-`RUNIC_APPLICATION_URL=<url>`, the window's capability URL, which admits one
+`RAX_APPLICATION_URL=<url>`, the window's capability URL, which admits one
 browser (open the full URL; the server's root does not carry its token), and
 serves until a line is read from standard input or the process gets Ctrl+C or
 SIGTERM. The end of standard input does not stop it.
@@ -500,12 +500,12 @@ direnv exec . dotnet publish apps/translations-editor/RunicArtifex.Translations.
 Use `linux-x64`, `win-x64` or `osx-arm64`. The runtime selects what each publish
 carries, and it carries only its own: the Runic Desktop server library
 (`librax_server.so`, `rax_server.dll` with `WebView2Loader.dll`, or
-`librax_server.dylib`) and the platform provider (`Runic.Platform.Linux` with its
-portal, D-Bus and GTK 4 parts, `Runic.Platform.Windows` or `Runic.Platform.MacOS`).
-Only a Linux publish references `Runic.Desktop.Gtk4` and its GirCore bindings.
+`librax_server.dylib`) and the platform provider (`RunicArtifex.Platform.Linux` with its
+portal, D-Bus and GTK 4 parts, `RunicArtifex.Platform.Windows` or `RunicArtifex.Platform.MacOS`).
+Only a Linux publish references `RunicArtifex.Desktop.Gtk4` and its GirCore bindings.
 
 The editor smoke test (`edit --smoke-test`) drives the editor's window through the
-Runic SDK's window test host, `Runic.Application.Testing`. Only verification builds
+Runic SDK's window test host, `RunicArtifex.Application.Testing`. Only verification builds
 compile them: `bun run build` and `bun run verify-editor-packed` pass
 `-p:RaxEditorSmokeTest=true`, and a plain build or publish leaves both out, so
 there `--smoke-test` fails with `RAXEDIT0001`. To run it by hand:
@@ -517,8 +517,8 @@ direnv exec . dotnet run --project apps/translations-editor/RunicArtifex.Transla
 
 Translations dependencies resolve from source in this repository. Runic Command
 Line and the Runic SDK packages (Views with its Runic Desktop host
-`Runic.Application.Views.Desktop`, `Runic.Desktop.Gtk4` and the native server
-`Runic.Desktop.NativeServer`, the ReactiveUI adapter, Navigation, Platform) and their
+`RunicArtifex.Application.Views.Desktop`, `RunicArtifex.Desktop.Gtk4` and the native server
+`RunicArtifex.Desktop.NativeServer`, the ReactiveUI adapter, Navigation, Platform) and their
 npm counterparts resolve from independently pinned published packages; the editor is
 built on Runic SDK 0.24.0, NuGet and npm, which move together: the page and the host
 speak Bridge protocol 4, and the generated Views clients in `Frontend/src/generated`

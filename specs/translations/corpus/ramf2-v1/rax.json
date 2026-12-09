@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "catalog": "oracle",
   "code": {
-    "namespace": "Runic.Conformance",
+    "namespace": "RunicArtifex.Conformance",
     "className": "OracleText",
     "visibility": "public"
   },

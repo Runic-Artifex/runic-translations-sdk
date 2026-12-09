@@ -6,10 +6,10 @@ typed seams. [Translate a Runic Artifex Views app](rax-views.md) walks through a
 them; in short:
 
 - **Locale.** Since SDK 0.17, the application sets one locale on
-  `IRunicApplicationLocale`; the C# catalogs follow it with
+  `IRaxApplicationLocale`; the C# catalogs follow it with
   `locale.Follow(translations.SetLocaleAsync)` (a `TranslationContext`, or an
   `ITranslationManager`), and every window and its pages follow it, unless a
-  window sets a locale of its own (`IRunicWindowLocale`).
+  window sets a locale of its own (`IRaxWindowLocale`).
 - **Text from ViewModels.** A `TranslationReference`, created by the catalog's
   generated `References` factories, crosses the Bridge as its transport JSON;
   the page formats it in the window's language through `configureTranslatedText`
@@ -20,7 +20,7 @@ them; in short:
 - **Native text.** Menus, standard menu titles, `DesktopPlatformTexts` and tray
   text come from the catalog and are set again when the locale changes.
 - **Delivery.** Compiled production locale artifacts are ordinary Runic Artifex Assets
-  entries and use the same `Runic.Assets.Desktop` streaming, cache, and
+  entries and use the same `RunicArtifex.Assets.Desktop` streaming, cache, and
   cancellation path as the rest of the frontend. Development ESM modules and
   locale HMR remain owned by the Translations Vite plugin while the SDK's
   Vite plugin injects the Desktop bootstrap.
@@ -56,7 +56,7 @@ written once, in one place, and both builds check it. The path may point
 outside the C# project's directory, for example `../Frontend/translations/rax.json`.
 
 When the user picks another language, the application's locale switches the
-manager: `IRunicApplicationLocale.Follow(manager.SetLocaleAsync)`, or
+manager: `IRaxApplicationLocale.Follow(manager.SetLocaleAsync)`, or
 `Follow(translations.SetLocaleAsync)` for a `TranslationContext` with several
 catalogs (see [The application's language](rax-views.md#4-the-applications-language)).
 Later calls format in that locale. The generated
@@ -65,7 +65,7 @@ process that shows a few messages pays for the locales it uses and compiles no
 per-message code. The API uses no reflection and is safe for trimming and
 NativeAOT.
 
-The packages that `dotnet runic package` makes, and the macOS development bundle, declare the catalog's languages
+The packages that `dotnet rax package` makes, and the macOS development bundle, declare the catalog's languages
 too. When the project does not set `RaxApplicationLocales`, RunicArtifex.Translations.Build adds `baseLocale` and `locales`
 from `rax.json` as `RaxApplicationLocale` items, so macOS shows its own text (the About panel, the open and save
 panels) in the user's language. See

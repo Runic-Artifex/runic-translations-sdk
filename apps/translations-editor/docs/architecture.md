@@ -66,7 +66,7 @@ reformatted.
 
 The Svelte frontend renders the editor workflow. A generated Runic Views
 Window connects typed TypeScript calls to an application-scoped `EditorViewModel`
-and `EditorSession` through the Runic Desktop host (`RunicDesktopHost`: GTK 4 and WebKitGTK 6 on Linux, WebView2 on
+and `EditorSession` through the Runic Desktop host (`RaxDesktopHost`: GTK 4 and WebKitGTK 6 on Linux, WebView2 on
 Windows, WKWebView on macOS; `serve` uses its serve-only mode). The host serves the frontend below the window's own path
 and owns local application state, diagnostics, and filesystem-facing
 workspace operations. The browser profile does not hold durable editor state;
@@ -310,7 +310,7 @@ recovery copy holds whatever the page had. A browser presentation and `serve`
 cannot hold the browser's own close (event 1053); there the recovery copy keeps
 the work, and only the Close window command asks.
 
-`edit` passes `RunicDesktopHostOptions.Placement`, which reads the editor
+`edit` passes `RaxDesktopHostOptions.Placement`, which reads the editor
 window's last placement from the native editor state
 (`EditorWindowPlacements`, key `rax-translations:window-placement:1:editor`),
 and after `WaitForCloseAsync` stores `DesktopWindowState.Placement`. The host

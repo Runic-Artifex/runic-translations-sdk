@@ -805,7 +805,7 @@ internal static class TranslationXliffReader
 
     private static Ramf2ProjectCompilation CompileUnits(IReadOnlyList<UnitDecision> applied, ImportContext context)
     {
-        string project = "{\"schemaVersion\":1,\"catalog\":" + Quote(context.Catalog) + ",\"code\":{\"namespace\":\"Runic.Interchange\",\"className\":\"Text\"},\"baseLocale\":" + Quote(context.SourceLocale) +
+        string project = "{\"schemaVersion\":1,\"catalog\":" + Quote(context.Catalog) + ",\"code\":{\"namespace\":\"RunicArtifex.Interchange\",\"className\":\"Text\"},\"baseLocale\":" + Quote(context.SourceLocale) +
             ",\"locales\":[{\"tag\":" + Quote(context.SourceLocale) + "},{\"tag\":" + Quote(context.TargetLocale) + ",\"fallback\":" + Quote(context.SourceLocale) + "}]" +
             // The target locale's plural policy decides whether category problems refuse a unit; the other quality
             // checks are left to validate.
