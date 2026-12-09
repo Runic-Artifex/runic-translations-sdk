@@ -473,8 +473,9 @@ Console.WriteLine(text.r_6170706c69636174696f6e_r_7469746c65);
 
     const tools = join(directory, "tools");
     run("dotnet", ["tool", "install", "RunicArtifex.Translations.Tool", "--version", version, "--configfile", join(directory, "NuGet.config"), "--tool-path", tools], directory, environment);
-    const toolAssembly = join(tools, ".store", "RunicArtifex.Translations.Tool", version,
-      "RunicArtifex.Translations.Tool", version, "tools", "net10.0", "any", "RunicArtifex.Translations.Tool.dll");
+    // NuGet's tool store names the package's folders by its lower-cased ID.
+    const toolAssembly = join(tools, ".store", "RunicArtifex.Translations.Tool".toLowerCase(), version,
+      "RunicArtifex.Translations.Tool".toLowerCase(), version, "tools", "net10.0", "any", "RunicArtifex.Translations.Tool.dll");
     run("dotnet", [toolAssembly, "--help"], directory, environment);
     // --version, serve and SARIF reports carry the package version (it printed a fixed 0.2 up to 0.9.x).
     const toolVersion = execFileSync("dotnet", [toolAssembly, "--version"], { cwd: directory, env: { ...process.env, ...environment }, encoding: "utf8" }).trim();
