@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
       train-gate:
-        description: "Run the train compatibility gate (row P-tr); false only for the rename releases (D079.12): the pinned SDK gate predates the RunicArtifex IDs"
+        description: "Run the train compatibility gate (row P-tr); false only for the rename releases (D079.12): they are not a train"
         required: false
         type: boolean
         default: true
@@ -123,31 +123,32 @@ jobs:
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: bun eng/release/publish.mjs tag-latest "$VERSION" --dry-run
 
-  # The train compatibility gate (rax-sdk eng/train/README.md, "Publish workflows", row P-tr): restores, builds and
+  # The train compatibility gate (sdk eng/train/README.md, "Publish workflows", row P-tr): restores, builds and
   # runs consumers of the published Command Line release of this train, exactly these Translations candidates (this CI
-  # run's artifact) and rax-sdk's newest green main run at or after the pinned commit (`run@`, never "the newest";
+  # run's artifact) and sdk's newest green main run at or after the pinned commit (`run@`, never "the newest";
   # H2), with warnings as errors. Before building, the gate refuses to publish if Translations main moved since the
-  # commit rax-sdk's train feed served (H5; rax-sdk eng/train/README.md, "Choreography"). Publishing needs it; a
+  # commit sdk's train feed served (H5; sdk eng/train/README.md, "Choreography"). Publishing needs it; a
   # dry run runs it too. A release pull request moves the pin itself (step 2 of the choreography): the uses SHA,
-  # gate-ref and sdk's run@ name one rax-sdk main commit. The train-gate input skips it only for the rename releases
-  # (D079.12: ordinary releases against published packages, not a train), whose candidates the pinned gate cannot take:
-  # it predates the RunicArtifex IDs.
+  # gate-ref and sdk's run@ name one sdk main commit. The train-gate input skips it only for the rename releases
+  # (D079.12: ordinary releases against published packages, not a train): outside a train, sdk main pins Translations'
+  # previous minor, and the newest green sdk main run at or after the pin already carries sdk's next version.
   train:
     needs: candidate
     if: ${{ inputs.train-gate }}
     permissions:
       contents: read
       actions: read
-    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@643a3b0cc4874694b8c02ed6adec5d4a073c8a2a # rax-sdk main with the 0.24 train candidate (sdk#1437); run@ takes its green run after step 6
+    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@75a28687127c979cc4764284a29a7204537a9b5f # sdk 0.25.0 (v0.25.0), the first gate that knows the RunicArtifex IDs
     with:
       row: P-tr
       cli: published:${{ needs.candidate.outputs.command-line-version }}
       translations: run:${{ needs.candidate.outputs.ci-run-id }}
-      sdk: run@643a3b0cc4874694b8c02ed6adec5d4a073c8a2a
-      gate-ref: 643a3b0cc4874694b8c02ed6adec5d4a073c8a2a
+      sdk: run@75a28687127c979cc4764284a29a7204537a9b5f
+      gate-ref: 75a28687127c979cc4764284a29a7204537a9b5f
     secrets:
-      # Only if GitHub refuses this job's token for the other repositories' artifacts (D061.12).
-      RUNIC_TRAIN_TOKEN: ${{ secrets.RUNIC_TRAIN_TOKEN }}
+      # The secret the pinned gate declares. Only if GitHub refuses this job's token for the other repositories'
+      # artifacts (D061.12); no such secret is stored.
+      RAX_TRAIN_TOKEN: ${{ secrets.RAX_TRAIN_TOKEN }}
 
   # A skipped gate (train-gate false) lets the publish go on; a failed or cancelled one blocks it.
   publish:
