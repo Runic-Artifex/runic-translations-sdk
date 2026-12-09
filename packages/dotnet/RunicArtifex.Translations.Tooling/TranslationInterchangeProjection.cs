@@ -290,8 +290,10 @@ internal static class TranslationInterchangeProjectionAdapter
 
 internal static class TranslationInterchangeFingerprint
 {
-    private const string TextProfileDomain = "rax.xliff21.closed-text-profile/2";
-    private const string UnitSourceDomain = "rax.translations.unit-source/1";
+    // The hash domains keep their names from before the Runic Artifex rename: they are never shown, and the fingerprints
+    // that review files and exported XLIFF documents of Translations 0.16 and earlier recorded stay valid (D096).
+    private const string TextProfileDomain = "runic.xliff21.closed-text-profile/2";  // rax-rename: keep
+    private const string UnitSourceDomain = "runic.translations.unit-source/1";  // rax-rename: keep
 
     /// <summary>
     /// The per-unit source fingerprint: the key, the source text and the caller contract (input names and types).
@@ -327,7 +329,7 @@ internal static class TranslationInterchangeFingerprint
         }
         return Hash(stream.ToArray());
     }
-    private const string ProjectionSourceDomain = "rax.xliff21.projection-source/2";
+    private const string ProjectionSourceDomain = "runic.xliff21.projection-source/2";  // rax-rename: keep
 
     internal static string TextProfile(
         string catalog,

@@ -218,6 +218,27 @@
       ]
     },
     {
+      "id": "export-0.16",
+      "file": "files/export-0.16.de.xliff",
+      "modeledOn": "Runic 0.16 export, before the Runic Artifex rename",
+      "description": "The export golden as Translations 0.16 wrote it, with the names from before the rename: the note categories, the needs-review subState and the execution and interchange profiles. Import reads them as the current ones (D096) and the approval fingerprints it recorded still match, so importing it back changes no source.",
+      "units": {
+        "cart_checkout_title": "skipped:XLIFF21-UNTRANSLATED",
+        "cart_checkout_total": "skipped:XLIFF21-UNTRANSLATED",
+        "cart_empty": "applied:translated",
+        "cart_items": "skipped:XLIFF21-UNTRANSLATED",
+        "checkout_note": "skipped:XLIFF21-UNTRANSLATED",
+        "farewell": "applied:needs-review",
+        "greeting": "applied:approved",
+        "help_hint": "skipped:XLIFF21-STRUCTURED-SKIPPED",
+        "notifications": "skipped:XLIFF21-UNTRANSLATED",
+        "order_status": "skipped:XLIFF21-UNTRANSLATED",
+        "search_placeholder": "skipped:XLIFF21-UNTRANSLATED"
+      },
+      "notices": [],
+      "result": null
+    },
+    {
       "id": "selectors",
       "file": "files/selectors.de.xliff",
       "modeledOn": "Runic export",

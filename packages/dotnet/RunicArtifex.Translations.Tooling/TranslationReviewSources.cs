@@ -26,6 +26,8 @@ internal sealed record TranslationReviewSource(string Key, string Fingerprint, s
 internal static class TranslationReviewSources
 {
     internal const string Schema = "rax.translations.review-sources/1";
+    // The schema of a file written before the Runic Artifex rename (Translations 0.16 and earlier), read as the current one.
+    internal const string PreRenameSchema = "runic.translations.review-sources/1";  // rax-rename: keep
     internal const int MaximumBytes = 8 * 1024 * 1024;
     /// <summary>The longest text that is recorded, in UTF-16 code units; a longer base message is not recorded.</summary>
     internal const int MaximumTextLength = 65_536;
@@ -156,7 +158,7 @@ internal static class TranslationReviewSources
             using JsonDocument document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 16 });
             JsonElement root = document.RootElement;
             if (root.ValueKind != JsonValueKind.Object ||
-                !root.TryGetProperty("$schema", out JsonElement schema) || schema.ValueKind != JsonValueKind.String || schema.GetString() != Schema ||
+                !root.TryGetProperty("$schema", out JsonElement schema) || schema.ValueKind != JsonValueKind.String || schema.GetString() is not (Schema or PreRenameSchema) ||
                 !root.TryGetProperty("catalog", out JsonElement owner) || owner.ValueKind != JsonValueKind.String || owner.GetString() != catalog ||
                 !root.TryGetProperty("sources", out JsonElement sources) || sources.ValueKind != JsonValueKind.Array) return [];
             var entries = new List<(string, string, string)>();

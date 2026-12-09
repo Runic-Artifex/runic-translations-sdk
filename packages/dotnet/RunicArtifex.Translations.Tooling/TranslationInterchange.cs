@@ -33,6 +33,15 @@ public static class TranslationInterchange
     internal const string SizeRestrictionNamespace = "urn:oasis:names:tc:xliff:sizerestriction:2.0";
     internal const string ReviewSchema = "rax.translations.interchange-review/2";
     internal const string FormerReviewSchema = "rax.translations.interchange-review/1";
+    // The names that review files and XLIFF documents written before the Runic Artifex rename (Translations 0.16 and
+    // earlier) carry. Import reads them as the current ones through 1.0.x, so a project's review state and the documents
+    // out with translators keep working (D096); export writes the current names.
+    internal const string PreRenameReviewSchema = "runic.translations.interchange-review/2";  // rax-rename: keep
+    internal const string PreRenameFormerReviewSchema = "runic.translations.interchange-review/1";  // rax-rename: keep
+    internal const string PreRenameXliffProfile = "runic.xliff21.closed-text";  // rax-rename: keep
+    internal const string PreRenameUnitNote = "runic:unit";  // rax-rename: keep
+    internal const string PreRenameReviewNote = "runic:review";  // rax-rename: keep
+    internal const string PreRenameNeedsReviewSubState = "runic:needs-review";  // rax-rename: keep
     internal const int MaximumXliffBytes = 8 * 1024 * 1024;
     internal const int MaximumUnits = 50_000;
     internal const int MaximumTextLength = 65_536;
@@ -148,7 +157,7 @@ public static class TranslationInterchange
             using JsonDocument document = JsonDocument.Parse(source, new JsonDocumentOptions { AllowTrailingCommas = false, CommentHandling = JsonCommentHandling.Disallow, MaxDepth = 16 });
             JsonElement root = document.RootElement;
             RequireObject(root, "REVIEW-ROOT"); RequireExact(root, "$schema", "catalog", "entries");
-            if (RequiredString(root, "$schema", "REVIEW-ROOT") is not (ReviewSchema or FormerReviewSchema)) throw new TranslationInterchangeException("REVIEW-SCHEMA", "The review representation schema is not supported.");
+            if (RequiredString(root, "$schema", "REVIEW-ROOT") is not (ReviewSchema or FormerReviewSchema or PreRenameReviewSchema or PreRenameFormerReviewSchema)) throw new TranslationInterchangeException("REVIEW-SCHEMA", "The review representation schema is not supported.");
             string catalog = RequiredString(root, "catalog", "REVIEW-ROOT");
             JsonElement values = Required(root, "entries", JsonValueKind.Array, "REVIEW-ROOT");
             var entries = new List<TranslationInterchangeReviewEntry>();
