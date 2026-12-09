@@ -26,7 +26,7 @@ const members: BridgeMemberDecoders<EditorInterchangeState> = {
   isPreviewReviewJsonImportExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isApplyReviewJsonImportExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "RunicArtifex.Translations.Editor.EditorInterchangeViewModel:A7EBB3DEF6BF0036112944801CCB6DB58E5E025C6CB808977D4E9CBA739D6BA0";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorInterchangeViewModel:6C1C04141CB989501A8E9B9EDEBC32B2E44B151BACC9B5187716B9DE9E2D435B";
 const previewCatalogImportOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const applyCatalogImportOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const exportXliffOperation: BridgeOperationCodec<void> = { decode: value => undefined };

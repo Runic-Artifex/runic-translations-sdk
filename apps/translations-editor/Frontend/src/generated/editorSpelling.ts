@@ -20,7 +20,7 @@ const members: BridgeMemberDecoders<EditorSpellingState> = {
   isDownloadSpellingDictionaryExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isAddSpellingWordExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "RunicArtifex.Translations.Editor.EditorSpellingViewModel:D64A6339BD1DF9E8915642084C307417B67CE6D27585D6B6FD80F15B766FCFEA";
+const bridgeContract = "RunicArtifex.Translations.Editor.EditorSpellingViewModel:2F80E5A88132CA72A5186527DAC6B13FD02F9FA14641381AAF4C70255E50F9E1";
 const spellingStatusOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const checkSpellingOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const suggestSpellingOperation: BridgeOperationCodec<void> = { decode: value => undefined };
