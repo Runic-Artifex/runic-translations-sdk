@@ -70,7 +70,8 @@ export interface RaxTranslationsOptions {
   /**
    * `"auto"` regenerates the library catalogs of the application's dependencies: every direct dependency whose
    * `package.json` has `raxTranslations` (its catalog ID and packed `rax.json`) and exports `./rax-translations` (its
-   * prebuilt web module manifest). Each is compiled with the application's overrides (rax.json `overrides`,
+   * prebuilt web module manifest), or, built with Translations 0.16 or earlier, declares them under their former names
+   * (read as before, with the warning RAXTR0109). Each is compiled with the application's overrides (rax.json `overrides`,
    * `translations/overrides/<catalog>/`) and filtered to `locales`, into `<output>/dependencies/` with one runtime that all
    * of them share. The library's imports of its own catalog are redirected there, its catalog is available as
    * `virtual:rax-translations/<catalog>`, and its types are written to `<output>/dependencies/<catalog>.d.ts`. Uses the

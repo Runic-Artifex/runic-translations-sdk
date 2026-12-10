@@ -68,6 +68,60 @@ internal sealed class TranslationLibraryCatalogTests
         Require(string.Join(",", library.Locales.Select(static locale => locale.Tag).Order(StringComparer.Ordinal)) == "de,en", "Wrong locales");
     }
 
+    // RAXTR0109 for an npm package built before the rename; the Vite plugin's test (dependencies.test.js) pins the same text.
+    private const string FormerNpmWarning = "RAXTR0109: Package '@acme/table' ships catalog 'acme.table' in the former format (package.json#runicTranslations, runic.json, *.rmf2, runic:). " +  // rax-rename: keep
+        "It is read as before; ask its author for a release built with this Translations release, which declares package.json#raxTranslations and ships rax.json, *.ramf2 and rax:.";
+
+    [Test, DisplayName("an npm package's catalog in the former format (package.json#runicTranslations, runic.json, .rmf2, runic:) is read with RAXTR0109 and overridden; raxTranslations is preferred")]  // rax-rename: keep
+    public void ResolvesFormerNpmFormat()
+    {
+        using PackedLibraryFixture fixture = PackedLibraryFixture.Create(npm: true);
+        string package = Path.Combine(Path.GetDirectoryName(fixture.ProjectDirectory)!, "node_modules", "@acme", "table");
+        // The same package also declares its catalog as an npm library built with 0.16 does (P6 for npm, #335), with a message
+        // only that spelling has.
+        string former = Path.Combine(package, "catalog");
+        Directory.CreateDirectory(former);
+        File.WriteAllText(Path.Combine(former, "runic.json"), PackedLibraryFixture.LibraryProject);  // rax-rename: keep
+        File.WriteAllText(Path.Combine(former, "en.rmf2"), PackedLibraryFixture.LibraryEnglish + "help = Read {#runic:link}the guide{/runic:link}\n");  // rax-rename: keep
+        File.WriteAllText(Path.Combine(former, "de.rmf2"), PackedLibraryFixture.LibraryGerman + "help = Lies {#runic:link}die Anleitung{/runic:link}\n");  // rax-rename: keep
+        var description = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(package, "package.json")))!.AsObject();
+        description["exports"]![NpmDeclaration.Former.ManifestExport] = "./translations/acme.table.esm-v5/web-module-manifest-v3.json";
+        description[NpmDeclaration.Former.Field] = new System.Text.Json.Nodes.JsonObject { ["catalog"] = "acme.table", ["project"] = "./catalog/" + NpmDeclaration.Former.Project };
+        File.WriteAllText(Path.Combine(package, "package.json"), description.ToJsonString());
+
+        // Both declarations: raxTranslations is read and nothing warns.
+        TranslationDependencyResolution resolution = TranslationDependencyCatalogs.Resolve(fixture.ProjectPath);
+        Require(resolution.Warnings.Count == 0, "Unexpected warnings: " + string.Join("; ", resolution.Warnings));
+        Require(Path.GetFullPath(resolution.Catalogs.Single().Root) == Path.GetFullPath(fixture.LibraryRoot), "raxTranslations is not preferred: " + resolution.Catalogs.Single().Root);
+
+        // Only the former declaration, as 0.16 writes it: read as before, with RAXTR0109 naming the package.
+        Directory.Delete(fixture.LibraryRoot, recursive: true);
+        description.Remove(NpmDeclaration.Current.Field);
+        description["exports"]!.AsObject().Remove(NpmDeclaration.Current.ManifestExport);
+        File.WriteAllText(Path.Combine(package, "package.json"), description.ToJsonString());
+        resolution = TranslationDependencyCatalogs.Resolve(fixture.ProjectPath);
+        Require(resolution.Warnings.SequenceEqual([FormerNpmWarning]), "The former format does not warn as the Vite plugin does: " + string.Join("; ", resolution.Warnings));
+        TranslationDependencyCatalog catalog = resolution.Catalogs.Single();
+        Require(Path.GetFullPath(catalog.Root) == Path.GetFullPath(former) && catalog.Origin == TranslationDependencyOrigin.Npm && catalog.Package == "@acme/table",
+            "The former catalog is not read: " + catalog);
+        TranslationOverrideTarget target = resolution.Overrides.Single();
+        Require(target.Dependency == catalog && target.Problem is null, "The override target is not resolved: " + target);
+        TranslationLibraryCatalog library = TranslationLibraryCatalog.Load(target);
+        Require(library.LibraryError is null && library.Diagnostics.Count == 0, "Unexpected diagnostics: " + string.Join("; ", library.Diagnostics.Select(static d => d.Id + " " + d.Message)));
+        Require(string.Join(",", library.Messages.Select(static message => message.Key)) == "empty,header_sort,help,rows",
+            "Wrong keys: " + string.Join(",", library.Messages.Select(static message => message.Key)));
+        Require(library.Message("help")!.Locations["en"].Path.EndsWith("/catalog/en.rmf2", StringComparison.Ordinal), "Wrong library location: " + library.Message("help")!.Locations["en"].Path);  // rax-rename: keep
+
+        // Overriding it: the application's override sources are in the current format, its markup in rax:.
+        TranslationOverrideChanges.Apply(TranslationOverrideChanges.Override(library, ["help"], "de"), target);
+        string written = File.ReadAllText(fixture.OverridePath("de"));
+        Require(written.Contains("help = Lies {#rax:link}die Anleitung{/rax:link}\n", StringComparison.Ordinal), "The override is not seeded in the current namespace:\n" + written);
+        fixture.WriteOverride("fr", "empty = Aucune ligne\nhelp = Lisez {#rax:link}le guide{/rax:link}\n");
+        library = TranslationLibraryCatalog.Load(target);
+        Require(library.Diagnostics.Count == 0 && library.Overlay.Success, "The overrides do not compile: " + string.Join("; ", library.Diagnostics.Select(static d => d.Id + " " + d.Message)));
+        Require(library.Override("help", "de")!.Changed == false && library.Override("empty", "fr")!.Text == "Aucune ligne", "Wrong overrides.");
+    }
+
     [Test, DisplayName("overrides[].from as an array (NuGet and npm package) resolves the catalog in either ecosystem")]
     [Arguments(false)]
     [Arguments(true)]
@@ -338,15 +392,25 @@ internal sealed class TranslationLibraryCatalogTests
         File.WriteAllText(Path.Combine(app, "node_modules", "@acme", "grid", "rax", "rax.json"), "{}");
         File.WriteAllText(Path.Combine(app, "node_modules", "@acme", "grid", "package.json"),
             """{"name":"@acme/grid","version":"1.0.0","exports":{"./rax-translations":"./manifest.json"},"raxTranslations":{"catalog":"acme.grid","project":"./rax/rax.json"},"dependencies":{"@acme/table":"2.0.0","@acme/missing":"1.0.0"}}""");
-        File.WriteAllText(Path.Combine(app, "package.json"), """{"name":"shop","private":true,"dependencies":{"@acme/table":"1.0.0","@acme/grid":"1.0.0","bad-id":"1.0.0","rax-fake":"1.0.0","no-export":"1.0.0"}}""");
+        File.WriteAllText(Path.Combine(app, "package.json"), """{"name":"shop","private":true,"dependencies":{"@acme/table":"1.0.0","@acme/grid":"1.0.0","bad-id":"1.0.0","rax-fake":"1.0.0","no-export":"1.0.0","former-chart":"1.0.0","former-fake":"1.0.0","former-no-export":"1.0.0"}}""");
         CopyDirectory(Path.Combine(app, "node_modules", "@acme", "table"), nested);
         File.WriteAllText(Path.Combine(nested, "package.json"), File.ReadAllText(Path.Combine(nested, "package.json")).Replace("\"1.0.0\"", "\"2.0.0\"", StringComparison.Ordinal));
         WritePackage("bad-id", "Acme_Bad", true);
         WritePackage("rax-fake", "rax-command-line", true);
         WritePackage("no-export", "acme.noexport", false);
+        // Libraries built with 0.16 or earlier declare their catalog under the former names: read with RAXTR0109, and checked
+        // as the Vite plugin checks them (a reserved ID, the former manifest export).
+        WritePackage("former-chart", "former.chart", true, former: true);
+        WritePackage("former-fake", "runic-command-line", true, former: true);  // rax-rename: keep
+        WritePackage("former-no-export", "former.noexport", false, former: true);
         TranslationDependencyResolution resolution = TranslationDependencyCatalogs.Resolve(fixture.ProjectPath);
         string warnings = string.Join("\n", resolution.Warnings);
-        Require(resolution.Catalogs.Select(static catalog => catalog.Catalog).SequenceEqual(["acme.grid", "acme.table"]), "Wrong catalogs: " + string.Join(",", resolution.Catalogs.Select(static c => c.Catalog)));
+        Require(resolution.Catalogs.Select(static catalog => catalog.Catalog).SequenceEqual(["acme.grid", "acme.table", "former.chart"]), "Wrong catalogs: " + string.Join(",", resolution.Catalogs.Select(static c => c.Catalog)));
+        Require(resolution.Warnings.Count(static warning => warning.StartsWith("RAXTR0109: ", StringComparison.Ordinal)) == 1 &&
+            warnings.Contains("RAXTR0109: Package 'former-chart' ships catalog 'former.chart' in the former format", StringComparison.Ordinal) &&
+            warnings.Contains("declares catalog ID 'runic-command-line', which is reserved for the Runic Artifex packages (RAXTR0106)", StringComparison.Ordinal) &&  // rax-rename: keep
+            warnings.Contains("declares catalog 'former.noexport' but does not export './runic-translations'", StringComparison.Ordinal),  // rax-rename: keep
+            "Missing former-format parity warnings:\n" + warnings);
         Require(warnings.Contains("installed in two versions", StringComparison.Ordinal) && resolution.Override("acme.table")!.Problem!.Contains("two versions", StringComparison.Ordinal),
             "Two versions of a catalog are not reported: " + warnings);
         Require(warnings.Contains("'Acme_Bad' is not a catalog ID", StringComparison.Ordinal) && warnings.Contains("reserved for the Runic Artifex packages (RAXTR0106)", StringComparison.Ordinal) &&
@@ -358,14 +422,15 @@ internal sealed class TranslationLibraryCatalogTests
         resolution = TranslationDependencyCatalogs.Resolve(fixture.ProjectPath);
         Require(resolution.Catalogs.Count == 0 && resolution.Warnings.Any(static warning => warning.Contains("Plug'n'Play", StringComparison.Ordinal)), "Plug'n'Play is not reported.");
 
-        void WritePackage(string name, string catalog, bool export)
+        void WritePackage(string name, string catalog, bool export, bool former = false)
         {
             string root = Path.Combine(app, "node_modules", name);
+            NpmDeclaration spelling = former ? NpmDeclaration.Former : NpmDeclaration.Current;
             Directory.CreateDirectory(Path.Combine(root, "rax"));
-            File.WriteAllText(Path.Combine(root, "rax", "rax.json"), "{}");
+            File.WriteAllText(Path.Combine(root, "rax", spelling.Project), "{}");
             File.WriteAllText(Path.Combine(root, "manifest.json"), "{}");
-            string exports = export ? "\"exports\":{\"./rax-translations\":\"./manifest.json\"}," : "";
-            File.WriteAllText(Path.Combine(root, "package.json"), "{\"name\":\"" + name + "\",\"version\":\"1.0.0\"," + exports + "\"raxTranslations\":{\"catalog\":\"" + catalog + "\",\"project\":\"./rax/rax.json\"}}");
+            string exports = export ? "\"exports\":{\"" + spelling.ManifestExport + "\":\"./manifest.json\"}," : "";
+            File.WriteAllText(Path.Combine(root, "package.json"), "{\"name\":\"" + name + "\",\"version\":\"1.0.0\"," + exports + "\"" + spelling.Field + "\":{\"catalog\":\"" + catalog + "\",\"project\":\"./rax/" + spelling.Project + "\"}}");
         }
 
         static void CopyDirectory(string from, string to)

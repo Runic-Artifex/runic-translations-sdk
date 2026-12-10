@@ -132,6 +132,15 @@ internal static class TranslationCatalogFormats
             "which ships " + ProjectFileName(current) + ", *" + SourceExtension(current) + " and " + Namespace(current) + ".";
     }
 
+    /// <summary>
+    /// The warning for a library catalog that <c>rax-translations generate</c> reads in the former format, named by its former
+    /// project file: an npm library built before the rename, whose catalog the Vite plugin regenerates (P6 for npm).
+    /// </summary>
+    internal static string FormerProjectWarning(TranslationCatalogFormat current = Current) =>
+        "This library catalog is in the former format (" + ProjectFileName(TranslationCatalogFormat.Runic) + ", *" + SourceExtension(TranslationCatalogFormat.Runic) + ", " +
+        Namespace(TranslationCatalogFormat.Runic) + "). It is read as before; a library built with this Translations release ships " + ProjectFileName(current) + ", *" +
+        SourceExtension(current) + " and " + Namespace(current) + ", and rax migrate rewrites a project's own catalog.";
+
     private static string FileName(string path)
     {
         int slash = Math.Max(path.LastIndexOf('/'), path.LastIndexOf('\\'));

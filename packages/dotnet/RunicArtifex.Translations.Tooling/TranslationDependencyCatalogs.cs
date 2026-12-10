@@ -13,7 +13,7 @@ internal enum TranslationDependencyOrigin
 {
     /// <summary>A NuGet package that packs <c>rax/&lt;catalog&gt;/</c> (<c>RaxTranslationsPackCatalog</c>), or the former folder.</summary>
     NuGet,
-    /// <summary>An npm package whose <c>package.json#raxTranslations</c> names its packed rax.json.</summary>
+    /// <summary>An npm package whose <c>package.json#raxTranslations</c> names its packed rax.json, or the former declaration.</summary>
     Npm,
 }
 
@@ -107,13 +107,41 @@ internal sealed record TranslationDependencyResolution(string ProjectPath, strin
 }
 
 /// <summary>
+/// The names an npm library declares its catalog under: <see cref="Current"/>, or <see cref="Former"/>, which a library built
+/// with Translations 0.16 or earlier ships (P6 for npm, #335): its packed project is read in the former format by its file
+/// name (<see cref="TranslationCatalogFormats.OfProject"/>), as a NuGet package's is, through 1.0.x. The Vite plugin's
+/// discovery (<c>dependencies.ts</c>) reads the same names.
+/// </summary>
+/// <param name="Field">The member of package.json that declares the catalog.</param>
+/// <param name="ManifestExport">The <c>exports</c> key of the prebuilt web module manifest.</param>
+/// <param name="Project">The file name of the packed project.</param>
+internal sealed record NpmDeclaration(string Field, string ManifestExport, string Project)
+{
+    internal static readonly NpmDeclaration Current = new("raxTranslations", "./rax-translations", TranslationCatalogFormats.ProjectFileName(TranslationCatalogFormat.Rax));
+    internal static readonly NpmDeclaration Former = new(FormerField, FormerManifestExport, TranslationCatalogFormats.ProjectFileName(TranslationCatalogFormat.Runic));
+
+    private const string FormerField = "runicTranslations";  // rax-rename: keep
+    private const string FormerManifestExport = "./runic-translations";  // rax-rename: keep
+
+    /// <summary>
+    /// The warning for a package that declares its catalog in the former format, the build's <c>RAXTR0109</c> for npm; the
+    /// Vite plugin reports the same text.
+    /// </summary>
+    internal static string FormerFormatWarning(string package, string catalog) =>
+        "RAXTR0109: Package '" + package + "' ships catalog '" + catalog + "' in the former format (package.json#" + Former.Field + ", " + Former.Project + ", *" +
+        TranslationCatalogFormats.SourceExtension(TranslationCatalogFormat.Runic) + ", " + TranslationCatalogFormats.Namespace(TranslationCatalogFormat.Runic) +
+        "). It is read as before; ask its author for a release built with this Translations release, which declares package.json#" + Current.Field + " and ships " +
+        Current.Project + ", *" + TranslationCatalogFormats.SourceExtension(TranslationCatalogFormats.Current) + " and " + TranslationCatalogFormats.Namespace(TranslationCatalogFormats.Current) + ".";
+}
+
+/// <summary>
 /// Finds the library catalogs of an application's dependencies and the catalogs its rax.json overrides, for the
 /// Translations Editor, the language server and <c>rax-translations overrides</c>. NuGet catalogs come from the
 /// project's restore output (<c>obj/project.assets.json</c>): every package whose files include
 /// <c>rax/&lt;catalog&gt;/rax.json</c>, which is what <c>RaxTranslationsPackCatalog</c> packs (or the former names). npm catalogs come
 /// from <c>node_modules</c> by the Vite plugin's rules: the dependencies of the nearest package.json that declare
-/// <c>raxTranslations</c>, and transitively theirs. Nothing is restored or installed; a project that was not restored
-/// shows no NuGet catalogs.
+/// <c>raxTranslations</c> (or the former declaration, <see cref="NpmDeclaration.Former"/>), and transitively theirs. Nothing is
+/// restored or installed; a project that was not restored shows no NuGet catalogs.
 /// </summary>
 internal static class TranslationDependencyCatalogs
 {
@@ -377,11 +405,14 @@ internal static class TranslationDependencyCatalogs
             catch (IOException) { }
             if (!visited.Add(packageRoot)) continue;
             if (ReadPackage(packageJson, warnings) is not { } description) continue;
-            if (!description.TryGetProperty("raxTranslations", out JsonElement declared)) continue;
+            // package.json#raxTranslations, else the former declaration of a library built with 0.16 or earlier.
+            NpmDeclaration spelling = !description.TryGetProperty(NpmDeclaration.Current.Field, out _) && description.TryGetProperty(NpmDeclaration.Former.Field, out _)
+                ? NpmDeclaration.Former : NpmDeclaration.Current;
+            if (!description.TryGetProperty(spelling.Field, out JsonElement declared)) continue;
             if (declared.ValueKind != JsonValueKind.Object || !declared.TryGetProperty("catalog", out JsonElement catalogValue) || catalogValue.ValueKind != JsonValueKind.String ||
                 !declared.TryGetProperty("project", out JsonElement projectValue) || projectValue.ValueKind != JsonValueKind.String)
             {
-                warnings.Add($"Dependency '{name}' ({packageRoot}) declares an invalid raxTranslations catalog; it needs \"catalog\" and \"project\".");
+                warnings.Add($"Dependency '{name}' ({packageRoot}) declares an invalid {spelling.Field} catalog; it needs \"catalog\" and \"project\".");
                 continue;
             }
             string catalog = catalogValue.GetString()!, project = projectValue.GetString()!;
@@ -389,7 +420,7 @@ internal static class TranslationDependencyCatalogs
             // The Vite plugin's checks of a declaration; it fails the build on each, so the package is left out here with a warning.
             if (!CatalogPattern.IsMatch(catalog) || !TranslationReviewFile.IsFileName(catalog))
             {
-                warnings.Add($"Dependency '{name}' ({packageRoot}) declares an invalid raxTranslations catalog: '{catalog}' is not a catalog ID such as 'acme.grid'.");
+                warnings.Add($"Dependency '{name}' ({packageRoot}) declares an invalid {spelling.Field} catalog: '{catalog}' is not a catalog ID such as 'acme.grid'.");
                 continue;
             }
             // rax-* and the former `runic-*` catalog IDs belong to the first-party packages, as in the Vite plugin.  // rax-rename: keep
@@ -400,20 +431,23 @@ internal static class TranslationDependencyCatalogs
             }
             if (Path.IsPathRooted(project) || !IsWithin(packageRoot, projectPath) || !File.Exists(projectPath))
             {
-                warnings.Add($"Dependency '{name}' ({packageRoot}) declares raxTranslations.project '{project}', which is not a rax.json inside the package.");
+                warnings.Add($"Dependency '{name}' ({packageRoot}) declares {spelling.Field}.project '{project}', which is not a {spelling.Project} inside the package.");
                 continue;
             }
-            if (ExportedManifest(description) is not { } exported || Path.IsPathRooted(exported) || !IsWithin(packageRoot, Path.GetFullPath(exported, packageRoot)) ||
+            if (ExportedManifest(description, spelling.ManifestExport) is not { } exported || Path.IsPathRooted(exported) || !IsWithin(packageRoot, Path.GetFullPath(exported, packageRoot)) ||
                 !File.Exists(Path.GetFullPath(exported, packageRoot)))
             {
-                warnings.Add($"Dependency '{name}' ({packageRoot}) declares catalog '{catalog}' but does not export './rax-translations' as an existing web module manifest inside the package, which the Vite plugin requires.");
+                warnings.Add($"Dependency '{name}' ({packageRoot}) declares catalog '{catalog}' but does not export '{spelling.ManifestExport}' as an existing web module manifest inside the package, which the Vite plugin requires.");
                 continue;
             }
             string version = description.TryGetProperty("version", out JsonElement versionValue) && versionValue.ValueKind == JsonValueKind.String ? versionValue.GetString()! : "";
             // Breadth first: the copy nearest the application is the one the plugin regenerates. Copies of the same package
             // and version share it; two versions, or two packages, that ship one catalog ID fail the Vite build.
             if (result.FirstOrDefault(item => item.Catalog == catalog) is not { } existing)
+            {
                 result.Add(new TranslationDependencyCatalog(catalog, name, version, TranslationDependencyOrigin.Npm, projectPath));
+                if (spelling == NpmDeclaration.Former) warnings.Add(NpmDeclaration.FormerFormatWarning(name, catalog));
+            }
             else if (existing.Package != name || existing.Version != version)
             {
                 string conflict = existing.Package != name
@@ -436,11 +470,12 @@ internal static class TranslationDependencyCatalogs
         }
     }
 
-    // exports["./rax-translations"]: a path, or a conditions object whose "import" or "default" is one (as the Vite plugin reads it).
-    private static string? ExportedManifest(JsonElement description)
+    // exports["./rax-translations"] (or the former key): a path, or a conditions object whose "import" or "default" is one (as the
+    // Vite plugin reads it).
+    private static string? ExportedManifest(JsonElement description, string key)
     {
         if (!description.TryGetProperty("exports", out JsonElement exports) || exports.ValueKind != JsonValueKind.Object ||
-            !exports.TryGetProperty("./rax-translations", out JsonElement entry)) return null;
+            !exports.TryGetProperty(key, out JsonElement entry)) return null;
         if (entry.ValueKind == JsonValueKind.String) return entry.GetString();
         if (entry.ValueKind == JsonValueKind.Object)
             foreach (string condition in new[] { "import", "default" })

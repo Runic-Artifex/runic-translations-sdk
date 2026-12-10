@@ -8,8 +8,9 @@ using TUnit.Core;
 namespace RunicArtifex.Translations.Compiler.Tests;
 
 // Vite dependencies: "auto" (T1e): an npm library ships its catalog (package.json#raxTranslations, the packed rax.json
-// and exports["./rax-translations"]); a Vite build of an application regenerates it with the application's overrides,
-// filtered to its locales, over one shared runtime, and redirects the library's own imports to it.
+// and exports["./rax-translations"], or the former names of a library built with 0.16 or earlier); a Vite build of an
+// application regenerates it with the application's overrides, filtered to its locales, over one shared runtime, and
+// redirects the library's own imports to it.
 [Category("ramf2-semantic-v5"), NotInParallel]
 internal sealed class Ramf2DependencyCatalogTests
 {
@@ -124,6 +125,96 @@ internal sealed class Ramf2DependencyCatalogTests
             Write(Path.Combine(root, "node_modules", "acme-chart"), "rax/acme.chart/en.ramf2", "axis = Axis\nlegend = Legend\n");
             Write(Path.Combine(root, "node_modules", "acme-chart"), "rax/acme.chart/de.ramf2", "axis = Achse\nlegend = Legende\n");
             Ramf2EsmV5Tests.Run("bun", [Path.Combine(root, "fail.mjs"), "regenerated from the packed rax\\.json of 'acme-chart@1\\.0\\.0' has contract fingerprint"], root);
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
+    [Test, DisplayName("a library built with Translations 0.16 (its published output) is regenerated with overrides beside a current one, with RAXTR0109")]
+    public void RegeneratesFormerLibrary()
+    {
+        // P6 for npm (#335): @acme/table ships what Runic Translations 0.16.0 generated (tests/fixtures/translations/generated-0.16.0)
+        // under the former names: the former declaration and manifest export, a packed project with sources of the former
+        // extension, and a prebuilt manifest with the former execution contract.
+        const string FormerDeclaration = "runicTranslations", FormerManifestExport = "./runic-translations";  // rax-rename: keep
+        const string FormerAbiVersion = "rmf2RuntimeAbiVersion", FormerSourceExtension = ".rmf2";  // rax-rename: keep
+        string root = Path.Combine(Path.GetTempPath(), "rax-vite-former-dependency-" + Guid.NewGuid().ToString("N"));
+        string fixture = RepositoryPaths.Resolve("tests", "fixtures", "translations", "generated-0.16.0");
+        try
+        {
+            string table = Path.Combine(root, "node_modules", "@acme", "table");
+            foreach (string file in Directory.EnumerateFiles(Path.Combine(fixture, "source")))
+                Write(table, "translations/" + Path.GetFileName(file), File.ReadAllText(file));
+            string prebuilt = Path.Combine(fixture, "output", "acme-table.esm-v5");
+            foreach (string file in Directory.EnumerateFiles(prebuilt, "*", SearchOption.AllDirectories))
+                Write(table, "dist/translations/acme-table.esm-v5/" + Path.GetRelativePath(prebuilt, file).Replace('\\', '/'), File.ReadAllText(file));
+            Write(table, "package.json", "{ \"name\": \"@acme/table\", \"version\": \"0.16.0\", \"type\": \"module\", \"exports\": { \".\": \"./index.js\", " +
+                Json(FormerManifestExport) + ": \"./dist/translations/acme-table.esm-v5/web-module-manifest-v3.json\" }, " +
+                Json(FormerDeclaration) + ": { \"catalog\": \"acme-table\", \"project\": " + Json("./translations/" + TranslationCatalogFormats.ProjectFileName(TranslationCatalogFormat.Runic)) + " } }");
+            Write(table, "index.js", "import { m } from \"./dist/translations/acme-table.esm-v5/messages.js\";\n" +
+                "export const empty = () => m.table_empty();\nexport const rows = count => m.table_rows({ count });\nexport const followers = count => m.table_followers({ count });\n");
+            Library(root, "@acme/grid", "acme.grid", LibraryProject, "", ("en", "axis = Axis\n"), ("de", "axis = Achse\n"), ("it", "axis = Asse\n"));
+            File.WriteAllText(Path.Combine(root, "node_modules", "@acme", "grid", "index.js"),
+                "import { m } from \"./translations/acme.grid.esm-v5/messages.js\";\nexport const axis = () => m.axis();\n");
+
+            Write(root, "package.json", """{ "name": "shop", "type": "module", "dependencies": { "@acme/table": "0.16.0", "@acme/grid": "1.0.0" } }""");
+            Write(root, "translations/rax.json", """
+                { "schemaVersion": 1, "catalog": "shop", "code": { "namespace": "Shop", "className": "ShopText" }, "baseLocale": "en", "locales": ["en", "fr"],
+                  "overrides": [{ "catalog": "acme-table", "from": "@acme/table" }] }
+                """);
+            Write(root, "translations/en.ramf2", "title = Shop\n");
+            Write(root, "translations/fr.ramf2", "title = Boutique\n");
+            // The application's override sources are in the current format; the markup override is checked against the
+            // library's contract, which spells it in the former namespace.
+            Write(root, "translations/overrides/acme-table/en.ramf2", "table_empty = Nothing here\ntable_hint = Hit {#rax:strong}Enter{/rax:strong} to change\n");
+            Write(root, "translations/overrides/acme-table/fr.ramf2", "table_empty = Aucune ligne\n");
+            Write(root, "app.js", """
+                import { empty, rows, followers } from "@acme/table";
+                import { axis } from "@acme/grid";
+                import { m as table } from "virtual:rax-translations/acme-table";
+                import { configureSharedLocaleResolver, locales } from "virtual:rax-translations/acme-table/runtime";
+                let locale = "en";
+                configureSharedLocaleResolver(() => locale);
+                export const english = [empty(), rows(3), followers(1500000), axis(), table.table_empty()].join("|");
+                locale = "fr";
+                export const french = [empty(), rows(1), axis()].join("|");
+                export const tableLocales = locales.join(",");
+                """);
+
+            string configuration = new DirectoryInfo(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar)).Parent!.Name;
+            string tool = RepositoryPaths.Resolve("tools", "RunicArtifex.Translations.Tool", "bin", configuration, "net10.0", "RunicArtifex.Translations.Tool.dll");
+            Assert.True(File.Exists(tool), "the tool is built: " + tool);
+            string plugin = RepositoryPaths.Resolve("packages", "web", "vite-plugin-rax-translations", "dist", "index.js");
+            string fingerprint = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(prebuilt, "web-module-manifest-v3.json")))!["contractFingerprint"]!.GetValue<string>();
+            Write(root, "build.mjs", "import { createRequire } from \"node:module\";\nimport { readFile } from \"node:fs/promises\";\nimport { join } from \"node:path\";\n" +
+                "const plugin = " + Json(plugin) + ", tool = " + Json(tool) + ", fingerprint = " + Json(fingerprint) + ", formerAbiVersion = " + Json(FormerAbiVersion) +
+                ", formerSource = " + Json("../../../node_modules/@acme/table/translations/en" + FormerSourceExtension) + ";\n" + """
+                const { raxTranslations } = await import(plugin);
+                const { build, createLogger } = await import(createRequire(plugin).resolve("vite"));
+                const root = import.meta.dirname, outDir = join(root, "dist"), warnings = [];
+                const customLogger = createLogger("silent");
+                customLogger.warn = message => warnings.push(message);
+                await build({ configFile: false, root, customLogger,
+                  plugins: [raxTranslations({ project: join(root, "translations"), cwd: root, dependencies: "auto", command: "dotnet", commandArguments: [tool], persistentCompiler: false })],
+                  build: { outDir, minify: false, lib: { entry: join(root, "app.js"), formats: ["es"], fileName: () => "bundle.js" } } });
+                const equal = (actual, expected, label) => { if (actual !== expected) throw new Error(`${label}: ${JSON.stringify(actual)} !== ${JSON.stringify(expected)}`); };
+                const former = warnings.filter(warning => warning.includes("RAXTR0109"));
+                equal(former.length, 1, "one RAXTR0109 warning: " + JSON.stringify(warnings));
+                if (!former[0].includes("RAXTR0109: Package '@acme/table' ships catalog 'acme-table' in the former format")) throw new Error("wrong warning: " + former[0]);
+                const result = await import(join(outDir, "bundle.js"));
+                equal(result.english, "Nothing here|3 rows|1.5M followers|Axis|Nothing here", "English: the override through the library's import and the virtual ID; the former option");
+                equal(result.french, "Aucune ligne|1 row|Axis", "French: added by the application, falling back to the library's English");
+                equal(result.tableLocales, "en,fr", "locales");
+                const bundle = await readFile(join(outDir, "bundle.js"), "utf8");
+                for (const text of ["Keine Zeilen", "Achse", formerAbiVersion]) if (bundle.includes(text)) throw new Error("the bundle contains " + text);
+                equal(bundle.split("function createCatalogRuntime(").length - 1, 1, "one shared runtime for both dependency catalogs, not the library's 0.16 runtime");
+                // The regenerated catalog keeps the contract fingerprint 0.16 computed (D096.1); the plugin fails the build otherwise.
+                const manifest = JSON.parse(await readFile(join(root, ".rax", "translations", "dependencies", "acme-table.esm-v5", "web-module-manifest-v3.json"), "utf8"));
+                equal(manifest.contractFingerprint, fingerprint, "contract fingerprint");
+                // Go to Definition on a message the application does not override opens the library's packed former source.
+                const typesMap = JSON.parse(await readFile(join(root, ".rax", "translations", "dependencies", "acme-table.d.ts.map"), "utf8"));
+                if (!typesMap.sources.includes(formerSource)) throw new Error("declaration map sources: " + JSON.stringify(typesMap.sources));
+                """);
+            Ramf2EsmV5Tests.Run("bun", [Path.Combine(root, "build.mjs")], root);
         }
         finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
     }

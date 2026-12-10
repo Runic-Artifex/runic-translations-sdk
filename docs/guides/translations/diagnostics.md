@@ -791,6 +791,15 @@ its author for a release built with the current Translations release, which
 packs `rax/<catalog>/rax.json`, `*.ramf2` and `rax:`; see
 [Library catalog formats](libraries.md#library-catalog-formats).
 
+From 0.18 it is also a warning for an npm package built before the rename,
+which declares its catalog under the former names: <!-- rax-rename: keep -->
+`package.json#runicTranslations`, `exports["./runic-translations"]`, a packed `runic.json` and `*.rmf2` sources. <!-- rax-rename: keep -->
+The Vite plugin (`dependencies: "auto"`), the editor, the language server and
+`rax-translations overrides` report it with the package's name and read the
+catalog as before, through 1.0.x; `rax-translations generate` reports it when
+it compiles such a catalog, as the plugin has it do. A package that declares
+`raxTranslations` too is read in the current format, without the warning.
+
 ## RAXTR0110
 
 A package whose ID was renamed is in the package graph. An error from
