@@ -307,9 +307,11 @@ internal sealed class TranslationLibraryCatalog
     /// <summary>
     /// The text an override of <paramref name="key"/> in <paramref name="locale"/> starts with: the library text the locale
     /// shows now, its own or, for a locale the library lacks, that of the first locale on its fallback chain the library
-    /// translates (de-CH → de), else the base text.
+    /// translates (de-CH → de), else the base text. The override is the application's source, in the current format, so the
+    /// names of a library catalog in the former format are respelled in the current namespace (P6).
     /// </summary>
-    internal string SeedText(string key, string locale) => LibraryText(key, locale);
+    internal string SeedText(string key, string locale) =>
+        Mf2SyntaxReader.ToCurrentNamespace(LibraryText(key, locale), TranslationCatalogFormats.OfProject(Dependency.ProjectPath));
 
     /// <summary>
     /// The library's own text that <paramref name="locale"/> shows for <paramref name="key"/> without overrides: the locale's,

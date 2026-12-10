@@ -348,6 +348,12 @@ A library package ships its catalog for applications with three things in its `p
 - the library's own code imports its catalog by a relative path (`./translations/acme.grid.esm-v5/messages.js`), not a
   virtual ID. Catalog IDs that start with `rax-` or the former `runic-` are reserved for the `@runic-artifex` packages. <!-- rax-rename: keep -->
 
+A library built with Translations 0.16 or earlier declares the same under the former names: <!-- rax-rename: keep -->
+`runicTranslations`, `./runic-translations` and a packed `runic.json` with `*.rmf2` sources. <!-- rax-rename: keep -->
+A package without `raxTranslations` that declares them is read the same way, with the warning `RAXTR0109` that names
+the package, through 1.0.x: its catalog is regenerated, overridden and filtered like any other, and keeps the contract
+fingerprint of its prebuilt catalog. A package that declares both is read under the current names.
+
 `raxTranslations({ dependencies: "auto" })` finds the application's `package.json` (the nearest at or above Vite's
 `root`), every dependency it declares that declares `raxTranslations`, and, transitively, the dependencies those
 libraries declare (`dependencies`, `peerDependencies`, `optionalDependencies`) that declare it too. A package without

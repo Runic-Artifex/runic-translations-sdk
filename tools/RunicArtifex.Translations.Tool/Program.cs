@@ -49,6 +49,9 @@ internal static class Program
     /// </summary>
     internal const string FormerFormatOptionName = "--runic-output";  // rax-rename: keep
 
+    /// <summary>A library catalog in the former format, which <c>generate</c> reads as before (the build's code for a package's).</summary>
+    private const string FormerFormatCode = "RAXTR0109";
+
     /// <summary>The translations commands and <c>support</c>.</summary>
     internal static CommandCatalog CreateCatalog() =>
         SupportCommandModule.CreateCatalog();
@@ -471,7 +474,7 @@ internal static class Program
             return TextCatalogImport.Run(invocation.ProjectPath!, invocation.TextImport!, invocation.DryRun, result,
                 planned => RunSemanticV5(invocation with { Command = ToolCommand.Validate }, planned, result, units));
 
-        CompilerInputs inputs = InputFiles.ReadProject(invocation.ProjectPath!);
+        CompilerInputs inputs = InputFiles.ReadProject(invocation.ProjectPath!, formerLibrary: invocation.Command == ToolCommand.Generate);
         if (invocation.Command is ToolCommand.Validate or ToolCommand.Generate or ToolCommand.Verify)
             return RunSemanticV5(invocation, inputs, result, units);
 
@@ -488,6 +491,11 @@ internal static class Program
             ? TranslationCompiler.CompileRamf2ProjectV5(inputs.Project, inputs.Messages, null, invocation.PseudoLocales)
             : TranslationCompiler.CompileRamf2ProjectV5(inputs.Project, units.Resolve(inputs.Messages), units.Options, invocation.PseudoLocales);
         compilation = TranslationManifestReader.WithManifestErrors(compilation, inputs.Project.Path, inputs.ManifestError);
+        // generate of a library's catalog in the former format (an npm library built with 0.16 or earlier, which the Vite
+        // plugin regenerates): read as before, with RAXTR0109.
+        if (TranslationCatalogFormats.OfProject(inputs.Project.Path) != TranslationCatalogFormats.Current)
+            WriteDiagnostics([new TranslationDiagnostic(FormerFormatCode, TranslationDiagnosticSeverity.Warning, TranslationCatalogFormats.FormerProjectWarning(),
+                new TextSourceLocation(inputs.Project.Path, 0, 0, 1, 1, 1, 1))], result);
         // In a build whose source generator reports the same compilation diagnostics, they are
         // omitted here so each appears once, with its help link, from the generator.
         if (!invocation.OmitSourceDiagnostics) WriteDiagnostics(compilation.Diagnostics, result);

@@ -112,8 +112,20 @@ read a package's catalog in either format. The format follows the names: the
 former namespace is read only in former-format sources, and an application's
 own catalog and its override sources use the current format (a function or
 markup name in the former namespace there is an error that names its `rax:`
-replacement). When a package ships both, the `rax` one is used. A catalog in
-the former format warns with [`RAXTR0109`](diagnostics.md#raxtr0109).
+replacement; an override seeded from a former-format library spells it in
+`rax:`). When a package ships both, the `rax` one is used. A catalog in
+the former format warns with [`RAXTR0109`](diagnostics.md#raxtr0109), through
+1.0.x.
+
+An npm package built before the rename declares its catalog under the former
+names as well: <!-- rax-rename: keep -->
+`package.json#runicTranslations`, `exports["./runic-translations"]` and a packed `runic.json` with `*.rmf2` sources. <!-- rax-rename: keep -->
+The Vite plugin's `dependencies: "auto"`, the editor, the language server and
+`rax-translations overrides` read it the same way when the package has no
+`raxTranslations`, with `RAXTR0109`. The plugin regenerates it with the
+application's overrides and locales over the shared runtime, and its contract
+fingerprint stays the one of the library's prebuilt catalog, whose manifest
+spells the execution contract in the former names too.
 
 Reading the former format does not spare a library its rebuild. A library
 packed with Translations 0.16 or earlier depends on the former
@@ -121,9 +133,10 @@ packed with Translations 0.16 or earlier depends on the former
 package graph fails the build with [`RAXTR0110`](diagnostics.md#raxtr0110):
 packages of the former and the new IDs do not work together. Rebuild such a
 library with the current release and republish it before an application on
-0.17 or later uses it. An npm library built with 0.16 or earlier needs a rebuild
-as well; see
-[Upgrading from 0.16](../../../eng/release/notes/0.17.0.md#upgrading-from-016).
+0.17 or later uses it. An npm library built with 0.16 or earlier depends on no
+Translations package, so an application can keep using it until it is rebuilt
+(read with `RAXTR0109` from 0.18; Translations 0.17 skipped it, see
+[Upgrading from 0.16](../../../eng/release/notes/0.17.0.md#upgrading-from-016)).
 
 ## The web: the npm package
 

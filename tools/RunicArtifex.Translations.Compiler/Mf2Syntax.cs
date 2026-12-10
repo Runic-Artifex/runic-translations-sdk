@@ -225,6 +225,38 @@ internal static class Mf2SyntaxReader
         ArgumentNullException.ThrowIfNull(source); options ??= new TranslationCompilerOptions();
         return new Reader(source, options, cancellationToken, text, tokens).Read();
     }
+
+    /// <summary>
+    /// <paramref name="message"/>, a message of a source in <paramref name="format"/>, with Translations' function, option,
+    /// attribute and markup names spelled in the current namespace (<see cref="TranslationCatalogFormats.CanonicalName"/>). An
+    /// override seeded from a library catalog in the former format is the application's own source, in the current format.
+    /// Only names are respelled, never text; a message with a syntax error is returned unchanged.
+    /// </summary>
+    internal static string ToCurrentNamespace(string message, TranslationCatalogFormat format)
+    {
+        ArgumentNullException.ThrowIfNull(message);
+        string from = TranslationCatalogFormats.Namespace(format), to = TranslationCatalogFormats.Namespace(TranslationCatalogFormats.Current);
+        if (format == TranslationCatalogFormats.Current || !message.Contains(from, StringComparison.Ordinal)) return message;
+        Mf2SyntaxDocument syntax = Read(new TranslationSource("message" + TranslationCatalogFormats.SourceExtension(format), Encoding.UTF8.GetBytes(message)), null, message, true,
+            CancellationToken.None);
+        if (syntax.Diagnostics.Any(static diagnostic => diagnostic.Severity == TranslationDiagnosticSeverity.Error)) return message;
+        var text = new StringBuilder(message.Length);
+        int length = 0;
+        foreach (Mf2SyntaxToken token in syntax.Tokens)
+        {
+            length += token.Raw.Length;
+            // A name token reads its name as the current one (Value); in its text the name follows the token's sigil
+            // (':', '@', '#' or '/') and an optional bidirectional mark.
+            int at = token.Kind is Mf2SyntaxTokenKind.Function or Mf2SyntaxTokenKind.Attribute or Mf2SyntaxTokenKind.MarkupOpen or Mf2SyntaxTokenKind.MarkupClose or
+                Mf2SyntaxTokenKind.Name && token.Value.StartsWith(to, StringComparison.Ordinal) ? token.Raw.IndexOf(from, StringComparison.Ordinal) : -1;
+            if (at < 0 || !token.Raw.AsSpan(0, at).ToString().All(static c => c is ':' or '@' or '#' or '/' or '\u061c' or '\u200e' or '\u200f' or >= '\u2066' and <= '\u2069'))
+                text.Append(token.Raw);
+            else text.Append(token.Raw, 0, at).Append(to).Append(token.Raw, at + from.Length, token.Raw.Length - at - from.Length);
+        }
+        // The token stream is contiguous; if it ever were not, the message is left as it is.
+        return length == message.Length ? text.ToString() : message;
+    }
+
     /// <summary>Checks declaration and matcher constraints independently of syntax and target support.</summary>
     private static readonly IReadOnlyList<TranslationDiagnostic> NoDiagnostics = Array.AsReadOnly(Array.Empty<TranslationDiagnostic>());
 

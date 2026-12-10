@@ -103,6 +103,18 @@ internal sealed class Ramf2CatalogFormatTests
         Assert.Equal<string?>(null, TranslationCatalogFormats.FormerFormatWarning("acme-grid", "Acme.Grid", TranslationCatalogFormat.Rax, TranslationCatalogFormat.Rax));
     }
 
+    [Test, DisplayName("a message of a former-format source respells only Translations' names in rax:, never its text (an override seeded from it)")]
+    public void RespellsFormerNames()
+    {
+        // Functions, options, paired and standalone markup, beside text, a literal and a custom name that spell the former namespace.
+        const string Former = ".input {$count :number runic:notation=compact}\n.local $id = {|runic:x| :runic:uuid}\n{{{#runic:link}runic: {$count}{/runic:link} {#runic:br/} {#acme:runic}x{/acme:runic} {$id}}}";  // rax-rename: keep
+        const string Current = ".input {$count :number rax:notation=compact}\n.local $id = {|runic:x| :rax:uuid}\n{{{#rax:link}runic: {$count}{/rax:link} {#rax:br/} {#acme:runic}x{/acme:runic} {$id}}}";  // rax-rename: keep
+        Assert.Equal(Current, Mf2SyntaxReader.ToCurrentNamespace(Former, TranslationCatalogFormat.Runic));
+        Assert.Equal(Former, Mf2SyntaxReader.ToCurrentNamespace(Former, TranslationCatalogFormat.Rax), "a current-format message is left as it is");
+        // A message that does not parse is left as it is.
+        Assert.Equal("Read {#runic:link the guide", Mf2SyntaxReader.ToCurrentNamespace("Read {#runic:link the guide", TranslationCatalogFormat.Runic));  // rax-rename: keep
+    }
+
     // A catalog with Translations' built-in markup (paired, standalone, functional and block, with slots) beside a custom name
     // that sorts between the current and the former namespace, and an input of a built-in function.
     private const string PinnedProject = """

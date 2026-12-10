@@ -97,7 +97,9 @@ An application overrides the text of a library catalog that a package it uses pa
 [Build-time overrides](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/composition.md#build-time-overrides)).
 Both commands find the library in the restore output (`obj/project.assets.json` of the project that holds
 `rax.json`) or in `node_modules` (`package.json#raxTranslations`), as the build and the Vite plugin do, so
-restore first. `overrides list` lists the installed library catalogs and, for each catalog `rax.json` overrides,
+restore first. A library built with Translations 0.16 or earlier is found under its former names and listed with the
+warning `RAXTR0109`; its overrides are written in the current format (see
+[Library catalog formats](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/libraries.md#library-catalog-formats)). `overrides list` lists the installed library catalogs and, for each catalog `rax.json` overrides,
 its locales (the library's and those the application adds, with their fallback and the messages shown in each
 locale's own text), the overridden messages, overrides whose library text changed, and the build's diagnostics.
 
@@ -145,7 +147,10 @@ requested locale (the locale itself, else by CLDR likely subtags and parent loca
 fallbacks and the base locale; an invalid tag is a usage error. `--shared-runtime` writes ESM whose `runtime.js` takes
 its code from `runtime-core.js` beside the catalog directory, shared by every catalog generated into the same output
 directory. With any of the three, `generate --emit-esm` owns `<catalog>.esm-v5/` and removes files there that it did not
-write. The Vite plugin's `dependencies: "auto"` uses all three.
+write. The Vite plugin's `dependencies: "auto"` uses all three. For an npm library built with Translations 0.16 or
+earlier, `generate --project` also takes the library's packed project by its former file name, with the warning
+`RAXTR0109`, and reads its sources in the former format; a directory means its `rax.json`, and the other commands take
+only `rax.json`.
 
 `--contract <file>` with `--emit-json` (and no other `--emit-*` option) builds
 translation packs for a release that has already shipped. `<file>` is a locale

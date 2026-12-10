@@ -13,7 +13,8 @@ export interface DependencyCopy {
 /**
  * A library catalog that a dependency ships: `package.json#raxTranslations` names the catalog and its packed `rax.json`
  * (the library's sources), and `exports["./rax-translations"]` its prebuilt web module manifest, whose directory the
- * library's own code imports from.
+ * library's own code imports from. A library built with Translations 0.16 or earlier declares it under the former names
+ * ({@link formerDeclaration}), which are read as before.
  */
 export interface DependencyCatalog {
   readonly packageName: string;
@@ -37,6 +38,13 @@ export interface DependencyDiscovery {
 }
 
 const catalogPattern = /^[a-z][a-z0-9.-]*$/;
+// The names of a library's catalog declaration, and their former spelling from before the Runic Artifex rename, which an
+// npm library built with Translations 0.16 or earlier ships: `package.json#runicTranslations`, `exports["./runic-translations"]`  // rax-rename: keep
+// and a packed `runic.json` with `*.rmf2` sources and the former namespace, which the compiler reads as the former format  // rax-rename: keep
+// by its file name (P6 for npm, #335, through 1.0.x). Its prebuilt manifest spells the execution contract in the former
+// names too; only its catalog and contract fingerprint are read here, which both formats share (D096.1).
+const declaration = { field: "raxTranslations", manifestExport: "./rax-translations", project: "rax.json" } as const;
+const formerDeclaration = { field: "runicTranslations", manifestExport: "./runic-translations", project: "runic.json" } as const;  // rax-rename: keep
 const fingerprintPattern = /^sha256:[a-f0-9]{64}$/;
 // The application's own development dependencies are bundled too; a library's are not installed for its consumers.
 const applicationFields = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"] as const;
@@ -57,6 +65,10 @@ export function findApplicationRoot(start: string): string {
  * at or above `start`) that declares `raxTranslations`, and, transitively, the dependencies those libraries declare
  * (`dependencies`, `peerDependencies`, `optionalDependencies`) that declare it too. A package without `raxTranslations` is
  * not a catalog and its dependencies are not followed. Members a later release adds to `raxTranslations` are ignored.
+ *
+ * A package without `raxTranslations` that declares its catalog in the former format (built with Translations 0.16 or
+ * earlier) is read the same way under its former names, with the warning RAXTR0109 that names the package, as a .NET build
+ * reads a NuGet package's catalog in the former format. A package that declares both is read in the current format.
  *
  * Catalogs are deduplicated by catalog ID: copies of the same package and version (nested `node_modules`) share one
  * regenerated catalog; two versions, or two packages, that ship one catalog ID are an error.
@@ -92,21 +104,22 @@ export function discoverDependencyCatalogs(start: string): DependencyDiscovery {
     if (visited.has(packageRoot)) continue;
     visited.add(packageRoot);
     const description = readJson(packageJson);
-    const declared = description.raxTranslations;
+    const spelling = description[declaration.field] === undefined && description[formerDeclaration.field] !== undefined ? formerDeclaration : declaration;
+    const declared = description[spelling.field];
     if (declared === undefined) continue;
-    const fail = (reason: string): never => { throw new Error(`Dependency '${name}' (${packageRoot}) declares an invalid raxTranslations catalog: ${reason}`); };
-    if (!declared || typeof declared !== "object" || Array.isArray(declared)) fail("package.json#raxTranslations must be an object.");
+    const fail = (reason: string): never => { throw new Error(`Dependency '${name}' (${packageRoot}) declares an invalid ${spelling.field} catalog: ${reason}`); };
+    if (!declared || typeof declared !== "object" || Array.isArray(declared)) fail(`package.json#${spelling.field} must be an object.`);
     const { catalog, project } = declared as Record<string, unknown>;
-    if (typeof catalog !== "string" || !catalogPattern.test(catalog)) fail("raxTranslations.catalog must be a catalog ID such as 'acme.grid'.");
-    if (typeof project !== "string" || project.length === 0) fail("raxTranslations.project must name the packed rax.json.");
+    if (typeof catalog !== "string" || !catalogPattern.test(catalog)) fail(`${spelling.field}.catalog must be a catalog ID such as 'acme.grid'.`);
+    if (typeof project !== "string" || project.length === 0) fail(`${spelling.field}.project must name the packed ${spelling.project}.`);
     // rax-* catalog IDs belong to the first-party Runic Artifex packages (D055.3), and so do the former `runic-*` IDs of packages  // rax-rename: keep
     // built before the rename; npm scopes are owned, so the scope is a real check.
     if (((catalog as string).startsWith("rax-") || (catalog as string).startsWith("runic-")) && !name.startsWith("@runic-artifex/")) // rax-rename: keep
       fail(`catalog ID '${catalog as string}' is reserved for the Runic Artifex packages (RAXTR0106).`);
     const projectPath = inside(packageRoot, project as string, fail);
-    if (!existsSync(projectPath) || !statSync(projectPath).isFile()) fail(`the packed rax.json '${project as string}' is missing.`);
-    const exported = exportTarget((description as { exports?: unknown }).exports);
-    if (exported === undefined) fail("package.json must export './rax-translations' as its web module manifest.");
+    if (!existsSync(projectPath) || !statSync(projectPath).isFile()) fail(`the packed ${spelling.project} '${project as string}' is missing.`);
+    const exported = exportTarget((description as { exports?: unknown }).exports, spelling.manifestExport);
+    if (exported === undefined) fail(`package.json must export '${spelling.manifestExport}' as its web module manifest.`);
     const manifestPath = inside(packageRoot, exported as string, fail);
     if (!existsSync(manifestPath)) fail(`the exported web module manifest '${exported as string}' is missing.`);
     const prebuilt = readJson(manifestPath) as { catalog?: unknown; contractFingerprint?: unknown };
@@ -116,6 +129,7 @@ export function discoverDependencyCatalogs(start: string): DependencyDiscovery {
     const version = typeof description.version === "string" ? description.version : "";
     const copy: DependencyCopy = Object.freeze({ packageRoot, prebuiltRoot: realpathSync(dirname(manifestPath)), contractFingerprint: prebuilt.contractFingerprint as string });
     const existing = byCatalog.get(catalog as string);
+    if (!existing && spelling === formerDeclaration) warnings.push(formerFormatWarning(name, catalog as string));
     if (!existing) byCatalog.set(catalog as string, { packageName: name, version, project: projectPath, copies: [copy] });
     else if (existing.packageName !== name)
       throw new Error(`Dependencies '${existing.packageName}' and '${name}' both ship catalog '${catalog as string}'; catalog IDs must be unique.`);
@@ -131,6 +145,16 @@ export function discoverDependencyCatalogs(start: string): DependencyDiscovery {
     packageRoot: found.copies[0].packageRoot, prebuiltRoot: found.copies[0].prebuiltRoot, copies: Object.freeze(found.copies),
   }));
   return Object.freeze({ root, catalogs: Object.freeze(catalogs), warnings: Object.freeze(warnings) });
+}
+
+/**
+ * RAXTR0109 for a package that declares its catalog in the former format; the Tooling's npm discovery (the editor, the
+ * language server and `rax-translations overrides`) reports the same text.
+ */
+export function formerFormatWarning(packageName: string, catalog: string): string {
+  return `RAXTR0109: Package '${packageName}' ships catalog '${catalog}' in the former format (package.json#${formerDeclaration.field}, ` +
+    `${formerDeclaration.project}, *.rmf2, runic:). It is read as before; ask its author for a release built with this Translations release, ` +  // rax-rename: keep
+    `which declares package.json#${declaration.field} and ships ${declaration.project}, *.ramf2 and rax:.`;
 }
 
 // Yarn Plug'n'Play installs no node_modules, so discovery would silently find nothing: under its runtime, or with a
@@ -163,10 +187,10 @@ function findPackage(from: string, name: string): string | undefined {
   }
 }
 
-// exports["./rax-translations"]: a path, or a conditions object whose "default" or "import" is one.
-function exportTarget(exports: unknown): string | undefined {
+// exports["./rax-translations"] (or the former key): a path, or a conditions object whose "default" or "import" is one.
+function exportTarget(exports: unknown, key: string): string | undefined {
   if (!exports || typeof exports !== "object" || Array.isArray(exports)) return undefined;
-  const entry = (exports as Record<string, unknown>)["./rax-translations"];
+  const entry = (exports as Record<string, unknown>)[key];
   if (typeof entry === "string") return entry;
   if (entry && typeof entry === "object" && !Array.isArray(entry)) {
     const conditions = entry as Record<string, unknown>;

@@ -17,7 +17,10 @@ internal static class InputFiles
     private const int MaximumDocumentBytes = 8 * 1024 * 1024;
 
     // cache: reuse the contents of files that did not change since they were read (the language server).
-    internal static CompilerInputs ReadProject(string projectPath, TranslationSource? projectOverride = null, SourceFileCache? cache = null)
+    // formerLibrary: also read a library's catalog in the former format, named by its project file (generate, for the Vite
+    // plugin's dependencies; P6 for npm, #335): its sources are .mf2 and the former extension, read through the compiler's
+    // former-format path (TranslationCatalogFormats). A directory still means its rax.json.
+    internal static CompilerInputs ReadProject(string projectPath, TranslationSource? projectOverride = null, SourceFileCache? cache = null, bool formerLibrary = false)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(projectPath);
         string currentDirectory = Path.GetFullPath(Environment.CurrentDirectory);
@@ -25,8 +28,12 @@ internal static class InputFiles
         string configPath = Directory.Exists(supplied) ? Path.Combine(supplied, "rax.json") : supplied;
         if (!File.Exists(configPath))
             throw new ToolUsageException($"Translations project '{NormalizePath(projectPath)}' does not contain rax.json.");
-        if (!string.Equals(Path.GetFileName(configPath), "rax.json", StringComparison.Ordinal))
-            throw new ToolUsageException("--project must name a translations directory or its rax.json file.");
+        TranslationCatalogFormat format = Path.GetFileName(configPath) switch
+        {
+            var name when string.Equals(name, TranslationCatalogFormats.ProjectFileName(TranslationCatalogFormats.Current), StringComparison.Ordinal) => TranslationCatalogFormats.Current,
+            var name when formerLibrary && string.Equals(name, TranslationCatalogFormats.ProjectFileName(TranslationCatalogFormat.Runic), StringComparison.Ordinal) => TranslationCatalogFormat.Runic,
+            _ => throw new ToolUsageException("--project must name a translations directory or its rax.json file."),
+        };
 
         string root = Path.GetDirectoryName(configPath)!;
         var messages = new List<TranslationSource>();
@@ -39,7 +46,7 @@ internal static class InputFiles
         IReadOnlyList<string> roots = layout.SourceRoots;
         foreach (string sourceRoot in roots)
         foreach (string candidate in EnumerateFilesWithoutReparsePoints(sourceRoot, root, projectPath))
-            if (IsSourceFile(candidate) && !layout.IsOverrideSource(Path.GetFullPath(candidate)))
+            if (TranslationCatalogFormats.IsSource(candidate, format) && !layout.IsOverrideSource(Path.GetFullPath(candidate)))
                 messages.Add(ReadSource(candidate, DisplayPath(candidate, currentDirectory), cache));
         messages.Sort((left, right) => StringComparer.Ordinal.Compare(left.Path, right.Path));
         var overrides = new List<TranslationSource>();
@@ -51,6 +58,7 @@ internal static class InputFiles
         }
         return new CompilerInputs(project, messages, roots, null, overrides);
 
+        // Override sources are the application's own, in the current format.
         static bool IsSourceFile(string path) =>
             string.Equals(Path.GetExtension(path), ".mf2", StringComparison.OrdinalIgnoreCase) ||
             string.Equals(Path.GetExtension(path), ".ramf2", StringComparison.OrdinalIgnoreCase);

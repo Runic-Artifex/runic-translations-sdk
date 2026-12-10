@@ -154,6 +154,33 @@ internal sealed class CliIntegrationTests
         Assert.True(File.Exists(temporary.Resolve("dependencies", "other.js")), "files outside the catalog's directory stay");
     }
 
+    [Test, DisplayName("generate reads a library catalog in the former format named by its runic.json, with RAXTR0109; other commands take only rax.json")]  // rax-rename: keep
+    public void FormerLibraryCatalogGeneration()
+    {
+        // An npm library built with 0.16 or earlier, as the Vite plugin regenerates it (P6 for npm, #335).
+        const string FormerProject = "runic.json";  // rax-rename: keep
+        using TemporaryDirectory temporary = new();
+        Directory.CreateDirectory(temporary.Resolve("library"));
+        File.WriteAllText(temporary.Resolve("library", FormerProject), """
+            { "schemaVersion": 1, "catalog": "acme.grid", "code": { "namespace": "Acme.Grid", "className": "GridText" }, "baseLocale": "en", "locales": ["en", "de"] }
+            """, new UTF8Encoding(false));
+        File.WriteAllText(temporary.Resolve("library", "en.rmf2"), "empty = No rows\nhelp = Read {#runic:link}the guide{/runic:link}\n", new UTF8Encoding(false));  // rax-rename: keep
+        File.WriteAllText(temporary.Resolve("library", "de.rmf2"), "empty = Keine Zeilen\nhelp = Lies {#runic:link}die Anleitung{/runic:link}\n", new UTF8Encoding(false));  // rax-rename: keep
+        // A source of the current extension is not one of a former-format catalog.
+        File.WriteAllText(temporary.Resolve("library", "fr.ramf2"), "empty = {$broken\n", new UTF8Encoding(false));
+
+        string project = Path.Combine("library", FormerProject);
+        ProcessResult generate = TestFixture.RunTool(temporary, "generate", "--project", project, "--output", "dependencies", "--emit-esm", "--shared-runtime", "--locales", "en");
+        Assert.Equal(0, generate.ExitCode, generate.Combined);
+        Assert.Contains("warning RAXTR0109: This library catalog is in the former format (runic.json, *.rmf2, runic:).", generate.Combined);  // rax-rename: keep
+        Assert.True(File.Exists(temporary.Resolve("dependencies", "acme.grid.esm-v5", "messages.js")), generate.Combined);
+
+        // A directory means its rax.json, and only generate reads a former-format catalog.
+        ProcessResult directory = TestFixture.RunTool(temporary, "generate", "--project", "library", "--output", "dependencies", "--emit-esm");
+        Assert.True(directory.ExitCode == 2 && directory.Combined.Contains("does not contain rax.json", StringComparison.Ordinal), directory.Combined);
+        AssertUsageFailure(temporary, "--project must name a translations directory or its rax.json file.", "validate", "--project", project);
+    }
+
     [Test, DisplayName("CLI help and invalid invocation use stable exit codes")]
     public void HelpAndUsageExitCodes()
     {
